@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261129.230654">
+<meta name="versao" content="20261130.005411">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -3961,11 +3961,72 @@ body.mjg-aberto{overflow:hidden}
   .mjg-fim-pts b{font-size:72px}
 }
 @media (min-width:900px){
-  .mjg-grade{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mjg-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mjg-card{min-height:240px}
   .mjg-card-arte{height:110px}
   .mjg-cartao{width:min(480px,100%)}
 }
+@media (min-width:1500px){ .mjg-grade{grid-template-columns:repeat(6,minmax(0,1fr))} }
+/* cartão do Salve a Ovelha */
+.mja.salve{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;align-items:end;column-gap:6px;row-gap:6px;padding:8px 14px}
+.mja.salve img{position:static;width:40px;height:40px}
+.mja.salve img:first-child{animation:mjs-ronda 1.6s ease-in-out infinite alternate}
+.mja.salve .passos{display:flex;justify-content:space-around;align-self:center;padding-top:14px}
+.mja.salve .passos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.mja.salve>span:last-child{grid-column:1/-1;display:flex;justify-content:center;gap:5px}
+.mja.salve>span:last-child i{display:grid;place-items:end center;width:15px;height:20px;border-bottom:3px solid #fff;color:#fff;font:900 15px/1 Barlow,sans-serif;font-style:normal}
+@keyframes mjs-ronda{from{transform:translateX(0)}to{transform:translateX(10px)}}
+/* ===== Salve a Ovelha ===== */
+.mjf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto;background:radial-gradient(90% 60% at 50% 0%,rgba(43,196,180,.42),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(155,92,255,.22),transparent 70%)}
+.mjf-topo{display:grid;justify-items:center;gap:8px;width:min(560px,100%)}
+.mjf-n{font-weight:800;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.75}
+.mjf-dica{padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:17px;font-weight:700;line-height:1.3;text-align:center;width:100%}
+.mjf-dica.entra{animation:mjg-cartao .4s cubic-bezier(.2,1.3,.4,1)}
+.mjf-meio{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,100%)}
+.mjf-cena{position:relative;width:min(560px,100%);height:clamp(130px,22vh,180px);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#8FD3FF 0%,#CFEFFF 55%,#9BDB7A 56%,#5FB24C 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.3);transition:box-shadow .3s}
+.mjf-cena.perigo{box-shadow:inset 0 0 0 3px #FF6A6A,inset 0 0 40px rgba(255,60,60,.45),0 10px 24px rgba(0,0,0,.3)}
+.mjs-campo{position:absolute;inset:0}
+.mjs-sol{position:absolute;right:9%;top:10%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#FFF6B8,#FFD44A 60%,rgba(255,212,74,0) 72%)}
+.mjs-morro{position:absolute;bottom:42%;border-radius:50% 50% 0 0;background:#7CCB62}
+.mjs-morro.m1{left:-10%;width:60%;height:28%}.mjs-morro.m2{right:-12%;width:55%;height:22%;background:#6BBE55}
+.mjs-arv{position:absolute;left:3%;bottom:36%;width:48px;opacity:.95}
+.mjs-arb{position:absolute;right:30%;bottom:38%;width:30px;opacity:.9}
+.mjs-chao{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.12))}
+.mjs-trilha{position:absolute;left:12%;right:24%;bottom:12%;display:flex;justify-content:space-between}
+.mjs-trilha i{width:10px;height:7px;border-radius:50%;background:rgba(40,80,30,.35);transition:background .3s,transform .3s}
+.mjs-trilha i.on{background:#7A3E1E;transform:scale(1.25)}
+.mjs-lobo{position:absolute;bottom:16%;left:calc(2% + var(--p) * 10.6%);width:clamp(52px,15vw,72px);transition:left .55s cubic-bezier(.3,1.4,.5,1),transform .8s ease,opacity .8s ease;animation:mjs-anda .5s ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+@keyframes mjs-anda{from{translate:0 0}to{translate:0 -4px}}
+.mjs-ovelha{position:absolute;right:5%;bottom:14%;width:clamp(58px,17vw,80px);transition:transform .9s ease,opacity .9s ease}
+.mjs-ovelha img{width:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.mjs-ovelha.medo img{animation:mjs-treme .25s linear infinite}
+@keyframes mjs-treme{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
+.mjs-balao{position:absolute;right:60%;top:-30%;padding:3px 9px;border-radius:12px;background:#fff;color:#2E7D32;font:900 12px Barlow,sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.mjf-cena.perigo .mjs-balao{color:#C62828}
+.mjf-cena.salva .mjs-lobo{transform:translateX(-260%) scaleX(-1);opacity:0;animation:none}
+.mjf-cena.salva .mjs-ovelha{animation:mjs-pula .45s ease-in-out 3}
+@keyframes mjs-pula{50%{transform:translateY(-16px)}}
+.mjf-cena.fugiu .mjs-ovelha{transform:translateX(180%);opacity:0}
+.mjf-pal{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.mjf-pal{--n:6;flex-wrap:nowrap!important;gap:6px!important}
+.mjf-s{--w:min(40px,calc((100vw - 40px) / var(--n) - 6px));display:grid;place-items:end center;width:var(--w);height:calc(var(--w) * 1.25);padding-bottom:4px;border-bottom:4px solid rgba(255,255,255,.65);font:900 calc(var(--w) * .72)/1 Barlow,sans-serif;color:#fff}
+.mjf-s.ok{border-color:#5FE0B0}
+.mjf-s.pop{animation:mjp-pop .3s cubic-bezier(.2,1.6,.4,1)}
+.mjf-s.faltou{color:#FF9B9B;border-color:#FF6A6A}
+.mjf-pal.certo .mjf-s{color:#FFE27A;border-color:#FFE27A;text-shadow:0 0 14px rgba(255,226,122,.7)}
+.mjf-pts{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);max-width:calc(100vw - 40px);text-align:center;display:grid;justify-items:center;gap:2px;padding:8px 18px;border-radius:14px;background:rgba(18,127,140,.96);color:#fff;font:400 32px/1 "Bebas Neue",sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.35);white-space:nowrap;z-index:2;animation:mjf-pop .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mjf-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%)}}
+.mjf-pts small{font:800 12.5px Barlow,sans-serif;white-space:normal}
+.mjf-pts.perdeu{background:rgba(180,40,60,.96);font:800 16px Barlow,sans-serif;padding:10px 16px}
+.mjf-tec{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:min(560px,100%)}
+.mjf-k{height:44px;border:0;border-radius:10px;background:linear-gradient(180deg,#fff,#E3FAF7);color:#0E5F69;font:900 18px Barlow,sans-serif;box-shadow:0 4px 0 #8ED8CF;cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s,opacity .2s}
+.mjf-k:active{transform:translateY(3px);box-shadow:0 1px 0 #8ED8CF}
+.mjf-k.certa{background:#5FE0B0;color:#0B4A3A;box-shadow:0 4px 0 #2E9E7A}
+.mjf-k.errada{background:rgba(255,255,255,.12);color:rgba(255,255,255,.35);box-shadow:none;text-decoration:line-through}
+.mjf-k:disabled{cursor:default}
+.mjf-acoes{display:flex;justify-content:center}
+.mjf-acoes button:disabled{opacity:.4}
+@media (min-width:900px){ .mjf-meio{flex-direction:row;justify-content:center;gap:40px} .mjf-cena{width:200px} .mjf-k{height:50px} }
 @media (prefers-reduced-motion:reduce){.mjg-ini-arte span,.mja *,.mjg-selo,.mjg-h-combo{animation:none!important}}
 /* topo no celular estreito (aqui as moedas aparecem com 5 dígitos): só o desenho da marca, para o personagem não sair da tela */
 @media (max-width:430px){ #brand.brand{min-width:0;flex:0 1 auto} .topbar:has(#topoDin:not([hidden])) #brand .brand-tx{display:none} .topbar .topo-dir{flex:none} }
@@ -15811,7 +15872,7 @@ const MJ_ARTE = {"ovelha": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlin
 
 /* ============================================================
    MINIJOGOS (p93, versão de teste)
-   - 5 jogos: Pegue o Maná, Ajunte as Ovelhas, Palavra Embaralhada, Jogo da Memória e Monte o Versículo.
+   - 6 jogos: Pegue o Maná, Ajunte as Ovelhas, Palavra Embaralhada, Salve a Ovelha, Jogo da Memória e Monte o Versículo.
    - Liberam depois do quiz do dia. A 1ª partida terminada de cada jogo no dia vale moedas:
      +2 por jogar até o fim, +4 se passar da meta, +2 se bater o recorde. Depois, modo treino (sem moedas).
    - Ranking da semana (da lição) por sala. No sábado, o 1º de cada jogo na sala ganha +10 moedas (empate: todos).
@@ -15820,11 +15881,13 @@ const MJ_ARTE = {"ovelha": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlin
 const MJ_PREMIO = { fim: 2, meta: 4, recorde: 2, topo: 10 };
 const MJ_JOGOS = [
   { id: "mana", nome: "Pegue o Maná", ic: "🧺", sub: "Recolha o pão do céu no deserto", ref: "Êxodo 16", cor: ["#FFB547", "#FF6A3D"], meta: 40, max: 600,
-    como: ["Arraste o dedo (ou use ← →) para mover o seu personagem com o cesto.", "⚪ Maná +1 · 🐦 Codorna +2 · 🍯 Mel +3 · ✨ Maná dourado +5 e cesto maior.", "Desvie das 🪨 pedras (perde um ❤️) e do maná estragado 🐛 (−2).", "Pegue 5 seguidos sem deixar cair: pontos em dobro!"], dur: "45 s" },
-  { id: "ovelhas", nome: "Ajunte as Ovelhas", ic: "🐑", sub: "Leve o rebanho para o curral", ref: "Lucas 15", cor: ["#4CC46B", "#1E8F5A"], meta: 300, max: 900,
-    como: ["Arraste cada ovelha até o curral.", "4 fases: campina, riacho, noite (cuidado com o 🐺 lobo!) e a ovelha perdida.", "Na última fase, toque nos arbustos para achar a ovelha perdida: vale +50.", "Sobrou tempo? Vira pontos."], dur: "4 fases" },
+    como: ["Arraste o dedo (ou use ← →) para mover o seu personagem com o cesto.", "⚪ Maná +1 · 🐦 Codorna +2 · 🍯 Mel +3 · ✨ Maná dourado +5 e cesto maior.", "Desvie das 🪨 pedras (perde um ❤️) e do maná estragado 🐛 (−2).", "Pegue 5 seguidos sem deixar cair: pontos em dobro!"], dur: "1 min" },
+  { id: "ovelhas", nome: "Ajunte as Ovelhas", ic: "🐑", sub: "Leve o rebanho para o curral", ref: "Lucas 15", cor: ["#4CC46B", "#1E8F5A"], meta: 350, max: 1600,
+    como: ["Arraste cada ovelha até o curral. Ela só entra pela <b>porteira</b> (embaixo): se bater na cerca, ela escapa.", "5 fases: campina, riacho, noite escura com o 🐺 lobo, a ovelha perdida e a tempestade.", "Na noite, só enxerga perto do dedo. O lobo assusta até a ovelha que você está levando!", "Na tempestade, o vento empurra, os raios espalham o rebanho e a porteira bate e fecha.", "A ovelha perdida (escondida nos arbustos) vale +50. Sobrou tempo? Vira pontos."], dur: "5 fases" },
   { id: "palavra", nome: "Palavra Embaralhada", ic: "🔤", sub: "Desembaralhe as palavras da Bíblia", ref: "Dicas bíblicas", cor: ["#9B5CFF", "#6A2CE0"], meta: 60, max: 400,
     como: ["Leia a dica e toque nas letras na ordem certa.", "Tocou errado? Toque na letra de cima para devolver.", "Resposta rápida vale bônus. Use 💡 se travar."], dur: "90 s" },
+  { id: "salve", nome: "Salve a Ovelha", aba: "Lobo", ic: "🐺", sub: "Adivinhe a palavra antes que o lobo chegue", ref: "Dicas bíblicas · João 10:11", cor: ["#2BC4B4", "#127F8C"], meta: 120, max: 400,
+    como: ["Leia a dica e toque nas letras (ou digite no teclado).", "Cada letra errada faz o 🐺 lobo dar um passo na direção da ovelha. No 6º erro ele espanta a ovelha e a palavra se perde.", "Acertou a palavra? O lobo foge e a ovelha está salva. Menos erros e mais rapidez = mais pontos. 💡 revela uma letra (−3)."], dur: "5 palavras" },
   { id: "memoria", nome: "Jogo da Memória", ic: "🃏", sub: "Ache os pares de personagens", ref: "Personagens do álbum", cor: ["#22B8FF", "#1B6FE0"], meta: 120, max: 400,
     como: ["Vire duas cartas por vez e ache os pares.", "Acertos seguidos dão bônus.", "Quanto menos erros e mais rápido, mais pontos."], dur: "8 pares" },
   { id: "versiculo", nome: "Monte o Versículo", ic: "🧩", sub: "Coloque as palavras na ordem", ref: "Versículos da lição", cor: ["#FF5E8A", "#E0306A"], meta: 80, max: 400,
@@ -15949,12 +16012,12 @@ function telaJogos(){
       <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</span>` : `<span class="mjg-tranca">🔒</span>`}</span>
       <span class="mjg-play" aria-hidden="true">▶</span></button>`; };
   app.innerHTML = `<div class="mjg-hub tela-entra">
-    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos da Lição", "Cinco minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
+    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos da Lição", "Seis minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
     ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${totalHoje} de ${maxHoje} possíveis</small></div><span class="mjg-hoje-barra"><i style="width:${Math.round(100 * totalHoje / maxHoje)}%"></i></span></div>`
       : `<div class="mjg-trava"><span aria-hidden="true">🔒</span><div><b>Faça o quiz de hoje para liberar</b><small>Primeiro a lição, depois a diversão!</small></div><button type="button" class="btn btn-main btn-sm" id="mjQuiz">Fazer o quiz</button></div>`}
     <div class="mjg-grade">${MJ_JOGOS.map(cartao).join("")}</div>
     <section class="panel mjg-rank"><div class="mjg-rank-cab"><h3 class="h3">🏆 Ranking da semana</h3><small id="mjRankSala"></small></div>
-      <div class="mjg-rank-abas" role="tablist">${MJ_JOGOS.map(j => `<button type="button" role="tab" data-rk="${j.id}" aria-selected="${j.id === mjRankSel}">${j.ic}<span>${esc(j.nome.split(" ").slice(-1)[0])}</span></button>`).join("")}</div>
+      <div class="mjg-rank-abas" role="tablist">${MJ_JOGOS.map(j => `<button type="button" role="tab" data-rk="${j.id}" aria-selected="${j.id === mjRankSel}">${j.ic}<span>${esc(j.aba || j.nome.split(" ").slice(-1)[0])}</span></button>`).join("")}</div>
       <ol class="mjg-rank-l" id="mjRankL"><li class="vazio">Carregando…</li></ol>
       <p class="mjg-rank-nota">No sábado, o 1º lugar de cada jogo na sala ganha +${MJ_PREMIO.topo} moedas. Empatou? Todos ganham.</p></section>
   </div>`;
@@ -15979,6 +16042,7 @@ function mjArteCartao(id){
   if(id === "mana") return `<span class="mja mana">${im("tenda")}<i class="m1"></i><i class="m2"></i><i class="m3"></i><span class="cesto">🧺</span></span>`;
   if(id === "ovelhas") return `<span class="mja ovelhas"><span class="cerca"></span>${im("ovelha")}${im("ovelha")}${im("ovelha")}</span>`;
   if(id === "palavra") return `<span class="mja palavra"><i>D</i><i>A</i><i>V</i><i>I</i></span>`;
+  if(id === "salve") return `<span class="mja salve">${im("lobo")}<span class="passos"><i></i><i></i><i></i></span>${im("ovelha")}<span><i>L</i><i></i><i>Z</i></span></span>`;
   if(id === "memoria") return `<span class="mja memoria"><i></i><i class="v">✦</i></span>`;
   return `<span class="mja versiculo"><i>No</i><i>princípio</i><i>era</i><i>o Verbo</i></span>`;
 }
@@ -16024,7 +16088,7 @@ function mjComecar(J){
     hud(h){ hud.innerHTML = h; },
     fim(pts, resumo){ if(!$("mjTela") || api.acabou) return; api.acabou = true; try{ MJ_ATUAL && MJ_ATUAL.parar && MJ_ATUAL.parar(); }catch(e){} MJ_ATUAL = null; setTimeout(() => mjResultado(J, pts, resumo), 650); }
   };
-  const f = { mana: jogoMana, ovelhas: jogoOvelhas, palavra: jogoPalavra, memoria: jogoMemoria, versiculo: jogoVersiculo }[J.id];
+  const f = { mana: jogoMana, ovelhas: jogoOvelhas, palavra: jogoPalavra, salve: jogoSalve, memoria: jogoMemoria, versiculo: jogoVersiculo }[J.id];
   MJ_ATUAL = f(palco, api);
 }
 function mjResultado(J, pts, resumo){
@@ -16060,7 +16124,7 @@ function mjCanvas(palco){
 }
 function jogoMana(palco, api){
   const { cv, ctx, S, medir } = mjCanvas(palco);
-  const DUR = 45, TIPOS = {
+  const DUR = 60, TIPOS = {
     mana: { p: 1, peso: 60 }, codorna: { p: 2, peso: 10 }, mel: { p: 3, peso: 6 }, ouro: { p: 5, peso: 4 }, pedra: { p: 0, peso: 13 }, podre: { p: -2, peso: 7 } };
   let fundo = null, raf = 0, ult = 0, t = 0, pontos = 0, vidas = 3, combo = 0, mult = 1, cestoGrande = 0, tremor = 0, flash = 0, acabou = false, spawn = 0;
   const itens = [], parts = [], textos = [], nuvens = [];
@@ -16210,12 +16274,14 @@ function jogoMana(palco, api){
 function jogoOvelhas(palco, api){
   const { cv, ctx, S, medir } = mjCanvas(palco);
   const FASES = [
-    { nome: "Campina", sub: "Leve as ovelhas ao curral", n: 6, tempo: 25 },
-    { nome: "Riacho", sub: "Algumas querem fugir. Seja rápido!", n: 8, tempo: 28, foge: true },
-    { nome: "Noite", sub: "Cuidado com o lobo!", n: 10, tempo: 30, noite: true, lobo: true },
-    { nome: "A ovelha perdida", sub: "Toque nos arbustos para achar a perdida", n: 7, tempo: 32, perdida: true }
+    { nome: "Campina", sub: "Só se entra pela porteira!", n: 7, tempo: 22, v: 1 },
+    { nome: "Riacho", sub: "Algumas querem fugir. Seja rápido!", n: 9, tempo: 24, foge: 2.4, v: 1.2 },
+    { nome: "Noite", sub: "Está escuro e o lobo está à solta!", n: 10, tempo: 27, noite: true, lobo: 2.6, foge: 4, v: 1.3 },
+    { nome: "A ovelha perdida", sub: "Ache a perdida nos arbustos. O lobo ronda!", n: 8, tempo: 28, perdida: true, lobo: 3.4, foge: 3.5, v: 1.4 },
+    { nome: "Tempestade", sub: "Vento, raios e a porteira batendo!", n: 12, tempo: 32, tempestade: true, lobo: 3, foge: 3, v: 1.5 }
   ];
-  let fase = -1, F = null, tempo = 0, pontos = 0, raf = 0, ult = 0, t = 0, acabou = false, banner = 0, ovs = [], lobo = null, loboT = 0, fogeT = 0, arbustos = [], textos = [], parts = [], fundo = null, salvas = 0, total = 0, perdidaAchada = false, arrastando = null;
+  const NF = FASES.length;
+  let fase = -1, F = null, tempo = 0, pontos = 0, raf = 0, ult = 0, t = 0, acabou = false, banner = 0, ovs = [], lobo = null, loboT = 0, fogeT = 0, arbustos = [], textos = [], parts = [], fundo = null, salvas = 0, total = 0, perdidaAchada = false, arrastando = null, luz = null, vento = 0, raioT = 0, raio = 0, porta = 1, portaT = 0, avisoT = 0, gota = [];
   const E = () => Math.min(S.W, S.H * 1.25) / 460;
   const tam = () => 54 * E();
   let cur = {};
@@ -16246,13 +16312,15 @@ function jogoOvelhas(palco, api){
     g.font = `900 ${13 * e}px Barlow, sans-serif`; g.textAlign = "center"; g.fillStyle = "rgba(90,53,23,.7)"; g.fillText("CURRAL", c.x + c.w / 2, c.y + c.h * .55);
   }
   function ajustar(){ medir(); const W = S.W, H = S.H; cur = { w: Math.min(W * .36, 220 * E() * 1.2), h: Math.min(H * .3, 150 * E() * 1.2) }; cur.x = W - cur.w - 18 * E(); cur.y = 20 * E(); prepararFundo(); }
+  const portaX = () => { const ab = cur.w * .42, mx = cur.x + cur.w / 2; return [mx - ab / 2 + 6, mx + ab / 2 - 6]; };
+  const noCurral = p => p.x > cur.x && p.x < cur.x + cur.w && p.y > cur.y && p.y < cur.y + cur.h;
   const dentro = o => o.x > cur.x + 8 && o.x < cur.x + cur.w - 8 && o.y > cur.y + 8 && o.y < cur.y + cur.h - 4;
   const livreLonge = () => { for(let i = 0; i < 30; i++){ const x = 40 + Math.random() * (S.W - 80), y = S.H * .25 + Math.random() * (S.H * .7 - 20); if(!(x > cur.x - 40 && y < cur.y + cur.h + 40)) return { x, y }; } return { x: S.W * .3, y: S.H * .7 }; };
   function novaFase(){
     fase++; if(fase >= FASES.length){ terminar(); return; }
-    F = FASES[fase]; tempo = F.tempo; banner = 2.2; ovs = []; arbustos = []; lobo = null; loboT = 4; fogeT = 3; prepararFundo();
-    for(let i = 0; i < F.n; i++){ const p = livreLonge(); ovs.push({ x: p.x, y: p.y, tx: p.x, ty: p.y, v: 22 + Math.random() * 22, dir: 1, sal: false, t: Math.random() * 9, salto: 0, foge: 0, oculta: false, perdida: false, susto: 0 }); }
-    if(F.perdida){ for(let i = 0; i < 6; i++){ const p = livreLonge(); arbustos.push({ x: p.x, y: p.y, mexe: 0, tem: false }); } const a = arbustos[Math.floor(Math.random() * arbustos.length)]; a.tem = true;
+    F = FASES[fase]; tempo = F.tempo; banner = 2.2; ovs = []; arbustos = []; lobo = null; loboT = 3; fogeT = 2.5; raioT = 4; porta = 1; portaT = 3; vento = 0; prepararFundo();
+    for(let i = 0; i < F.n; i++){ const p = livreLonge(); ovs.push({ x: p.x, y: p.y, tx: p.x, ty: p.y, v: (24 + Math.random() * 24) * (F.v || 1), dir: 1, sal: false, t: Math.random() * 9, salto: 0, foge: 0, oculta: false, perdida: false, susto: 0 }); }
+    if(F.perdida){ for(let i = 0; i < 8; i++){ const p = livreLonge(); arbustos.push({ x: p.x, y: p.y, mexe: 0, tem: false }); } const a = arbustos[Math.floor(Math.random() * arbustos.length)]; a.tem = true;
       ovs.push({ x: a.x, y: a.y, tx: a.x, ty: a.y, v: 0, dir: 1, sal: false, t: 0, salto: 0, foge: 0, oculta: true, perdida: true, susto: 0 }); }
     total += ovs.length; mjSom("fase");
   }
@@ -16264,15 +16332,24 @@ function jogoOvelhas(palco, api){
     if(melhor){ arrastando = melhor; melhor.dx = melhor.x - p.x; melhor.dy = melhor.y - p.y; melhor.foge = 0; mjSom("bee"); cv.setPointerCapture && cv.setPointerCapture(e.pointerId); return; }
     /* arbustos (última fase) */
     arbustos.forEach(a => { if(Math.hypot(a.x - p.x, a.y - p.y) < tam() * .8){ a.mexe = .5; mjSom("vira"); if(a.tem){ a.tem = false; const o = ovs.find(x => x.oculta); if(o){ o.oculta = false; o.salto = .5; o.y += 6; texto(o.x, o.y - 40, "Achei! 🐑", "#FFE27A", true); mjSom("ouro"); perdidaAchada = true; } } } }); };
-  const onMove = e => { if(!arrastando) return; const p = pos(e); arrastando.x = Math.max(20, Math.min(S.W - 20, p.x + arrastando.dx)); arrastando.y = Math.max(30, Math.min(S.H - 10, p.y + arrastando.dy)); arrastando.dir = (e.movementX || 0) > 1 ? 1 : (e.movementX || 0) < -1 ? -1 : arrastando.dir; };
+  const soltar = (o, msg) => { if(arrastando === o) arrastando = null; o.susto = .8; const p = livreLonge(); o.tx = o.x + (p.x - o.x) * .3; o.ty = Math.max(o.y, cur.y + cur.h + 30); if(msg && avisoT <= 0){ texto(o.x, o.y - 44, msg, "#FFB3B3"); avisoT = 1.2; } mjSom("erro"); mjVibra(40); };
+  const onMove = e => { const p = pos(e); luz = p; if(!arrastando) return; const o = arrastando;
+    const nx = Math.max(20, Math.min(S.W - 20, p.x + o.dx)), ny = Math.max(30, Math.min(S.H - 10, p.y + o.dy)), velho = { x: o.x, y: o.y }, novo = { x: nx, y: ny };
+    if(!noCurral(velho) && noCurral(novo)){
+      /* só entra pela porteira (embaixo, no meio) e com ela aberta */
+      const baixo = cur.y + cur.h, [g1, g2] = portaX(); let ok = velho.y >= baixo - 2;
+      if(ok){ const k = (baixo - velho.y) / ((novo.y - velho.y) || -1e-6), xc = velho.x + (novo.x - velho.x) * k; ok = xc > g1 && xc < g2; }
+      if(ok && !porta){ soltar(o, "Porteira fechada!"); return; }
+      if(!ok){ soltar(o, "Pela porteira!"); return; } }
+    o.x = nx; o.y = ny; o.dir = (e.movementX || 0) > 1 ? 1 : (e.movementX || 0) < -1 ? -1 : o.dir; };
   const onUp = () => { const o = arrastando; arrastando = null; if(!o) return;
     if(dentro(o)){ o.sal = true; o.salto = .5; salvas++; const pt = o.perdida ? 50 : 10; pontos += pt; texto(o.x, o.y - 40, "+" + pt, o.perdida ? "#FFE27A" : "#fff", o.perdida); mjSom(o.perdida ? "ouro" : "par"); mjVibra(20); for(let i = 0; i < 10; i++) parts.push({ x: o.x, y: o.y - 20, vx: (Math.random() - .5) * 200, vy: -Math.random() * 200, t: 0, vida: .7, cor: o.perdida ? "#FFE27A" : "#fff" });
       /* acomoda dentro do curral */
       const n = ovs.filter(x => x.sal).length - 1, col = Math.max(3, Math.floor(cur.w / (tam() * .7))); o.tx = cur.x + tam() * .45 + (n % col) * (cur.w - tam() * .9) / Math.max(1, col - 1); o.ty = cur.y + tam() * .75 + Math.floor(n / col) * tam() * .45; }
     else { o.tx = o.x; o.ty = o.y; } };
-  cv.addEventListener("pointerdown", onDown); cv.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp); window.addEventListener("pointercancel", onUp);
+  cv.addEventListener("pointerdown", onDown); cv.addEventListener("pointermove", onMove); cv.addEventListener("pointerleave", () => { if(!arrastando) luz = null; }); window.addEventListener("pointerup", onUp); window.addEventListener("pointercancel", onUp);
   const texto = (x, y, s, cor, grande) => textos.push({ x, y, s, cor, t: 0, grande });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-fase" title="Fase">🚩 ${Math.min(4, fase + 1)}/4</span><span class="mjg-h-ov">🐑 ${ovs.filter(o => o.sal).length}/${ovs.length}</span><span class="mjg-h-tempo"><span class="mjg-h-barra"><i style="width:${F ? 100 * tempo / F.tempo : 100}%"></i></span><small>${Math.ceil(tempo)}s</small></span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-fase" title="Fase">🚩 ${Math.min(NF, fase + 1)}/${NF}</span><span class="mjg-h-ov">🐑 ${ovs.filter(o => o.sal).length}/${ovs.length}</span><span class="mjg-h-tempo"><span class="mjg-h-barra"><i style="width:${F ? 100 * tempo / F.tempo : 100}%"></i></span><small>${Math.ceil(tempo)}s</small></span>`); }
   function desenharOvelha(o, dt){
     const s = tam() * (arrastando === o ? 1.15 : o.sal ? .78 : 1), im = mjArte("ovelha", s); if(!im) return;
     const anda = arrastando === o ? 1 : Math.min(1, Math.hypot(o.tx - o.x, o.ty - o.y) / 20);
@@ -16299,14 +16376,25 @@ function jogoOvelhas(palco, api){
       if(o.bee) o.bee = Math.max(0, o.bee - dt);
     });
     /* fase 2: uma ovelha sai correndo para longe de vez em quando */
-    if(F && F.foge && banner <= 0){ fogeT -= dt; if(fogeT <= 0){ fogeT = 3 + Math.random() * 2; const l = ovs.filter(o => !o.sal && arrastando !== o); if(l.length){ const o = l[Math.floor(Math.random() * l.length)]; o.foge = 1.8; o.tx = o.x < S.W / 2 ? 24 : S.W * .55; o.ty = S.H - 24; mjSom("bee"); } } }
+    avisoT -= dt; if(F && F.foge && banner <= 0){ fogeT -= dt; if(fogeT <= 0){ fogeT = F.foge * (.7 + Math.random() * .6); const l = ovs.filter(o => !o.sal && arrastando !== o); if(l.length){ const o = l[Math.floor(Math.random() * l.length)]; o.foge = 1.8; o.tx = o.x < S.W / 2 ? 24 : S.W * .55; o.ty = S.H - 24; mjSom("bee"); } } }
     /* fase 3: o lobo atravessa o campo */
     if(F && F.lobo && banner <= 0){
-      if(!lobo){ loboT -= dt; if(loboT <= 0){ const esq = Math.random() < .5, y = S.H * (.35 + Math.random() * .55); lobo = { x: esq ? -60 : S.W + 60, y, vx: (esq ? 1 : -1) * (120 + fase * 10) * E(), vy: (Math.random() - .5) * 40 * E() }; mjSom("lobo"); } }
+      if(!lobo){ loboT -= dt; if(loboT <= 0){ const esq = Math.random() < .5, y = S.H * (.35 + Math.random() * .55); const alvo = ovs.filter(o => !o.sal && !o.oculta); const a0 = alvo.length ? alvo[Math.floor(Math.random() * alvo.length)] : null; const yy = a0 ? a0.y : y, xs = esq ? -60 : S.W + 60, vel = (130 + fase * 18) * E(); const ang = a0 ? Math.atan2(yy - y, (esq ? S.W : 0) - xs) : 0;
+          lobo = { x: xs, y, vx: (esq ? 1 : -1) * vel, vy: a0 ? (yy - y) / (S.W / vel) : (Math.random() - .5) * 40 * E() }; mjSom("lobo"); } }
       else { lobo.x += lobo.vx * dt; lobo.y += lobo.vy * dt;
+        if(arrastando && Math.hypot(arrastando.x - lobo.x, arrastando.y - lobo.y) < tam() * .8){ const o = arrastando; arrastando = null; o.susto = 1.2; const p = livreLonge(); o.tx = p.x; o.ty = p.y; pontos = Math.max(0, pontos - 3); texto(o.x, o.y - 40, "O lobo assustou! −3", "#FF7A7A"); mjSom("dano"); mjVibra(60); }
         ovs.forEach(o => { if(o.sal || arrastando === o) return; if(Math.hypot(o.x - lobo.x, o.y - lobo.y) < tam() * .75){ o.susto = 1.2; const p = livreLonge(); o.tx = p.x; o.ty = p.y; pontos = Math.max(0, pontos - 3); texto(o.x, o.y - 40, "Lobo! −3", "#FF7A7A"); mjSom("dano"); mjVibra(50); } });
-        if(lobo.x < -80 || lobo.x > S.W + 80){ lobo = null; loboT = 3.5 + Math.random() * 2.5; } }
+        if(lobo.x < -80 || lobo.x > S.W + 80){ lobo = null; loboT = F.lobo * (.8 + Math.random() * .5); } }
     }
+    /* fase 5: vento empurra, raios espalham e a porteira bate */
+    if(F && F.tempestade && banner <= 0){
+      vento = Math.sin(t * .7) * 55 * E() + Math.sin(t * 2.3) * 25 * E();
+      ovs.forEach(o => { if(o.sal || o.oculta) return; if(arrastando === o){ o.dx += vento * dt * .35; return; } o.x = Math.max(20, Math.min(S.W - 20, o.x + vento * dt)); o.tx = Math.max(20, Math.min(S.W - 20, o.tx + vento * dt)); });
+      raioT -= dt; if(raioT <= 0){ raioT = 3.5 + Math.random() * 2.5; raio = 1; mjSom("ruim"); mjVibra([30, 30, 80]);
+        ovs.forEach(o => { if(o.sal || o.oculta || arrastando === o) return; o.susto = 1; const p = livreLonge(); o.tx = p.x; o.ty = p.y; }); }
+      portaT -= dt; if(portaT <= 0){ porta = 1 - porta; portaT = porta ? 2.6 + Math.random() : 1.4 + Math.random() * .6; mjSom("vira"); }
+    } else { porta = 1; vento = 0; }
+    raio = Math.max(0, raio - dt * 2.2);
     arbustos.forEach(a => { a.mexe = Math.max(0, a.mexe - dt); });
     for(let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.t += dt; p.vy += 400 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if(p.t > p.vida) parts.splice(i, 1); }
     for(let i = textos.length - 1; i >= 0; i--){ textos[i].t += dt; if(textos[i].t > 1) textos.splice(i, 1); }
@@ -16322,11 +16410,21 @@ function jogoOvelhas(palco, api){
     ord.forEach(o => { if(!o.oculta) desenharOvelha(o, dt); });
     ord.forEach(o => { if(o.bee > 0 && !o.oculta && !o.sal){ ctx.globalAlpha = Math.min(1, o.bee * 2); ctx.font = `800 ${12 * E()}px Barlow, sans-serif`; const w = 40 * E(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(o.x - w / 2, o.y - tam() * 1.25, w, 18 * E(), 9); ctx.fill(); ctx.fillStyle = "#3a3"; ctx.textAlign = "center"; ctx.fillText("béé", o.x, o.y - tam() * 1.25 + 13 * E()); ctx.globalAlpha = 1; } });
     if(lobo){ const im = mjArte("lobo", tam() * 1.25); if(im){ ctx.save(); ctx.translate(lobo.x, lobo.y); ctx.scale(lobo.vx > 0 ? -1 : 1, 1); ctx.rotate(Math.sin(t * 16) * .06); ctx.drawImage(im, -im.width / 2, -im.height * .9); ctx.restore(); } }
-    if(F && F.noite){ const v = ctx.createRadialGradient(S.W / 2, S.H / 2, S.H * .15, S.W / 2, S.H / 2, S.H * .9); v.addColorStop(0, "rgba(10,10,60,.25)"); v.addColorStop(1, "rgba(5,5,40,.62)"); ctx.fillStyle = v; ctx.fillRect(0, 0, S.W, S.H);
-      const lua = mjArte("lua", 46 * E()); if(lua) ctx.drawImage(lua, 18 * E(), S.H - lua.height - 18 * E()); ctx.fillStyle = "rgba(255,255,220,.9)"; for(let i = 0; i < 18; i++){ const x = (i * 97.3 % 1) * S.W, y = (i * 53.7 % 1) * S.H * .5; ctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillRect(x, y, 2, 2); } ctx.globalAlpha = 1; }
+    { const [g1, g2] = portaX(), yb = cur.y + cur.h, e = E();
+      if(!porta){ ctx.lineCap = "round"; [[-2, "#5A3517", 7], [6, "#5A3517", 7], [-2, "#C0392B", 4.5], [6, "#C0392B", 4.5]].forEach(([dy, c, w]) => { ctx.strokeStyle = c; ctx.lineWidth = w * e; ctx.beginPath(); ctx.moveTo(g1 - 4, yb + dy * e); ctx.lineTo(g2 + 4, yb + dy * e); ctx.stroke(); }); }
+      else if(fase === 0 || (F && F.tempestade)){ ctx.globalAlpha = .55 + Math.sin(t * 5) * .25; ctx.fillStyle = "#FFE27A"; ctx.beginPath(); const mx = (g1 + g2) / 2, y0 = yb + 18 * e + Math.sin(t * 5) * 3; ctx.moveTo(mx, y0 - 9 * e); ctx.lineTo(mx - 9 * e, y0 + 4 * e); ctx.lineTo(mx + 9 * e, y0 + 4 * e); ctx.fill(); ctx.globalAlpha = 1; } }
+    if(F && F.tempestade){ ctx.fillStyle = "rgba(20,30,60,.32)"; ctx.fillRect(0, 0, S.W, S.H);
+      if(gota.length < 90) for(let i = gota.length; i < 90; i++) gota.push({ x: Math.random() * S.W, y: Math.random() * S.H, v: 500 + Math.random() * 300 });
+      ctx.strokeStyle = "rgba(200,220,255,.45)"; ctx.lineWidth = 1.3; ctx.beginPath(); gota.forEach(g => { g.y += g.v * dt; g.x += vento * dt * 2.5; if(g.y > S.H){ g.y = -10; g.x = Math.random() * S.W; } if(g.x > S.W) g.x -= S.W; if(g.x < 0) g.x += S.W; ctx.moveTo(g.x, g.y); ctx.lineTo(g.x + vento * .03, g.y + 12); }); ctx.stroke();
+      ctx.font = `900 ${13 * E()}px Barlow, sans-serif`; ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillText(vento > 8 ? "Vento →→" : vento < -8 ? "←← Vento" : "", 14 * E(), S.H - 16 * E());
+      if(raio > 0){ ctx.fillStyle = `rgba(255,255,240,${.75 * raio})`; ctx.fillRect(0, 0, S.W, S.H); } }
+    if(F && F.noite){ const lx = luz ? luz.x : S.W / 2, ly = luz ? luz.y : S.H * .6, R = Math.max(110, Math.min(S.W, S.H) * .28);
+      const v = ctx.createRadialGradient(lx, ly, R * .35, lx, ly, R * 1.25); v.addColorStop(0, "rgba(5,5,40,.15)"); v.addColorStop(1, "rgba(5,5,40,.86)"); ctx.fillStyle = v; ctx.fillRect(0, 0, S.W, S.H);
+      const lua = mjArte("lua", 46 * E()); if(lua) ctx.drawImage(lua, 18 * E(), S.H - lua.height - 18 * E()); ctx.fillStyle = "rgba(255,255,220,.9)"; for(let i = 0; i < 18; i++){ const x = (i * 97.3 % 1) * S.W, y = (i * 53.7 % 1) * S.H * .5; ctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillRect(x, y, 2, 2); } ctx.globalAlpha = 1;
+      if(lobo){ const d = lobo.vx > 0 ? 1 : -1, r = tam() * .05; ctx.fillStyle = "#FFE14D"; ctx.shadowColor = "#FFE14D"; ctx.shadowBlur = 10; [-.18, -.06].forEach(k => { ctx.beginPath(); ctx.arc(lobo.x + d * tam() * (k + .38), lobo.y - tam() * .72, r, 0, 7); ctx.fill(); }); ctx.shadowBlur = 0; } }
     parts.forEach(p => { ctx.globalAlpha = Math.max(0, 1 - p.t / p.vida); ctx.fillStyle = p.cor; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill(); }); ctx.globalAlpha = 1;
     textos.forEach(x => { ctx.globalAlpha = Math.max(0, 1 - x.t); ctx.font = `900 ${(x.grande ? 26 : 20) * Math.min(1.3, E())}px Barlow, sans-serif`; ctx.textAlign = "center"; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(20,40,20,.6)"; const y = x.y - x.t * 40; ctx.strokeText(x.s, x.x, y); ctx.fillStyle = x.cor; ctx.fillText(x.s, x.x, y); }); ctx.globalAlpha = 1;
-    if(banner > 0 && F){ const a = Math.min(1, banner * 2, (2.2 - banner) * 4); ctx.globalAlpha = a; ctx.fillStyle = "rgba(15,25,60,.55)"; ctx.fillRect(0, S.H / 2 - 62 * E(), S.W, 124 * E()); ctx.textAlign = "center"; ctx.fillStyle = "#FFE27A"; ctx.font = `900 ${14 * E()}px Barlow, sans-serif`; ctx.fillText(`FASE ${fase + 1} DE 4`, S.W / 2, S.H / 2 - 28 * E()); ctx.fillStyle = "#fff"; ctx.font = `900 ${32 * E()}px Barlow, sans-serif`; ctx.fillText(F.nome, S.W / 2, S.H / 2 + 8 * E()); ctx.font = `700 ${15 * E()}px Barlow, sans-serif`; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText(F.sub, S.W / 2, S.H / 2 + 34 * E()); ctx.globalAlpha = 1; }
+    if(banner > 0 && F){ const a = Math.min(1, banner * 2, (2.2 - banner) * 4); ctx.globalAlpha = a; ctx.fillStyle = "rgba(15,25,60,.55)"; ctx.fillRect(0, S.H / 2 - 62 * E(), S.W, 124 * E()); ctx.textAlign = "center"; ctx.fillStyle = "#FFE27A"; ctx.font = `900 ${14 * E()}px Barlow, sans-serif`; ctx.fillText(`FASE ${fase + 1} DE ${NF}`, S.W / 2, S.H / 2 - 28 * E()); ctx.fillStyle = "#fff"; ctx.font = `900 ${32 * E()}px Barlow, sans-serif`; ctx.fillText(F.nome, S.W / 2, S.H / 2 + 8 * E()); ctx.font = `700 ${15 * E()}px Barlow, sans-serif`; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText(F.sub, S.W / 2, S.H / 2 + 34 * E()); ctx.globalAlpha = 1; }
     if(Math.floor(t * 10) % 1 === 0) hud();
     /* fim da fase: todas no curral, ou o tempo acabou */
     if(F && banner <= 0){ const faltam = ovs.filter(o => !o.sal).length;
@@ -16336,7 +16434,7 @@ function jogoOvelhas(palco, api){
   function terminar(){ if(acabou) return; acabou = true; cancelAnimationFrame(raf); hud(); tocar("missao");
     api.fim(pontos, `${salvas} de ${total} ovelhas no curral${perdidaAchada ? " · achou a ovelha perdida! 🐑" : ""}.`); }
   mjPreCarregar().then(() => { if(acabou) return; novaFase(); hud(); raf = requestAnimationFrame(quadro); });
-  return { _dbg: () => ({ ovs, cur, fase, banner, arbustos, pontos }), _zerar(){ tempo = 0; }, parar(){ acabou = true; cancelAnimationFrame(raf); window.removeEventListener("resize", ajustar); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp); } };
+  return { _dbg: () => ({ ovs, cur, fase, banner, arbustos, pontos, porta, gate: portaX() }), _zerar(){ tempo = 0; }, parar(){ acabou = true; cancelAnimationFrame(raf); window.removeEventListener("resize", ajustar); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp); } };
 }
 
 
@@ -16431,6 +16529,85 @@ function jogoPalavra(palco, api){
 }
 
 
+/* ============ 🐺 SALVE A OVELHA (adivinhe a palavra antes que o lobo chegue) ============ */
+const mjImgArte = k => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(MJ_ARTE[k])}`;
+function mjSalveCena(){
+  return `<div class="mjs-campo" aria-hidden="true">
+    <span class="mjs-sol"></span><span class="mjs-morro m1"></span><span class="mjs-morro m2"></span>
+    <img class="mjs-arv" src="${mjImgArte("arvore")}" alt=""><img class="mjs-arb" src="${mjImgArte("arbusto")}" alt="">
+    <span class="mjs-trilha">${Array.from({ length: 6 }, () => "<i></i>").join("")}</span>
+    <img class="mjs-lobo" src="${mjImgArte("lobo")}" alt="" style="--p:0">
+    <div class="mjs-ovelha"><img src="${mjImgArte("ovelha")}" alt=""><span class="mjs-balao"></span></div>
+    <span class="mjs-chao"></span></div>`;
+}
+function mjSalvePasso(cena, erros, estado){
+  if(!cena) return; const lobo = cena.querySelector(".mjs-lobo"), ov = cena.querySelector(".mjs-ovelha"), b = cena.querySelector(".mjs-balao");
+  lobo.style.setProperty("--p", Math.min(6, erros));
+  cena.querySelectorAll(".mjs-trilha i").forEach((x, k) => x.classList.toggle("on", k < erros));
+  ov.classList.toggle("medo", erros >= 3 && !estado); cena.classList.toggle("perigo", erros >= 5 && !estado);
+  b.textContent = estado === "salva" ? "💚" : estado === "fugiu" ? "😱" : erros >= 5 ? "Socorro!" : erros >= 3 ? "béé!?" : "béé";
+  if(estado) cena.classList.add(estado);
+}
+function jogoSalve(palco, api){
+  const QTD = 5, VIDAS = 6, LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const lista = MJ_PALAVRAS.slice().sort(() => Math.random() - .5).filter(p => { const n = mjSemAcento(p[0]).length; return n >= 4 && n <= 10; }).slice(0, QTD);
+  let i = -1, pontos = 0, acertos = 0, acabou = false, atual = null, travado = false, ini = 0;
+  palco.innerHTML = `<div class="mjf">
+    <div class="mjf-topo"><span class="mjf-n" id="mjfN"></span><div class="mjf-dica" id="mjfDica"></div></div>
+    <div class="mjf-meio"><div class="mjf-cena" id="mjfCena"></div><div class="mjf-pal" id="mjfPal"></div></div>
+    <div class="mjf-tec" id="mjfTec">${LETRAS.map(l => `<button type="button" class="mjf-k" data-l="${l}">${l}</button>`).join("")}</div>
+    <div class="mjf-acoes"><button type="button" class="mjp-bt dica" id="mjfAjuda">💡 Revelar uma letra <small>−3</small></button></div></div>`;
+  const $f = id => palco.querySelector("#" + id);
+  const hud = () => api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-ov">🔤 ${Math.min(QTD, i + 1)}/${QTD}</span><span class="mjg-h-ov" title="Passos do lobo">🐺 ${atual ? atual.erros : 0}/${VIDAS}</span>`);
+  function pintarPal(revelar){
+    $f("mjfPal").style.setProperty("--n", atual.alvo.length); $f("mjfPal").innerHTML = atual.alvo.split("").map((l, k) => { const ok = atual.achou.has(l); const orig = atual.orig[k] || l;
+      return `<span class="mjf-s ${ok ? "ok" : ""} ${!ok && revelar ? "faltou" : ""}">${ok || revelar ? esc(orig) : ""}</span>`; }).join("");
+  }
+  function proxima(){
+    i++; if(i >= lista.length){ terminar(); return; }
+    const [pal, dica] = lista[i], orig = pal.normalize("NFC").toUpperCase().replace(/[^A-ZÀ-Ý]/g, "").split("");
+    atual = { pal, alvo: mjSemAcento(pal), orig, achou: new Set(), errou: new Set(), erros: 0, dica: false }; travado = false; ini = performance.now();
+    $f("mjfN").textContent = `Palavra ${i + 1} de ${QTD}`; $f("mjfDica").innerHTML = `<span aria-hidden="true">💬</span> ${esc(dica)}`;
+    $f("mjfDica").classList.remove("entra"); void $f("mjfDica").offsetWidth; $f("mjfDica").classList.add("entra");
+    palco.querySelectorAll(".mjf-k").forEach(b => { b.disabled = false; b.className = "mjf-k"; });
+    $f("mjfAjuda").disabled = false; $f("mjfCena").className = "mjf-cena"; $f("mjfCena").innerHTML = mjSalveCena(); mjSalvePasso($f("mjfCena"), 0); pintarPal(); hud();
+  }
+  function chutar(L){
+    if(acabou || travado || !atual || atual.achou.has(L) || atual.errou.has(L)) return;
+    const b = palco.querySelector(`.mjf-k[data-l="${L}"]`); if(b) b.disabled = true;
+    if(atual.alvo.includes(L)){ atual.achou.add(L); if(b) b.classList.add("certa"); mjSom("letra"); mjVibra(10); pintarPal();
+      palco.querySelectorAll(".mjf-s").forEach((s, k) => { if(atual.alvo[k] === L) s.classList.add("pop"); });
+      if(atual.alvo.split("").every(l => atual.achou.has(l))) venceu(); }
+    else { atual.errou.add(L); atual.erros++; if(b) b.classList.add("errada"); mjSom("erro"); mjVibra(50); pintarPal();
+      mjSalvePasso($f("mjfCena"), atual.erros); if(atual.erros < VIDAS) mjSom(atual.erros >= 4 ? "lobo" : "erro"); hud();
+      if(atual.erros >= VIDAS) perdeu(); }
+    hud();
+  }
+  function venceu(){
+    travado = true; const seg = (performance.now() - ini) / 1000, vel = Math.max(0, Math.round(10 - seg / 3)), pts = Math.max(3, 10 + (VIDAS - atual.erros) * 4 + vel - (atual.dica ? 3 : 0));
+    pontos += pts; acertos++; mjSom("ouro"); mjSalvePasso($f("mjfCena"), atual.erros, "salva"); hud();
+    const f = document.createElement("div"); f.className = "mjf-pts"; f.innerHTML = `+${pts}<small>${atual.erros === 0 ? "Ovelha salva sem errar nenhuma!" : "Ovelha salva!"}${vel ? ` · rapidez +${vel}` : ""}</small>`; $f("mjfPal").appendChild(f);
+    $f("mjfPal").classList.add("certo"); setTimeout(() => { $f("mjfPal") && $f("mjfPal").classList.remove("certo"); if(!acabou) proxima(); }, 1500);
+  }
+  function perdeu(){
+    travado = true; mjSom("ruim"); mjSalvePasso($f("mjfCena"), atual.erros, "fugiu"); pintarPal(true);
+    const f = document.createElement("div"); f.className = "mjf-pts perdeu"; f.innerHTML = `O lobo espantou a ovelha!<small>A palavra era: ${esc(atual.pal)}</small>`; $f("mjfPal").appendChild(f);
+    setTimeout(() => { if(!acabou) proxima(); }, 1900);
+  }
+  palco.addEventListener("click", e => {
+    const k = e.target.closest(".mjf-k"); if(k){ chutar(k.dataset.l); return; }
+    if(e.target.closest("#mjfAjuda")){ if(acabou || travado || !atual || atual.dica) return;
+      const faltam = atual.alvo.split("").filter(l => !atual.achou.has(l)); if(!faltam.length) return;
+      atual.dica = true; $f("mjfAjuda").disabled = true; pontos = Math.max(0, pontos - 3); chutar(faltam[Math.floor(Math.random() * faltam.length)]); }
+  });
+  const tecla = e => { if(!$("mjTela") || e.ctrlKey || e.metaKey || e.altKey) return; const L = e.key && e.key.length === 1 ? mjSemAcento(e.key) : ""; if(L && LETRAS.includes(L)) chutar(L); };
+  document.addEventListener("keydown", tecla);
+  function terminar(){ if(acabou) return; acabou = true; hud(); tocar("missao"); api.fim(pontos, `Acertou ${acertos} de ${QTD} palavras.`); }
+  proxima();
+  return { _dbg: () => ({ atual, i }), parar(){ acabou = true; document.removeEventListener("keydown", tecla); } };
+}
+
+
 /* ============ 🃏 JOGO DA MEMÓRIA ============ */
 function jogoMemoria(palco, api){
   const PARES = 8, DUR = 120;
@@ -16483,26 +16660,44 @@ const MJ_VERSOS_RESERVA = [
   ["O Senhor é o meu pastor; nada me faltará.", "Salmos 23:1"],
   ["Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.", "Salmos 119:105"],
   ["Tudo posso naquele que me fortalece.", "Filipenses 4:13"],
-  ["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito.", "João 3:16"],
   ["Eu sou o caminho, e a verdade, e a vida.", "João 14:6"],
   ["Confia no Senhor de todo o teu coração.", "Provérbios 3:5"],
   ["Vós sois a luz do mundo.", "Mateus 5:14"],
   ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"],
-  ["Sede fortes e corajosos; não temais.", "Deuteronômio 31:6"],
   ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"],
-  ["Buscai primeiro o reino de Deus e a sua justiça.", "Mateus 6:33"]
+  ["Buscai primeiro o reino de Deus e a sua justiça.", "Mateus 6:33"],
+  ["O choro pode durar uma noite, mas a alegria vem pela manhã.", "Salmos 30:5"],
+  ["Ensina a criança no caminho em que deve andar.", "Provérbios 22:6"],
+  ["Deus é amor.", "1 João 4:8"],
+  ["Alegrai-vos sempre no Senhor; outra vez digo: alegrai-vos.", "Filipenses 4:4"],
+  ["Orai sem cessar.", "1 Tessalonicenses 5:17"],
+  ["Eis que estou à porta e bato.", "Apocalipse 3:20"],
+  ["O temor do Senhor é o princípio da sabedoria.", "Provérbios 9:10"],
+  ["Bem-aventurados os limpos de coração, porque eles verão a Deus.", "Mateus 5:8"],
+  ["Lembra-te do dia do sábado, para o santificar.", "Êxodo 20:8"],
+  ["Cria em mim, ó Deus, um coração puro.", "Salmos 51:10"],
+  ["Eu sou a videira, vós, as varas.", "João 15:5"],
+  ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"],
+  ["Não temas, porque eu sou contigo.", "Isaías 41:10"],
+  ["Esforça-te e tem bom ânimo.", "Josué 1:9"],
+  ["Escondi a tua palavra no meu coração, para eu não pecar contra ti.", "Salmos 119:11"],
+  ["Amarás o teu próximo como a ti mesmo.", "Mateus 22:39"],
+  ["O Senhor é a minha luz e a minha salvação; a quem temerei?", "Salmos 27:1"],
+  ["Sede uns para com os outros benignos, misericordiosos.", "Efésios 4:32"],
+  ["Toda a Escritura é divinamente inspirada.", "2 Timóteo 3:16"],
+  ["Crede no Senhor, vosso Deus, e estareis seguros; crede nos seus profetas e prosperareis.", "2 Crônicas 20:20"]
 ];
+/* referência bíblica de verdade: "Livro 3:9", "1 Reis 19:12"... (nada de "Lição 10", "Tirinha", título) */
+const mjRefBiblica = r => /^\s*([1-3]\s*)?[A-Za-zÀ-ú]+(\s+(dos|de|das|do)?\s*[A-Za-zÀ-ú]+)?\s+\d+\s*[:.]\s*\d+/.test(r || "") && !/li[çc][ãa]o|tirinha|t[íi]tulo|hipertexto|ellen/i.test(r || "");
 function mjVersosDaLicao(){
-  const L = mjLicao(), out = [], vistos = new Set();
-  const add = (t, r, max = 22) => { t = String(t || "").replace(/\s+/g, " ").replace(/^[“"']|[”"']$/g, "").trim(); const n = t.split(" ").length; if(!t || n < 4 || n > max || vistos.has(t)) return; vistos.add(t); out.push([t, r || ""]); };
+  const L = mjLicao(), limpar = t => String(t || "").replace(/\s+/g, " ").replace(/^[“"']|[”"']$/g, "").trim();
+  let chave = null;
   if(L && L.dias){ const qs = [].concat(...L.dias.map(d => Array.isArray(d) ? d : (d && d.perguntas) || []));
-    const chave = qs.find(q => /texto b[íi]blico/i.test(q.p || "") && q.texto) || (qs[0] && qs[0].texto ? qs[0] : null); if(chave) add(chave.texto, chave.ref, 36);
-    qs.forEach(q => { if(q.texto && /\d+\s*[:.,]\s*\d+/.test(q.ref || "") && !/li[çc][ãa]o/i.test(q.ref || "")) add(q.texto, q.ref); }); }
-  const primeiro = out.shift(), resto = out.sort(() => Math.random() - .5);
-  const lista = (primeiro ? [primeiro] : []).concat(resto).slice(0, 3);
-  const reserva = MJ_VERSOS_RESERVA.slice().sort(() => Math.random() - .5);
-  while(lista.length < 3) lista.push(reserva.pop());
-  return lista;
+    /* o versículo da semana vem só da pergunta "Qual é o texto bíblico desta semana?", e só se for um texto da Bíblia */
+    const q = qs.find(q => /texto b[íi]blico/i.test(q.p || "") && q.texto && mjRefBiblica(q.ref));
+    if(q){ const t = limpar(q.texto), n = t.split(" ").length; if(n >= 5 && n <= 36 && !/t[íi]tulo|li[çc][ãa]o \d/i.test(t)) chave = [t, q.ref.trim(), true]; } }
+  const reserva = MJ_VERSOS_RESERVA.filter(v => !chave || v[0] !== chave[0]).sort(() => Math.random() - .5);
+  return (chave ? [chave] : []).concat(reserva).slice(0, 3);
 }
 function jogoVersiculo(palco, api){
   const VERSOS = mjVersosDaLicao();
@@ -16520,7 +16715,7 @@ function jogoVersiculo(palco, api){
     /* palavras iguais podem ser trocadas entre si: conferimos pelo texto */
     const emb = pecas.slice(); do { emb.sort(() => Math.random() - .5); } while(pecas.length > 2 && emb.every((p, k) => p.i === k));
     prox = 0; errosV = 0; ini = performance.now(); travado = false;
-    $v("mjvN").textContent = v === 0 && VERSOS[0][1] && !MJ_VERSOS_RESERVA.some(r => r[0] === VERSOS[0][0]) ? "Versículo da semana" : `Versículo ${v + 1} de 3`;
+    $v("mjvN").textContent = VERSOS[v][2] ? "Versículo da semana" : `Versículo ${v + 1} de 3`;
     $v("mjvRef").textContent = ref || "";
     $v("mjvTexto").innerHTML = pecas.map((p, k) => `<span class="mjv-vazio" data-k="${k}">${p.t.replace(/[^\s]/g, "•")}</span>`).join(" ");
     $v("mjvPecas").innerHTML = emb.map((p, k) => `<button type="button" class="mjv-p voa" style="--d:${k * 45}ms" data-i="${p.i}">${esc(p.t)}</button>`).join("");
