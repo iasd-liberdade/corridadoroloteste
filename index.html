@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.025229">
+<meta name="versao" content="20261130.032340">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -4083,8 +4083,12 @@ body.so-app{overflow:hidden}
 .porta-ok{width:min(440px,100%);padding:16px;border-radius:20px;background:rgba(95,224,176,.2);border:1.5px solid rgba(95,224,176,.7);font-weight:700;line-height:1.4}
 .porta-ok b{display:block;font:400 28px/1.1 "Bebas Neue",sans-serif;letter-spacing:1px;margin-bottom:4px;color:#B8FFE3}
 .porta-seta{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:401;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px Barlow,sans-serif;color:#FFE27A;text-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none;animation:porta-seta 1.1s ease-in-out infinite}
-.porta-seta.dir{right:14px}.porta-seta.meio{left:50%;margin-left:-40px;width:80px}
+.porta-seta.dir{right:14px}.porta-seta.meio{left:50%;margin-left:-40px;width:80px}.porta-seta.listras{left:calc(27% - 40px);width:80px}
+.porta-seta.topo{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;right:10px;flex-direction:column-reverse;animation-name:porta-seta-cima}.porta-seta.topo svg{transform:rotate(180deg)}
+@keyframes porta-seta-cima{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.porta.com-seta-topo{padding-top:calc(78px + env(safe-area-inset-top,0px))}
 .porta-seta svg{width:34px;height:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.porta-seta span{padding:4px 10px;border-radius:99px;background:rgba(20,18,60,.9);box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap}
 @keyframes porta-seta{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .porta-link{width:min(440px,100%);padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);font-size:13px;word-break:break-all;text-align:left}
 
@@ -4829,6 +4833,8 @@ function dbFirebase(){
     async salvarPerfilPublico(uid, dados){ await col("mural").doc("perfil_" + uid).set(dados, {merge:true}); },
     async salvarPost(id, dados){ await col("mural").doc(id).set(dados, {merge:true}); },
     async reagirPost(id, tipo, uid, ligar){ const FV = firebase.firestore.FieldValue; await col("mural").doc(id).update({ ["reacoes." + tipo]: ligar ? FV.arrayUnion(uid) : FV.arrayRemove(uid) }); },
+    /* uma reação por pessoa: põe a nova (ou nenhuma, tipo = null) e tira das outras, numa gravação só */
+    async trocarReacao(id, tipo, uid){ const FV = firebase.firestore.FieldValue, up = {}; REACOES.forEach(([t]) => { up["reacoes." + t] = t === tipo ? FV.arrayUnion(uid) : FV.arrayRemove(uid); }); await col("mural").doc(id).update(up); },
     async excluirPost(id){ await col("mural").doc(id).delete(); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
@@ -4984,6 +4990,8 @@ function dbLocal(){
     async salvarPerfilPublico(uid, dados){ const d = ler(); d.mural = d.mural || {}; d.mural["perfil_" + uid] = Object.assign(d.mural["perfil_" + uid] || {}, dados); gravar(d); },
     async salvarPost(id, dados){ const d = ler(); d.mural = d.mural || {}; d.mural[id] = Object.assign(d.mural[id]||{}, dados); gravar(d); },
     async reagirPost(id, tipo, uid, ligar){ const d = ler(), p = (d.mural||{})[id]; if(!p) throw err("not-found","Publicação não encontrada."); p.reacoes = p.reacoes || {}; const l = new Set(p.reacoes[tipo] || []); if(ligar) l.add(uid); else l.delete(uid); p.reacoes[tipo] = [...l]; gravar(d); },
+    async trocarReacao(id, tipo, uid){ const d = ler(), p = (d.mural||{})[id]; if(!p) throw err("not-found","Publicação não encontrada."); p.reacoes = p.reacoes || {};
+      REACOES.forEach(([t]) => { const l = (p.reacoes[t] || []).filter(x => x !== uid); if(t === tipo) l.push(uid); if(l.length || p.reacoes[t]) p.reacoes[t] = l; }); gravar(d); },
     async excluirPost(id){ const d = ler(); if(d.mural) delete d.mural[id]; gravar(d); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
@@ -5260,6 +5268,7 @@ const meusPostsG = uid => guardado("posts:" + uid, 10 * MIN, () => DB.meusPosts(
   embrulhar("excluirSala", id => { GUARDA.del("sl:sala:" + id); GUARDA.del("sl:todas"); GUARDA.del("mb:" + id); });
   embrulhar("salvarPost", () => { _muralMem = {}; if(usuario) GUARDA.del("posts:" + usuario.uid); });
   embrulhar("reagirPost", () => { _muralMem = {}; });
+  embrulhar("trocarReacao", () => { _muralMem = {}; });
   embrulhar("excluirPost", () => { _muralMem = {}; if(usuario) GUARDA.del("posts:" + usuario.uid); });
 })();
 
@@ -12497,15 +12506,16 @@ async function telaMural(focoId){
         </article>`; }).join("")}</div>`;
       corpo.querySelectorAll("[data-reagir]").forEach(b => b.onclick = async () => {
         const id = b.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id), k = b.dataset.reagir;
-        p.reacoes = p.reacoes || {}; const l = p.reacoes[k] || (p.reacoes[k] = []), on = !l.includes(eu);
-        const reagi = () => Object.keys(p.reacoes).some(q => (p.reacoes[q] || []).includes(eu)), antes = reagi();
-        if(on) l.push(eu); else l.splice(l.indexOf(eu), 1);
+        p.reacoes = p.reacoes || {}; const on = !(p.reacoes[k] || []).includes(eu);
+        const reagi = () => Object.keys(p.reacoes).some(q => (p.reacoes[q] || []).includes(eu)), antes = reagi(), copia = JSON.stringify(p.reacoes);
+        /* uma reação por publicação: a nova substitui a anterior; tocar na mesma tira */
+        Object.keys(p.reacoes).forEach(q => { p.reacoes[q] = (p.reacoes[q] || []).filter(u => u !== eu); }); if(on) (p.reacoes[k] = p.reacoes[k] || []).push(eu);
         const depois = reagi();
         aberto = null; if(on) tocar("toque"); desenhar();
-        try{ await DB.reagirPost(id, k, eu, on);
+        try{ await DB.trocarReacao(id, on ? k : null, eu);
           /* moedas: conta 1 por publicação de outra pessoa (mais de um emoji no mesmo post não soma; tirar a reação desconta) */
           if(p.uid !== eu && antes !== depois && typeof contarReacaoDada === "function") contarReacaoDada(depois ? 1 : -1);
-        }catch(e){ if(on) l.splice(l.indexOf(eu), 1); else l.push(eu); desenhar(); aviso(erroMsg(e)); }
+        }catch(e){ p.reacoes = JSON.parse(copia); desenhar(); aviso(erroMsg(e)); }
       });
       corpo.querySelectorAll("[data-lic]").forEach(b => b.onclick = () => abrirDiaDaReflexao(b.dataset.lic, b.dataset.data));
       corpo.querySelectorAll("[data-reagir-abrir]").forEach(b => b.onclick = () => { const id = b.closest("[data-post]").dataset.post; aberto = aberto === id ? null : id; desenhar(); });
@@ -13688,10 +13698,11 @@ function montarPerfil(el, uid, base, op){
   };
   let dados = null;
   const ligar = () => el.querySelectorAll("[data-pf-reagir]").forEach(b => b.onclick = async () => {
-    const k = b.dataset.pfReagir, l = (dados.reacoes = dados.reacoes || {})[k] = (dados.reacoes[k] || []).slice(), i = l.indexOf(usuario.uid), ligando = i < 0;
-    if(ligando) l.push(usuario.uid); else l.splice(i, 1);
+    /* uma reação por perfil: a nova substitui a anterior; tocar na mesma tira */
+    const k = b.dataset.pfReagir, eu = usuario.uid, rc = dados.reacoes = dados.reacoes || {}, ligando = !(rc[k] || []).includes(eu), copia = JSON.stringify(rc);
+    Object.keys(rc).forEach(q => { rc[q] = (rc[q] || []).filter(u => u !== eu); }); if(ligando) (rc[k] = rc[k] || []).push(eu);
     el.innerHTML = corpo(dados); ligar(); tocar("toque");
-    try{ await DB.reagirPost("perfil_" + uid, k, usuario.uid, ligando); }catch(e){ aviso("Não deu para reagir agora: " + erroMsg(e)); }
+    try{ await DB.trocarReacao("perfil_" + uid, ligando ? k : null, eu); }catch(e){ dados.reacoes = JSON.parse(copia); el.innerHTML = corpo(dados); ligar(); aviso("Não deu para reagir agora: " + erroMsg(e)); }
   });
   el.addEventListener("click", e => {
     const alvo = s => e.target.closest ? e.target.closest(s) : null, cq = alvo("[data-pf-cq]"), qm = alvo("[data-pf-quem]");
@@ -16965,6 +16976,7 @@ function portaInstalar(){
     comp: `<svg class="ip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H5v10h14V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
     mais: `<svg class="ip-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     menu: `<svg class="ip-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>`,
+    listras: `<svg class="ip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
     pontos: `<svg class="ip-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16.5" cy="12" r="1.6" fill="currentColor"/></svg>`
   };
   const seta = (lado, txt) => `<div class="porta-seta ${lado}" aria-hidden="true"><span>${txt}</span><svg viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
@@ -16983,14 +16995,23 @@ function portaInstalar(){
         <button type="button" class="porta-bt" id="portaCopiar">Copiar o link</button><div class="porta-link">${esc(link)}</div>`;
     }
   } else if(ehIPhone()){
-    const safari = !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
-    corpo = `<div class="porta-cartao"><h2>🍎 Como instalar no iPhone</h2><ol class="ip-passos">
-        ${passo(1, `Toque em ${IC.pontos} <b>(três pontinhos)</b> no canto de baixo e depois em <b>Compartilhar</b> ${IC.comp}. <span class="muted small">Em iPhones mais antigos o botão Compartilhar ${IC.comp} já fica na barra de baixo.</span>`)}
-        ${passo(2, `Role a lista e toque em <b>Adicionar à Tela de Início</b> ${IC.mais}.`)}
-        ${passo(3, "Deixe <b>Abrir como App Web</b> ligado (se aparecer) e toque em <b>Adicionar</b>.")}
-        ${passo(4, "Feche o Safari e abra o jogo pelo ícone <b>Corrida do Rolo</b> na tela do iPhone.")}</ol></div>
-      ${safari ? "" : `<p class="porta-nota">Não achou a opção? Abra o jogo no <b>Safari</b>.</p><button type="button" class="porta-bt2" id="portaCopiar">Copiar o link</button>`}`;
-    if(safari) depois = seta("dir", "Comece aqui");
+    /* cada navegador do iPhone tem o botão num lugar */
+    const chrome = /CriOS/.test(ua), outro = /FxiOS|EdgiOS|OPiOS|GSA\//.test(ua), vs = +((/Version\/(\d+)/.exec(ua) || [])[1] || 0), safariNovo = !chrome && !outro && vs >= 26;
+    const fim = passo(4, `Toque em <b>Adicionar</b> (deixe <b>Abrir como App Web</b> ligado, se aparecer). Depois feche o navegador e abra o jogo pelo ícone <b>Corrida do Rolo</b>.`);
+    let passos, nome;
+    if(chrome){ nome = "no Chrome";
+      passos = passo(1, `Toque em <b>Compartilhar</b> ${IC.comp}, que fica <b>na barra de endereço</b>, no alto à direita.`) + passo(2, "Toque em <b>Ver mais</b>.") + passo(3, `Toque em <b>Adicionar à Tela de Início</b> ${IC.mais}.`) + fim;
+      depois = seta("topo", "Comece aqui"); }
+    else if(safariNovo){ nome = "no Safari";
+      passos = passo(1, `Toque nas <b>três listras</b> ${IC.listras}, no canto de baixo, à esquerda do endereço.`) + passo(2, `Toque em <b>Compartilhar</b> ${IC.comp}.`) + passo(3, `Toque em <b>Ver mais</b> e depois em <b>Adicionar à Tela de Início</b> ${IC.mais}.`) + fim;
+      depois = seta("listras", "Comece aqui"); }
+    else if(!outro){ nome = "no Safari";
+      passos = passo(1, `Toque em <b>Compartilhar</b> ${IC.comp}, na barra de baixo.`) + passo(2, "Role a lista para cima.") + passo(3, `Toque em <b>Adicionar à Tela de Início</b> ${IC.mais}.`) + fim;
+      depois = seta("meio", "Comece aqui"); }
+    else { nome = "no iPhone";
+      passos = passo(1, `Toque em <b>Compartilhar</b> ${IC.comp} (na barra de endereço ou no menu ${IC.pontos}).`) + passo(2, "Se aparecer, toque em <b>Ver mais</b>.") + passo(3, `Toque em <b>Adicionar à Tela de Início</b> ${IC.mais}.`) + fim; }
+    corpo = `<div class="porta-cartao"><h2>🍎 Como instalar ${nome}</h2><ol class="ip-passos">${passos}</ol></div>
+      ${outro ? `<p class="porta-nota">Não achou a opção? Abra o jogo no <b>Safari</b>.</p><button type="button" class="porta-bt2" id="portaCopiar">Copiar o link</button>` : ""}`;
   } else {
     const samsung = /SamsungBrowser/i.test(ua);
     corpo = (INSTALAR_EVT ? `<button type="button" class="porta-bt" id="portaInstalarBt">📲 Instalar o app</button><p class="porta-nota">É rápido e grátis. Depois, o jogo abre pelo ícone na tela do celular.</p>` : "")
@@ -17005,7 +17026,7 @@ function portaInstalar(){
     <ul class="porta-vant"><li>📲 Ícone na tela</li><li>⚡ Abre mais rápido</li><li>🔔 Avisos do jogo</li><li>🖥️ Tela cheia</li></ul>
     ${corpo}
     ${PORTA_INSTALOU ? "" : `<p class="porta-nota">Já instalou? Feche esta página e abra o jogo pelo ícone <b>Corrida do Rolo</b>.</p>`}`;
-  p.classList.toggle("com-seta", !!depois); if(depois) p.insertAdjacentHTML("afterend", depois);
+  p.classList.toggle("com-seta", !!depois && !/seta topo/.test(depois)); p.classList.toggle("com-seta-topo", /seta topo/.test(depois)); if(depois) p.insertAdjacentHTML("afterend", depois);
   const bt = p.querySelector("#portaInstalarBt"); if(bt) bt.onclick = async () => { const ev = INSTALAR_EVT; if(!ev) return; try{ ev.prompt(); const r = await ev.userChoice; if(r && r.outcome === "accepted"){ INSTALAR_EVT = null; PORTA_INSTALOU = true; portaInstalar(); } }catch(e){} };
   const cp = p.querySelector("#portaCopiar"); if(cp) cp.onclick = () => copiarTexto(link, ehIPhone() ? "Link copiado! Agora abra o Safari e cole." : "Link copiado! Agora abra o Chrome e cole.");
 }
