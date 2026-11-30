@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.032340">
+<meta name="versao" content="20261130.042133">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -3805,7 +3805,7 @@ button.pn-kpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.22);
 
 /* ===== tela do jogo ===== */
 body.mjg-aberto{overflow:hidden}
-.mjg-tela{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:auto 1fr;background:#14123C linear-gradient(170deg,#1E1A58,#14123C);color:#fff;animation:mjg-entra .28s cubic-bezier(.2,1,.3,1);touch-action:none;-webkit-user-select:none;user-select:none}
+.mjg-tela{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:auto 1fr;background:#14123C linear-gradient(170deg,#1E1A58,#14123C);color:#fff;animation:mjg-entra .28s cubic-bezier(.2,1,.3,1);touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .mjg-tela.saindo{animation:mjg-sai .22s ease forwards}
 @keyframes mjg-entra{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 @keyframes mjg-sai{to{opacity:0;transform:scale(.98)}}
@@ -3826,21 +3826,23 @@ body.mjg-aberto{overflow:hidden}
 .mjg-palco{position:relative;overflow:hidden;min-height:0}
 .mjg-cv{display:block;touch-action:none;cursor:grab}
 .mjg-cv:active{cursor:grabbing}
-.mjg-camada{position:absolute;inset:56px 0 0;display:grid;place-items:center;pointer-events:none;padding:16px;overflow:auto}
+.mjg-camada{position:absolute;left:0;right:0;bottom:0;top:calc(56px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.mjg-camada>.mjg-conta{margin:auto}
+.mjg-camada>.mjg-cartao{flex:none}
 .mjg-camada>*{pointer-events:auto}
 .mjg-camada:empty{display:none}
 .mjg-fundo-intro{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),radial-gradient(70% 50% at 50% 110%,color-mix(in srgb,var(--c2) 50%,transparent),transparent 70%)}
 .mjg-cartao{position:relative;width:min(440px,100%);margin:auto;padding:20px 20px 18px;border-radius:24px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 60px rgba(0,0,0,.4);text-align:center;animation:mjg-cartao .4s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes mjg-cartao{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
-.mjg-intro-arte{height:110px;margin:-4px auto 12px;max-width:260px;border-radius:18px;background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.25)}
-.mjg-cartao h2{margin:0;font:400 36px/1 "Bebas Neue",sans-serif;letter-spacing:1px}
-.mjg-intro-sub{margin:6px 0 14px;color:rgba(255,255,255,.82);font-size:14px}
-.mjg-como{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;text-align:left}
-.mjg-como li{position:relative;padding:9px 12px 9px 34px;border-radius:12px;background:rgba(0,0,0,.18);font-size:14px;line-height:1.35}
-.mjg-como li::before{content:"";position:absolute;left:13px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px rgba(255,255,255,.15)}
-.mjg-intro-info{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
-.mjg-intro-info span{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);font-size:13px}
-.mjg-intro-premio{margin:0 0 14px;font-size:13.5px;color:#FFE27A}
+.mjg-intro-arte{height:78px;margin:-6px auto 10px;max-width:260px;border-radius:18px;background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.25)}
+.mjg-cartao h2{margin:0;font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:1px}
+.mjg-intro-sub{margin:4px 0 10px;color:rgba(255,255,255,.82);font-size:12.5px}
+.mjg-como{list-style:none;margin:0 0 10px;padding:8px 10px;display:grid;gap:4px;text-align:left;border-radius:12px;background:rgba(0,0,0,.18)}
+.mjg-como li{position:relative;padding:0 0 0 14px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.85)}
+.mjg-como li::before{content:"";position:absolute;left:2px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--c1)}
+.mjg-intro-info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.mjg-intro-info span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);font-size:12px}
+.mjg-intro-premio{margin:0 0 12px;font-size:12px;color:#FFE27A}
 .mjg-intro-premio .moeda{width:14px;height:14px;vertical-align:-2px}
 .mjg-btn-jogar{width:100%;padding:15px 18px;border:0;border-radius:16px;font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:1.4px;color:#3A2A00;background:linear-gradient(180deg,#FFE88F,#F2A53A);box-shadow:0 6px 0 #A8650E,0 12px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .12s,box-shadow .12s}
 .mjg-btn-jogar:hover{transform:translateY(-2px)}
@@ -4036,6 +4038,7 @@ body.mjg-aberto{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mjg-ini-arte span,.mja *,.mjg-selo,.mjg-h-combo{animation:none!important}}
 /* topo no celular estreito (aqui as moedas aparecem com 5 dígitos): só o desenho da marca, para o personagem não sair da tela */
 @media (max-width:430px){ #brand.brand{min-width:0;flex:0 1 auto} .topbar:has(#topoDin:not([hidden])) #brand .brand-tx{display:none} .topbar .topo-dir{flex:none} }
+body.mjg-aberto .dica-nav{display:none!important}
 
 /* p94: sem zoom da tela (pinça e toque duplo); a página da lição usa o zoom próprio */
 html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -5458,7 +5461,7 @@ function contagem(dia, cb){
 (function(){
   const el = $("ptr"); if(!el || !("ontouchstart" in window)) return;
   const LIMITE = 64, MAX = 110; let y0 = null, x0 = 0, dy = 0, puxando = false, ocupado = false;
-  const pode = () => !ocupado && usuario && perfil && perfil.profeta && window.scrollY <= 0 && !document.querySelector(".modal-bg,.lb,.tutorial,.carga,.quiz-area,.result,video,.cd");
+  const pode = () => !ocupado && usuario && perfil && perfil.profeta && window.scrollY <= 0 && !document.querySelector(".modal-bg,.lb,.tutorial,.carga,.quiz-area,.result,video,.cd,.mjg-tela");
   const pintar = () => { el.style.transform = `translateY(${dy - 70}px)`; el.style.opacity = String(Math.min(1, dy / 40)); el.style.setProperty("--g", (dy * 4) + "deg"); el.classList.toggle("pronto", dy >= LIMITE); };
   const recolher = () => { el.classList.add("solta"); el.classList.remove("girando", "pronto"); dy = 0; pintar(); };
   document.addEventListener("touchstart", e => { y0 = null; puxando = false; if(e.touches.length !== 1 || !pode() || (e.target.closest && e.target.closest("textarea,input,select,.an-area,.tabs,.trilha-wrap"))) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; }, { passive: true });
