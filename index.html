@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.005411">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="versao" content="20261130.020509">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3798,6 +3798,10 @@ button.pn-kpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.22);
 .mjg-av .avatar{width:28px;height:34px}
 .mjg-nome{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .mjg-rank-nota{margin:0;color:var(--muted);font-size:12.5px}
+.mjg-rank-jogo{margin-top:18px;padding:14px 12px 12px;border-radius:16px;background:rgba(0,0,0,.18);text-align:left}
+.mjg-rank-jogo .mjg-rank-cab b{font-size:15px}
+.mjg-rank-jogo .mjg-rank-cab small,.mjg-rank-jogo .mjg-rank-nota{color:rgba(255,255,255,.7)}
+.mjg-rank-jogo .mjg-rank-l li{padding:6px 10px}
 
 /* ===== tela do jogo ===== */
 body.mjg-aberto{overflow:hidden}
@@ -4018,7 +4022,9 @@ body.mjg-aberto{overflow:hidden}
 @keyframes mjf-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%)}}
 .mjf-pts small{font:800 12.5px Barlow,sans-serif;white-space:normal}
 .mjf-pts.perdeu{background:rgba(180,40,60,.96);font:800 16px Barlow,sans-serif;padding:10px 16px}
-.mjf-tec{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:min(560px,100%)}
+.mjf-tec{display:grid;gap:7px;width:min(560px,100%)}
+.mjf-lin{display:flex;justify-content:center;gap:5px}
+.mjf-lin .mjf-k{flex:0 1 calc((100% - 45px) / 10);min-width:0}
 .mjf-k{height:44px;border:0;border-radius:10px;background:linear-gradient(180deg,#fff,#E3FAF7);color:#0E5F69;font:900 18px Barlow,sans-serif;box-shadow:0 4px 0 #8ED8CF;cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s,opacity .2s}
 .mjf-k:active{transform:translateY(3px);box-shadow:0 1px 0 #8ED8CF}
 .mjf-k.certa{background:#5FE0B0;color:#0B4A3A;box-shadow:0 4px 0 #2E9E7A}
@@ -4030,6 +4036,27 @@ body.mjg-aberto{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mjg-ini-arte span,.mja *,.mjg-selo,.mjg-h-combo{animation:none!important}}
 /* topo no celular estreito (aqui as moedas aparecem com 5 dígitos): só o desenho da marca, para o personagem não sair da tela */
 @media (max-width:430px){ #brand.brand{min-width:0;flex:0 1 auto} .topbar:has(#topoDin:not([hidden])) #brand .brand-tx{display:none} .topbar .topo-dir{flex:none} }
+
+/* p94: sem zoom da tela (pinça e toque duplo); a página da lição usa o zoom próprio */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* ===== p95 · referências bíblicas ===== */
+.bb-camada{position:absolute;inset:0;pointer-events:none;z-index:2}
+.bb-ref{position:absolute;pointer-events:auto;padding:0;margin:0;border:0;border-radius:3px;background:rgba(43,125,233,.13);box-shadow:inset 0 -2px 0 rgba(43,125,233,.85);cursor:pointer;transition:background .15s}
+.bb-ref::after{content:"";position:absolute;inset:-6px -3px}
+.bb-ref:hover,.bb-ref:focus-visible{background:rgba(43,125,233,.3);outline:none}
+.bb-ref:active{background:rgba(43,125,233,.45)}
+.desenhando .bb-camada,.desenhando .bb-ref{pointer-events:none}
+.bb-link{display:inline;padding:0 2px;margin:0;border:0;border-radius:4px;background:rgba(143,230,255,.16);color:#8FE6FF;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bb-modal .bb-verso{max-height:min(60vh,520px);overflow:auto;margin:4px -4px 0;padding:0 4px}
+.bb-carrega,.bb-erro{color:var(--muted);text-align:center;padding:18px 6px;margin:0}
+.bb-txt{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#FFF8E6,#F6E7C1);color:#3C2A12;box-shadow:inset 0 0 0 1px rgba(168,107,53,.25)}
+.bb-txt p{margin:0;font:500 17px/1.55 Georgia,"Times New Roman",serif;color:rgba(60,42,18,.55)}
+.bb-txt p.on{color:#3C2A12}
+.bb-txt:not(:has(p:not(.on))) p{color:#3C2A12}
+.bb-txt sup{font:800 11px Barlow,sans-serif;color:#B0603A;margin-right:4px;vertical-align:super}
+.bb-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.bb-pe small{color:var(--muted);font-size:12px}
+.bb-cap{padding:9px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:800 13.5px Barlow,sans-serif;cursor:pointer}
 
 .pn-rank-li{cursor:pointer;border-radius:12px}
 .pn-rank-li:hover{background:rgba(255,255,255,.08)}
@@ -6627,6 +6654,7 @@ function telaEstudarDias(){
   </section></div>`;
   $("edVoltar").onclick = ()=> voltarParaAsLicoes(L);
   ligarAbasDaLicao(L);
+  if(typeof bbLinkificar === "function") bbLinkificar($("txtDia"));
   abrirAnotacoes(L, estudoDia);                    // minhas observações e marcações deste dia
   mostrarPaginas(L, estudoDia, htmlTexto);
   app.querySelectorAll("[data-k]").forEach(b=> b.onclick = ()=>{ estudoDia = +b.dataset.k; telaEstudarDias(); });
@@ -6642,7 +6670,7 @@ async function mostrarPaginas(L, k, htmlTexto){
   try{
     if(!PAG_CACHE[chave]) PAG_CACHE[chave] = await paginasGuardadas(L, k);
   }catch(e){ PAG_CACHE[chave] = []; }
-  const pags = PAG_CACHE[chave];
+  const pags = PAG_CACHE[chave]; window.BB_PAGS = pags;
   if(!$("pgs") || $("pgs") !== el) return;   // mudou de tela enquanto carregava
   if(!pags.length){ el.remove(); ["txtDia", "semTexto"].forEach(id => { const e = $(id); if(e) e.style.display = ""; }); return; }      // sem páginas: aí sim mostra a lição por escrito
   el.innerHTML = pags.map((p,i)=>`<img src="${p.img}" alt="Página ${i+1} de ${esc(L.dias[k].nome)}" loading="${i?"lazy":"eager"}" data-i="${i}">`).join("");
@@ -8842,8 +8870,8 @@ async function guardarPaginasImportadas(n, paginas, o, aCada){
   for(const c of paginas){
     const seq = (seqPorDia[c.dia] = (seqPorDia[c.dia] || 0) + 1);
     if(seq > 4) continue;
-    const img = await renderizarPagina(PDF_ATUAL, c.num, 1100);
-    await DB.salvarPagina({ id: id + "_" + c.dia + "_" + seq, licaoId: id, chave: id + "|" + c.dia, dia: c.dia, seq, pagina: c.num, img });
+    const img = await renderizarPagina(PDF_ATUAL, c.num, 1100), refs = typeof bbRefsPdf === "function" ? await bbRefsPdf(PDF_ATUAL, c.num) : [];
+    await DB.salvarPagina({ id: id + "_" + c.dia + "_" + seq, licaoId: id, chave: id + "|" + c.dia, dia: c.dia, seq, pagina: c.num, img, refs });
     if(aCada) aCada();
   }
 }
@@ -16016,15 +16044,11 @@ function telaJogos(){
     ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${totalHoje} de ${maxHoje} possíveis</small></div><span class="mjg-hoje-barra"><i style="width:${Math.round(100 * totalHoje / maxHoje)}%"></i></span></div>`
       : `<div class="mjg-trava"><span aria-hidden="true">🔒</span><div><b>Faça o quiz de hoje para liberar</b><small>Primeiro a lição, depois a diversão!</small></div><button type="button" class="btn btn-main btn-sm" id="mjQuiz">Fazer o quiz</button></div>`}
     <div class="mjg-grade">${MJ_JOGOS.map(cartao).join("")}</div>
-    <section class="panel mjg-rank"><div class="mjg-rank-cab"><h3 class="h3">🏆 Ranking da semana</h3><small id="mjRankSala"></small></div>
-      <div class="mjg-rank-abas" role="tablist">${MJ_JOGOS.map(j => `<button type="button" role="tab" data-rk="${j.id}" aria-selected="${j.id === mjRankSel}">${j.ic}<span>${esc(j.aba || j.nome.split(" ").slice(-1)[0])}</span></button>`).join("")}</div>
-      <ol class="mjg-rank-l" id="mjRankL"><li class="vazio">Carregando…</li></ol>
-      <p class="mjg-rank-nota">No sábado, o 1º lugar de cada jogo na sala ganha +${MJ_PREMIO.topo} moedas. Empatou? Todos ganham.</p></section>
+
   </div>`;
   const q = $("mjQuiz"); if(q) q.onclick = () => { estudoVista = "livros"; nav("estudar"); };
   app.querySelectorAll("[data-jogar]").forEach(b => b.onclick = () => { if(!mjLiberado()){ aviso("Faça o quiz de hoje para liberar os jogos."); return; } tocar("toque"); abrirMiniJogo(b.dataset.jogar); });
-  app.querySelectorAll("[data-rk]").forEach(b => b.onclick = () => { mjRankSel = b.dataset.rk; app.querySelectorAll("[data-rk]").forEach(x => x.setAttribute("aria-selected", String(x === b))); mjPintarRanking(); });
-  mjPintarRanking(); mjConferirTopo();
+  mjConferirTopo();
 }
 async function mjPintarRanking(){
   const el = $("mjRankL"); if(!el) return;
@@ -16066,13 +16090,17 @@ function abrirMiniJogo(id){
   mjIntro(J);
 }
 document.addEventListener("keydown", e => { if(e.key === "Escape" && $("mjTela")) fecharMiniJogo(); });
+const mjHtmlRanking = J => `<section class="mjg-rank mjg-rank-jogo"><div class="mjg-rank-cab"><b>🏆 Ranking da semana</b><small id="mjRankSala"></small></div>
+    <ol class="mjg-rank-l" id="mjRankL"><li class="vazio">Carregando…</li></ol>
+    <p class="mjg-rank-nota">No sábado, o 1º lugar do ${esc(J.nome)} na sala ganha +${MJ_PREMIO.topo} moedas. Empatou? Todos ganham.</p></section>`;
 function mjIntro(J){
   const m = mjDados(), pego = m.dia[hoje() + "|" + J.id], c = $("mjCamada"); $("mjHud").innerHTML = ""; $("mjPalco").innerHTML = `<div class="mjg-fundo-intro"></div>`;
   c.innerHTML = `<div class="mjg-cartao mjg-intro"><div class="mjg-intro-arte">${mjArteCartao(J.id)}</div><h2>${esc(J.nome)}</h2><p class="mjg-intro-sub">${esc(J.sub)} · <em>${esc(J.ref)}</em></p>
     <ul class="mjg-como">${J.como.map(x => `<li>${x}</li>`).join("")}</ul>
     <div class="mjg-intro-info"><span>🏆 Recorde <b>${fmt(+m.rec[J.id] || 0)}</b></span><span>🎯 Meta <b>${J.meta}</b></span><span>⏱️ <b>${J.dur}</b></span></div>
     <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : `Primeira partida de hoje: até <b>+${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
-    <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button></div>`;
+    <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button>${mjHtmlRanking(J)}</div>`;
+  mjRankSel = J.id; mjPintarRanking();
   $("mjJogar").onclick = () => { contextoAudio(); mjContagem(J); };
 }
 function mjContagem(J){
@@ -16102,7 +16130,8 @@ function mjResultado(J, pts, resumo){
     ${r.primeira ? `<ul class="mjg-ganhos">${r.itens.map(([t, v]) => `<li><span>${esc(t)}</span><b>+${v}</b></li>`).join("")}<li class="tot"><span>Total</span><b><i class="moeda" aria-hidden="true"></i>+${r.moedas}</b></li></ul>`
       : `<p class="mjg-treino">Modo treino: o prêmio de hoje já foi pego. O recorde e o ranking valem!</p>`}
     <div class="mjg-fim-bts"><button type="button" class="mjg-btn-jogar" id="mjDeNovo">↻ Jogar de novo</button><button type="button" class="mjg-btn-2" id="mjVoltar">Outros jogos</button></div>
-    <button type="button" class="mjg-btn-3" id="mjMural">Compartilhar no mural</button></div>`;
+    <button type="button" class="mjg-btn-3" id="mjMural">Compartilhar no mural</button>${mjHtmlRanking(J)}</div>`;
+  mjRankSel = J.id; setTimeout(mjPintarRanking, 400);
   /* o número sobe contando */
   const el = $("mjPts"), t0 = performance.now(), dur = 900; const sobe = t => { if(!el.isConnected) return; const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(Math.round(r.pts * e)); if(p < 1) requestAnimationFrame(sobe); };
   requestAnimationFrame(sobe); setTimeout(() => { const b = $("mjMetaB"); if(b) b.style.width = pc + "%"; }, 80);
@@ -16555,7 +16584,7 @@ function jogoSalve(palco, api){
   palco.innerHTML = `<div class="mjf">
     <div class="mjf-topo"><span class="mjf-n" id="mjfN"></span><div class="mjf-dica" id="mjfDica"></div></div>
     <div class="mjf-meio"><div class="mjf-cena" id="mjfCena"></div><div class="mjf-pal" id="mjfPal"></div></div>
-    <div class="mjf-tec" id="mjfTec">${LETRAS.map(l => `<button type="button" class="mjf-k" data-l="${l}">${l}</button>`).join("")}</div>
+    <div class="mjf-tec" id="mjfTec">${["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map(r => `<div class="mjf-lin">${r.split("").map(l => `<button type="button" class="mjf-k" data-l="${l}">${l}</button>`).join("")}</div>`).join("")}</div>
     <div class="mjf-acoes"><button type="button" class="mjp-bt dica" id="mjfAjuda">💡 Revelar uma letra <small>−3</small></button></div></div>`;
   const $f = id => palco.querySelector("#" + id);
   const hud = () => api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-ov">🔤 ${Math.min(QTD, i + 1)}/${QTD}</span><span class="mjg-h-ov" title="Passos do lobo">🐺 ${atual ? atual.erros : 0}/${VIDAS}</span>`);
@@ -16742,7 +16771,136 @@ function jogoVersiculo(palco, api){
   proximo();
   return { parar(){ acabou = true; clearInterval(crono); document.querySelectorAll(".mjv-voando").forEach(x => x.remove()); } };
 }
+/* ===== p94: a tela não amplia, como num app =====
+   - celular: pinça e toque duplo não ampliam (o toque duplo é travado pelo touch-action; o iPhone ignora o "user-scalable=no", por isso o gesturestart/touchmove);
+   - computador: Ctrl + roda e Ctrl + / Ctrl − / Ctrl 0 não ampliam a página.
+   A página da lição aberta e a imagem ampliada continuam com o zoom próprio delas (ligarPinca). */
+(() => {
+  const ZOOM_PROPRIO = ".an-area, .lb";
+  const temZoom = e => !!(e.target && e.target.closest && e.target.closest(ZOOM_PROPRIO));
+  ["gesturestart", "gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+  document.addEventListener("touchmove", e => { if(e.touches.length > 1 && !temZoom(e)) e.preventDefault(); }, { passive: false });
+  window.addEventListener("wheel", e => { if(e.ctrlKey && !temZoom(e)) e.preventDefault(); }, { passive: false });
+  window.addEventListener("keydown", e => { if((e.ctrlKey || e.metaKey) && ["+", "=", "-", "_", "0"].includes(e.key)) e.preventDefault(); });
+})();
 
+/* ============ 📖 REFERÊNCIAS BÍBLICAS (p95) ============
+   Acha referências como "Gn 3:9", "2Tm 3:16", "Isaías 53", "Mt 4:1-11" e mostra o texto (Almeida) numa janelinha. */
+const BB_LIVROS = [
+  ["Gênesis", "Gn"], ["Êxodo", "Êx", "Ex"], ["Levítico", "Lv"], ["Números", "Nm"], ["Deuteronômio", "Dt"], ["Josué", "Js"], ["Juízes", "Jz"], ["Rute", "Rt"],
+  ["1 Samuel", "1Sm"], ["2 Samuel", "2Sm"], ["1 Reis", "1Rs"], ["2 Reis", "2Rs"], ["1 Crônicas", "1Cr"], ["2 Crônicas", "2Cr"], ["Esdras", "Ed"], ["Neemias", "Ne"],
+  ["Ester", "Et"], ["Jó", "Jó"], ["Salmos", "Sl", "Salmo"], ["Provérbios", "Pv"], ["Eclesiastes", "Ec"], ["Cânticos", "Ct", "Cantares", "Cântico dos Cânticos"], ["Isaías", "Is"], ["Jeremias", "Jr"],
+  ["Lamentações", "Lm"], ["Ezequiel", "Ez"], ["Daniel", "Dn"], ["Oseias", "Os", "Oséias"], ["Joel", "Jl"], ["Amós", "Am"], ["Obadias", "Ob"], ["Jonas", "Jn"],
+  ["Miqueias", "Mq", "Miquéias"], ["Naum", "Na"], ["Habacuque", "Hc"], ["Sofonias", "Sf"], ["Ageu", "Ag"], ["Zacarias", "Zc"], ["Malaquias", "Ml"],
+  ["Mateus", "Mt"], ["Marcos", "Mc"], ["Lucas", "Lc"], ["João", "Jo"], ["Atos", "At"], ["Romanos", "Rm"], ["1 Coríntios", "1Co"], ["2 Coríntios", "2Co"],
+  ["Gálatas", "Gl"], ["Efésios", "Ef"], ["Filipenses", "Fp"], ["Colossenses", "Cl"], ["1 Tessalonicenses", "1Ts"], ["2 Tessalonicenses", "2Ts"], ["1 Timóteo", "1Tm"], ["2 Timóteo", "2Tm"],
+  ["Tito", "Tt"], ["Filemom", "Fm"], ["Hebreus", "Hb"], ["Tiago", "Tg"], ["1 Pedro", "1Pe"], ["2 Pedro", "2Pe"], ["1 João", "1Jo"], ["2 João", "2Jo"], ["3 João", "3Jo"], ["Judas", "Jd"], ["Apocalipse", "Ap"]
+];
+const BB_CAPS = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+const _bbNorm = s => s.normalize("NFC").toLowerCase().replace(/[\s.º]+/g, ""), _bbSem = s => _bbNorm(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const BB_MAPA = (() => { const m = {}, sem = {};
+  BB_LIVROS.forEach((l, i) => l.forEach((n, k) => { const v = { i, abrev: k > 0 && n.length <= 4 }; m[_bbNorm(n)] = v; const z = _bbSem(n); (sem[z] = sem[z] || []).push(v); }));
+  Object.keys(sem).forEach(z => { if(!m[z] && sem[z].every(v => v.i === sem[z][0].i)) m[z] = sem[z][0]; });          // "Genesis", "Isaias" sem acento (mas "Jo" é João, não Jó)
+  return m; })();
+const BB_RE = (() => {
+  const nomes = [...new Set(BB_LIVROS.flat().flatMap(n => { const v = /^\d /.test(n) ? [n, n.replace(" ", ""), n.replace(" ", "º ")] : [n]; return v.concat(v.map(x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))); }))].sort((a, b) => b.length - a.length)
+    .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s?"));
+  return new RegExp(`(?<![\\p{L}\\d])(${nomes.join("|")})\\.?\\s?(\\d{1,3})(?:\\s?[:.]\\s?(\\d{1,3})(?:\\s?[-–]\\s?(\\d{1,3}))?((?:\\s?,\\s?\\d{1,3}(?:\\s?[-–]\\s?\\d{1,3})?)*))?(?![\\p{L}\\d])`, "gu");
+})();
+/* devolve [{ ini, fim, txt, livro, cap, versos: [[a,b],...] }] */
+function bbAcharRefs(texto){
+  const out = []; let m; BB_RE.lastIndex = 0; texto = String(texto || "");
+  while((m = BB_RE.exec(texto))){
+    const info = BB_MAPA[_bbNorm(m[1])] || BB_MAPA[_bbSem(m[1])]; if(!info) continue;
+    const cap = +m[2]; if(!cap || cap > BB_CAPS[info.i]) continue;
+    if(!m[3] && (info.abrev || BB_LIVROS[info.i][0].length < 4)) continue;          // "Os 12", "Em 2": abreviatura sem versículo não vale
+    const versos = []; if(m[3]){ versos.push([+m[3], +(m[4] || m[3])]); (m[5] || "").split(",").map(x => x.trim()).filter(Boolean).forEach(x => { const [a, b] = x.split(/[-–]/).map(Number); versos.push([a, b || a]); }); }
+    out.push({ ini: m.index, fim: m.index + m[0].length, txt: m[0].replace(/\s+/g, " ").trim(), livro: info.i, cap, versos });
+    /* "Gn 1:26; 2:18, 19": depois do ponto e vírgula, o mesmo livro continua */
+    let pos = m.index + m[0].length, c; const RC = /^(\s?;\s?)(\d{1,3})\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?((?:\s?,\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?)*)(?![\p{L}\d:])/u;
+    while((c = RC.exec(texto.slice(pos)))){ const cp = +c[2]; if(!cp || cp > BB_CAPS[info.i]) break; const vs = [[+c[3], +(c[4] || c[3])]];
+      (c[5] || "").split(",").map(x => x.trim()).filter(Boolean).forEach(x => { const [a, b] = x.split(/[-–]/).map(Number); vs.push([a, b || a]); });
+      const ini = pos + c[1].length; out.push({ ini, fim: pos + c[0].length, txt: c[0].slice(c[1].length).trim(), livro: info.i, cap: cp, versos: vs }); pos += c[0].length; }
+    BB_RE.lastIndex = Math.max(BB_RE.lastIndex, pos);
+  }
+  return out;
+}
+const bbNomeRef = r => `${BB_LIVROS[r.livro][0]} ${r.cap}${r.versos.length ? ":" + r.versos.map(([a, b]) => a === b ? a : a + "-" + b).join(", ") : ""}`;
+
+/* ---------- o texto da Bíblia (Almeida), em 9 arquivos na pasta biblia/ (baixa só o pedaço que precisa) ---------- */
+const BB_GRUPO = [1,1,1,2,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9];
+const _bbArq = {};
+function bbLivro(i){
+  const g = BB_GRUPO[i];
+  if(!_bbArq[g]) _bbArq[g] = fetch("biblia/b" + g + ".json").then(r => { if(!r.ok) throw new Error("http " + r.status); return r.json(); }).catch(e => { delete _bbArq[g]; throw e; });
+  return _bbArq[g].then(d => d[String(i)]);
+}
+/* referências das páginas da lição: as que o Admin guardou ao importar (p.refs) ou a tabela do PDF do trimestre */
+function bbRefsDaPagina(p){
+  if(!p) return [];
+  if(Array.isArray(p.refs)) return p.refs.map(o => Array.isArray(o) ? o : [o.r, o.x, o.y, o.w, o.h]);
+  try{ const tri = String(p.licaoId || "").replace(/-l\d+$/, ""), t = (BB_PDF_REFS[tri] || {})[p.pagina];
+    if(t && String(p.licaoId).endsWith("-l" + t.n) && +p.dia === t.d) return t.r; }catch(e){}
+  return [];
+}
+/* põe os "links" por cima das referências de uma página (lista do Estudar e página aberta) */
+function bbCamadaRefs(cx, p){
+  const refs = bbRefsDaPagina(p); if(!refs.length || cx.querySelector(".bb-camada")) return;
+  const c = document.createElement("div"); c.className = "bb-camada";
+  c.innerHTML = refs.map(([r, x, y, w, h]) => `<button type="button" class="bb-ref" data-bb="${esc(r)}" aria-label="Ler ${esc(r)}" title="Ler ${esc(r)}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;height:${(h * 100).toFixed(2)}%"></button>`).join("");
+  cx.appendChild(c);
+}
+/* no texto escrito da lição (quando o dia não tem as páginas): troca as referências por links */
+function bbLinkificar(raiz){
+  if(!raiz) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), nos = []; let n;
+  while((n = w.nextNode())) if(!n.parentNode.closest(".bb-link, button, a")) nos.push(n);
+  nos.forEach(no => { const rs = bbAcharRefs(no.nodeValue); if(!rs.length) return; const f = document.createDocumentFragment(); let k = 0;
+    rs.forEach(r => { f.appendChild(document.createTextNode(no.nodeValue.slice(k, r.ini))); const b = document.createElement("button"); b.type = "button"; b.className = "bb-link"; b.dataset.bb = bbNomeRef(r); b.textContent = no.nodeValue.slice(r.ini, r.fim); f.appendChild(b); k = r.fim; });
+    f.appendChild(document.createTextNode(no.nodeValue.slice(k))); no.parentNode.replaceChild(f, no); });
+}
+/* a janelinha com o versículo */
+async function bbAbrirVerso(refTxt){
+  const r = bbAcharRefs(refTxt)[0]; if(!r){ aviso("Não reconheci essa referência."); return; }
+  const titulo = bbNomeRef(r); tocar("toque");
+  modal("📖 " + titulo, `<div class="bb-verso" id="bbVerso"><p class="bb-carrega">Abrindo a Bíblia…</p></div>`, async (m, fechar) => {
+    m.classList.add("bb-modal");
+    const el = m.querySelector("#bbVerso");
+    try{
+      const livro = await bbLivro(r.livro), cap = livro && livro[r.cap - 1]; if(!cap) throw new Error("capítulo");
+      const marca = new Set(); r.versos.forEach(([a, b]) => { for(let v = a; v <= Math.min(b, cap.length); v++) marca.add(v); });
+      const so = marca.size ? [...marca].sort((a, b) => a - b) : cap.map((_, i) => i + 1);
+      const linha = v => `<p class="${marca.has(v) ? "on" : ""}" data-v="${v}"><sup>${v}</sup>${esc(cap[v - 1] || "")}</p>`;
+      const pinta = tudo => { el.innerHTML = `<div class="bb-txt">${(tudo ? cap.map((_, i) => i + 1) : so).map(linha).join("")}</div>
+        <div class="bb-pe"><small>Bíblia Sagrada, tradução de João Ferreira de Almeida</small>${marca.size ? `<button type="button" class="bb-cap" id="bbCap">${tudo ? "Mostrar só o versículo" : `Ler ${BB_LIVROS[r.livro][0]} ${r.cap} inteiro`}</button>` : ""}</div>`;
+        const b = el.querySelector("#bbCap"); if(b) b.onclick = () => { pinta(!tudo); if(!tudo){ const o = el.querySelector("p.on"); if(o) o.scrollIntoView({ block: "center" }); } }; };
+      pinta(false);
+    }catch(e){
+      el.innerHTML = `<p class="bb-erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`;
+    }
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest ? e.target.closest("[data-bb]") : null; if(!b) return; e.preventDefault(); e.stopPropagation(); bbAbrirVerso(b.dataset.bb); }, true);
+/* ganchos: cada página (lista e página aberta) ganha a camada de links */
+if(typeof anCamada === "function"){ anCamada = (f => function(img, i, editar){ const cx = f.apply(this, arguments); try{ bbCamadaRefs(cx, (window.BB_PAGS || [])[+i]); }catch(e){} return cx; })(anCamada); }
+/* Admin › importar o PDF: acha as referências de uma página e a posição delas (em fração da página), para guardar junto da imagem */
+async function bbRefsPdf(pdf, num){
+  try{
+    const pg = await pdf.getPage(num), vp = pg.getViewport({ scale: 1 }), tc = await pg.getTextContent(), U = pdfjsLib.Util;
+    const its = tc.items.filter(it => it.str).map(it => { const t = U.transform(vp.transform, it.transform); return { s: it.str, x: t[4], y: t[5], w: it.width, h: Math.hypot(t[2], t[3]) }; });
+    const linhas = [], out = [];
+    its.sort((a, b) => a.y - b.y || a.x - b.x).forEach(it => { let L = linhas.find(l => Math.abs(l.y - it.y) < Math.max(1.5, Math.min(it.h, l.h) * .3) && Math.abs(l.h - it.h) < Math.max(l.h, it.h) * .35); if(!L){ L = { y: it.y, h: it.h, its: [] }; linhas.push(L); } L.its.push(it); });
+    linhas.forEach(L => { L.its.sort((a, b) => a.x - b.x); let txt = ""; const mapa = [], alt = [];
+      L.its.forEach((it, k) => { if(k && it.x - (L.its[k - 1].x + L.its[k - 1].w) > it.h * .15 && !/\s$/.test(txt)){ txt += " "; mapa.push(it.x); alt.push(it); }
+        const n = it.s.length || 1; for(let i = 0; i < it.s.length; i++){ txt += it.s[i]; mapa.push(it.x + it.w * i / n); alt.push(it); } });
+      const ult = L.its[L.its.length - 1]; mapa.push(ult.x + ult.w);
+      bbAcharRefs(txt).forEach(r => { const x1 = mapa[r.ini], x2 = mapa[r.fim] || mapa[mapa.length - 1], us = alt.slice(r.ini, r.fim), h = Math.max(...us.map(u => u.h)), y = Math.max(...us.map(u => u.y)), pad = h * .25;
+        out.push({ r: bbNomeRef(r), x: +((x1 - pad) / vp.width).toFixed(4), y: +((y - h * .95) / vp.height).toFixed(4), w: +((x2 - x1 + pad * 2) / vp.width).toFixed(4), h: +((h * 1.25) / vp.height).toFixed(4) }); }); });
+    return out;
+  }catch(e){ console.warn("refs da página", e); return []; }
+}
+
+/* posições das referências nas páginas do PDF do 4º trimestre de 2026 (para as páginas já guardadas) */
+const BB_PDF_REFS = { "2026-t4": {"4":{"n":1,"d":1,"r":[["Gênesis 1",0.4583,0.2267,0.1097,0.017],["Gênesis 2:2, 3",0.7917,0.2267,0.0844,0.017],["Êxodo 20:8-11",0.5585,0.2464,0.0928,0.017],["Gênesis 3:18",0.6526,0.345,0.0694,0.017],["Gênesis 1:27",0.4477,0.3647,0.0694,0.017],["Gênesis 2:18",0.2636,0.5225,0.121,0.017],["Gênesis 2:18",0.3926,0.5619,0.071,0.017],["Gênesis 3:8",0.3705,0.7394,0.0637,0.017]]},"5":{"n":1,"d":2,"r":[["1 João 4:8",0.2878,0.1872,0.0694,0.017],["Gênesis 3:6",0.5734,0.2069,0.0653,0.017],["Gênesis 3:5",0.6309,0.2661,0.0541,0.017],["Gênesis 2:15-17",0.399,0.345,0.095,0.017],["Gênesis 3:7",0.7666,0.4042,0.067,0.017],["Salmos 104:1, 2",0.621,0.4436,0.1036,0.017],["Gênesis 3",0.2041,0.6803,0.0906,0.017],["Jeremias 23:24",0.6392,0.87,0.1203,0.014],["Hebreus 4:13",0.5589,0.8861,0.1008,0.014]]},"6":{"n":1,"d":3,"r":[["Gênesis 3:12",0.6441,0.2267,0.0694,0.017],["Gênesis 3:9",0.2834,0.2464,0.0595,0.017],["Gênesis 3:9",0.3072,0.4436,0.0637,0.017],["Romanos 7:15",0.7247,0.5225,0.0676,0.017],["Romanos 7:25",0.664,0.6014,0.071,0.017],["Lucas 22:61",0.3574,0.6211,0.0798,0.017],["Gênesis 3:11-13",0.2771,0.7,0.1334,0.017],["Lucas 15:11",0.6188,0.7197,0.1004,0.017],["Gênesis 3:9",0.6194,0.7592,0.1051,0.017]]},"7":{"n":1,"d":4,"r":[["Salmos 19:1-4",0.653,0.3844,0.0784,0.017],["Romanos 1:19, 20",0.7372,0.3844,0.0937,0.017],["Números 12:6",0.7823,0.4042,0.0629,0.017],["2 Timóteo 3:16, 17",0.5269,0.4239,0.1055,0.017],["João 14:7-9",0.7532,0.4436,0.0906,0.017],["Hebreus 1:1, 2",0.6012,0.4633,0.0763,0.017]]},"8":{"n":1,"d":5,"r":[["Lucas 19:10",0.7917,0.1872,0.0761,0.017],["João 14:9",0.6099,0.2267,0.0694,0.017],["Gênesis 3:15",0.8039,0.2661,0.0649,0.017],["João 16:13",0.627,0.4436,0.0779,0.017],["2 Pedro 1:21",0.6612,0.5225,0.0779,0.017],["2 Timóteo 3:16, 17",0.3304,0.6803,0.1069,0.017]]},"9":{"n":1,"d":6,"r":[["Gênesis 1:26",0.6825,0.3115,0.0555,0.014],["Gênesis 2:18, 19",0.7439,0.3115,0.0624,0.014],["Gênesis 3:8-13",0.7264,0.4466,0.0731,0.014],["João 16:13",0.761,0.5176,0.0647,0.014]]},"11":{"n":1,"d":6,"r":[["João 10:27",0.308,0.2267,0.1943,0.017]]},"13":{"n":2,"d":1,"r":[["Gênesis 15:6-17",0.7408,0.345,0.095,0.017],["Gênesis 22:1-17",0.6659,0.4239,0.096,0.017],["Apocalipse 12:17",0.2676,0.6014,0.0695,0.017],["Gênesis 15:6",0.6272,0.6408,0.0635,0.017],["Gálatas 3:6-9",0.6967,0.6408,0.0712,0.017],["Hebreus 11:8",0.7739,0.6408,0.0635,0.017]]},"14":{"n":2,"d":2,"r":[["Isaías 53:6",0.5667,0.2464,0.0663,0.017],["Isaías 6:1-8",0.2695,0.2858,0.0798,0.017],["Isaías 53",0.7575,0.3647,0.0909,0.017],["Isaías 6:8",0.2651,0.4831,0.0579,0.017],["Romanos 6:23",0.6992,0.5225,0.071,0.017],["Isaías 2:4",0.7695,0.5619,0.0547,0.017],["Isaías 5:20",0.8298,0.5619,0.0396,0.017],["Isaías 6:9, 10",0.2256,0.6014,0.0974,0.017],["Isaías 53:3-5",0.3886,0.6803,0.0909,0.017],["Isaías 53:7",0.2819,0.7394,0.0746,0.017],["Isaías 53",0.7513,0.822,0.0745,0.014]]},"15":{"n":2,"d":3,"r":[["Mateus 24:15",0.3539,0.2858,0.0738,0.017],["Daniel 7:13, 14",0.5756,0.2858,0.0987,0.017],["Daniel 2",0.7135,0.2858,0.0744,0.017],["Daniel 1",0.1851,0.3253,0.0779,0.017],["Daniel 1:8",0.3391,0.3647,0.0608,0.017],["Daniel 1:12-16",0.1935,0.4239,0.0928,0.017],["Daniel 6",0.2963,0.4633,0.0779,0.017],["Daniel 2:43",0.7203,0.5422,0.071,0.017],["Daniel 2:47",0.1935,0.7,0.0678,0.017],["Daniel 2",0.4444,0.8593,0.0695,0.014],["Daniel 2:44",0.4903,0.8913,0.0617,0.014]]},"16":{"n":2,"d":4,"r":[["Isaías 1:2-5",0.6336,0.4436,0.0684,0.017],["Isaías 30:8-11",0.7073,0.4436,0.0611,0.017],["Isaías 65:2-5",0.7736,0.4436,0.0537,0.017],["Isaías 29:9-13",0.6545,0.4831,0.0883,0.017],["Isaías 42:18-20",0.749,0.4831,0.0725,0.017]]},"17":{"n":2,"d":5,"r":[["Apocalipse 14:6-12",0.7507,0.2464,0.0867,0.017],["Mateus 11:9",0.2605,0.2858,0.0622,0.017],["Marcos 1:2-5",0.2226,0.4239,0.0695,0.017],["Isaías 40:3",0.3576,0.4239,0.062,0.017],["Atos 1:8",0.7168,0.5225,0.0637,0.017],["Mateus 11:1-6",0.5962,0.6707,0.1068,0.014]]},"18":{"n":2,"d":6,"r":[["Isaías 6:1-8",0.7138,0.3757,0.0607,0.014],["Daniel 8:14",0.5029,0.4239,0.1049,0.017],["Gênesis 12:1-6",0.7143,0.4627,0.0719,0.014]]},"20":{"n":2,"d":6,"r":[["Amós 3:7",0.2695,0.2464,0.2644,0.017]]},"21":{"n":3,"d":0,"r":[["1 Reis 19:1-16",0.7304,0.8291,0.0956,0.016]]},"22":{"n":3,"d":1,"r":[["Malaquias 4:5, 6",0.7418,0.3253,0.0844,0.017],["2 Reis 2:11",0.4429,0.3844,0.0818,0.017],["Malaquias 4:6",0.6519,0.4239,0.1303,0.017],["João 1:21",0.2251,0.5028,0.0678,0.017],["Marcos 8:27, 28",0.3001,0.5028,0.1011,0.017],["Mateus 27:49",0.424,0.5422,0.0758,0.017]]},"23":{"n":3,"d":2,"r":[["1 Reis 19:10",0.7167,0.3253,0.0807,0.017],["Tiago 5:17",0.3001,0.3647,0.067,0.017],["1 Reis 19:4",0.1939,0.7986,0.0798,0.017]]},"24":{"n":3,"d":3,"r":[["1 Reis 18:19",0.3094,0.2464,0.0789,0.017],["Deuteronômio 18:20",0.4579,0.3055,0.0698,0.017],["1 Reis 22",0.2447,0.4042,0.0933,0.017],["1 Reis 22:3, 4",0.2261,0.4831,0.1119,0.017]]},"25":{"n":3,"d":4,"r":[["Êxodo 15:20",0.771,0.3647,0.0738,0.017],["Miqueias 6:4",0.5269,0.3844,0.0666,0.017],["Juízes 4:4, 5",0.7671,0.4042,0.0781,0.017],["2 Reis 22:11-14",0.5269,0.4633,0.1046,0.017],["2 Crônicas 34:19-22",0.6379,0.4633,0.1046,0.017],["Neemias 6:14",0.5269,0.5028,0.0608,0.017],["Ezequiel 13:17, 18",0.5928,0.5028,0.0974,0.017]]},"26":{"n":3,"d":5,"r":[["Jeremias 5:31",0.8117,0.1872,0.0649,0.017],["Ezequiel 22:26",0.5585,0.2069,0.0779,0.017],["Isaías 60:1-3",0.5847,0.2661,0.0683,0.017],["Isaías 62:1, 2",0.6566,0.2661,0.0552,0.017],["1 Samuel 8:5",0.4106,0.3253,0.066,0.017],["2 Crônicas 13:22",0.5673,0.3647,0.0886,0.017],["1 Samuel 8:11-18",0.3223,0.4042,0.0987,0.017],["Jeremias 42:4",0.5659,0.4633,0.0606,0.017],["2 Reis 22:15-17",0.6316,0.4633,0.0972,0.017],["1 Reis 18:4-19",0.2996,0.6211,0.0923,0.017],["2 Crônicas 24:20-22",0.3974,0.6211,0.0998,0.017],["Mateus 21:11, 46",0.6557,0.7086,0.0877,0.014],["Lucas 7:16",0.7488,0.7086,0.0544,0.014],["Lucas 24:19",0.8087,0.7086,0.0411,0.014],["Levítico 8:10-13",0.2251,0.7197,0.0928,0.017],["Oseias 6:9",0.3833,0.7592,0.0595,0.017],["Malaquias 2:1-3",0.45,0.7592,0.0761,0.017],["1 Samuel 2:27-36",0.2584,0.8184,0.1011,0.017],["2 Crônicas 34:1",0.4646,0.8775,0.0705,0.017]]},"27":{"n":3,"d":6,"r":[["Êxodo 15:20, 21",0.7265,0.2794,0.0948,0.014],["Juízes 4:4, 5",0.6757,0.2955,0.0688,0.014],["2 Reis 22:11-14",0.6832,0.3985,0.0974,0.014],["1 Samuel 2:27-36",0.6837,0.5336,0.0957,0.014],["Malaquias 2:1-3",0.6757,0.5497,0.064,0.014]]},"28":{"n":3,"d":6,"r":[["Apocalipse 14",0.3066,0.4239,0.1156,0.017]]},"29":{"n":3,"d":6,"r":[["1 Reis 19:12",0.294,0.2069,0.2084,0.017],["1 Reis 19:18",0.1515,0.7197,0.1173,0.017]]},"30":{"n":4,"d":0,"r":[["Efésios 2:19",0.7644,0.8291,0.0665,0.016]]},"31":{"n":4,"d":1,"r":[["Hebreus 1:1-3",0.2231,0.2858,0.0702,0.017],["Efésios 3:1-5",0.6042,0.3253,0.0713,0.017],["2 Pedro 3:1",0.5756,0.345,0.1186,0.017],["Atos 15:32",0.5663,0.5225,0.0725,0.017],["Romanos 1:1",0.2296,0.6014,0.103,0.017],["Atos 10:1-23",0.5352,0.6014,0.0928,0.017],["Atos 16:6-10",0.6352,0.6014,0.0678,0.017],["João 14:26",0.6535,0.6803,0.0818,0.017],["Romanos 11:13",0.1939,0.7,0.0798,0.017],["Efésios 2:20",0.4026,0.7394,0.068,0.017],["João 16:13",0.534,0.7394,0.0663,0.017],["Apocalipse 1:1-3",0.605,0.7394,0.0663,0.017]]},"32":{"n":4,"d":2,"r":[["Atos 15:32",0.752,0.2069,0.0798,0.017],["Efésios 2:20",0.3889,0.345,0.0697,0.017],["Efésios 3:3",0.4629,0.3844,0.0622,0.017],["Efésios 3:5",0.2834,0.4633,0.0595,0.017],["Efésios 4:11-13",0.3833,0.4633,0.1344,0.017],["Apocalipse 22:6",0.6046,0.4633,0.1447,0.017],["Efésios 4:11",0.4104,0.5619,0.0637,0.017],["Efésios 4:12, 13",0.3829,0.7394,0.0965,0.017],["1 Coríntios 14:31",0.2256,0.8775,0.0886,0.017]]},"33":{"n":4,"d":3,"r":[["1 Timóteo 1:18",0.7664,0.2267,0.0779,0.017],["Tito 1:4",0.7719,0.2858,0.0744,0.017],["Lucas 2:37, 38",0.2536,0.345,0.1036,0.017],["Atos 21:9",0.2041,0.4239,0.0906,0.017],["Tito 2:15",0.5796,0.5422,0.071,0.017],["1 Timóteo 1:2",0.2932,0.7592,0.0635,0.017]]},"34":{"n":4,"d":4,"r":[["Mateus 24:11, 23-25",0.5591,0.4436,0.1255,0.017],["2 Pedro 2:1-3",0.6906,0.4436,0.0791,0.017],["Mateus 7:15-20",0.789,0.4633,0.0873,0.017],["1 Tessalonicenses 5:19-22",0.5591,0.4831,0.09,0.017],["1 João 4:1-6",0.6543,0.4831,0.0754,0.017],["Efésios 6:10-18",0.688,0.5225,0.0901,0.017]]},"35":{"n":4,"d":5,"r":[["João 1:14",0.7642,0.1872,0.071,0.017],["Gênesis 1",0.7555,0.2069,0.0886,0.017],["Gênesis 1:3",0.7236,0.2464,0.0608,0.017],["Deuteronômio 18:15",0.2987,0.2661,0.0744,0.017],["João 1:4",0.7379,0.2661,0.0622,0.017],["João 1:4, 5",0.534,0.3252,0.0732,0.017],["Atos 3:22",0.3434,0.4239,0.0678,0.017],["2 Pedro 1:19",0.5769,0.4239,0.0761,0.017],["Apocalipse 22:16",0.621,0.483,0.0779,0.017],["Marcos 6:14, 15",0.399,0.5028,0.1036,0.017],["João 6:14",0.1851,0.5225,0.071,0.017],["João 7:40",0.2643,0.5225,0.0447,0.017],["Marcos 8:27-29",0.1932,0.6014,0.0906,0.017],["Lucas 24:13-35",0.2659,0.7197,0.0984,0.017],["João 1:1",0.4141,0.7394,0.0795,0.017],["João 1:3",0.381,0.8381,0.0547,0.017]]},"36":{"n":4,"d":6,"r":[["Lucas 2:36-38",0.7146,0.2794,0.0859,0.014],["Atos 21:9",0.7068,0.2955,0.059,0.014],["Atos 15:32",0.792,0.3825,0.0644,0.014],["Mateus 7:15-20",0.7147,0.4855,0.0832,0.014],["1 João 4:1-3",0.7072,0.5016,0.0714,0.014]]},"38":{"n":4,"d":6,"r":[["Hebreus 3:15",0.3437,0.2069,0.1903,0.017]]},"40":{"n":5,"d":1,"r":[["Romanos 1:19, 20",0.2587,0.2858,0.1435,0.017],["Gênesis 3:14-19",0.4338,0.3647,0.0999,0.017],["Números 12:6",0.704,0.3647,0.0694,0.017],["Isaías 6:1, 8",0.781,0.3647,0.0865,0.017],["Mateus 13:24-30",0.2168,0.3844,0.109,0.017],["1 João 1:1-3",0.787,0.3844,0.0851,0.017],["Lucas 1:1-3",0.6918,0.4239,0.0761,0.017],["2 Pedro 1:21",0.7429,0.4436,0.0776,0.017],["João 5:39",0.3609,0.5028,0.0688,0.017],["2 Pedro 1:19-21",0.6954,0.5422,0.1036,0.017],["João 20:30, 31",0.6201,0.5619,0.115,0.017],["Ezequiel 4:1-8",0.7811,0.5817,0.078,0.017],["2 Pedro 1:20, 21",0.2701,0.6803,0.1314,0.017]]},"41":{"n":5,"d":2,"r":[["Apocalipse 1:1-3, 9-11",0.2555,0.2858,0.1326,0.017],["Atos 17:28",0.5981,0.4239,0.0728,0.017],["1 Coríntios 15:33",0.6772,0.4239,0.0807,0.017],["Tito 1:12",0.7643,0.4239,0.0649,0.017],["Gênesis 3:1-5",0.7664,0.4436,0.0779,0.017],["Mateus 4:1-11",0.5269,0.4633,0.0807,0.017],["1 Coríntios 10:1-11",0.5336,0.5422,0.0837,0.017],["Apocalipse 1:19",0.1935,0.6408,0.0678,0.017]]},"42":{"n":5,"d":3,"r":[["João 15:1-8",0.6559,0.1872,0.0825,0.017],["Mateus 13:1-9, 18-23",0.6038,0.2464,0.1301,0.017],["Mateus 13:24-52",0.5661,0.2661,0.0925,0.017],["Daniel 2:31-45",0.2243,0.345,0.0848,0.017],["Oseias 1:2-9",0.6149,0.5225,0.0659,0.017],["Hebreus 8:1-6",0.4583,0.6803,0.0761,0.017],["2 Crônicas 36:15-21",0.5585,0.7,0.1094,0.017],["João 6:35, 41-58",0.3834,0.7986,0.1261,0.017],["João 8:12",0.3304,0.8184,0.0663,0.017],["João 9:5",0.4034,0.8184,0.0338,0.017]]},"43":{"n":5,"d":4,"r":[["2 Timóteo 3:16",0.1939,0.3055,0.0798,0.017],["Jeremias 1:9",0.6504,0.3844,0.0577,0.017],["Amós 3:7",0.7147,0.3844,0.0577,0.017],["Atos 3:21",0.779,0.3844,0.0658,0.017],["Hebreus 1:1, 2",0.5269,0.4042,0.0742,0.017],["2 Pedro 1:19-21",0.6059,0.4042,0.0885,0.017],["2 Crônicas 36:15",0.7607,0.4239,0.0839,0.017],["Jeremias 7:23-26",0.5583,0.4436,0.0881,0.017]]},"44":{"n":5,"d":5,"r":[["Gênesis 2:16, 17",0.3047,0.2661,0.1062,0.017],["Gênesis 3:9-19",0.2247,0.2858,0.0807,0.017],["Êxodo 20:1-20",0.4358,0.345,0.0906,0.017],["João 8:6",0.6884,0.3647,0.0582,0.017],["Mateus 3:17",0.3433,0.3844,0.0649,0.017],["Mateus 17:5",0.4145,0.3844,0.0411,0.017],["Mateus 7:29",0.7981,0.4436,0.0694,0.017],["João 7:46",0.6235,0.5028,0.0663,0.017],["Êxodo 6:2",0.2247,0.5225,0.057,0.017],["Isaías 8:1, 11",0.375,0.5817,0.0848,0.017],["Jeremias 1:4, 9, 11",0.2243,0.6014,0.1074,0.017],["Ezequiel 3:16",0.4277,0.6014,0.0622,0.017],["Ezequiel 6:1",0.4956,0.6014,0.0321,0.017],["2 Pedro 2:5",0.4563,0.8184,0.0694,0.017]]},"45":{"n":5,"d":6,"r":[["Apocalipse 1:1-3",0.681,0.3115,0.0589,0.014],["Apocalipse 1:19",0.7682,0.4306,0.0576,0.014],["Êxodo 17:14",0.6757,0.4466,0.0615,0.014],["1 Coríntios 10:11",0.7428,0.4466,0.0682,0.014],["Números 12:6",0.7588,0.5176,0.0607,0.014],["Isaías 6:1, 8",0.6757,0.5336,0.0639,0.014],["Hebreus 1:1, 2",0.7526,0.5725,0.0707,0.014],["2 Pedro 1:19-21",0.6757,0.5886,0.0883,0.014]]},"47":{"n":5,"d":6,"r":[["Gálatas 5:22, 23",0.3062,0.2629,0.1961,0.017],["Gálatas 5",0.3184,0.6803,0.0925,0.017]]},"48":{"n":6,"d":0,"r":[["Jeremias 36:1-19",0.7632,0.8291,0.0893,0.016]]},"49":{"n":6,"d":1,"r":[["Números 33:1-49",0.5827,0.2858,0.1026,0.017],["Êxodo 17:14",0.3366,0.5817,0.0733,0.017],["Jeremias 36:3",0.3684,0.6606,0.0678,0.017]]},"50":{"n":6,"d":2,"r":[["Jeremias 36:18",0.2751,0.345,0.0761,0.017],["Romanos 16:22",0.2253,0.6014,0.0779,0.017]]},"51":{"n":6,"d":3,"r":[["Neemias 7:5-72",0.5972,0.2464,0.0798,0.017],["Lucas 1:1-4",0.5621,0.3844,0.0659,0.017],["Eclesiastes 12:9, 10",0.1928,0.4831,0.0944,0.017],["Atos 17:28",0.6931,0.4831,0.0728,0.017],["Tito 1:12",0.7722,0.4831,0.0649,0.017],["Provérbios 31",0.2364,0.5817,0.1207,0.017],["Provérbios 31:1",0.1947,0.6211,0.0766,0.017]]},"52":{"n":6,"d":4,"r":[["João 1:14",0.5667,0.2267,0.0678,0.017],["Mateus 12:3-5",0.5878,0.4042,0.0757,0.017],["Mateus 19:3-6",0.6688,0.4042,0.0537,0.017],["Mateus 21:16, 42",0.7277,0.4042,0.0757,0.017],["Marcos 12:10",0.8086,0.4042,0.0684,0.017],["Lucas 10:26",0.6154,0.4239,0.0746,0.017],["Romanos 15:4",0.5584,0.4633,0.0672,0.017],["Apocalipse 1:3",0.6326,0.4633,0.059,0.017],["2 Coríntios 4:7",0.2765,0.5619,0.0694,0.017]]},"53":{"n":6,"d":5,"r":[["2 Coríntios 4:7",0.1928,0.4239,0.0633,0.017],["2 Coríntios 4:7",0.3718,0.8973,0.1312,0.017]]},"54":{"n":6,"d":6,"r":[["Jeremias 36:1-6, 14-17",0.7129,0.2955,0.1122,0.014],["Romanos 16:22",0.714,0.3664,0.0689,0.014]]},"56":{"n":6,"d":6,"r":[["Jeremias 15:16",0.1839,0.3056,0.3691,0.017]]},"57":{"n":7,"d":0,"r":[["Jeremias 36:20-32",0.7326,0.8291,0.0991,0.016]]},"58":{"n":7,"d":1,"r":[["Números 14:9",0.6869,0.345,0.0694,0.017],["Hebreus 11:32-38",0.2256,0.5225,0.1062,0.017],["Jeremias 1:17",0.6668,0.5619,0.0678,0.017],["Jeremias 1:18",0.6502,0.6014,0.0678,0.017],["Números 13:31-14",0.3583,0.7,0.1011,0.017]]},"59":{"n":7,"d":2,"r":[["Jeremias 36:20-23",0.681,0.3055,0.0987,0.017],["Jeremias 32",0.2339,0.4042,0.1186,0.017],["Jeremias 32:15",0.1939,0.5225,0.0798,0.017],["Jeremias 36:30, 31",0.5346,0.6409,0.1021,0.017],["Jeremias 36:19",0.3158,0.8972,0.0792,0.017]]},"60":{"n":7,"d":3,"r":[["2 Pedro 3:9",0.7039,0.2069,0.0694,0.017],["2 Crônicas 36:11",0.328,0.345,0.0865,0.017],["2 Crônicas 36:12",0.2256,0.5028,0.0886,0.017],["2 Crônicas 36:15-21",0.5667,0.5225,0.1069,0.017],["Mateus 23:37",0.757,0.6014,0.0757,0.017],["Êxodo 3:15",0.3707,0.7789,0.0694,0.017],["Salmos 105:26",0.4477,0.7789,0.0865,0.017],["Malaquias 3:1",0.2168,0.7986,0.0517,0.017],["Isaías 6:8",0.273,0.7986,0.0517,0.017],["Jeremias 25:4",0.3293,0.7986,0.0587,0.017],["Mateus 11:13",0.3926,0.7986,0.0657,0.017],["Lucas 11:49",0.4629,0.7986,0.0657,0.017]]},"61":{"n":7,"d":4,"r":[["1 Coríntios 10:6-11",0.2987,0.3647,0.0987,0.017],["Jeremias 9:1",0.5269,0.3844,0.0495,0.017],["Jeremias 13:17",0.5802,0.3844,0.0428,0.017],["Jeremias 14:17",0.6269,0.3844,0.0428,0.017],["Jeremias 20:14-18",0.6735,0.3844,0.0628,0.017],["Jeremias 15:10",0.706,0.4042,0.0705,0.017],["Jeremias 26:8-11",0.7823,0.4042,0.0629,0.017],["1 Coríntios 10:12, 13",0.335,0.4239,0.1177,0.017],["Jeremias 20:7-9",0.5988,0.4633,0.0814,0.017],["Jeremias 26:2",0.6866,0.4633,0.0414,0.017]]},"62":{"n":7,"d":5,"r":[["1 Coríntios 10:12",0.6954,0.2858,0.0865,0.017],["1 Coríntios 10:13",0.6634,0.345,0.0769,0.017],["2 Crônicas 20:20",0.7715,0.4042,0.0861,0.017],["1 Coríntios 10:6",0.3833,0.4239,0.0761,0.017],["Isaías 40:8",0.7432,0.4831,0.071,0.017],["1 Coríntios 10:11",0.2247,0.6606,0.0807,0.017],["Gálatas 6:14-16",0.364,0.7986,0.087,0.017]]},"63":{"n":7,"d":6,"r":[["Jeremias 36:20-26",0.6831,0.2794,0.0927,0.014],["2 Crônicas 36:11, 12",0.682,0.3664,0.0945,0.014],["2 Crônicas 36:15, 16",0.6823,0.4695,0.098,0.014],["Mateus 23:37",0.7373,0.5565,0.0698,0.014]]},"65":{"n":7,"d":6,"r":[["1 Coríntios 10:11",0.1522,0.2661,0.3754,0.017]]},"66":{"n":8,"d":0,"r":[["Atos 8:26-40",0.7671,0.8291,0.095,0.016]]},"67":{"n":8,"d":1,"r":[["Lucas 10:26",0.7622,0.2267,0.0756,0.017],["Lucas 24:21",0.3163,0.3844,0.0712,0.017],["Lucas 24:27",0.3637,0.5225,0.0744,0.017],["2 Timóteo 4:1-5",0.5365,0.5817,0.0958,0.017],["Lucas 24:45",0.3733,0.6211,0.0779,0.017],["Atos 8:26",0.5459,0.6803,0.0959,0.017]]},"68":{"n":8,"d":2,"r":[["Atos 8",0.4333,0.2464,0.0595,0.017],["Atos 8:27",0.4563,0.2858,0.0694,0.017],["Isaías 53",0.2168,0.4436,0.0851,0.017],["Atos 8:35-39",0.708,0.5817,0.0974,0.017],["Salmos 51:12",0.5928,0.6014,0.0779,0.017],["João 17:17",0.6381,0.6408,0.0674,0.017]]},"69":{"n":8,"d":3,"r":[["Isaías 65:20",0.4051,0.3253,0.1503,0.017],["1 Coríntios 16:20",0.6648,0.4042,0.1474,0.017],["Isaías 26:19",0.2405,0.4633,0.0728,0.017],["Isaías 25:8",0.3838,0.4831,0.061,0.017],["Isaías 65:19",0.4501,0.4831,0.0463,0.017],["Isaías 65:20",0.3316,0.5028,0.1115,0.017],["Isaías 65:17",0.1851,0.5422,0.0999,0.017],["Romanos 16:16",0.6811,0.562,0.0744,0.017],["2 Coríntios 13:12",0.7622,0.562,0.0825,0.017],["1 Tessalonicenses 5:26",0.5269,0.5817,0.0744,0.017],["Mateus 24",0.2108,0.6803,0.0865,0.017]]},"70":{"n":8,"d":4,"r":[["Mateus 4:5-7",0.4096,0.2464,0.0797,0.017],["Lucas 10:26",0.4534,0.2858,0.0726,0.017],["Gênesis 3:1-5",0.7985,0.4042,0.0779,0.017],["Mateus 4:5-7",0.5577,0.4239,0.0691,0.017],["2 Pedro 3:16",0.6322,0.4239,0.0691,0.017],["2 Timóteo 2:15",0.6619,0.4633,0.0737,0.017],["2 Pedro 1:20",0.7422,0.4633,0.0737,0.017],["Salmos 119:125",0.5942,0.5028,0.0826,0.017],["Daniel 9:13",0.682,0.5028,0.0607,0.017]]},"71":{"n":8,"d":5,"r":[["Daniel 2:31-35",0.5357,0.2069,0.0974,0.017],["Daniel 2:36-45",0.7008,0.2267,0.1005,0.017],["Mateus 13",0.7187,0.2464,0.0958,0.017],["Mateus 13:1-9",0.535,0.2858,0.0825,0.017],["Mateus 13:18-23",0.5664,0.3055,0.0963,0.017],["2 Timóteo 3:16",0.3312,0.3647,0.0744,0.017],["2 Crônicas 36:22",0.6648,0.3647,0.1393,0.017],["Jeremias 25:11, 12",0.6772,0.4239,0.1044,0.017],["Jeremias 29:10",0.788,0.4239,0.0491,0.017],["Mateus 5:17",0.1851,0.5817,0.109,0.017],["Hebreus 8:8-10",0.2913,0.8183,0.083,0.017],["Hebreus 10:16",0.3811,0.8183,0.0503,0.017],["Daniel 2",0.4225,0.8775,0.0798,0.017]]},"72":{"n":8,"d":6,"r":[["Atos 8:26-35",0.7151,0.3115,0.0869,0.014],["Atos 8:36-40",0.7152,0.3825,0.0884,0.014]]},"74":{"n":8,"d":6,"r":[["Lucas 24:27",0.3076,0.2464,0.2264,0.017],["Atos 8",0.1938,0.8381,0.0647,0.017]]},"75":{"n":9,"d":0,"r":[["Mateus 7:13-29",0.7344,0.8291,0.0935,0.016]]},"76":{"n":9,"d":1,"r":[["Deuteronômio 13:1-3",0.7208,0.2661,0.0825,0.017],["1 Tessalonicenses 5:19-21",0.3419,0.4831,0.0904,0.017],["1 João 4:1",0.4375,0.4831,0.061,0.017],["Gênesis 3:15",0.7667,0.5422,0.1094,0.017],["Números 12:6",0.3707,0.5817,0.0694,0.017],["Daniel 10:7-19",0.4034,0.6606,0.0906,0.017]]},"77":{"n":9,"d":2,"r":[["Mateus 7:16-20",0.5921,0.2464,0.1026,0.017],["Mateus 7:15",0.4413,0.2661,0.0622,0.017],["Mateus 7:20",0.2487,0.345,0.0651,0.017],["Deuteronômio 34:10-12",0.5353,0.3844,0.098,0.017],["Ageu 1:12",0.5348,0.4633,0.0649,0.017],["Isaías 1:1",0.7101,0.5225,0.0595,0.017],["Isaías 39:5, 6",0.7767,0.5225,0.0678,0.017],["Daniel 9:15",0.7749,0.5619,0.0694,0.017],["Jeremias 9:1",0.606,0.6014,0.057,0.017],["Jonas 1:1-3",0.2379,0.8381,0.0698,0.017],["Atos 15:36-39",0.3132,0.8381,0.0924,0.017],["Gálatas 2:11-14",0.4111,0.8381,0.0848,0.017]]},"78":{"n":9,"d":3,"r":[["Jonas 3:4",0.5671,0.2858,0.0608,0.017],["Jeremias 18:7, 8",0.6851,0.4633,0.0999,0.017],["Deuteronômio 18:22",0.3712,0.5422,0.0732,0.017],["Jeremias 18:9, 10",0.7208,0.5619,0.0987,0.017],["Jonas 3:10",0.708,0.6803,0.071,0.017],["Jeremias 28:9, 15-17",0.2898,0.7197,0.1231,0.017]]},"79":{"n":9,"d":4,"r":[["Isaías 30:9, 10",0.7442,0.4042,0.1004,0.017],["Jeremias 5:30, 31",0.5269,0.4239,0.0966,0.017],["Lucas 6:26",0.6299,0.4239,0.0649,0.017],["2 Timóteo 4:3, 4",0.7011,0.4239,0.0887,0.017],["Jeremias 23:16, 17",0.5269,0.4633,0.0958,0.017],["Ezequiel 13:1-10",0.6276,0.4633,0.0814,0.017]]},"80":{"n":9,"d":5,"r":[["1 João 4:1",0.2168,0.2267,0.0798,0.017],["1 João 4:2, 3",0.3947,0.3844,0.0868,0.017],["Atos 4:12",0.5661,0.5225,0.0622,0.017],["João 1:1-3, 14",0.2251,0.7197,0.1094,0.017],["Hebreus 4:15",0.4666,0.7395,0.0678,0.017],["2 Coríntios 5:21",0.2168,0.7592,0.0761,0.017],["João 3:16",0.4541,0.7986,0.071,0.017],["João 11:25",0.2979,0.8578,0.0744,0.017],["João 14:1-3",0.3791,0.8578,0.0582,0.017]]},"81":{"n":9,"d":6,"r":[["Mateus 7:15-20",0.6833,0.3275,0.0841,0.014],["Joel 2:28",0.2261,0.4436,0.0832,0.017],["Apocalipse 12:17",0.3654,0.4436,0.1406,0.017],["Atos 15:36-39",0.7248,0.4627,0.085,0.014],["Gálatas 2:11-14",0.6757,0.4787,0.0751,0.014],["1 Tessalonicenses 5:19-21",0.6827,0.5818,0.085,0.014]]},"82":{"n":9,"d":6,"r":[["1 João 4",0.2168,0.128,0.0862,0.017],["João 1:29",0.4541,0.3056,0.071,0.017]]},"83":{"n":9,"d":6,"r":[["2 Crônicas 20:20",0.2877,0.2464,0.2146,0.017],["1 João 4:1",0.3742,0.562,0.0679,0.017],["João 14:6",0.5479,0.5725,0.0652,0.016]]},"85":{"n":10,"d":1,"r":[["2 Samuel 12:7-14",0.5362,0.3647,0.1119,0.017],["Atos 5:29",0.1939,0.6803,0.071,0.017],["Hebreus 4:12",0.273,0.6803,0.071,0.017],["Joel 2:28-31",0.6757,0.7592,0.0922,0.017]]},"86":{"n":10,"d":2,"r":[["Êxodo 2:14",0.5676,0.1872,0.0728,0.017],["Êxodo 4:13",0.6783,0.3055,0.0694,0.017],["Êxodo 2:11-15",0.2834,0.3647,0.0928,0.017],["Êxodo 4:14-17",0.7606,0.4239,0.0843,0.017],["Êxodo 4:16",0.6526,0.4831,0.0694,0.017],["Êxodo 7:1, 2",0.5667,0.5619,0.0825,0.017],["Êxodo 3:11",0.2573,0.7197,0.0663,0.017],["Êxodo 3:12",0.3905,0.7592,0.0648,0.017],["Êxodo 4:1",0.3793,0.8183,0.0608,0.017]]},"87":{"n":10,"d":3,"r":[["Oseias 12:13",0.4112,0.2661,0.0818,0.017],["Marcos 16:15",0.6768,0.2661,0.0761,0.017],["Juízes 4:4-8",0.2642,0.4436,0.0798,0.017],["2 Crônicas 20:14-20",0.3521,0.4436,0.115,0.017],["2 Crônicas 29:25-29",0.2684,0.5028,0.1182,0.017],["Atos 13:1, 2",0.606,0.5422,0.0886,0.017],["1 Coríntios 5:1-5",0.7009,0.5422,0.0807,0.017],["Deuteronômio 1:9-16",0.1939,0.5619,0.0886,0.017],["Atos 6:1-7",0.5972,0.6211,0.0719,0.017],["Tito 1:5",0.5675,0.7197,0.0582,0.017]]},"88":{"n":10,"d":4,"r":[["Josué 10:13",0.559,0.4042,0.071,0.017],["1 Crônicas 29:29",0.636,0.4042,0.0787,0.017],["2 Crônicas 9:29",0.7206,0.4042,0.071,0.017],["2 Crônicas 12:15",0.7976,0.4042,0.048,0.017],["Lucas 7:28",0.7453,0.4436,0.0662,0.017],["João 8:56",0.8181,0.4436,0.0662,0.017]]},"89":{"n":10,"d":5,"r":[["Mateus 21:23-27",0.1948,0.2661,0.1064,0.017],["Marcos 6:7",0.5697,0.2661,0.0608,0.017],["Apocalipse 19:10",0.7384,0.3253,0.0746,0.017],["Mateus 28:18",0.5953,0.4042,0.0779,0.017],["João 1:3",0.3648,0.5028,0.0608,0.017],["Romanos 3:24",0.2279,0.5225,0.0694,0.017],["Lucas 10:16",0.6439,0.5817,0.0719,0.017],["Mateus 7:29",0.385,0.6211,0.0703,0.017],["Marcos 2:10, 11",0.3101,0.6803,0.1011,0.017],["Marcos 3:15",0.2707,0.7,0.0694,0.017],["João 2:24, 25",0.3841,0.7197,0.1089,0.017],["Lucas 8:22-25",0.193,0.7592,0.0886,0.017],["João 10:28",0.1939,0.7789,0.0798,0.017],["João 5:25-29",0.2897,0.7986,0.0899,0.017],["João 17:2",0.329,0.8578,0.0766,0.017],["João 5:19",0.1944,0.8972,0.0726,0.017]]},"90":{"n":10,"d":6,"r":[["1 Crônicas 29:29",0.7716,0.2955,0.0722,0.014],["2 Crônicas 9:29",0.7072,0.3115,0.0717,0.014],["Lucas 7:28",0.7147,0.3985,0.0603,0.014],["Amós 3:7",0.7595,0.5016,0.0526,0.014],["2 Crônicas 20:20",0.7072,0.5176,0.0826,0.014]]},"92":{"n":10,"d":6,"r":[["1 Samuel 3:10",0.1839,0.2069,0.3501,0.017],["1 Samuel 3",0.246,0.5422,0.0994,0.017]]},"94":{"n":11,"d":1,"r":[["Gênesis 9:8-17",0.7273,0.2069,0.087,0.017],["Amós 3:7",0.3109,0.3844,0.0608,0.017],["Joel 2:28-31",0.6394,0.6014,0.0903,0.017]]},"95":{"n":11,"d":2,"r":[["Juízes 2:16",0.1944,0.4831,0.0746,0.017],["Juízes 4:14",0.2365,0.8381,0.0694,0.017]]},"96":{"n":11,"d":3,"r":[["Isaías 1:9, 10",0.7208,0.1872,0.0906,0.017],["1 Samuel 8:1-22",0.3486,0.2267,0.0974,0.017],["2 Reis 17:1-6",0.5667,0.3253,0.0906,0.017],["1 Reis 18:18",0.2256,0.4436,0.0886,0.017],["Mateus 23:37",0.7871,0.7789,0.0798,0.017]]},"97":{"n":11,"d":4,"r":[["Gênesis 18:17-19",0.6466,0.4042,0.1036,0.017],["Amós 3:2, 7",0.7578,0.4042,0.0865,0.017],["João 15:15",0.5269,0.4239,0.0735,0.017],["Romanos 16:25-27",0.5269,0.4633,0.0954,0.017],["Efésios 3:3-5",0.6284,0.4633,0.072,0.017],["Salmos 78:1-7",0.7065,0.4633,0.0798,0.017]]},"98":{"n":11,"d":5,"r":[["Apocalipse 1:11",0.5667,0.2267,0.0663,0.017],["Apocalipse 22:8",0.6397,0.2267,0.0419,0.017],["Apocalipse 22:16",0.7484,0.3055,0.0728,0.017],["João 1:6-8",0.6326,0.3844,0.0687,0.017],["Apocalipse 1:1, 2",0.3072,0.4239,0.0773,0.017],["Apocalipse 19:10",0.7668,0.4436,0.0761,0.017],["Apocalipse 1:7",0.3866,0.562,0.0558,0.017],["Apocalipse 14:6-12",0.3934,0.6803,0.0831,0.017],["Apocalipse 14:14-16",0.2743,0.7197,0.0886,0.017],["Apocalipse 1:9",0.4406,0.7986,0.0558,0.017]]},"99":{"n":11,"d":6,"r":[["Joel 2:28-31",0.6829,0.4146,0.0799,0.014],["João 15:15",0.7266,0.4855,0.0659,0.014],["Apocalipse 14:6-12",0.4475,0.5422,0.1,0.017]]},"101":{"n":11,"d":6,"r":[["1 Tessalonicenses 5:20",0.2436,0.2069,0.1842,0.017]]},"102":{"n":12,"d":0,"r":[["Atos 2:1-21",0.7625,0.8291,0.0804,0.016]]},"103":{"n":12,"d":1,"r":[["Daniel 10:8-10, 18, 19",0.5345,0.2858,0.1452,0.017],["Romanos 12:6-8",0.1935,0.345,0.0844,0.017],["1 Coríntios 12:8-10, 28",0.2851,0.345,0.1344,0.017],["Efésios 4:11",0.4267,0.345,0.0678,0.017],["Atos 21:10-12",0.6352,0.345,0.1011,0.017],["Jeremias 36:1-4",0.5711,0.4239,0.0758,0.017],["Efésios 4:12, 13",0.1937,0.4436,0.1036,0.017],["Isaías 8:20",0.5343,0.5027,0.0615,0.017],["1 Reis 19:16, 19-21",0.2722,0.5619,0.1361,0.017],["Isaías 6:1-13",0.4146,0.5619,0.0807,0.017],["Mateus 7:15-20",0.5347,0.5816,0.0877,0.017],["Mateus 24:24",0.6743,0.6408,0.075,0.017],["2 Pedro 2:1",0.7563,0.6408,0.0668,0.017],["Números 12:6",0.3134,0.6803,0.0694,0.017],["Números 24:4",0.3904,0.6803,0.0437,0.017]]},"104":{"n":12,"d":2,"r":[["Atos 2:17-21",0.2349,0.1872,0.118,0.017],["Mateus 24:29",0.7978,0.1872,0.0712,0.017],["Apocalipse 6:12, 13",0.754,0.2267,0.1119,0.017],["Joel 2",0.3253,0.2661,0.0637,0.017],["Joel 2:30, 31",0.7724,0.4633,0.0963,0.017],["Marcos 15:33",0.3033,0.4831,0.0724,0.017],["Joel 2:23",0.2519,0.6211,0.0886,0.017],["Atos 2",0.4358,0.6408,0.0582,0.017],["Atos 2:21",0.6932,0.839,0.0752,0.014]]},"105":{"n":12,"d":3,"r":[["Joel 2:28",0.6802,0.3844,0.0959,0.017]]},"106":{"n":12,"d":4,"r":[["Provérbios 1:23",0.559,0.3253,0.0622,0.017],["Isaías 44:3",0.6268,0.3253,0.0622,0.017],["Atos 10:45",0.6945,0.3253,0.0697,0.017],["Atos 2:4",0.8154,0.345,0.0604,0.017],["Efésios 5:18",0.6037,0.3647,0.0615,0.017],["Atos 1:8",0.6568,0.4042,0.0546,0.017],["Romanos 8:14, 26",0.7169,0.4042,0.0922,0.017],["Gálatas 5:16",0.8147,0.4042,0.0621,0.017]]},"107":{"n":12,"d":5,"r":[["Apocalipse 12:17",0.3562,0.2464,0.1463,0.017],["Apocalipse 12:17",0.5459,0.3253,0.1537,0.017],["Apocalipse 19:10",0.3716,0.4239,0.0788,0.017],["Apocalipse 19:10",0.4246,0.5619,0.0779,0.017],["Apocalipse 19:10",0.6378,0.7099,0.0658,0.014],["Apocalipse 19:10",0.2296,0.7986,0.1455,0.017]]},"108":{"n":12,"d":6,"r":[["Efésios 4",0.2334,0.1872,0.0845,0.017],["Apocalipse 12:17",0.7144,0.2955,0.0653,0.014],["Apocalipse 19:10",0.7677,0.3504,0.0683,0.014],["Apocalipse 22:9",0.7151,0.4374,0.063,0.014],["Salmos 85:10",0.4419,0.5225,0.0762,0.017]]},"109":{"n":12,"d":6,"r":[["Apocalipse 12:17",0.2451,0.1083,0.0801,0.017],["Isaías 30:21",0.2368,0.3056,0.0685,0.017]]},"110":{"n":12,"d":6,"r":[["1 Tessalonicenses 5:19-21",0.2524,0.2464,0.2816,0.017]]},"112":{"n":13,"d":1,"r":[["2 Timóteo 3:16",0.3793,0.3253,0.0779,0.017],["2 Timóteo 3:13",0.3536,0.4042,0.0779,0.017],["João 1:1-3",0.2595,0.6211,0.0779,0.017],["João 7:38",0.2251,0.6408,0.0678,0.017],["Lucas 24:27",0.3466,0.6803,0.0744,0.017]]},"113":{"n":13,"d":2,"r":[["2 Crônicas 20:1-12",0.2663,0.562,0.0987,0.017]]},"114":{"n":13,"d":3,"r":[["2 Tessalonicenses 2:11, 12",0.6085,0.2858,0.1094,0.017],["João 8:32",0.5669,0.4436,0.0678,0.017],["Gênesis 2:16, 17",0.4277,0.5028,0.1062,0.017],["2 Crônicas 36:14-16",0.4102,0.6211,0.115,0.017],["Mateus 4:1-11",0.3662,0.6606,0.0886,0.017],["Mateus 4:4",0.4648,0.7,0.0608,0.017],["2 Timóteo 4:1-5",0.4366,0.7592,0.0886,0.017]]},"115":{"n":13,"d":4,"r":[["1 Reis 17:9-16",0.5269,0.4042,0.0897,0.017],["Mateus 10:40, 41",0.6217,0.4042,0.097,0.017],["2 Pedro 1:19",0.7213,0.4239,0.0705,0.017],["Apocalipse 1:3",0.7976,0.4239,0.0553,0.017],["Provérbios 29:18",0.6595,0.4633,0.0719,0.017],["Jeremias 26:4-6",0.7375,0.4633,0.0797,0.017],["2 Pedro 1:18, 19",0.1925,0.5225,0.0974,0.017]]},"116":{"n":13,"d":5,"r":[["Apocalipse 12:17",0.4521,0.3055,0.0744,0.017],["Apocalipse 19:10",0.3001,0.3844,0.1427,0.017],["João 1:1-5",0.6866,0.3844,0.0698,0.017],["1 Coríntios 2:2",0.3872,0.5619,0.0663,0.017],["Gálatas 6:14",0.4602,0.5619,0.0663,0.017]]},"117":{"n":13,"d":6,"r":[["2 Pedro 1:19",0.7604,0.2955,0.0643,0.014],["2 Timóteo 3:14-17",0.6834,0.5497,0.0929,0.014]]},"118":{"n":13,"d":6,"r":[["Salmos 34:8",0.225,0.4831,0.0674,0.017]]},"119":{"n":13,"d":6,"r":[["Romanos 8:28",0.1515,0.2661,0.3508,0.017]]}} };
 
 </script>
 </body>
