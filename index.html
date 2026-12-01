@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.161226">
+<meta name="versao" content="20261201.234045">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#070B18">
@@ -4845,6 +4845,41 @@ body{min-height:100vh}
 @media (max-width:899px){ body[data-tela="inicio"] .wrap{padding-top:30px} }
 .bau-show.aberto .bau-tampa{transform:translate(-4px,-20px) rotate(-24deg)}
 .bau-show .btn-row .btn-main{background:linear-gradient(180deg,#FFE38A,#F5BD45);color:#3a2400;box-shadow:0 4px 0 #B07A12,0 10px 22px rgba(245,189,69,.3)}
+
+/* ===== baú pequeno no cabeçalho: cinza com relógio enquanto espera; colorido e brilhando quando libera ===== */
+.v2 .hm-ola .bau-card{margin:0;flex:none}
+.bau-btn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;width:auto;padding:0;background:none !important;border:0 !important;box-shadow:none !important;overflow:visible}
+.bau-btn::after{display:none !important}
+.bau-btn:focus-visible{outline:3px solid #5EE0FF;outline-offset:3px;border-radius:12px}
+.bau-btn:active:not([disabled]){transform:translateY(2px)}
+.bau-card .bau-ic{width:56px;height:48px}
+.espera .bau-btn{cursor:default}
+.espera .bau-ic{filter:grayscale(1) brightness(.78) contrast(.9) !important;opacity:.85}
+.espera .bau-svg,.espera .bau-svg .bau-luz{animation:none !important}
+.pronto .bau-ic{filter:drop-shadow(0 0 8px rgba(255,212,94,.75)) drop-shadow(0 0 2px rgba(255,240,180,.9))}
+.pronto .bau-svg{animation:bauBalanca 2.6s ease-in-out infinite}
+.bau-relogio{display:inline-flex;align-items:center;gap:3px;margin-top:-6px;position:relative;z-index:1;padding:2px 7px;border-radius:999px;
+  font:900 11px/1.2 "Barlow",sans-serif;font-variant-numeric:tabular-nums;color:#C9D1F0;background:#0B1024;border:1px solid rgba(150,170,255,.22)}
+.bau-relogio svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bau-relogio #bauTempo{color:#fff;font-weight:900}
+.pronto .bau-relogio{color:#3a2400;background:linear-gradient(180deg,#FFE38A,#F5BD45);border-color:#FFE9A6;box-shadow:0 2px 0 #B07A12,0 0 12px rgba(255,212,94,.6);padding:2px 9px;animation:bauPulsa 1.6s ease-in-out infinite}
+.v2 .hm-ola{gap:10px}
+
+/* ===== ranking: só o personagem, sem círculo ===== */
+.rk3-av{width:auto !important;height:auto !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;overflow:visible !important;display:block;place-items:unset}
+.rk3-av .avatar{display:block;margin:0 auto !important;height:auto}
+.rk3-pod .rk3-av .avatar{width:58px}
+.rk3-pod .p1 .rk3-av .avatar{width:74px;filter:drop-shadow(0 0 14px rgba(255,212,94,.55))}
+.rk3-pod .p2 .rk3-av .avatar,.rk3-pod .p3 .rk3-av .avatar{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.rk3-pod .vago .rk3-av>span{display:block;font:900 34px "Barlow",sans-serif;color:#7FA0D8;padding:16px 0 6px}
+.rk3-coroa{top:-26px}
+.rk3-lista .rk3-av .avatar{width:34px}
+.rk3-lista .rk3-av{flex:none;width:40px !important;display:flex;justify-content:center}
+@media (min-width:900px){ .rk3-pod .p1 .rk3-av .avatar{width:84px} }
+.pronto .bau-relogio{animation:bauPisca 1.6s ease-in-out infinite}
+@keyframes bauPisca{0%,100%{box-shadow:0 2px 0 #B07A12,0 0 6px rgba(255,212,94,.4)}50%{box-shadow:0 2px 0 #B07A12,0 0 16px rgba(255,212,94,.95)}}
+.v2 .hm-ola-tx .hm-chips{justify-content:flex-start !important;align-items:center !important;flex-wrap:nowrap;width:max-content}
+@media (max-width:379px){ .v2 .hm-ola-tx .hm-chip{font-size:10.5px;padding:2px 6px} .v2 .hm-ola{gap:7px} }
 
 </style>
 </head>
@@ -17819,11 +17854,9 @@ function bauPremioTexto(p){
 function htmlBau(){
   const pronto = bauPronto();
   return `<section class="bau-card ${pronto ? "pronto" : "espera"}" id="bauCard">
-    <button type="button" class="bau-btn" id="bauAbrir" ${pronto ? "" : "disabled"} aria-label="${pronto ? "Abrir o baú diário" : "Baú diário: abre de novo em " + bauFalta()}">
+    <button type="button" class="bau-btn" id="bauAbrir" ${pronto ? "" : "disabled"} aria-label="${pronto ? "Baú diário pronto: abrir o presente" : "Baú diário: abre de novo em " + bauFalta()}" title="${pronto ? "Abrir o baú diário" : "Baú diário"}">
       <span class="bau-ic">${BAU_SVG}</span>
-      <span class="bau-tx"><small>Baú diário</small><b>${pronto ? "Seu presente chegou!" : "Volte amanhã"}</b>
-        <em>${pronto ? "Moedas, ajuda, dinheiro ou figurinhas" : `Próximo em <span id="bauTempo" role="timer">${bauFalta()}</span>`}</em></span>
-      <span class="bau-cta">${pronto ? "Abrir" : `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`}</span>
+      <span class="bau-relogio">${pronto ? "Abrir!" : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="bauTempo" role="timer">${bauFalta()}</span>`}</span>
     </button></section>`;
 }
 let _bauTique = null;
@@ -18016,7 +18049,7 @@ async function telaRankingPontos(){
       var conta = function(){ var c = document.getElementById('chipConta'); if(c) c.click(); };
       hav.addEventListener('click', conta); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); conta(); } }); }
     A.appendChild(ola);
-    if(typeof window.htmlBau === 'function') A.insertAdjacentHTML('beforeend', window.htmlBau());
+    if(typeof window.htmlBau === 'function') dir.insertAdjacentHTML('beforebegin', window.htmlBau());          // baú pequeno, ao lado do saldo
     if(inst) A.appendChild(inst);
     /* 2. o dia: o cartão principal, com a semana dentro */
     if(semana){ semana.classList.add('v2-semana'); semana.classList.remove('panel', 'hm-card'); hoje.appendChild(semana); }
