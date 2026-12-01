@@ -4670,6 +4670,182 @@ input:focus,select:focus,textarea:focus{border-color:#5EE0FF;box-shadow:0 0 0 4p
 }
 #chipConta,#chipConta .em{background:none !important;box-shadow:none !important;border:0 !important}
 
+/* =====================================================================
+   v3: faixa de cima com Voltar, baú diário, Ranking | Corrida
+   ===================================================================== */
+
+/* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
+.topbar .brand,#topoMoedas,#topoDin{display:none !important}
+.topbar{justify-content:flex-start !important;background:rgba(7,11,24,.78) !important}
+.topo-dir{margin-left:auto}
+.v3-voltar{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,#1d2650,#141b3a);border:1.5px solid rgba(150,170,255,.28);box-shadow:0 3px 0 #05081a;transition:transform .1s}
+.v3-voltar:active{transform:translateY(2px);box-shadow:0 1px 0 #05081a}
+.v3-voltar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.v3-tit{margin:0 0 0 4px;font:900 21px/1.1 "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em}
+#app .pg-voltar{display:none !important}          /* o Voltar da faixa de cima faz o mesmo papel (ele toca neste botão) */
+body[data-tela="inicio"] .v3-voltar,body[data-tela="inicio"] .v3-tit{display:none}
+@media (max-width:899px){ body[data-tela="inicio"] .topbar{display:none !important} }
+@media (min-width:900px){
+  body[data-tela="inicio"] .topbar .brand{display:flex !important}
+  .v3-tit{font-size:19px;max-width:220px}
+}
+
+/* ---------- Início: cabeçalho do jogador com saldo ---------- */
+.v2 .hm-ola{align-items:center}
+.v2 .hm-av{cursor:pointer}
+.v2 .hm-ola-tx .hm-chips{flex-direction:row;align-items:center;margin-top:4px;gap:6px}
+.v2 .hm-ola-tx .hm-chip{font-size:11.5px;padding:2px 8px}
+@media (max-width:599px){ .v2 .hm-ola-tx p{display:none} }
+.v3-dir{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.v3-dir button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:999px;
+  font:900 14px/1 "Barlow",sans-serif;color:#FFD45E;background:#121935;border:1px solid rgba(245,189,69,.45);box-shadow:0 3px 0 #05081a}
+.v3-dir button:active{transform:translateY(2px);box-shadow:0 1px 0 #05081a}
+.v3-dir button:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.v3-dir .v3-din{color:#8FF5C8;border-color:rgba(63,224,160,.4)}
+.v3-dir .moeda,.v3-dir .dinheiro{margin:0 !important;font-size:18px}
+.v3-dir .v3-sino{color:#fff;border-color:rgba(150,170,255,.25);padding:0 10px;position:relative}
+.v3-dir .v3-sino[hidden]{display:none}
+.v3-dir .v3-sino svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v3-dir .v3-sino b{background:#FF5470;color:#fff;border-radius:999px;font-size:11px;padding:2px 6px}
+.v3-dir .v3-sino b[hidden]{display:none}
+
+/* ---------- Baú diário ---------- */
+.bau-card{margin:0 0 14px}
+.bau-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 6px;border-radius:22px;cursor:pointer;position:relative;overflow:hidden;
+  background:radial-gradient(70% 140% at 0% 50%,rgba(255,190,80,.38),transparent 62%),linear-gradient(120deg,#3b2613 0%,#2a1d3e 55%,#1b2048 100%);
+  border:1.5px solid rgba(245,189,69,.55);box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.bau-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.pronto .bau-btn::after{animation:bauBrilho 3.2s ease-in-out infinite}
+@keyframes bauBrilho{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.bau-btn:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.bau-btn:active:not([disabled]){transform:translateY(2px)}
+.bau-ic{flex:none;width:74px;height:64px;display:block}
+.bau-svg{width:100%;height:100%;overflow:visible;display:block}
+.bau-svg .bau-luz{opacity:0}
+.pronto .bau-svg{transform-origin:50% 90%;animation:bauBalanca 2.6s ease-in-out infinite}
+.pronto .bau-svg .bau-luz{opacity:1;animation:bauPulsa 1.6s ease-in-out infinite}
+@keyframes bauBalanca{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-7deg)}74%{transform:rotate(6deg)}80%{transform:rotate(-4deg)}86%{transform:rotate(2deg)}}
+@keyframes bauPulsa{0%,100%{opacity:.55}50%{opacity:1}}
+.bau-tx{flex:1;min-width:0;display:grid;gap:1px}
+.bau-tx small{font:900 10.5px/1.2 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFD45E}
+.bau-tx b{font:900 17px/1.15 "Barlow",sans-serif;color:#fff}
+.bau-tx em{font-style:normal;font-size:12.5px;line-height:1.3;color:#D7CFEF}
+#bauTempo{font-variant-numeric:tabular-nums;font-weight:900;color:#fff;letter-spacing:.02em}
+.bau-cta{flex:none;display:grid;place-items:center;min-width:64px;height:42px;padding:0 14px;border-radius:14px;font:900 15px "Barlow",sans-serif;color:#3a2400;
+  background:linear-gradient(180deg,#FFE38A,#F5BD45);box-shadow:0 4px 0 #B07A12}
+.espera .bau-btn{cursor:default;background:linear-gradient(120deg,#1d2245,#151b38);border-color:rgba(150,170,255,.16)}
+.espera .bau-ic{filter:saturate(.55) brightness(.75)}
+.espera .bau-tx small{color:#A7B1D6}
+.espera .bau-cta{min-width:42px;padding:0;background:#0B1024;box-shadow:none;border:1px solid rgba(150,170,255,.16)}
+.espera .bau-cta svg{width:20px;height:20px;stroke:#8E99C4;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* abertura do baú */
+.bau-show{text-align:center;padding:4px 0 2px}
+.bau-palco{position:relative;width:220px;height:200px;margin:0 auto 6px;display:grid;place-items:end center}
+.bau-palco .bau-svg{width:190px;height:165px}
+.bau-raios{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,212,94,.34) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%)}
+.bau-show .bau-tampa{transform-origin:14px 50px;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.bau-show:not(.aberto) .bau-palco .bau-svg{animation:bauTreme .32s linear infinite;transform-origin:50% 92%}
+@keyframes bauTreme{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateY(-2px)}75%{transform:rotate(4deg) translateY(-2px)}}
+.bau-show.aberto .bau-tampa{transform:translate(-8px,-30px) rotate(-30deg)}
+.bau-show.aberto .bau-raios{opacity:1;animation:bauGira 9s linear infinite;transition:opacity .4s}
+@keyframes bauGira{to{transform:rotate(360deg)}}
+.bau-premio{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;display:grid;place-items:center;transform:translateY(30px) scale(.2);opacity:0;
+  transition:transform .6s cubic-bezier(.2,1.6,.4,1) .2s,opacity .3s .2s;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.bau-show.aberto .bau-premio{transform:translateY(-58px) scale(1);opacity:1}
+.bau-premio .moeda,.bau-premio .dinheiro{width:74px !important;height:74px !important;font-size:74px;margin:0 !important}
+.bau-premio svg{width:62px;height:90px}
+.bau-emo{font-size:64px;line-height:1}
+.bau-rev{opacity:0;transform:translateY(8px);transition:opacity .35s .55s,transform .35s .55s}
+.bau-show.aberto .bau-rev{opacity:1;transform:none}
+.bau-rev b{display:block;font:900 24px/1.15 "Barlow",sans-serif;color:#FFD45E}
+.bau-rev p{margin:6px auto 0;max-width:300px;color:#C9CCF5;font-size:14.5px}
+.bau-show .btn-row{justify-content:center;margin-top:14px}
+.bau-show .btn-row .btn{min-width:170px}
+.bau-prox{margin:10px 0 0;font-size:12px;color:#8E99C4}
+.bau-show.calmo *{animation:none !important;transition:none !important}
+
+/* ---------- Ranking | Corrida ---------- */
+body[data-tela="ranking"]{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='111' viewBox='0 0 64 111'%3E%3Cpath d='M32 1l31 18v36L32 73 1 55V19zM32 73l31 18v36M32 73L1 91v36' fill='none' stroke='%237FA8FF' stroke-opacity='.07' stroke-width='1.6'/%3E%3C/svg%3E"),
+  radial-gradient(70% 40% at 50% 10%,rgba(56,120,230,.35),transparent 70%),linear-gradient(180deg,#102552 0%,#0b1838 55%,#070f26 100%) !important;background-attachment:fixed !important}
+.rk3-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin:0 0 14px;border-radius:18px;background:#0a1630;border:1px solid rgba(120,160,255,.16);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.rk3-seg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:11px 8px;border-radius:14px;font:900 16px "Barlow",sans-serif;color:#9DB4E6}
+.rk3-seg button[aria-selected="true"]{color:#04202c;background:linear-gradient(180deg,#7FE6FF,#2BB0DD);box-shadow:0 4px 0 #157A9E,inset 0 1px 0 rgba(255,255,255,.5)}
+.rk3-seg button:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.rk3{max-width:640px;margin:0 auto}
+.rk3-seg{max-width:640px;margin-left:auto;margin-right:auto}
+.rk-corrida{max-width:none}
+.rk3-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.rk3-sub small{display:block;font:900 10.5px "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FA0D8}
+.rk3-sub b{font:900 17px "Barlow",sans-serif;color:#fff}
+.rk3-salas{all:unset;box-sizing:border-box;cursor:pointer;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#1f3c78,#16306a);border:1.5px solid rgba(150,190,255,.35);box-shadow:0 3px 0 #08142e}
+.rk3-salas svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rk3-per{background:#0a1630 !important;border-color:rgba(120,160,255,.16) !important;margin-bottom:6px}
+.rk3-per button{font-size:15px !important;padding:10px 6px !important}
+
+/* pódio */
+.rk3-pod{margin:34px 0 14px}
+.rk3-pod ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end}
+.rk3-pod li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.rk3-av{position:relative;flex:none;display:grid;place-items:end center;width:46px;height:46px;border-radius:50%;overflow:hidden;cursor:pointer;
+  background:radial-gradient(circle at 50% 30%,#fff6e6 0%,#f6d8a8 55%,#e3b57a 100%);border:3px solid #F5BD45;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.rk3-av .avatar{width:78%;height:auto;margin-bottom:-30%;flex:none}
+.rk3-av>span{align-self:center;font:900 26px "Barlow",sans-serif;color:#9DB4E6}
+.rk3-pod .rk3-av{width:82px;height:82px;border-width:4px}
+.rk3-pod .p1 .rk3-av{width:104px;height:104px;border-color:#FFD45E;box-shadow:0 0 0 4px rgba(255,212,94,.25),0 0 28px rgba(255,212,94,.55)}
+.rk3-pod .p2 .rk3-av{border-color:#DDE5F2}
+.rk3-pod .p3 .rk3-av{border-color:#D98A4E}
+.rk3-pod .vago .rk3-av{background:#13285A;border-color:#2B4A8C;border-style:dashed}
+.rk3-coroa{position:absolute;top:-30px;left:50%;width:48px;margin-left:-24px;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.rk3-coroa svg{width:48px;height:34px;display:block}
+.rk3-pod li>b{display:block;max-width:100%;margin-top:7px;font:900 15px/1.15 "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.rk3-pod .p1>b{font-size:16.5px}
+.rk3-pts{display:inline-flex;align-items:center;gap:5px;font:900 15px "Barlow",sans-serif;color:#FFD45E;white-space:nowrap}
+.rk3-pts i{width:17px;height:17px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#FFF4B8,#F5BD45 55%,#B98112);box-shadow:inset 0 -2px 0 rgba(120,70,0,.35),0 1px 2px rgba(0,0,0,.4);position:relative}
+.rk3-pts i::after{content:"";position:absolute;inset:4px;background:#8a5a00;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18l-6.4 4 1.7-7.8L2 9.6 9 9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.rk3-bloco{width:100%;margin-top:9px;display:grid;place-items:center;border-radius:16px 16px 6px 6px;font:900 50px/1 "Barlow",sans-serif;position:relative;overflow:hidden}
+.rk3-bloco::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(255,255,255,.35);border-radius:16px 16px 0 0}
+.rk3-pod .p1 .rk3-bloco{height:128px;font-size:62px;color:#5a3a00;background:linear-gradient(180deg,#FFE58C 0%,#F7C64B 55%,#E8A825 100%);box-shadow:0 6px 0 #A86F0C,inset 0 -6px 0 rgba(0,0,0,.08)}
+.rk3-pod .p2 .rk3-bloco{height:100px;color:#3d4a66;background:linear-gradient(180deg,#F4F7FC 0%,#D5DDEA 60%,#BAC5D8 100%);box-shadow:0 6px 0 #7F8DA8,inset 0 -6px 0 rgba(0,0,0,.06)}
+.rk3-pod .p3 .rk3-bloco{height:82px;color:#5a2508;background:linear-gradient(180deg,#F2B386 0%,#DD8A4E 60%,#C26B31 100%);box-shadow:0 6px 0 #86431A,inset 0 -6px 0 rgba(0,0,0,.08)}
+.rk3-pod .eu .rk3-bloco{outline:3px solid #7FE6FF;outline-offset:2px}
+
+/* lista */
+.rk3-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rk3-lista li{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:20px;background:linear-gradient(180deg,#173068,#122858);border:2px solid #2D4F96;box-shadow:0 4px 0 rgba(4,10,30,.6)}
+.rk3-pos{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#0B1834;color:#DCE7FF;font:900 16px "Barlow",sans-serif}
+.rk3-lista .rk3-av{width:50px;height:50px}
+.rk3-lista li>b{flex:1;min-width:0;font:900 16.5px/1.2 "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk3-lista li>b small{font-weight:700;font-size:12.5px;opacity:.85}
+.rk3-evo{flex:none;display:grid;place-items:center}
+.rk3-evo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rk3-evo.sobe{color:#45E3A4}.rk3-evo.desce{color:#FF8496}.rk3-evo.igual{color:#9DB4E6}
+.rk3-lista .rk3-pts{font-size:17px;min-width:64px;justify-content:flex-end}
+.rk3-lista li.eu{background:linear-gradient(90deg,#33B7E3,#1E8FC9);border-color:#B5F1FF;box-shadow:0 4px 0 #0f5d86,0 0 0 3px rgba(94,224,255,.2),0 0 26px rgba(94,224,255,.45)}
+.rk3-lista li.eu .rk3-pos{background:#0D3E5C;color:#fff}
+.rk3-lista li.eu .rk3-pts{color:#fff}
+.rk3-lista li.eu .rk3-evo.sobe{color:#C9FFE8}
+.rk3-lista li.eu.fora{opacity:.92}
+.rk3-nota{margin:14px 4px 4px;text-align:center;font-size:12px;color:#7FA0D8}
+
+/* Corrida: só as pistas (o pódio vive na aba Ranking; o botão de compartilhar o pódio continua aqui) */
+.rk-corrida .pod{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 0 10px !important;min-height:0 !important;height:auto !important;display:flex;justify-content:flex-end}
+.rk-corrida .pod>*:not(.pod-share){display:none !important}
+.rk-corrida .pod .pod-share{position:static !important;display:inline-flex !important;align-items:center;gap:6px;width:auto !important;height:38px !important;padding:0 14px !important;border-radius:12px !important;
+  background:#141B36 !important;border:1px solid rgba(150,170,255,.25) !important;color:#fff !important;font-weight:800}
+.rk-corrida .pod .pod-share::after{content:"Compartilhar o pódio";font:800 13px "Barlow",sans-serif}
+@media (min-width:900px){ .rk3-pod .p1 .rk3-av{width:116px;height:116px} }
+body{min-height:100vh}
+.rk3-lista{grid-template-columns:minmax(0,1fr)}
+.rk3-lista li{min-width:0}
+.rk3-pod ol{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr)}
+@media (max-width:899px){ body[data-tela="inicio"] .wrap{padding-top:30px} }
+.bau-show.aberto .bau-tampa{transform:translate(-4px,-20px) rotate(-24deg)}
+.bau-show .btn-row .btn-main{background:linear-gradient(180deg,#FFE38A,#F5BD45);color:#3a2400;box-shadow:0 4px 0 #B07A12,0 10px 22px rgba(245,189,69,.3)}
+
 </style>
 </head>
 <body class="sem-menu">
@@ -7129,7 +7305,7 @@ function corridaCfg(res, membros){
   return { tri, lics, pista, inicio, atual };
 }
 let corridaModo = "licao", corridaLicao = null, corridaVista = "pista";   // "salas": antes da pista, escolhe a sala (quando há mais de uma)
-async function telaRanking(){
+async function telaCorridaPistas(){
   if(corridaVista === "salas" || semSala()) return telaListaDeSalas("corrida");
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1;
   const cfg = corridaCfg();
@@ -10011,9 +10187,10 @@ function auditarConta(u, ctx){
     let mot = "";
     if(vistos.has(k)) mot = "aberto duas vezes";
     else if(k.indexOf("pac:") === 0){ if(compras[k] == null) mot = "pacote comprado que não está nas compras"; }
+    else if(k.indexOf("bau:") === 0){ const bx = (u.bau || {})[k.slice(4)]; if(!bx || bx.t !== "pacote") mot = "pacote do baú diário que não está no baú"; }
     else { const r = ctx.resPorChave[u.id + "|" + k]; if(!r) mot = "pacote de um quiz que não existe"; else if((r.quando || 0) < ALBUM_INICIO) mot = "retroativo (quiz feito antes da estreia do álbum)"; }
     vistos.add(k);
-    if(mot) a.pac.push({ i, k, mot, txt: (k.indexOf("pac:") === 0 ? "Pacote comprado em " + dataCurta(k.slice(4, 14)) : audLicao(k.split("|")[0]) + ", " + dataCurta(k.split("|")[1] || "")) + ": " + mot });
+    if(mot) a.pac.push({ i, k, mot, txt: (k.indexOf("bau:") === 0 ? "Pacote do baú diário" : k.indexOf("pac:") === 0 ? "Pacote comprado em " + dataCurta(k.slice(4, 14)) : audLicao(k.split("|")[0]) + ", " + dataCurta(k.split("|")[1] || "")) + ": " + mot });
   });
   /* 3. loja: item que não existe, pago abaixo do preço, mais pacotes num dia do que o limite */
   const porDia = {};
@@ -10332,7 +10509,7 @@ function calcJogador(u){
     const prox = MISSOES[Math.min(n, MISSOES.length - 1)];
     return {
       moedas: moedas(), gastas: moedasGastas(), emJogo: typeof moedasEmJogo === "function" ? moedasEmJogo() : 0,
-      ganhas: { acertos: moedasDeAcertos(), semanas: semanasCompletas() * MOEDAS_SEMANA, missoes: moedasDeMissoes(), desafios: moedasDeDesafios(), reacoes: moedasDeReacoes(), reflexoes: moedasDeReflexoes(), album: typeof moedasDeAlbum === "function" ? moedasDeAlbum() : 0, conquistas: moedasDeConquistas() },
+      ganhas: { acertos: moedasDeAcertos(), semanas: semanasCompletas() * MOEDAS_SEMANA, missoes: moedasDeMissoes(), desafios: moedasDeDesafios(), reacoes: moedasDeReacoes(), reflexoes: moedasDeReflexoes(), album: typeof moedasDeAlbum === "function" ? moedasDeAlbum() : 0, conquistas: moedasDeConquistas(), bau: typeof moedasDoBau === "function" ? moedasDoBau() : 0 },
       din: dinheiro(), dinGanho: dinheiroGanho(), dinGasto: dinheiroGasto(), premios: premiosDoJogador().slice().sort((a, b) => (b.quando || 0) - (a.quando || 0)), cqs: conquistas(),
       semanas: semanasCompletas(), n, prog: est.prog, nivel: nivelDe(n), prox, fim: n >= MISSOES.length,
       ajudas: ajudasDisponiveis(), ajudasG: ajudasGanhas(), ajudasU: Object.assign({ meio: 0, dobro: 0, chance: 0, pular: 0 }, perfil.ajudasUsadas || {}),
@@ -10504,7 +10681,7 @@ function fichaResumo(u, k, priv){
     </section></div>`;
 }
 function fichaMoedas(u, k){
-  const g = k.ganhas, fontes = [["conquistas", "🏅", "Grupos de conquistas completos"], ["acertos", "✅", "Acertos nos quizzes"], ["semanas", "📅", `Semanas completas (${k.semanas})`], ["missoes", "🎯", "Casas das missões"], ["album", "🎴", "Páginas e álbuns completos"], ["desafios", "⚔️", "Desafios"], ["reacoes", "❤️", "Reações no mural"], ["reflexoes", "💭", "Reflexões"]];
+  const g = k.ganhas, fontes = [["conquistas", "🏅", "Grupos de conquistas completos"], ["acertos", "✅", "Acertos nos quizzes"], ["semanas", "📅", `Semanas completas (${k.semanas})`], ["missoes", "🎯", "Casas das missões"], ["album", "🎴", "Páginas e álbuns completos"], ["desafios", "⚔️", "Desafios"], ["reacoes", "❤️", "Reações no mural"], ["reflexoes", "💭", "Reflexões"], ["bau", "🎁", "Baú diário"]];
   const totalG = Object.values(g).reduce((s, v) => s + v, 0), maxG = Math.max(1, ...Object.values(g).map(v => Math.abs(v)));
   const compras = k.compras.slice().sort((a, b) => b.preco - a.preco), pacs = Object.keys(u.compras || {}).filter(x => x.indexOf("pac:") === 0), gastoPac = pacs.reduce((s, x) => s + (+u.compras[x] || 0), 0);
   return `<div class="jg-cols">
@@ -11832,6 +12009,7 @@ function personagemDe(id, nivel){ const p = id ? acharProfeta(String(id).split("
 function ajudasGanhas(){
   const g = { meio: 0, dobro: 0, chance: 0, pular: 0 };
   MISSOES.slice(0, missoesFeitas()).forEach(m => { if(m.premio && g[m.premio.tipo] != null) g[m.premio.tipo] += m.premio.q; });
+  if(typeof ajudasDoBau === "function"){ const bb = ajudasDoBau(); Object.keys(bb).forEach(k => { if(g[k] != null) g[k] += bb[k]; }); }          // ajudas ganhas no baú diário
   return g;
 }
 function ajudasDisponiveis(){
@@ -13857,7 +14035,7 @@ async function conferirReacoesAntigas(){
 }
 const moedasDeReflexoes = () => 2 * ((perfil && perfil.reflexoesDias) || []).length;      // +2 pela 1ª reflexão de cada dia de lição
 function moedasGanhas(){ return moedasGanhasBase() + (typeof moedasDeConquistas === "function" ? moedasDeConquistas() : 0); }
-function moedasGanhasBase(){ return moedasDeAcertos() + semanasCompletas() * MOEDAS_SEMANA + moedasDeMissoes() + moedasDeDesafios() + moedasDeReacoes() + moedasDeReflexoes() + (typeof moedasDeAlbum === "function" ? moedasDeAlbum() : 0); }
+function moedasGanhasBase(){ return moedasDeAcertos() + semanasCompletas() * MOEDAS_SEMANA + moedasDeMissoes() + moedasDeDesafios() + moedasDeReacoes() + moedasDeReflexoes() + (typeof moedasDeAlbum === "function" ? moedasDeAlbum() : 0) + (typeof moedasDoBau === "function" ? moedasDoBau() : 0); }
 /* pacotes comprados nos testes, antes da estreia do álbum, não contam como gasto: as figurinhas deles também não contam */
 function moedasGastas(){ const c = (perfil && perfil.compras) || {}; return Object.keys(c).reduce((s, k) => s + (k.indexOf("pac:") === 0 && typeof pacDaEra === "function" && !pacDaEra(k) ? 0 : (+c[k] || 0)), 0); }
 function moedas(){ return Math.max(0, moedasGanhas() - moedasGastas() - (typeof moedasEmJogo === "function" ? moedasEmJogo() : 0)); }
@@ -14596,7 +14774,7 @@ const ordemLoja = tipo => (a, b) => ((dinDe(tipo + ":" + a.id) ? 1 : 0) - (dinDe
 
 let MEUS_PREMIOS = null, _premiosEm = 0;
 function premiosDoJogador(){ if(MEUS_PREMIOS) return MEUS_PREMIOS; try{ return (usuario && lsGet(KEY + ":premios:" + usuario.uid, [])) || []; }catch(e){ return []; } }
-const dinheiroGanho = () => premiosDoJogador().reduce((s, p) => s + (+p.valor || 0), 0);
+const dinheiroGanho = () => premiosDoJogador().reduce((s, p) => s + (+p.valor || 0), 0) + (typeof dinheiroDoBau === "function" ? dinheiroDoBau() : 0);
 const dinheiroGasto = () => { const c = (perfil && perfil.comprasD) || {}; return Object.keys(c).reduce((s, k) => s + (+c[k] || 0), 0); };
 const dinheiro = () => Math.max(0, dinheiroGanho() - dinheiroGasto());
 async function carregarPremios(forcar){
@@ -15445,7 +15623,8 @@ function pacotesFechados(){
   const ab = new Set(albumAbertos());
   const doQuiz = Object.keys(RES).filter(k => (RES[k].quando || 0) >= ALBUM_INICIO && !ab.has(k)).map(k => [k, RES[k].quando]);
   const comprados = Object.keys((perfil && perfil.compras) || {}).filter(k => pacDaEra(k) && !ab.has(k)).map(k => [k, new Date(k.slice(4, 14) + "T12:00:00").getTime() + (+k.slice(15) || 0)]);       // comprado e guardado para abrir depois
-  return doQuiz.concat(comprados).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const doBau = typeof pacotesDoBau === "function" ? pacotesDoBau().filter(x => !ab.has(x[0])) : [];          // pacotes ganhos no baú diário
+  return doQuiz.concat(comprados, doBau).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 }
 /* ---------- contagem regressiva até a estreia ---------- */
 const z2 = n => String(n).padStart(2, "0");
@@ -15745,7 +15924,7 @@ function pacoteGanho(chaves, tipo){
   modal(compra ? "Pacote comprado!" : n > 1 ? `Você ganhou ${n} pacotes!` : "Você ganhou um pacote!", `<div class="pg">
       <button type="button" class="pg-pacote" id="pgPacote" aria-label="Abrir o pacote agora"><span class="pg-raios" aria-hidden="true"></span><span class="pg-halo" aria-hidden="true"></span><span class="pg-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="pg-flutua"><span class="pct">${FIG_PACOTE}</span>${n > 1 ? `<em>×${n}</em>` : ""}</span><span class="pg-toque">Toque para abrir</span></button>
-      <p class="pg-tx"><b>${n * ALBUM_POR_PACOTE} figurinhas</b> esperando por você${compra ? "" : ", pelo quiz de hoje"}.</p>
+      <p class="pg-tx"><b>${n * ALBUM_POR_PACOTE} figurinhas</b> esperando por você${compra ? "" : tipo === "bau" ? ", direto do baú diário" : ", pelo quiz de hoje"}.</p>
       <div class="btn-row"><button type="button" class="btn btn-main" id="pgAbrir">Abrir agora</button><button type="button" class="btn btn-ghost" id="pgDepois">Abrir depois</button></div></div>`, (m, fechar) => {
     const vai = () => { abrir = true; fechar(); };
     m.querySelector("#pgPacote").onclick = vai; m.querySelector("#pgAbrir").onclick = vai;
@@ -17575,6 +17754,197 @@ function jogoVersiculo(palco, api){
 
 
 </script>
+<script id="redesign-logica">
+/* =====================================================================
+   NOVIDADES DO REDESIGN (lógica)
+   1) Baú diário: um presente surpresa a cada 24 h, contadas a partir da hora em que o jogador abriu o último.
+      Fica guardado no perfil do jogador, no campo "bau" ({ "<hora em ms>": { t, q, a } }).
+      t = "moedas" | "din" | "ajuda" | "pacote"; q = quantidade; a = qual ajuda.
+      Moedas, ajudas, dinheiro e pacotes do baú entram nas mesmas contas do jogo (moedas(), ajudasDisponiveis(),
+      dinheiro(), pacotesFechados()), então aparecem na loja, no quiz, no álbum e na Auditoria do admin.
+   2) Tela "Corrida do Rolo" com duas abas: Ranking (pódio e lista, por dia, semana ou trimestre) e Corrida (as pistas).
+   ===================================================================== */
+const BAU_INTERVALO = 24 * 60 * 60 * 1000;
+const BAU_TABELA = [                     // peso de cada tipo de presente
+  { t: "moedas", p: 45 }, { t: "ajuda", p: 25 }, { t: "pacote", p: 20 }, { t: "din", p: 10 }
+];
+const BAU_MOEDAS = [10, 15, 20, 25, 30, 50];
+function bauRegistros(){ const b = (perfil && perfil.bau) || {}; return Object.keys(b).filter(k => /^\d+$/.test(k) && b[k] && b[k].t).map(k => Object.assign({ em: +k }, b[k])).sort((x, y) => x.em - y.em); }
+function bauUltimo(){ const r = bauRegistros(); return r.length ? r[r.length - 1].em : 0; }
+function bauProximo(){ const u = bauUltimo(); return u ? u + BAU_INTERVALO : 0; }
+function bauPronto(){ return Date.now() >= bauProximo(); }
+function moedasDoBau(){ return bauRegistros().filter(r => r.t === "moedas").reduce((s, r) => s + (+r.q || 0), 0); }
+function dinheiroDoBau(){ return bauRegistros().filter(r => r.t === "din").reduce((s, r) => s + (+r.q || 0), 0); }
+function ajudasDoBau(){ const g = { meio: 0, dobro: 0, chance: 0, pular: 0 }; bauRegistros().forEach(r => { if(r.t === "ajuda" && g[r.a] != null) g[r.a] += (+r.q || 0); }); return g; }
+function pacotesDoBau(){ return bauRegistros().filter(r => r.t === "pacote").map(r => ["bau:" + r.em, r.em]); }
+function bauSortear(em){
+  const rnd = (typeof albumRng === "function") ? albumRng(usuario.uid + "|bau|" + em) : Math.random;
+  const tot = BAU_TABELA.reduce((s, x) => s + x.p, 0); let x = rnd() * tot, t = "moedas";
+  for(const o of BAU_TABELA){ x -= o.p; if(x <= 0){ t = o.t; break; } }
+  if(t === "pacote" && !(typeof albumLiberado === "function" && albumLiberado())) t = "moedas";       // álbum trancado: vira moedas
+  if(t === "ajuda"){ const ks = ["meio", "dobro", "chance"].concat(typeof meuNivel === "function" && typeof NIVEL_PULAR !== "undefined" && meuNivel() >= NIVEL_PULAR ? ["pular"] : []); return { t, q: 1, a: ks[Math.floor(rnd() * ks.length)] }; }
+  if(t === "moedas") return { t, q: BAU_MOEDAS[Math.floor(rnd() * BAU_MOEDAS.length)] };
+  return { t, q: 1 };
+}
+function bauFalta(){ const s = Math.max(0, Math.ceil((bauProximo() - Date.now()) / 1000)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+
+const BAU_SVG = `<svg class="bau-svg" viewBox="0 0 120 104" aria-hidden="true">
+  <defs><linearGradient id="bauMad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8642E"/><stop offset="1" stop-color="#7A3A16"/></linearGradient>
+  <linearGradient id="bauTam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D47A3A"/><stop offset="1" stop-color="#9A4A1E"/></linearGradient>
+  <linearGradient id="bauOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E09A1E"/></linearGradient>
+  <radialGradient id="bauLuz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".6" stop-color="#FFD45E" stop-opacity=".55"/><stop offset="1" stop-color="#FFD45E" stop-opacity="0"/></radialGradient></defs>
+  <ellipse class="bau-sombra" cx="60" cy="98" rx="44" ry="5" fill="#000" opacity=".35"/>
+  <ellipse class="bau-luz" cx="60" cy="46" rx="56" ry="40" fill="url(#bauLuz)"/>
+  <g class="bau-corpo"><rect x="14" y="48" width="92" height="46" rx="8" fill="url(#bauMad)"/>
+    <rect x="14" y="48" width="92" height="9" fill="#5A2A0E" opacity=".45"/>
+    <rect x="26" y="48" width="10" height="46" fill="url(#bauOuro)"/><rect x="84" y="48" width="10" height="46" fill="url(#bauOuro)"/>
+    <rect x="14" y="84" width="92" height="10" rx="4" fill="url(#bauOuro)"/>
+    <rect x="50" y="50" width="20" height="24" rx="5" fill="url(#bauOuro)" stroke="#9A6200" stroke-width="1.5"/><circle cx="60" cy="60" r="3.2" fill="#5A2A0E"/><rect x="58.6" y="61" width="2.8" height="7" rx="1.2" fill="#5A2A0E"/></g>
+  <g class="bau-tampa"><path d="M14 50V34c0-14 20-24 46-24s46 10 46 24v16z" fill="url(#bauTam)"/>
+    <path d="M14 50V34c0-14 20-24 46-24s46 10 46 24v16z" fill="none" stroke="#5A2A0E" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M26 50V20.5c3-1.6 6.4-3 10-4V50z" fill="url(#bauOuro)"/><path d="M84 16.5c3.6 1 7 2.4 10 4V50H84z" fill="url(#bauOuro)"/>
+    <rect x="12" y="44" width="96" height="9" rx="4" fill="url(#bauOuro)"/>
+    <path d="M30 22c8-5 18-7 30-7" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+</svg>`;
+
+function bauPremioTexto(p){
+  if(p.t === "moedas") return { ic: `<i class="moeda" aria-hidden="true"></i>`, tit: `+${p.q} moedas`, sub: "Já estão no seu saldo para gastar na loja." };
+  if(p.t === "din") return { ic: `<i class="dinheiro" aria-hidden="true"></i>`, tit: `+${p.q} de dinheiro`, sub: "Use na loja nos itens que custam dinheiro." };
+  if(p.t === "pacote") return { ic: (typeof FIG_PACOTE !== "undefined" ? FIG_PACOTE : "🎴"), tit: "Pacote de figurinhas", sub: "Abra agora ou guarde no Álbum para depois." };
+  const a = (typeof AJUDAS !== "undefined" && AJUDAS[p.a]) || { nome: "Ajuda", ic: "✨", d: "" };
+  return { ic: `<span class="bau-emo">${a.ic}</span>`, tit: `Ajuda: ${a.nome}`, sub: a.d + " Fica guardada para usar no quiz." };
+}
+
+/* cartão do Início */
+function htmlBau(){
+  const pronto = bauPronto();
+  return `<section class="bau-card ${pronto ? "pronto" : "espera"}" id="bauCard">
+    <button type="button" class="bau-btn" id="bauAbrir" ${pronto ? "" : "disabled"} aria-label="${pronto ? "Abrir o baú diário" : "Baú diário: abre de novo em " + bauFalta()}">
+      <span class="bau-ic">${BAU_SVG}</span>
+      <span class="bau-tx"><small>Baú diário</small><b>${pronto ? "Seu presente chegou!" : "Volte amanhã"}</b>
+        <em>${pronto ? "Moedas, ajuda, dinheiro ou figurinhas" : `Próximo em <span id="bauTempo" role="timer">${bauFalta()}</span>`}</em></span>
+      <span class="bau-cta">${pronto ? "Abrir" : `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`}</span>
+    </button></section>`;
+}
+let _bauTique = null;
+function ligarBau(){
+  const b = document.getElementById("bauAbrir"); if(b) b.onclick = abrirBau;
+  clearInterval(_bauTique);
+  _bauTique = setInterval(() => {
+    const card = document.getElementById("bauCard"); if(!card){ clearInterval(_bauTique); return; }
+    if(card.classList.contains("espera")){
+      if(bauPronto()){ card.outerHTML = htmlBau(); ligarBau(); return; }
+      const t = document.getElementById("bauTempo"); if(t) t.textContent = bauFalta();
+    }
+  }, 1000);
+}
+let _bauAbrindo = false;
+async function abrirBau(){
+  if(_bauAbrindo || !usuario || !perfil || !bauPronto()) return;
+  _bauAbrindo = true;
+  const em = Date.now(), premio = bauSortear(em);
+  const bau = Object.assign({}, perfil.bau || {}); bau[em] = premio;
+  try{ await DB.salvarUsuario(usuario.uid, { bau }); }
+  catch(e){ _bauAbrindo = false; if(typeof aviso === "function") aviso("Não deu para abrir o baú agora. Confira a internet e tente de novo."); return; }
+  perfil.bau = bau;
+  const tx = bauPremioTexto(premio), calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(typeof tocar === "function") tocar("subiu");
+  modal("Baú diário", `<div class="bau-show ${calmo ? "calmo" : ""}">
+      <div class="bau-palco"><span class="bau-raios" aria-hidden="true"></span>${BAU_SVG}<div class="bau-premio">${tx.ic}</div></div>
+      <div class="bau-rev"><b>${tx.tit}</b><p>${tx.sub}</p></div>
+      <div class="btn-row">${premio.t === "pacote" ? `<button class="btn btn-main" id="bauPac">Ver o pacote</button>` : `<button class="btn btn-main" id="bauOk">Coletar</button>`}</div>
+      <p class="bau-prox">O próximo baú abre daqui a 24 horas.</p></div>`, (m, fechar) => {
+    const ok = m.querySelector("#bauOk"), pac = m.querySelector("#bauPac");
+    if(ok) ok.onclick = fechar;
+    if(pac) pac.onclick = () => { fechar(); if(typeof pacoteGanho === "function") pacoteGanho(["bau:" + em], "bau"); };
+    setTimeout(() => { const s = m.querySelector(".bau-show"); if(s) s.classList.add("aberto"); }, calmo ? 0 : 900);
+  }, () => {
+    _bauAbrindo = false;
+    if(premio.t === "moedas" && typeof ganhouMoedas === "function") ganhouMoedas(premio.q, "Baú diário");
+    if(typeof atualizarCasca === "function") atualizarCasca();
+    const c = document.getElementById("bauCard"); if(c){ c.outerHTML = htmlBau(); ligarBau(); }
+  });
+}
+
+/* ===================== Ranking | Corrida ===================== */
+let rkVista = lsGet(KEY + ":rkVista", "ranking"), rkPeriodo = lsGet(KEY + ":rkPeriodo", "semana");
+const RK_ICONES = {
+  salas: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  sobe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  desce: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+  igual: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',
+  coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
+};
+function rkSeg(){
+  return `<div class="rk3-seg" role="tablist" aria-label="Ver ranking ou corrida">
+    <button type="button" role="tab" data-rv="ranking" aria-selected="${rkVista === "ranking"}">Ranking</button>
+    <button type="button" role="tab" data-rv="corrida" aria-selected="${rkVista === "corrida"}">Corrida</button></div>`;
+}
+function ligarSeg(){
+  app.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { if(rkVista === b.dataset.rv) return; rkVista = b.dataset.rv; lsSet(KEY + ":rkVista", rkVista); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaRanking(); });
+}
+async function telaRanking(){
+  if(corridaVista === "salas" || semSala()) return telaListaDeSalas("corrida");
+  if(rkVista === "corrida"){
+    const p = telaCorridaPistas();              // a Corrida do jogo, igual a antes (o pódio fica na aba Ranking)
+    const raiz = app.firstElementChild;
+    if(raiz){ raiz.classList.add("rk-corrida"); raiz.insertAdjacentHTML("beforebegin", rkSeg()); ligarSeg(); }
+    return p;
+  }
+  return telaRankingPontos();
+}
+async function telaRankingPontos(){
+  const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), lic = cfg.atual || cfg.lics[cfg.lics.length - 1];
+  if(["dia", "semana", "tri"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
+  const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre" };
+  app.innerHTML = `${rkSeg()}<div class="rk3">
+    <div class="rk3-sub"><div><small>Sala</small><b>${esc(sala.nome)}</b></div>${variasSalas ? `<button type="button" class="rk3-salas" id="rkSalas" aria-label="Trocar de sala" title="Trocar de sala">${RK_ICONES.salas}</button>` : ""}</div>
+    <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}</div>
+    <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
+  ligarSeg();
+  app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
+  const rs = $("rkSalas"); if(rs) rs.onclick = () => { corridaVista = "salas"; window.scrollTo(0, 0); telaRanking(); };
+  try{
+    const membros = await membrosAtivos(sala);
+    let res = await resultadosDaSala(sala, rkPeriodo === "tri" ? { trimestre: cfg.tri } : { licaoId: lic && lic.id });
+    if(!$("rkCorpo") || salaAtual().id !== sala.id || tabAtual !== "ranking") return;
+    if(membros) res = res.filter(r => membros.has(r.uid));
+    if(rkPeriodo === "semana" && lic) res = res.filter(r => r.licaoId === lic.id);
+    const hj = hoje();
+    if(rkPeriodo === "dia") res = res.filter(r => r.data === hj);
+    const pessoas = pessoasDaSala(sala, res);
+    const soma = lista => { const t = {}; lista.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); }); return t; };
+    const nomeDe = id => (pessoas[id] && pessoas[id].nome) || (res.find(r => r.uid === id) || {}).nome || "?";
+    const ordem = t => Object.keys(t).filter(id => t[id] > 0).sort((a, b) => t[b] - t[a] || nomeDe(a).localeCompare(nomeDe(b), "pt-BR"));
+    const agora = soma(res), ids = ordem(agora);
+    /* sobe ou desce: a posição de agora comparada com a de antes dos quizzes de hoje (no Dia não há comparação) */
+    const antes = rkPeriodo === "dia" ? null : ordem(soma(res.filter(r => r.data !== hj)));
+    const evo = id => { if(!antes) return ""; const a = antes.indexOf(id), n = ids.indexOf(id); if(a < 0) return n >= 0 ? `<i class="rk3-evo sobe" title="Entrou no ranking hoje">${RK_ICONES.sobe}</i>` : ""; if(n < a) return `<i class="rk3-evo sobe" title="Subiu ${a - n}">${RK_ICONES.sobe}</i>`; if(n > a) return `<i class="rk3-evo desce" title="Caiu ${n - a}">${RK_ICONES.desce}</i>`; return `<i class="rk3-evo igual" title="Mesma posição">${RK_ICONES.igual}</i>`; };
+    const pessoa = id => { const p = pessoas[id] || {}; return { uid: id, nome: nomeDe(id), profeta: p.profeta || (res.find(r => r.uid === id) || {}).profeta || "", nivel: p.nivel || 0 }; };
+    const av = j => `<span class="rk3-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome)}" data-boneco="${esc(j.profeta || "")}" data-nivel="${j.nivel || 0}" aria-label="Ver o perfil de ${esc(j.nome)}">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
+    const pts = v => `<span class="rk3-pts"><i aria-hidden="true"></i>${fmt(v)}</span>`;
+    const quando = rkPeriodo === "dia" ? "hoje" : rkPeriodo === "semana" ? (lic ? "na lição " + lic.n : "nesta semana") : "no trimestre";
+    let h = "";
+    if(!ids.length) h = `<section class="panel"><p class="vazio">${rkPeriodo === "dia" ? "Ninguém da sala fez o quiz de hoje ainda. Seja o primeiro!" : "Ainda não há pontos " + quando + "."}</p></section>`;
+    else {
+      const top = ids.slice(0, 3).map(pessoa);
+      h += `<section class="rk3-pod" aria-label="Os três primeiros ${quando}"><ol>${[1, 0, 2].map(k => { const j = top[k];
+        if(!j) return `<li class="p${k + 1} vago"><span class="rk3-av"><span>?</span></span><b>Ainda livre</b><span class="rk3-pts">—</span><div class="rk3-bloco">${k + 1}</div></li>`;
+        return `<li class="p${k + 1} ${j.uid === usuario.uid ? "eu" : ""}">${k === 0 ? `<span class="rk3-coroa">${RK_ICONES.coroa}</span>` : ""}${av(j)}<b>${esc(j.uid === usuario.uid ? "Você" : j.nome)}</b>${pts(agora[j.uid])}<div class="rk3-bloco">${k + 1}</div></li>`; }).join("")}</ol></section>`;
+      const resto = ids.slice(3);
+      const euFora = ids.indexOf(usuario.uid) < 0;
+      if(resto.length || euFora){
+        h += `<ol class="rk3-lista">${resto.map((id, i) => { const j = pessoa(id), eu = id === usuario.uid;
+          return `<li class="${eu ? "eu" : ""}"><span class="rk3-pos">${i + 4}</span>${av(j)}<b>${eu ? `Você <small>(${esc(perfil.nome || j.nome)})</small>` : esc(j.nome)}</b>${evo(id)}${pts(agora[id])}</li>`; }).join("")}
+          ${euFora ? `<li class="eu fora"><span class="rk3-pos">–</span>${av({ uid: usuario.uid, nome: perfil.nome || "Você", profeta: meuBoneco(), nivel: meuNivel() })}<b>Você <small>ainda sem pontos ${quando}</small></b>${pts(0)}</li>` : ""}</ol>`;
+      }
+    }
+    h += `<p class="rk3-nota">Pontos do quiz ${quando}${rkPeriodo === "dia" ? "" : ". A seta compara com a posição antes dos quizzes de hoje"}.</p>`;
+    $("rkCorpo").innerHTML = h;
+  }catch(e){ const el = $("rkCorpo"); if(el) el.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p></section>`; }
+}
+
+</script>
 <script id="redesign-js">
 /* Corrida do Rolo · tema "Arena": ícones da barra e Início enxuto.
    Só reorganiza na tela os elementos que o jogo já desenhou (os mesmos nós, com os mesmos eventos e IDs).
@@ -17590,6 +17960,7 @@ function jogoVersiculo(palco, api){
     loja:'<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>',
     jogos:'<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>',
     moedas:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+    sino:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
     trofeu:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
   };
   function svg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true" data-rd="1">' + P[k] + '</svg>'; }
@@ -17629,8 +18000,23 @@ function jogoVersiculo(palco, api){
 
     var A = el('div'), B = el('div');
     /* 1. quem joga: personagem, nome e selos */
-    if(chips) ola.appendChild(chips);
+    var tx = ola.querySelector('.hm-ola-tx');
+    if(chips) (tx || ola).appendChild(chips);
+    /* saldo, sino e conta ficam no cabeçalho do jogador (a faixa de cima sai do Início) */
+    var dir = el('div', 'v3-dir',
+      '<button type="button" class="v3-sino" hidden aria-label="Notificações">' + svg('sino') + '<b></b></button>' +
+      '<button type="button" class="v3-moedas" title="Suas moedas: abrir a loja"><i class="moeda" aria-hidden="true"></i><b></b></button>' +
+      '<button type="button" class="v3-din" title="Seu dinheiro: como ganhar"><i class="dinheiro" aria-hidden="true"></i><b></b></button>');
+    dir.querySelector('.v3-sino').onclick = function(){ var s = document.getElementById('sino'); if(s) s.click(); };
+    dir.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('topoMoedas'); if(s) s.click(); };
+    dir.querySelector('.v3-din').onclick = function(){ var s = document.getElementById('topoDin'); if(s) s.click(); };
+    ola.appendChild(dir);
+    var hav = ola.querySelector('.hm-av');
+    if(hav){ hav.setAttribute('role', 'button'); hav.tabIndex = 0; hav.setAttribute('aria-label', 'Minha conta');
+      var conta = function(){ var c = document.getElementById('chipConta'); if(c) c.click(); };
+      hav.addEventListener('click', conta); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); conta(); } }); }
     A.appendChild(ola);
+    if(typeof window.htmlBau === 'function') A.insertAdjacentHTML('beforeend', window.htmlBau());
     if(inst) A.appendChild(inst);
     /* 2. o dia: o cartão principal, com a semana dentro */
     if(semana){ semana.classList.add('v2-semana'); semana.classList.remove('panel', 'hm-card'); hoje.appendChild(semana); }
@@ -17663,13 +18049,43 @@ function jogoVersiculo(palco, api){
     }
     resto.forEach(function(n){ B.appendChild(n); });
     hm.innerHTML = ''; hm.appendChild(A); hm.appendChild(B); hm.classList.add('v2');
+    if(typeof window.ligarBau === 'function') window.ligarBau();
+    espelhar();
   }
-  function tudo(){ try{ icones(); inicio(); }catch(e){ if(window.console) console.warn('tema', e); } }
+
+  /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  function voltar(){
+    var app = document.getElementById('app'), v = app && app.querySelector('.pg-voltar, #crVoltar');
+    if(v){ v.click(); return; }
+    var tela = document.body.dataset.tela || '';
+    tocarNav(tela === 'quiz' ? 'estudar' : 'inicio');
+  }
+  function topo(){
+    var tb = document.getElementById('topbar'); if(!tb) return;
+    if(!tb.querySelector('.v3-voltar')){
+      var b = el('button', 'v3-voltar', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>');
+      b.type = 'button'; b.setAttribute('aria-label', 'Voltar'); b.onclick = voltar;
+      var h = el('h1', 'v3-tit', '');
+      tb.insertBefore(h, tb.firstChild); tb.insertBefore(b, tb.firstChild);
+    }
+    var t = TITULOS[document.body.dataset.tela] || 'Corrida do Rolo', ht = tb.querySelector('.v3-tit');
+    if(ht.textContent !== t) ht.textContent = t;
+  }
+  function espelhar(){
+    var m = document.getElementById('topoMoedasN'), d = document.getElementById('topoDinN'), s = document.getElementById('sino'), sn = document.getElementById('sinoN');
+    document.querySelectorAll('.v3-moedas b').forEach(function(b){ if(m && b.textContent !== m.textContent) b.textContent = m.textContent; });
+    document.querySelectorAll('.v3-din b').forEach(function(b){ if(d && b.textContent !== d.textContent) b.textContent = d.textContent; });
+    document.querySelectorAll('.v3-sino').forEach(function(b){ var oc = !s || s.hidden; if(b.hidden !== oc) b.hidden = oc; var n = b.querySelector('b'); if(sn && n.textContent !== sn.textContent) n.textContent = sn.textContent; n.hidden = !sn || sn.hidden || sn.textContent === '0'; });
+  }
+  setInterval(espelhar, 800);
+  function tudo(){ try{ icones(); topo(); inicio(); }catch(e){ if(window.console) console.warn('tema', e); } }
   tudo();
   var app = document.getElementById('app');
   if(app && window.MutationObserver) new MutationObserver(tudo).observe(app, { childList:true });
   var nav = document.getElementById('nav');
   if(nav && window.MutationObserver) new MutationObserver(icones).observe(nav, { childList:true, subtree:true });
+  if(window.MutationObserver) new MutationObserver(topo).observe(document.body, { attributes:true, attributeFilter:['data-tela'] });
   window.addEventListener('load', tudo);
 })();
 
