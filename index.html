@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.171254">
+<meta name="versao" content="20261202.174155">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -6245,6 +6245,23 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .abas-l + .panel .aba-corpo .hud{border-bottom-color:rgba(255,255,255,.35) !important}
 .abas-l + .panel textarea{background:#fff !important;color:#343173 !important;border:2px solid #fff !important}
 .abas-l + .panel textarea::placeholder{color:#7A869E !important}
+
+/* ===================== v46: Corrida compacta, como antes: um quadro só, linhas separadas por traço ===================== */
+.rk-corrida .principal>section.panel.pg-card:has(.lanes){background:radial-gradient(90% 40% at 100% 0%,rgba(255,255,255,.1),transparent 60%),linear-gradient(180deg,#4B4BAE,#424095) !important;border:3px solid #fff !important;border-radius:20px !important;box-shadow:0 6px 0 #333070 !important;padding:12px 12px 6px !important;margin:0 !important}
+.rk-corrida .principal>section.panel.pg-card .hm-cab{margin:0 0 4px !important;padding:0 !important;background:none !important}
+.rk-corrida .escala{margin:0 0 4px !important;opacity:.9}
+.rk-corrida .escala span{border-left:1px solid rgba(255,255,255,.3) !important;text-align:left !important;padding-left:4px}
+.rk-corrida .lanes{gap:0 !important}
+.rk-corrida .lanes .lane,.rk-corrida .lanes .lane.eu{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:7px 0 9px !important;border-bottom:1px solid rgba(255,255,255,.2) !important;overflow:visible}
+.rk-corrida .lanes .lane:last-child{border-bottom:0 !important}
+.rk-corrida .lanes .lane.eu{background:rgba(255,255,255,.12) !important;border-radius:14px !important;padding:7px 8px 9px !important;margin:2px -6px !important;border-bottom:0 !important}
+.rk-corrida .lane-top{padding:0 0 5px !important;gap:8px}
+.rk-corrida .lane-top strong{font-size:15px !important;gap:5px}
+.rk-corrida .lane-top strong::before{display:none !important}
+.rk-corrida .lane-top strong .pos{display:inline !important;color:#8FE6FF;font-weight:900}
+.rk-corrida .lane-top>span{padding:0 !important;background:none !important;border-radius:0;font-size:12.5px !important;font-weight:800 !important;color:#fff !important}
+.rk-corrida .lane-top>span::before{display:none !important}
+.rk-corrida .track{border-radius:12px !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -16956,7 +16973,7 @@ const ALBUM_MOEDAS_PAGINA = 20, ALBUM_MOEDAS_ALBUM = 50, ALBUM_POR_PACOTE = 3, A
 /* ESTREIA DO ÁLBUM. Antes desta hora o álbum aparece trancado, com contagem regressiva: não dá para ganhar, comprar nem trocar.
    Só os quizzes FEITOS a partir dela dão pacote (os antigos não contam). É a hora do aparelho de cada jogador.
    O que foi ganho nos testes ficou em campos antigos do perfil (albumAbertos, albumTrocas…) e não é lido: todo mundo começa do zero. */
-let ALBUM_INICIO = 0;           // VERSÃO DE TESTE: álbum liberado desde sempre. No oficial: new Date(2026, 10, 20, 5, 0, 0).getTime(), sexta-feira, 20/11/2026, 5h da manhã
+let ALBUM_INICIO = new Date(2026, 10, 20, 5, 0, 0).getTime();           // igual ao oficial. No oficial: new Date(2026, 10, 20, 5, 0, 0).getTime(), sexta-feira, 20/11/2026, 5h da manhã
 const ALBUM_TESTE = true;
 /* a faixa vermelha no alto da tela, para ninguém confundir esta versão com a oficial */
 
