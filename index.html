@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.152142">
+<meta name="versao" content="20261202.155739">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5832,7 +5832,7 @@ body.conta-oculta #app{visibility:hidden}
 .mapa-card .mc-tx small,.mapa-card.bloq .mc-tx small,.mapa-card .mc-tx span{color:#F2F6FF !important}
 .mapa-card .seta{color:#fff !important}
 /* lição: estante de livros */
-.estudo-area>.panel.pg-card{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+.estudo-area>.panel.pg-card:has(> .livros){background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
 .livro{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(160deg,#3D93FF,#1F5FD8) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 6px 0 #0C3F94,0 12px 22px rgba(5,20,70,.3) !important}
 .livro.atual{border-color:#FFE84D !important;box-shadow:0 6px 0 #C46F00,0 0 0 3px rgba(255,232,77,.45) !important}
 .livro:active{transform:translateY(3px)}
@@ -6201,6 +6201,50 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .v4-hud .v4-cfg{width:26px !important;flex:none}
 @media (max-width:379px){ .v4-hud .v4-bar{width:66px !important;min-width:66px !important;max-width:66px !important;padding:0 17px 0 13px !important} .v4-hud .v4-bar b{font-size:10.5px !important} .v4-hud .v4-id{min-width:80px !important} .v4-hud .v4-barra{width:32px !important;max-width:32px !important} }
 @media (max-width:379px){ .v4-hud .v4-id{min-width:72px !important} .v4-hud .v4-barra{width:26px !important;max-width:26px !important} .v4-hud{gap:3px !important;padding-left:6px !important;padding-right:6px !important} .v4-hud .v4-cfg{width:24px !important} }
+.avatar .av-nivel{display:none !important}
+.av-nivel{display:none !important}
+/* v43: sem o raio dos dias seguidos; sino logo depois do nível; caixas de moedas e dinheiro mais largas */
+.v4-hud .v4-strk{display:none !important}
+.v4-hud .v4-id{grid-template-columns:auto !important;min-width:0 !important;max-width:82px !important;flex:0 0 auto !important}
+.v4-hud .v4-barra{width:44px !important;max-width:44px !important}
+.v4-hud .v4-sino{margin-left:2px !important}
+.v4-hud .v4-bar{width:84px !important;min-width:84px !important;max-width:84px !important;padding:0 21px 0 16px !important;margin-left:12px !important}
+.v4-hud .v4-bar b{font-size:12px !important;letter-spacing:0}
+.v4-hud .v4-sino + .v4-bar{margin-left:auto !important}
+@media (max-width:379px){ .v4-hud .v4-bar{width:78px !important;min-width:78px !important;max-width:78px !important;padding:0 20px 0 15px !important} .v4-hud .v4-bar b{font-size:11.5px !important} .v4-hud .v4-id{max-width:70px !important} .v4-hud .v4-barra{width:36px !important;max-width:36px !important} }
+.v4-hud .v4-sino + .v4-bar{margin-left:14px !important}
+.v4-hud .v4-bar{width:80px !important;min-width:80px !important;max-width:80px !important;padding:0 20px 0 15px !important}
+@media (max-width:379px){ .v4-hud .v4-bar{width:74px !important;min-width:74px !important;max-width:74px !important;padding:0 19px 0 14px !important} .v4-hud .v4-id{max-width:62px !important} .v4-hud .v4-barra{width:30px !important;max-width:30px !important} }
+.v4-hud .v4-bar{padding:0 21px 0 17px !important}
+.v4-hud .v4-bar b{text-align:center}
+@media (max-width:379px){
+  .v2 .v4-av .hm-av{width:44px !important;height:54px !important}
+  .v2 .v4-av .hm-av .avatar{width:40px !important;height:52px !important}
+  .v4-hud .v4-id{max-width:58px !important}
+  .v4-hud .v4-barra{width:28px !important;max-width:28px !important}
+  .v4-hud .v4-sino{width:28px !important;height:28px !important}
+  .v4-hud .v4-bar{width:80px !important;min-width:80px !important;max-width:80px !important;padding:0 20px 0 17px !important}
+  .v4-hud .v4-bar b{font-size:11.5px !important}
+  .v4-hud .v4-sino + .v4-bar{margin-left:13px !important}
+  .v4-hud .v4-bar + .v4-bar{margin-left:13px !important}
+}
+
+/* v43: tela da lição (abas Lição | Quiz) com fundo de cartão, como pasta com orelha */
+.abas-l{gap:8px !important;margin-top:10px !important}
+.aba-l{border:3px solid #fff !important;border-bottom:0 !important;color:#fff !important}
+.aba-l:not([aria-selected="true"]){background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border-radius:16px !important;border-bottom:3px solid #fff !important;box-shadow:0 4px 0 #C46F00 !important;margin-bottom:10px !important}
+.aba-l:not([aria-selected="true"]) .aba-tx small{color:#7a4a00 !important}
+.aba-l:not([aria-selected="true"]) .aba-ic{filter:none !important;opacity:1 !important}
+.aba-l[aria-selected="true"]{background:linear-gradient(180deg,#3D8BFF,#2A74E6) !important;--aba-cor:#2A74E6;margin-bottom:-3px;z-index:2}
+.aba-l[aria-selected="true"]::after{display:none}
+.aba-l[aria-selected="true"] .aba-tx small{color:#EAF2FF !important}
+.aba-l .aba-tx b{font-weight:900 !important}
+.abas-l + .panel{position:relative;z-index:1;background:radial-gradient(90% 40% at 100% 0%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,#2A74E6 0%,#1F5FD8 60%,#1A50C2 100%) !important;border:3px solid #fff !important;box-shadow:0 6px 0 #0C3F94,0 12px 22px rgba(5,20,70,.3) !important;padding:14px !important}
+.abas-l:has(.aba-l:first-child[aria-selected="true"]) + .panel{border-top-left-radius:0 !important;border-top-right-radius:20px !important}
+.abas-l:has(.aba-l:last-child[aria-selected="true"]) + .panel{border-top-right-radius:0 !important;border-top-left-radius:20px !important}
+.abas-l + .panel .aba-corpo .hud{border-bottom-color:rgba(255,255,255,.35) !important}
+.abas-l + .panel textarea{background:#fff !important;color:#1A3A8A !important;border:2px solid #fff !important}
+.abas-l + .panel textarea::placeholder{color:#7A869E !important}
 
 </style>
 </head>
@@ -10209,7 +10253,7 @@ function carregarProfetaImg(){
       const x = cv.getContext("2d"), u = 20, larg = 30 * sp.W / sp.H;   // u: pixels por unidade do desenho (24×31 unidades, origem em -1,-1)
       if(enfeite) x.drawImage(enfeite, 0, 0, 480, 620);
       if(boneco){ x.imageSmoothingEnabled = sp.W > 400; x.imageSmoothingQuality = "high"; x.drawImage(boneco, (11 - larg / 2 + 1) * u, u, larg * u, 30 * u); x.imageSmoothingEnabled = true; }
-      if(nv > 0){
+      if(false && nv > 0){
         x.beginPath(); x.arc(20.3 * u, 27 * u, 3.7 * u, 0, Math.PI * 2); x.fillStyle = "#F2BE2E"; x.fill(); x.lineWidth = .7 * u; x.strokeStyle = "#3A2A00"; x.stroke();
         x.fillStyle = "#3A2A00"; x.font = "700 " + (5.2 * u) + "px Arial, Helvetica, sans-serif"; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(String(nv), 20.3 * u, 28.8 * u);
       }
@@ -16902,7 +16946,7 @@ const ALBUM_MOEDAS_PAGINA = 20, ALBUM_MOEDAS_ALBUM = 50, ALBUM_POR_PACOTE = 3, A
 let ALBUM_INICIO = 0;           // VERSÃO DE TESTE: álbum liberado desde sempre. No oficial: new Date(2026, 10, 20, 5, 0, 0).getTime(), sexta-feira, 20/11/2026, 5h da manhã
 const ALBUM_TESTE = true;
 /* a faixa vermelha no alto da tela, para ninguém confundir esta versão com a oficial */
-(() => { try{ const fx = document.createElement("div"); fx.className = "faixa-teste"; fx.textContent = "Versão de teste · álbum liberado"; document.body.appendChild(fx); }catch(e){} })();
+
 /* apaga as figurinhas desta conta (pacotes abertos, trocas anotadas, prêmios de página e de álbum), para ela chegar limpa à estreia */
 async function zerarAlbumDeTeste(){
   if(!(await confirmar("Zerar o meu álbum", "Apaga todas as figurinhas desta conta e os prêmios de página e de álbum (as moedas desses prêmios também saem). Não dá para desfazer.", "Zerar"))) return;
@@ -19138,9 +19182,10 @@ function jogoVersiculo(palco, api){
    ===================================================================== */
 const BAU_INTERVALO = 24 * 60 * 60 * 1000;
 const BAU_TABELA = [                     // peso de cada tipo de presente
-  { t: "moedas", p: 45 }, { t: "ajuda", p: 25 }, { t: "pacote", p: 20 }, { t: "din", p: 10 }
+  { t: "moedas", p: 40 }, { t: "ajuda", p: 25 }, { t: "pacote", p: 20 }, { t: "din", p: 15 }
 ];
-const BAU_MOEDAS = [10, 15, 20, 25, 30, 50];
+const BAU_MOEDAS = [1, 2, 3, 4, 5];          // de 1 a 5 moedas
+const BAU_DIN = [1, 2];                      // de 1 a 2 de dinheiro
 function bauRegistros(){ const b = (perfil && perfil.bau) || {}; return Object.keys(b).filter(k => /^\d+$/.test(k) && b[k] && b[k].t).map(k => Object.assign({ em: +k }, b[k])).sort((x, y) => x.em - y.em); }
 function bauUltimo(){ const r = bauRegistros(); return r.length ? r[r.length - 1].em : 0; }
 function bauProximo(){ const u = bauUltimo(); return u ? u + BAU_INTERVALO : 0; }
@@ -19154,8 +19199,10 @@ function bauSortear(em){
   const tot = BAU_TABELA.reduce((s, x) => s + x.p, 0); let x = rnd() * tot, t = "moedas";
   for(const o of BAU_TABELA){ x -= o.p; if(x <= 0){ t = o.t; break; } }
   if(t === "pacote" && !(typeof albumLiberado === "function" && albumLiberado())) t = "moedas";       // álbum trancado: vira moedas
-  if(t === "ajuda"){ const ks = ["meio", "dobro", "chance"].concat(typeof meuNivel === "function" && typeof NIVEL_PULAR !== "undefined" && meuNivel() >= NIVEL_PULAR ? ["pular"] : []); return { t, q: 1, a: ks[Math.floor(rnd() * ks.length)] }; }
+  if(t === "ajuda"){ const ks = typeof AJUDAS !== "undefined" ? Object.keys(AJUDAS) : ["meio", "dobro", "chance", "pular"];          // qualquer ajuda do jogo
+    return { t, q: 1, a: ks[Math.floor(rnd() * ks.length)] }; }
   if(t === "moedas") return { t, q: BAU_MOEDAS[Math.floor(rnd() * BAU_MOEDAS.length)] };
+  if(t === "din") return { t, q: BAU_DIN[Math.floor(rnd() * BAU_DIN.length)] };
   return { t, q: 1 };
 }
 function bauFalta(){ const s = Math.max(0, Math.ceil((bauProximo() - Date.now()) / 1000)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
@@ -19213,7 +19260,7 @@ function bauDica(alvo){
   const velho = document.getElementById("bauDica"); if(velho){ velho.remove(); return; }
   if(typeof tocar === "function") tocar("toque");
   const d = document.createElement("div"); d.id = "bauDica"; d.className = "bau-dica"; d.setAttribute("role", "status");
-  d.innerHTML = `<b>Baú diário</b><span>Um presente surpresa a cada 24 h: moedas, ajuda, dinheiro ou figurinhas.</span><em>Abre em <span id="bauDicaT">${bauFalta()}</span></em>`;
+  d.innerHTML = `<b>Baú diário</b><span>Um presente surpresa a cada 24 h: de 1 a 5 moedas, 1 ou 2 de dinheiro, um pacote de figurinhas ou uma ajuda.</span><em>Abre em <span id="bauDicaT">${bauFalta()}</span></em>`;
   document.body.appendChild(d);
   const r = alvo.getBoundingClientRect(), w = d.offsetWidth;
   d.style.top = (r.top + window.scrollY + r.height / 2 - d.offsetHeight / 2) + "px";
