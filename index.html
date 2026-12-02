@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.103513">
+<meta name="versao" content="20261202.110708">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5676,6 +5676,55 @@ details.gm-grupo.completo{background:#EAFBEA;border-color:#9BDCA0;box-shadow:0 3
 .v4-hud .v4-cfg{margin-left:0;width:28px}
 @media (max-width:379px){ .v4-hud .v4-id{min-width:60px} .v4-hud .v4-bar{padding:0 20px 0 15px !important;margin-left:10px !important} .v4-hud .v4-cfg{width:24px} .v4-hud .v4-cfg svg{width:22px;height:22px} }
 
+/* ===== v26: todas as janelas no tema de jogo ===== */
+.alb-prog[hidden]{display:none !important}
+.cp-tit{font-size:calc(33*var(--u)) !important;letter-spacing:calc(1*var(--u)) !important;right:calc(22*var(--u)) !important}
+.modal.gm .modal-h h3{max-width:calc(100% - 70px);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.modal.gm-auto .modal-h h3{font-size:20px}
+.modal.gm-auto{
+  --ink:#2B3F6B;--muted:#3B5584;--soft:#4F6286;--panel:#FFFBF0;--panel-line:#E9C99A;--field:#FFFFFF;--deep:#F4E2C2;--accent:#1A6FD8;
+  --ok:#13811F;--bad:#C8222F;--warn:#B56A00;color-scheme:light;color:#2B3F6B !important}
+.modal.gm-auto .modal-c{background:#F8E7C9;border:2.5px solid #D9A46F;border-radius:18px;padding:12px !important;color:#2B3F6B}
+.modal.gm-auto .modal-c :is(p,li,label,td,th,h2,h3,h4,h5,dt,dd,figcaption,blockquote){color:#2B3F6B}
+.modal.gm-auto .modal-c :is(h2,h3,h4,strong){color:#A44A1F;text-shadow:none !important}
+.modal.gm-auto .modal-c :is(.muted,.small,.note,.vazio,small,.hm-sub,.h3,.rec-tit,.pf-l,.escala){color:#3B5584 !important;text-shadow:none !important}
+.modal.gm-auto .modal-c a:not(.btn){color:#1A6FD8}
+.modal.gm-auto .modal-c :is(.panel,.pg-card,.reacao,.hub-stat,.pg-kpis>div,.jg-conta>div){background:#FFFBF0 !important;border:2px solid #E9C99A !important;box-shadow:0 3px 0 #D9A46F !important;color:#2B3F6B !important}
+.modal.gm-auto .modal-c .panel :is(b,h2,h3,strong){text-shadow:none !important}
+.modal.gm-auto .modal-c :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:#fff !important;color:#2B3F6B !important;border:2px solid #C9B28E !important;box-shadow:inset 0 2px 0 rgba(0,0,0,.05) !important}
+.modal.gm-auto .modal-c :is(input,textarea)::placeholder{color:#7A869E !important}
+.modal.gm-auto .modal-c hr{border-color:#E2C49A}
+.modal.gm-auto .modal-c .chip-f{background:#fff !important;color:#2B3F6B !important;border:2px solid #C9B28E !important}
+.modal.gm-auto .modal-c .chip-f:is([aria-pressed="true"],.on){background:#FFE10E !important;color:#5a2e00 !important;border-color:#C46F00 !important}
+/* compartilhar */
+.modal.gm-sh-m{max-width:420px}
+.gm-sh{display:grid;gap:10px;min-height:0}
+.gm-sh-prev{margin:0;justify-self:center;width:min(240px,62vw);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#EFD8B0;border:4px solid #fff;box-shadow:0 5px 0 #C9A87A;display:grid;place-items:center}
+.gm-sh-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.gm-sh-carrega{font:800 13px "Barlow",sans-serif;color:#3B5584;padding:10px;text-align:center}
+.gm-sh .gm-sub{margin:4px 0 0}
+.gm-sh-op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gm-sh-op .gm-btn{gap:8px}
+.gm-sh-op .gm-btn svg{width:22px;height:22px;flex:none}
+.gm-btn.wa{background:linear-gradient(180deg,#4FE07A,#1FAE4A);box-shadow:0 5px 0 #127A30}
+.gm-btn.wa svg{fill:#fff}
+.gm-btn.azul svg{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
+.gm-btn:disabled{opacity:.7;cursor:wait}
+.modal.gm-auto .tema-op{color:#2B3F6B !important;background:#FFFBF0 !important;border-color:#E9C99A !important}
+.modal.gm-auto .tema-op b,.modal.gm-auto .tema-op strong{color:#A44A1F !important}
+.modal.gm-auto .tema-op[aria-checked="true"]{border-color:#1A8FF2 !important;background:#E6F2FF !important;box-shadow:0 0 0 3px rgba(26,143,242,.25) !important}
+.modal.gm-auto .tema-op[aria-checked="true"] .tema-ok{background:#1A8FF2 !important;border-color:#1A8FF2 !important;color:#fff !important}
+.modal.gm-auto .tema-ok{border-color:#9AA6B8 !important}
+.modal.gm-auto .pg-tx b{color:#A44A1F !important}
+.gm-btn.wa{background:linear-gradient(180deg,#2FC45E,#138A3A) !important;box-shadow:0 5px 0 #0B5E26 !important}
+.modal.gm-auto .modal-c input[type=search]{width:100% !important;box-sizing:border-box}
+.modal.gm-auto .cq-festa-item{display:flex !important;align-items:center;gap:10px;background:#FFFBF0 !important;border:2px solid #E9C99A !important;border-radius:14px}
+.modal.gm-auto .cq-festa-item .tx{flex:1;min-width:0}
+.modal.gm-auto .cq-festa-item .tx b{color:#A44A1F !important}
+.modal.gm-auto .cq-festa-item .tx span{color:#3B5584 !important}
+.modal.gm-auto .cq-festa-item .btn-sm{flex:none;padding:8px 12px}
+.modal.gm-auto .cq-festa-sub{color:#3B5584 !important}
+
 </style>
 </head>
 <body class="sem-menu">
@@ -6783,6 +6832,7 @@ function modal(titulo, html, aoAbrir, aoFechar){
   bg.querySelector(".fechar").onclick = fechar;
   bg.addEventListener("click", e => { if(e.target === bg) fechar(); });
   const m = bg.querySelector(".modal");
+  bg.classList.add("gm-bg"); m.classList.add("gm"); if(!/gm-painel|gm-abas/.test(html)) m.classList.add("gm-auto");
   if(aoAbrir) aoAbrir(m, fechar);
   const f = m.querySelector("input,textarea,select,button.btn"); if(f && f.tagName !== "BUTTON") setTimeout(()=> f.focus(), 50);
   return fechar;
@@ -7351,8 +7401,9 @@ function celebrarConquistas(novas){
       <div class="cq-festa-lista ${uma ? "uma" : ""}">${novas.map((c,k) => `<div class="cq-festa-item"><div class="ic">${c.ic}</div><div class="tx"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>${uma ? "" : `<button class="btn btn-ghost btn-sm" data-cqn="${k}">Compartilhar</button>`}</div>`).join("")}</div>
       <div class="btn-row">${uma ? `<button class="btn btn-wa" id="cqnUma">Compartilhar esta conquista</button>` : ""}<button class="btn ${uma ? "btn-ghost" : "btn-wa"}" id="cqnTodas">Compartilhar todas as minhas conquistas</button><button class="btn btn-ghost" id="cqnMural">Publicar no mural</button><button class="btn btn-ghost" id="cqnOk">Continuar</button></div>
     </div>`, (m, fechar)=>{
-    const u = m.querySelector("#cqnUma"); if(u) u.onclick = ()=> compartilharConquista(novas[0], u);
-    m.querySelectorAll("[data-cqn]").forEach(b => b.onclick = ()=> compartilharConquista(novas[+b.dataset.cqn], b));
+    const cqSh = c => typeof modalCompartilhar === "function" ? modalCompartilhar(c.t, x => desenharConquista(x, c), "conquista-" + slug(c.t) + ".jpg", postDaConquista(c)) : compartilharConquista(c);
+    const u = m.querySelector("#cqnUma"); if(u) u.onclick = ()=> cqSh(novas[0]);
+    m.querySelectorAll("[data-cqn]").forEach(b => b.onclick = ()=> cqSh(novas[+b.dataset.cqn]));
     m.querySelector("#cqnTodas").onclick = e => compartilharConquistas(e.currentTarget);
     m.querySelector("#cqnMural").onclick = e => publicarNoMural(uma ? postDaConquista(novas[0]) : { tipo: "conquistas", ref: novas.map(c => c.id).join("-"), ic: "🏅", titulo: `Desbloqueou ${novas.length} conquistas de uma vez`, texto: novas.map(c => c.t).join(" · ") }, e.currentTarget);
     m.querySelector("#cqnOk").onclick = fechar;
@@ -17138,8 +17189,8 @@ function telaAlbum(){
       <span class="alb-aviso-tx"><b>${paraMim.length ? (paraMim.length === 1 ? `${esc(quem[0])} propôs uma troca` : `Você recebeu ${paraMim.length} propostas de troca`) : (minhas.length === 1 ? "1 proposta sua espera resposta" : `${minhas.length} propostas suas esperam resposta`)}</b>
       <small>${paraMim.length ? (minhas.length ? `E ${minhas.length} ${minhas.length === 1 ? "sua espera" : "suas esperam"} resposta` : "Veja as figurinhas e responda") : "Você pode ver ou cancelar"}</small></span><i>Ver</i></button>` : "";
   app.innerHTML = `<div class="estudo-area alb">
-    ${cabPagina("Álbum", `${tenho} de ${ALBUM_CARTAS.length}`, "Álbuns de figurinhas", `Cada quiz do dia dá um pacote com ${ALBUM_POR_PACOTE} figurinhas. Troque as repetidas com a sua sala.`)}
-    <div class="alb-prog"><span class="hm-barra"><i style="width:${Math.round(100 * tenho / ALBUM_CARTAS.length)}%"></i></span><small>${rep} ${rep === 1 ? "repetida" : "repetidas"} · ${pagas.length} de ${ALBUM_FOLHAS.length} páginas completas${albumCompleto() ? " · álbuns completos ✓" : ""}</small></div>
+    ${cabPagina("Álbum", `${tenho} de ${ALBUM_CARTAS.length}`, "Álbuns de figurinhas")}
+    <div class="alb-prog" hidden><span class="hm-barra"><i style="width:${Math.round(100 * tenho / ALBUM_CARTAS.length)}%"></i></span><small>${rep} ${rep === 1 ? "repetida" : "repetidas"} · ${pagas.length} de ${ALBUM_FOLHAS.length} páginas completas${albumCompleto() ? " · álbuns completos ✓" : ""}</small></div>
     <div class="alb-hub">
       <button type="button" class="hub-b abrir ${nf ? "tem" : "vazio"}" id="albAbrir" aria-label="${nf ? `Abrir pacote: ${nf} para abrir` : "Nenhum pacote para abrir"}"><span class="hub-arte"><span class="pct">${FIG_PACOTE}</span>${nf ? `<b class="hub-n">${nf}</b>` : ""}</span><b>Abrir</b><small>${nf ? `${nf} ${nf === 1 ? "pacote" : "pacotes"}` : "faça o quiz do dia"}</small></button>
       <button type="button" class="hub-b comprar ${fimCompra ? "vazio" : ""}" id="albComprar" aria-label="Comprar pacote por ${ALBUM_PRECO_PACOTE} moedas"><span class="hub-arte">${iconeSVG("carrinho")}</span><b>Comprar</b><small>${fimCompra ? "amanhã tem mais" : `${MOEDA}${ALBUM_PRECO_PACOTE} · ${ALBUM_PACOTES_DIA} por dia`}</small></button>
@@ -17148,7 +17199,7 @@ function telaAlbum(){
     ${nf > 1 ? `<button type="button" class="hub-todos" id="albTodos">Abrir ${nf > 10 ? "10 pacotes de uma vez" : `os ${nf} pacotes de uma vez`}</button>` : ""}
     ${!trocasOk ? `<section class="panel alb-trocas"><p class="hm-sub" style="margin:0">As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore.</p></section>` : propostas}
     <div class="est">${ALBUNS.map((a, k) => htmlCapa(a, k, inv)).join("")}</div>
-    <p class="est-nota">Toque numa capa para abrir o álbum. Novos álbuns chegam com o tempo.</p>
+
     <section class="panel alb-teste"><b>Versão de teste</b><p>Aqui o álbum já está liberado. O que for feito com uma conta de verdade fica salvo nela e aparece também no jogo oficial.</p><button type="button" class="btn btn-ghost btn-sm" id="albZerar">Zerar o meu álbum</button></section></div>`;
   figEscala(app); desenharFigurinhas(app);
   app.querySelectorAll("[data-album]").forEach(b => b.onclick = () => { albumAberto = b.dataset.album; albumAbrindo = true; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); });
@@ -18986,9 +19037,38 @@ function gmHtmlConquistas(cqs, meu){
   }).join("");
 }
 function ligarShareCq(p){
-  p.querySelectorAll("[data-cqs]").forEach(b => b.onclick = () => { const c = conquistas().find(x => x.id === b.dataset.cqs); if(c) compartilharConquista(c, b); });
+  p.querySelectorAll("[data-cqs]").forEach(b => b.onclick = () => { const c = conquistas().find(x => x.id === b.dataset.cqs); if(!c) return;
+    modalCompartilhar(c.t, x => desenharConquista(x, c), "conquista-" + slug(c.t) + ".jpg", postDaConquista(c)); });
   p.querySelectorAll("[data-cqg]").forEach(b => b.onclick = () => { const todas = conquistas(), l = todas.filter(c => c.g === b.dataset.cqg);
-    gerarCartao(x => desenharConquistas(x, l, todas), "grupo-" + b.dataset.cqg + "-" + slug(quem() || "quiz") + ".jpg", b); });
+    const g = (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).find(x => x.id === b.dataset.cqg) || { nome: b.dataset.cqg, ic: "🏅" };
+    modalCompartilhar("Grupo " + g.nome + " completo", x => desenharConquistas(x, l, todas), "grupo-" + b.dataset.cqg + "-" + slug(quem() || "quiz") + ".jpg",
+      { tipo: "conquistas", ref: "grupo-" + b.dataset.cqg, ic: g.ic || "🏅", titulo: `Completou o grupo ${g.nome}`, texto: l.map(c => c.t).join(" · ") }); });
+}
+/* Compartilhar: mostra a imagem da conquista e deixa escolher entre WhatsApp e Mural */
+function modalCompartilhar(nome, desenho, arquivo, post){
+  const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+  const MU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  let blob = null;
+  const pronto = (async () => {
+    await carregarFontes(); await carregarProfetaImg();
+    try{ await iconesParaCanvas(); }catch(e){}
+    try{ await document.fonts.load("88px " + EMOJI); }catch(e){}
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; desenho(c.getContext("2d"));
+    blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92)); return URL.createObjectURL(blob);
+  })();
+  modal("Compartilhar", `<div class="gm-painel gm-sh">
+      <figure class="gm-sh-prev"><span class="gm-sh-carrega">Preparando a imagem…</span></figure>
+      <p class="gm-sub">Onde você quer mostrar <b>${esc(nome)}</b>?</p>
+      <div class="gm-sh-op"><button type="button" class="gm-btn wa" id="shWa">${WA}<span>WhatsApp</span></button><button type="button" class="gm-btn azul" id="shMu">${MU}<span>Mural</span></button></div>
+    </div>`, (m, fechar) => {
+    m.classList.add("gm", "gm-sh-m"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
+    const fig = m.querySelector(".gm-sh-prev");
+    pronto.then(u => { fig.innerHTML = `<img src="${u}" alt="Imagem de ${esc(nome)} para compartilhar">`; }).catch(e => { fig.innerHTML = `<span class="gm-sh-carrega">Não deu para montar a imagem.</span>`; });
+    m.querySelector("#shWa").onclick = async e => { const b = e.currentTarget; b.disabled = true;
+      try{ await pronto; await compartilharImagem(blob, arquivo); }catch(er){ aviso("Não deu para montar a imagem: " + erroMsg(er)); } finally{ b.disabled = false; } };
+    m.querySelector("#shMu").onclick = async e => { const b = e.currentTarget; b.disabled = true;
+      try{ await publicarNoMural(post); }finally{ b.disabled = false; } };
+  });
 }
 /* conquistas de outro jogador: mesma janela e mesmo visual das minhas (todas as 32, as dele em verde) */
 modalConquistasDoPerfil = function(lista, eu, nome){
@@ -19178,7 +19258,8 @@ function modalMaisConta(){
     if(linha && !linha.children.length) linha.remove();
     /* 4. andamento em carrossel */
     if(desemp) desemp.classList.add('v2-desemp');
-    var cards = [missao, album, corrida, desemp].filter(Boolean);
+    if(album) guarda.appendChild(album);          /* o álbum já tem o botão no menu de baixo */
+    var cards = [missao, corrida, desemp].filter(Boolean);
     if(cards.length){
       B.appendChild(el('div', 'v2-titulo', '<span>Seu andamento</span>'));
       var c = el('div', 'v2-carr'); cards.forEach(function(x){ c.appendChild(x); }); B.appendChild(c);
