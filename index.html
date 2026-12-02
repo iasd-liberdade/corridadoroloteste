@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.215450">
+<meta name="versao" content="20261202.230617">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -5383,7 +5383,7 @@ input:focus,select:focus,textarea:focus{border-color:#6FE6FF !important;box-shad
 .gm-tit{margin:16px 0 8px;text-align:center;font:900 24px "Barlow",sans-serif;color:#fff;text-shadow:0 2px 0 #3D3B84,2px 0 0 #3D3B84,-2px 0 0 #3D3B84,0 -2px 0 #3D3B84,0 4px 0 #3D3B84}
 .gm-tabela{display:grid;border-radius:10px;overflow:hidden}
 .gm-tabela>div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font:900 16px "Barlow",sans-serif;color:#3D3B84}
-.gm-tabela>div:nth-child(odd){background:#7DD6CA}
+.gm-tabela>div:nth-child(odd){background:#EFD8B0}
 .gm-tabela b{color:#A44A1F}
 /* conquistas */
 .gm-grupo{margin-bottom:14px}
@@ -5422,7 +5422,7 @@ input:focus,select:focus,textarea:focus{border-color:#6FE6FF !important;box-shad
 .modal.gm .pf-kpis{display:grid !important;grid-template-columns:1fr !important;gap:0 !important;border-radius:10px;overflow:hidden;margin:12px 0 !important;position:relative;padding-top:44px}
 .modal.gm .pf-kpis::before{content:"Estatísticas";position:absolute;top:2px;left:0;right:0;text-align:center;font:900 24px "Barlow",sans-serif;color:#fff;text-shadow:0 2px 0 #3D3B84,2px 0 0 #3D3B84,-2px 0 0 #3D3B84,0 -2px 0 #3D3B84,0 4px 0 #3D3B84}
 .modal.gm .pf-kpis>div{display:flex !important;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px !important;border-radius:0 !important;background:transparent !important;text-align:left !important}
-.modal.gm .pf-kpis>div:nth-child(odd){background:#7DD6CA !important}
+.modal.gm .pf-kpis>div:nth-child(odd){background:#EFD8B0 !important}
 .modal.gm .pf-kpis b{font:900 18px "Barlow",sans-serif !important;color:#A44A1F !important}
 .modal.gm .pf-kpis span{font:900 16px "Barlow",sans-serif !important;color:#3D3B84 !important;text-transform:none}
 .modal.gm .pf-kpis span::first-letter{text-transform:uppercase}
@@ -5699,7 +5699,7 @@ details.gm-grupo.completo{background:#EAFBEA;border-color:#9BDCA0;box-shadow:0 3
 /* compartilhar */
 .modal.gm-sh-m{max-width:420px}
 .gm-sh{display:grid;gap:10px;min-height:0}
-.gm-sh-prev{margin:0;justify-self:center;width:min(240px,62vw);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#7DD6CA;border:4px solid #fff;box-shadow:0 5px 0 #C9A87A;display:grid;place-items:center}
+.gm-sh-prev{margin:0;justify-self:center;width:min(240px,62vw);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#EFD8B0;border:4px solid #fff;box-shadow:0 5px 0 #C9A87A;display:grid;place-items:center}
 .gm-sh-prev img{width:100%;height:100%;object-fit:cover;display:block}
 .gm-sh-carrega{font:800 13px "Barlow",sans-serif;color:#3D3B84;padding:10px;text-align:center}
 .gm-sh .gm-sub{margin:4px 0 0}
@@ -6341,6 +6341,13 @@ body,body[data-tela]{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px
 /* carrossel "Seu andamento": todos os cartões da mesma cor (anil, como os outros cartões) */
 .v2-carr>.panel,.v2-carr>.panel:nth-child(n),.v2-carr>#inCorrida.panel{background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#5E5AB4,#47438F) !important;box-shadow:0 6px 0 #2F2C70,0 12px 22px rgba(20,15,70,.3) !important}
 .lic.atual{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(160deg,#5BBFB4,#3A968D) !important;box-shadow:0 4px 0 #22675F,0 0 0 3px rgba(109,200,189,.45) !important}
+/* listas das janelas (estatísticas do perfil etc.): sem faixas coloridas, só uma linha fina entre os itens */
+.gm-tabela>div,.gm-tabela>div:nth-child(odd),.modal.gm .pf-kpis>div,.modal.gm .pf-kpis>div:nth-child(odd){background:transparent !important;border-bottom:1.5px solid #E6CFA6 !important}
+.gm-tabela>div:last-child,.modal.gm .pf-kpis>div:last-child{border-bottom:0 !important}
+/* configurações: a caixa das chaves sem cor (creme) e o trilho das chaves neutro */
+.gm-lista{background:#EFD8B0 !important;border-color:#D9A46F !important}
+.gm-sw{background:#CDBB98 !important}
+.gm-sw.on{background:#B9AEE0 !important}
 
 </style>
 </head>
