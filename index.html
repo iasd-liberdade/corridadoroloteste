@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.025532">
+<meta name="versao" content="20261202.033626">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5453,6 +5453,13 @@ input:focus,select:focus,textarea:focus{border-color:#6FE6FF !important;box-shad
 .gm-ed-av{width:100%;height:auto;align-self:start;aspect-ratio:1/1}
 .gm-ed-av .avatar{width:70% !important;height:auto !important;max-height:92%;display:block}
 .gm-ed-av .avatar{width:86% !important;margin-bottom:-4%}
+.gm-cq-tot{margin:0 4px 12px;text-align:center;font:800 15px "Barlow",sans-serif;color:#3B5584}
+.gm-cq-tot b{color:#A44A1F}
+/* entrada dos jogos: caixa fixa no alto, do tamanho da tela; só o conteúdo das abas rola */
+.mjg-camada:has(> .mjg-intro){justify-content:flex-start;overflow:hidden}
+.mjg-intro.mjg-cartao{display:flex;flex-direction:column;margin:0 auto !important;height:100%;max-height:100%;min-height:0}
+.mjg-intro>.mjg-intro-arte,.mjg-intro>h2,.mjg-intro>.mjg-intro-sub,.mjg-intro>.mjg-intro-info,.mjg-intro>.mjg-intro-premio,.mjg-intro>.mjg-btn-jogar,.mjg-intro>.mjg-abas{flex:none}
+.mjg-intro>.mjg-aba-painel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 
 </style>
 </head>
@@ -18690,12 +18697,7 @@ function modalPerfilJogador(aba){
       <div class="gm-tabela">${est.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
     ligar(p, fechar){ p.querySelector("#gmEdit").onclick = () => modalEditarPerfil(() => { fechar(); modalPerfilJogador(); }); }
   };
-  const grupos = (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).map(g => {
-    const l = cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length;
-    return `<div class="gm-grupo"><div class="gm-grupo-cab"><b>${g.ic} ${esc(g.nome)}</b><span class="gm-barra fina"><i style="width:${Math.round(100 * n / Math.max(1, l.length))}%"></i><em>${n} / ${l.length}</em></span></div>
-      <p class="gm-grupo-premio">Completa o grupo: <b><i class="moeda" aria-hidden="true"></i>${g.premio}</b></p>
-      ${l.map(c => `<div class="gm-cq ${c.on ? "ok" : ""}"><span class="gm-cq-ic" aria-hidden="true">${c.ic}</span><div class="gm-cq-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${c.on ? `<span class="gm-cq-ok">Conquistada</span>` : `<span class="gm-cq-trava" aria-label="Ainda não">🔒</span>`}</div>`).join("")}</div>`;
-  }).join("");
+  const grupos = gmHtmlConquistas(cqs);
   const cqAba = { k: "cq", t: "Conquistas", n: feitas || "", html: grupos };
   gmModal("Perfil do jogador", [perfilAba, cqAba], aba === "cq" ? "cq" : "perfil");
 }
@@ -18738,6 +18740,25 @@ function modalPerfilOutro(uid, base){
     montarPerfil(m.querySelector("#pfCorpo"), uid, base);
   });
 }
+
+/* lista de conquistas por grupo (a mesma para o meu perfil e para o de outro jogador) */
+function gmHtmlConquistas(cqs){
+  return (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).map(g => {
+    const l = cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length;
+    return `<div class="gm-grupo"><div class="gm-grupo-cab"><b>${g.ic} ${esc(g.nome)}</b><span class="gm-barra fina"><i style="width:${Math.round(100 * n / Math.max(1, l.length))}%"></i><em>${n} / ${l.length}</em></span></div>
+      <p class="gm-grupo-premio">Completa o grupo: <b><i class="moeda" aria-hidden="true"></i>${g.premio}</b></p>
+      ${l.map(c => `<div class="gm-cq ${c.on ? "ok" : ""}"><span class="gm-cq-ic" aria-hidden="true">${c.ic}</span><div class="gm-cq-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${c.on ? `<span class="gm-cq-ok">Conquistada</span>` : `<span class="gm-cq-trava" aria-label="Ainda não">🔒</span>`}</div>`).join("")}</div>`;
+  }).join("");
+}
+/* conquistas de outro jogador: mesma janela e mesmo visual das minhas (todas as 32, as dele em verde) */
+modalConquistasDoPerfil = function(lista, eu, nome){
+  if(eu && typeof modalPerfilJogador === "function") return modalPerfilJogador("cq");
+  const ids = new Set((lista || []).map(c => c.id)), todas = conquistas().map(c => Object.assign({}, c, { on: ids.has(c.id) }));
+  const primeiro = String(nome || "").split(" ")[0] || "jogador";
+  modal("Conquistas", `<div class="gm-painel gm-outro"><p class="gm-cq-tot">Conquistas de <b>${esc(primeiro)}</b>: <b>${ids.size}</b> de ${todas.length}</p>${gmHtmlConquistas(todas)}</div>`, m => {
+    m.classList.add("gm"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
+  });
+};
 
 </script>
 <script id="redesign-js">
