@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.033626">
+<meta name="versao" content="20261202.035201">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5460,6 +5460,56 @@ input:focus,select:focus,textarea:focus{border-color:#6FE6FF !important;box-shad
 .mjg-intro.mjg-cartao{display:flex;flex-direction:column;margin:0 auto !important;height:100%;max-height:100%;min-height:0}
 .mjg-intro>.mjg-intro-arte,.mjg-intro>h2,.mjg-intro>.mjg-intro-sub,.mjg-intro>.mjg-intro-info,.mjg-intro>.mjg-intro-premio,.mjg-intro>.mjg-btn-jogar,.mjg-intro>.mjg-abas{flex:none}
 .mjg-intro>.mjg-aba-painel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+/* ===== mural: ranking publicado pelo jogo ===== */
+.post .em .logo-ic{width:40px;height:auto}
+.mr{margin-top:6px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#2350C2,#1E46AE);border:2px solid rgba(255,255,255,.35)}
+.mr-cab{display:grid;justify-items:center;gap:2px;text-align:center;margin-bottom:6px}
+.mr-tag{padding:3px 12px;border-radius:999px;font:900 11px "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6a3300;background:linear-gradient(180deg,#FFEE55,#FFD00F);box-shadow:0 2px 0 #C46F00}
+.rk-sem .mr-tag{background:linear-gradient(180deg,#5CF07E,#1FC93A);color:#06321a;box-shadow:0 2px 0 #13811F}
+.rk-tri .mr-tag{background:linear-gradient(180deg,#FF6B78,#ED1B2F);color:#fff;box-shadow:0 2px 0 #930F1E}
+.mr-cab b{font:900 17px "Barlow",sans-serif;color:#fff;text-shadow:0 2px 0 #0B1F55}
+.mr-cab small{color:#D6E4FF;font-size:12px}
+.mr-pod{list-style:none;margin:20px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end}
+.mr-pod li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.mr-pod li>b{max-width:100%;font:900 13px "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-pod .mr-pts{font:900 12px "Barlow",sans-serif;color:#FFE10E}
+.mr-av{display:block;cursor:pointer}
+.mr-av .avatar{width:40px;height:auto;display:block}
+.mr-pod .p1 .mr-av .avatar{width:50px}
+.mr-coroa{position:absolute;top:-18px;font-size:18px}
+.mr-deg{display:grid;place-items:center;width:100%;margin-top:4px;border-radius:10px 10px 4px 4px;font:900 24px "Barlow",sans-serif;font-style:normal}
+.mr-pod .p1 .mr-deg{height:48px;color:#5a3a00;background:linear-gradient(180deg,#FFE58C,#E8A825);box-shadow:0 3px 0 #A86F0C}
+.mr-pod .p2 .mr-deg{height:36px;color:#3d4a66;background:linear-gradient(180deg,#F4F7FC,#BAC5D8);box-shadow:0 3px 0 #7F8DA8}
+.mr-pod .p3 .mr-deg{height:28px;color:#5a2508;background:linear-gradient(180deg,#F2B386,#C26B31);box-shadow:0 3px 0 #86431A}
+.mr-pod .eu .mr-deg{outline:3px solid #7FE6FF;outline-offset:1px}
+.mr-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mr-lista li{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:12px;background:rgba(255,255,255,.12)}
+.mr-lista li.eu{background:linear-gradient(90deg,#5CC2FB,#1A8FF2);box-shadow:0 0 0 2px #fff inset}
+.mr-pos{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#0E2A6B;color:#fff;font:900 13px "Barlow",sans-serif}
+.mr-lista .mr-av .avatar{width:26px}
+.mr-lista b{flex:1;min-width:0;font:900 14px "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-lista .mr-pts{font:900 14px "Barlow",sans-serif;color:#FFE10E}
+/* ranking/corrida: nada passa da largura da tela; aviso de dinheiro vira um "!" */
+html,body{overflow-x:clip}
+body[data-tela="ranking"] #app{overflow-x:clip;max-width:100vw}
+.rk-corrida .din-dica{display:none !important}
+.rk3-topo{position:relative;flex-wrap:nowrap}
+.rk3-topo .rk3-pill{min-width:0;flex:1 1 0}
+.rk3-din{all:unset;box-sizing:border-box;flex:none;align-self:center;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 20px/1 "Barlow",sans-serif;color:#fff;
+  background:linear-gradient(180deg,#5CF07E,#1FC93A);border:2.5px solid #fff;box-shadow:0 3px 0 #13811F}
+.rk3-din:focus-visible{outline:3px solid #FFE10E;outline-offset:2px}
+.rk3-din-b{position:absolute;z-index:40;right:0;top:calc(100% + 8px);width:230px;padding:11px 13px;border-radius:16px;background:#FBF1DE;border:3px solid #fff;box-shadow:0 5px 0 #C9A87A,0 12px 24px rgba(5,20,60,.45);color:#3B5584;display:grid;gap:4px;font:700 13px/1.35 "Barlow",sans-serif;animation:bauDicaIn .18s ease-out}
+.rk3-din-b::before{content:"";position:absolute;top:-9px;right:12px;width:14px;height:14px;background:#FBF1DE;border-left:3px solid #fff;border-top:3px solid #fff;transform:rotate(45deg)}
+.rk3-din-b b{font:900 15px "Barlow",sans-serif;color:#13811F}
+.rk3-din-b ul{list-style:none;margin:2px 0;padding:0;display:flex;gap:8px}
+.rk3-din-b li{flex:1;display:grid;justify-items:center;padding:4px 0;border-radius:10px;background:#fff;border:2px solid #E9C99A;font:900 16px "Barlow",sans-serif;color:#13811F}
+.rk3-din-b li i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;color:#3a2200}
+.rk3-din-b .p1{background:#FFD23F}.rk3-din-b .p2{background:#D5DDEA}.rk3-din-b .p3{background:#E8A06A}
+.rk3-din-b small{color:#7A6A55;font-size:11.5px}
+.rk3-din{position:absolute;z-index:3;top:-9px;right:-6px;width:26px;height:26px;font-size:16px;border-width:2px}
+.rk3-din-b{left:0;right:auto}
+.rk3-din-b::before{left:auto;right:auto;left:calc(50% - 60px)}
+.rk3-topo .rk3-pill{overflow:visible}
 
 </style>
 </head>
@@ -13661,8 +13711,8 @@ async function telaMural(focoId){
     const desenhar = () => {
       corpo.innerHTML = `<div class="mural">${posts.map(p => { const rc = p.reacoes || {};
         return `<article class="post ${p.uid === eu ? "meu" : ""} ${p.id === focoId ? "foco" : ""}" data-post="${esc(p.id)}">
-          <div class="post-top"><div class="em">${avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
-          ${p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
+          <div class="post-top"><div class="em">${p.tipo === "ranking" ? logoIcone() : avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : p.tipo === "ranking" ? " · publicado pelo jogo" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
+          ${p.tipo === "ranking" && typeof htmlCorpoRanking === "function" ? htmlCorpoRanking(p) : p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
             : `<div class="post-corpo">${p.tipo === "personagem" && acharProfeta(p.ref) ? `<div class="ic pers">${avatarSVG(p.ref)}</div>` : `<div class="ic">${esc(p.ic || "✨")}</div>`}<div><b>${esc(p.titulo)}</b>${p.texto ? `<span>${esc(p.texto)}</span>` : ""}</div></div>`}
           <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button></div>
           ${aberto === p.id ? `<div class="reacao-menu" role="group" aria-label="Escolha uma reação">${REACOES.map(([k, ic, nome]) => `<button type="button" class="${(rc[k] || []).includes(eu) ? "on" : ""}" data-reagir="${k}" aria-pressed="${(rc[k] || []).includes(eu)}"><span>${ic}</span><em>${nome}</em></button>`).join("")}</div>` : ""}
@@ -18516,8 +18566,24 @@ const RK_ICONES = {
   coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
 };
 function rkSalaBtn(sala, varias, id){
-  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>`;
-  return varias ? `<button type="button" class="rk3-pill" id="${id}" aria-label="Sala ${esc(sala.nome)}: trocar de sala">${tx}<span class="rk3-pill-seta">${RK_ICONES.seta}</span></button>` : `<div class="rk3-pill so">${tx}</div>`;
+  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>${rkDinBtn(sala)}`;
+  if(!varias) return `<div class="rk3-pill so">${tx}</div>`;
+  const op = s => `<option value="${esc(s.id)}" ${s.id === sala.id ? "selected" : ""}>${esc(s.nome)}</option>`;
+  /* lista de salas no próprio filtro (como o de lições): troca de sala sem sair da tela */
+  return `<label class="rk3-pill rk3-lic">${tx}<span class="rk3-pill-seta">${RK_ICONES.seta}</span>
+    <select id="${id}" aria-label="Escolher a sala">${SALAS.length && SALAS_OUTRAS.length ? `<optgroup label="Minhas salas">${SALAS.map(op).join("")}</optgroup><optgroup label="Outras salas (master)">${SALAS_OUTRAS.map(op).join("")}</optgroup>` : SALAS.concat(SALAS_OUTRAS).map(op).join("")}</select></label>`;
+}
+function ligarSalaSel(id){ const el = $(id); if(el) el.onchange = () => { definirSala(el.value); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaRanking(); }; }
+/* sala que vale dinheiro: só um "!" que abre um balão com os prêmios */
+function rkDinBtn(sala){ return sala && sala.dinheiro === true && !sala.global && sala.id !== SALA_GLOBAL_ID ? `<button type="button" class="rk3-din" id="rkDin" aria-label="Sala que vale dinheiro: ver os prêmios">!</button>` : ""; }
+function ligarDin(){
+  const b = $("rkDin"); if(!b) return;
+  b.onclick = e => { e.preventDefault(); e.stopPropagation(); const v = $("rkDinB"); if(v){ v.remove(); return; } if(typeof tocar === "function") tocar("toque");
+    const d = document.createElement("div"); d.id = "rkDinB"; d.className = "rk3-din-b"; d.setAttribute("role", "status");
+    d.innerHTML = `<b>💵 Sala monetizada</b><span>Os 3 primeiros da lição ganham dinheiro:</span><ul><li><i class="p1">1º</i>10</li><li><i class="p2">2º</i>7</li><li><i class="p3">3º</i>5</li></ul><small>Precisa de pelo menos ${typeof DIN_MIN_JOGADORES !== "undefined" ? DIN_MIN_JOGADORES : 4} jogadores. Empate: todos ganham.</small>`;
+    b.closest('.rk3-topo').appendChild(d);
+    const fora = e => { if(!d.contains(e.target) && e.target !== b){ d.remove(); document.removeEventListener("pointerdown", fora, true); } };
+    setTimeout(() => document.addEventListener("pointerdown", fora, true), 50); };
 }
 function rkSeg(){
   return `<div class="rk3-seg" role="tablist" aria-label="Ver ranking ou corrida">
@@ -18528,7 +18594,8 @@ function ligarSeg(){
   app.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { if(rkVista === b.dataset.rv) return; rkVista = b.dataset.rv; lsSet(KEY + ":rkVista", rkVista); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaRanking(); });
 }
 async function telaRanking(){
-  if(corridaVista === "salas" || semSala()) return telaListaDeSalas("corrida");
+  if(semSala()) return telaListaDeSalas("corrida");
+  if(corridaVista === "salas"){ corridaVista = "pista"; if(!SALA && (SALAS[0] || SALAS_OUTRAS[0])) definirSala((SALAS[0] || SALAS_OUTRAS[0]).id); }          // sem a tela de escolher sala: o filtro de sala fica dentro do ranking
   if(rkVista === "corrida"){
     const p = telaCorridaPistas();              // a Corrida do jogo, igual a antes (o pódio fica na aba Ranking)
     const raiz = app.firstElementChild;
@@ -18541,7 +18608,7 @@ async function telaRanking(){
         <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${tri ? "Período" : "Lição"}</small><b>${esc(rot)}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
           <select id="corLic" aria-label="Escolher a lição da corrida">${cfg.lics.map(l => `<option value="${l.id}" ${!tri && lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}<option value="tri" ${tri ? "selected" : ""}>Trimestre inteiro</option></select></label></div>`);
       ligarSeg();
-      const cs = $("corSala"); if(cs) cs.onclick = () => { corridaVista = "salas"; window.scrollTo(0, 0); telaRanking(); };
+      ligarSalaSel("corSala"); ligarDin();
       const cl = $("corLic"); if(cl) cl.onchange = () => { if(cl.value === "tri") corridaModo = "tri"; else { corridaModo = "licao"; corridaLicao = cl.value; } if(typeof tocar === "function") tocar("toque"); telaRanking(); };
     }
     return p;
@@ -18558,7 +18625,7 @@ async function telaRankingPontos(){
     <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
-  const rs = $("rkSalas"); if(rs) rs.onclick = () => { corridaVista = "salas"; window.scrollTo(0, 0); telaRanking(); };
+  ligarSalaSel("rkSalas"); ligarDin();
   try{
     const membros = await membrosAtivos(sala);
     let res = await resultadosDaSala(sala, rkPeriodo === "tri" ? { trimestre: cfg.tri } : { licaoId: lic && lic.id });
@@ -18759,6 +18826,18 @@ modalConquistasDoPerfil = function(lista, eu, nome){
     m.classList.add("gm"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
   });
 };
+
+/* ---------- Mural: publicação do ranking feita pelo jogo (função rankingNoMural, todo dia às 0h) ---------- */
+function htmlCorpoRanking(p){
+  const top = Array.isArray(p.top) ? p.top : [], eu = usuario && usuario.uid;
+  const per = { dia: ["Dia", "rk-dia"], semana: ["Semana", "rk-sem"], tri: ["Trimestre", "rk-tri"] }[p.periodo] || ["Ranking", "rk-dia"];
+  const av = j => `<span class="mr-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome || "")}" data-boneco="${esc(j.profeta || "")}" data-nivel="${+j.nivel || 0}" aria-label="Ver o perfil de ${esc(j.nome || "")}">${avatarSVG(personagemDe(j.profeta, +j.nivel || 0), null, +j.nivel || 0)}</span>`;
+  const pod = [1, 0, 2].map(k => { const j = top[k]; if(!j) return `<li class="p${k + 1} vago"></li>`;
+    return `<li class="p${k + 1} ${j.uid === eu ? "eu" : ""}">${k === 0 ? `<span class="mr-coroa" aria-hidden="true">👑</span>` : ""}${av(j)}<b>${esc(String(j.nome || "?").split(" ")[0])}</b><span class="mr-pts">${fmt(j.pts)}</span><i class="mr-deg">${j.pos}</i></li>`; }).join("");
+  const resto = top.slice(3).map(j => `<li class="${j.uid === eu ? "eu" : ""}"><span class="mr-pos">${j.pos}</span>${av(j)}<b>${esc(j.nome || "?")}${j.uid === eu ? " (você)" : ""}</b><span class="mr-pts">${fmt(j.pts)}</span></li>`).join("");
+  return `<div class="mr ${per[1]}"><div class="mr-cab"><span class="mr-tag">🏆 Ranking · ${per[0]}</span><b>${esc(p.titulo || "")}</b><small>${esc(p.texto || "")}</small></div>
+    <ol class="mr-pod">${pod}</ol>${resto ? `<ol class="mr-lista">${resto}</ol>` : ""}</div>`;
+}
 
 </script>
 <script id="redesign-js">
