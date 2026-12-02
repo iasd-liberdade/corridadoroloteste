@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.132030">
+<meta name="versao" content="20261202.133321">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5894,6 +5894,9 @@ body,body[data-tela="ranking"]{background:
 .post hr,.post .post-reacoes{border-color:rgba(255,255,255,.35) !important}
 .mu-linha h1{text-shadow:0 2px 0 rgba(10,30,90,.45)}
 .post .mr{border:2.5px solid rgba(255,255,255,.85) !important;background:linear-gradient(180deg,#1E4FC4,#173FA8) !important}
+.mais2{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border:1.5px solid #fff;box-shadow:0 2px 0 #C46F00;padding:2px 7px 2px 3px !important;font-size:11.5px !important;font-weight:900 !important}
+.mais2 .moeda{width:14px !important;height:14px !important}
+.modal.gm-auto .din-saldo b{color:#13811F !important}.modal.gm-auto .din-saldo small{color:#3B5584 !important}
 
 </style>
 </head>
@@ -15828,7 +15831,7 @@ const ordemLoja = tipo => (a, b) => ((dinDe(tipo + ":" + a.id) ? 1 : 0) - (dinDe
 
 let MEUS_PREMIOS = null, _premiosEm = 0;
 function premiosDoJogador(){ if(MEUS_PREMIOS) return MEUS_PREMIOS; try{ return (usuario && lsGet(KEY + ":premios:" + usuario.uid, [])) || []; }catch(e){ return []; } }
-const dinheiroGanho = () => premiosDoJogador().reduce((s, p) => s + (+p.valor || 0), 0) + (typeof dinheiroDoBau === "function" ? dinheiroDoBau() : 0);
+const dinheiroGanho = () => premiosDoJogador().reduce((s, p) => s + (+p.valor || 0), 0) + (typeof dinheiroDoBau === "function" ? dinheiroDoBau() : 0) + (typeof dinheiroDoAlbum === "function" ? dinheiroDoAlbum() : 0);
 const dinheiroGasto = () => { const c = (perfil && perfil.comprasD) || {}; return Object.keys(c).reduce((s, k) => s + (+c[k] || 0), 0); };
 const dinheiro = () => Math.max(0, dinheiroGanho() - dinheiroGasto());
 async function carregarPremios(forcar){
@@ -15867,6 +15870,7 @@ function modalDinheiro(){
       <p>Os <b>3 primeiros da semana</b> nas salas que valem dinheiro ganham quando a lição acaba (sábado de madrugada):</p>
       <div class="din-podio"><span class="p1"><b>1º</b>${DINHEIRO}10</span><span class="p2"><b>2º</b>${DINHEIRO}7</span><span class="p3"><b>3º</b>${DINHEIRO}5</span></div>
       <p class="muted small">Vale a posição na Corrida da lição (a sala precisa de pelo menos ${DIN_MIN_JOGADORES} jogadores). Empatou? Todos os empatados ganham. Cada pessoa ganha uma vez por lição: se ficar no pódio de duas salas, recebe o melhor prêmio.</p>
+      <p>Cada <b>página completa do álbum</b> também vale ${DINHEIRO}<b>5</b> (além das 20 moedas).</p>
       <h4>Prêmios recebidos</h4>
       ${l.length ? `<ul class="din-lista">${l.slice(0, 30).map(p => `<li><span class="din-pos p${Math.min(3, p.pos)}">${posTexto(p.pos)}</span><span><b>${esc(p.salaNome || "Sala")}</b><small>${esc(p.licaoNome || "")}${p.tipo === "tri" ? " · pódio do trimestre" : ""}</small></span><em>${p.valor ? DINHEIRO + "+" + p.valor : "🏆"}</em></li>`).join("")}</ul>` : `<p class="vazio">Ainda nenhum. Fique no pódio da sua sala nesta semana!</p>`}
       ${gastos.length ? `<h4>Gastou em</h4><ul class="din-lista">${gastos.map(id => { const it = itemDaLoja(id); return `<li><span class="din-pos">🛍️</span><span><b>${esc(it ? it.nome : id)}</b><small>${esc(LOJA_TIPO_NOME[id.split(":")[0]] || "Loja")}</small></span><em class="menos">${DINHEIRO}−${c[id]}</em></li>`; }).join("")}</ul>` : ""}
@@ -16758,7 +16762,7 @@ function albumPublico(){ const inv = albumInventario(); return ALBUM_CARTAS.map(
 function conferirPaginasDoAlbum(){
   const inv = albumInventario(), pagas = albumPagas().slice(), novo = {}; let n = 0;
   ALBUM_FOLHAS.forEach(fo => { if(!pagas.includes(fo.id) && fo.cartas.every(c => (inv[c.id] || 0) > 0)){ pagas.push(fo.id); n++;
-    const tema = ALBUM_PAGINAS[fo.tema]; setTimeout(() => ganhouMoedas(ALBUM_MOEDAS_PAGINA, "Página completa: " + tema.nome + (tema.folhas.length > 1 ? " (" + fo.parte + ")" : "")), 600 + (n - 1) * 350); } });
+    const tema = ALBUM_PAGINAS[fo.tema]; setTimeout(() => { ganhouMoedas(ALBUM_MOEDAS_PAGINA, "Página completa: " + tema.nome + (tema.folhas.length > 1 ? " (" + fo.parte + ")" : "")); if(typeof aviso === "function") setTimeout(() => aviso("Página completa: +" + (typeof ALBUM_DIN_PAGINA !== "undefined" ? ALBUM_DIN_PAGINA : 5) + " de dinheiro!"), 900); }, 600 + (n - 1) * 350); } });
   if(n){ perfil.figPag = pagas; novo.figPag = pagas; }
   const feitos = albumFeitos().slice(); let m = 0;
   ALBUNS.forEach(a => { if(!feitos.includes(a.id) && a.paginas.every(i => pagas.includes(ALBUM_FOLHAS[i].id))){ feitos.push(a.id); m++;
@@ -19305,6 +19309,10 @@ function modalMaisConta(){
     m.querySelectorAll("[data-op]").forEach(b => b.onclick = () => gmViaConta(b.dataset.op, fechar));
   });
 }
+
+/* álbum: cada página completa vale também 5 de dinheiro (conta pelas páginas já pagas, então vale para quem já completou antes) */
+const ALBUM_DIN_PAGINA = 5;
+function dinheiroDoAlbum(){ try{ return albumPagas().length * ALBUM_DIN_PAGINA; }catch(e){ return 0; } }
 
 </script>
 <script id="redesign-js">
