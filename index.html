@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.042604">
+<meta name="versao" content="20261202.103513">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5581,6 +5581,100 @@ table td{color:#F2F6FF !important}
 .hm-cq button.off>span{opacity:.6 !important}
 .hm-cq button.off{color:#DCE6FF !important;opacity:1 !important}
 .hm-cq button.off b,.hm-cq button.off small,.hm-cq button.off em{color:#DCE6FF !important;opacity:1 !important}
+.mjg-intro>.mjg-intro-arte{width:100%;max-width:260px;align-self:center}
+/* Início: baú e super quiz na esquerda */
+.v3-palco{grid-template-columns:66px minmax(0,1fr) !important}
+.v3-rail{order:-1}
+@media (max-width:379px){ .v3-palco{grid-template-columns:60px minmax(0,1fr) !important} }
+@media (min-width:900px){ .v3-palco{grid-template-columns:80px minmax(0,1fr) !important} }
+.bau-dica.dir::after{right:auto;left:-7px;transform:rotate(-135deg)}
+/* Mural: "Mural da sala" à esquerda e o filtro de sala à direita, na mesma linha */
+.mu-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mu-linha h1{margin:0 !important;flex:1;min-width:0}
+.mu-linha .mu-topo{margin:0 !important;flex:0 1 190px;min-width:0}
+.mu-linha .rk3-pill{padding:6px 10px 6px 6px}
+.mu-linha .rk3-pill-ic{width:30px;height:30px}
+
+/* ===== v25 ===== */
+/* textos pequenos nas janelas claras (creme): escuros para dar para ler */
+.modal.gm small,.gm-bg .modal small,.rk3-din-b small,.bau-dica small,.gm-cq-tx small,.gm-grupo-premio,.gm-op-tx small{color:#3B5584 !important}
+.modal.gm .gm-cq-tx small{color:#34496F !important}
+/* dinheirinho ao lado de 10, 7 e 5 */
+.rk3-din-b li>span{display:inline-flex;align-items:center;gap:4px}
+.rk3-din-b li .dinheiro{width:22px;height:15px;margin:0}
+/* conquistas: grupos que abrem com a setinha */
+details.gm-grupo{margin-bottom:10px;border-radius:16px;background:#FFF6E4;border:2.5px solid #E9C99A;box-shadow:0 3px 0 #D9A46F;padding:0 10px}
+details.gm-grupo>summary{list-style:none;cursor:pointer;padding:11px 2px;margin:0}
+details.gm-grupo>summary::-webkit-details-marker{display:none}
+details.gm-grupo>summary .gm-barra{flex:1;max-width:46%}
+.gm-seta-g{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#5FC8FF,#1E8CF0);border:2px solid #fff;box-shadow:0 2px 0 #0F5BB0;position:relative;transition:transform .2s}
+.gm-seta-g::after{content:"";position:absolute;left:50%;top:44%;width:8px;height:8px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+details[open]>summary .gm-seta-g{transform:rotate(180deg)}
+details.gm-grupo>summary:focus-visible{outline:3px solid #1E8CF0;outline-offset:2px;border-radius:12px}
+details.gm-grupo[open]{padding-bottom:10px}
+details.gm-grupo.completo{background:#EAFBEA;border-color:#9BDCA0;box-shadow:0 3px 0 #6FBF76}
+.gm-grupo-premio{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 4px !important}
+.gm-share{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 10px;border-radius:13px;
+  background:linear-gradient(180deg,#5FC8FF,#1E8CF0);border:2px solid #fff;box-shadow:0 3px 0 #0F5BB0;color:#fff;font:900 13px "Barlow",sans-serif;text-shadow:0 1px 0 #0F5BB0}
+.gm-share svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gm-share.g{background:linear-gradient(180deg,#5CF07E,#1FC93A);box-shadow:0 3px 0 #13811F;text-shadow:0 1px 0 #13811F;height:36px}
+.gm-share:active{transform:translateY(2px);box-shadow:0 1px 0 #0F5BB0}
+.gm-share:focus-visible{outline:3px solid #1A3A8A;outline-offset:2px}
+/* janela "Mais opções da conta" */
+.gm-opcoes{display:grid;gap:9px}
+.gm-op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#FFFBF0;border:2.5px solid #E9C99A;box-shadow:0 3px 0 #D9A46F}
+.gm-op-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(180deg,#9FE0FF,#4BB0F5);border:2px solid #fff;box-shadow:0 2px 0 #1E6FC0}
+.gm-op-tx{flex:1;min-width:0;display:grid;gap:2px}
+.gm-op-tx b{font:900 16px "Barlow",sans-serif;color:#1A3A8A}
+.gm-op-tx small{font:700 12.5px/1.3 "Barlow",sans-serif}
+.gm-op-seta{font-style:normal;font:900 24px/1 "Barlow",sans-serif;color:#1E8CF0}
+.gm-op.perigo{background:#FFEDEA;border-color:#F2A99E;box-shadow:0 3px 0 #D9776A}
+.gm-op.perigo .gm-op-ic{background:linear-gradient(180deg,#FF8A7A,#E5372A);box-shadow:0 2px 0 #9E1C12}
+.gm-op.perigo b{color:#B3121F}
+.gm-op:active{transform:translateY(2px)}
+.gm-op:focus-visible{outline:3px solid #1E8CF0;outline-offset:2px}
+/* sino fixo ao lado do nível */
+.v4-sino{all:unset;box-sizing:border-box;flex:none;position:relative;cursor:pointer;width:34px;height:34px;margin-left:8px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#FFE066,#F5A91A);border:2.5px solid #fff;box-shadow:0 3px 0 #B06A00}
+.v4-sino svg{width:19px;height:19px;fill:#fff;stroke:#9A5A00;stroke-width:1.6;transform-origin:50% 8%}
+.v4-sino b{position:absolute;top:-7px;right:-8px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#E5372A;color:#fff;border:2px solid #fff;font:900 11px/1 "Barlow",sans-serif;box-sizing:border-box}
+.v4-sino b[hidden]{display:none}
+.v4-sino.tem svg{animation:rdSino 1.8s ease-in-out infinite}
+@keyframes rdSino{0%,55%,100%{transform:rotate(0)}8%{transform:rotate(16deg)}16%{transform:rotate(-14deg)}24%{transform:rotate(10deg)}32%{transform:rotate(-8deg)}40%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.v4-sino.tem svg{animation:none}}
+.v4-sino:active{transform:translateY(2px)}
+.v4-sino:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.v4-notif{display:none !important}
+/* moedas e barra do nível um pouco menores */
+.v4-hud .v4-bar{min-width:62px !important;padding:0 20px 0 20px !important;height:27px !important;margin-left:10px !important}
+.v4-hud .v4-bar b{font-size:12px !important}
+.v4-hud .v4-bar .moeda,.v4-hud .v4-bar .dinheiro{width:27px !important;height:27px !important;margin-top:-13.5px !important;left:-11px}
+.v4-hud .v4-id{max-width:150px}
+.v4-hud .v4-barra{height:11px}
+/* atalho Salas */
+.v2-tiles .t-salas .v2-ic{background:linear-gradient(160deg,#C9A6FF,#7A45E8) !important}
+.v2-tiles .t-salas .v2-ic svg{animation:rdMoedas 3s ease-in-out infinite .9s}
+.v2-tiles .t-salas .v2-ic::after{animation-delay:3.3s}
+/* "Meu desempenho" no carrossel */
+.v2-carr>.v2-desemp{flex:0 0 84%;scroll-snap-align:start;margin:0 !important;min-width:0}
+/* relógio do baú sem cortar o primeiro número */
+.v3-rail .bau-relogio{padding:2px 5px;gap:2px;font-size:10.5px;letter-spacing:-.02em;white-space:nowrap;max-width:none}
+.v3-rail .bau-relogio svg{width:10px;height:10px;flex:none}
+.v3-rail{overflow:visible}
+.v4-hud .v4-id{min-width:84px}
+.v4-hud .v4-sino{width:30px;height:30px;margin-left:6px}
+.v4-hud .v4-sino svg{width:17px;height:17px}
+.v4-hud .v4-bar{min-width:0 !important;padding:0 18px 0 17px !important;margin-left:12px !important}
+.v4-hud .v4-bar b{font-size:11.5px !important;letter-spacing:-.01em}
+.v4-hud .v4-cfg{margin-left:4px}
+@media (max-width:379px){ .v4-hud .v4-id{min-width:70px} .v4-hud .v4-bar{padding:0 16px 0 15px !important} }
+.v4-hud{gap:5px !important}
+.v4-hud .v4-id{min-width:76px}
+.v4-hud .v4-sino{margin-left:2px}
+.v4-hud .v4-mais{width:22px;height:22px;margin-top:-11px;right:-4px;border-radius:7px}
+.v4-hud .v4-bar{padding:0 21px 0 17px !important;margin-left:11px !important}
+.v4-hud .v4-cfg{margin-left:0;width:28px}
+@media (max-width:379px){ .v4-hud .v4-id{min-width:60px} .v4-hud .v4-bar{padding:0 20px 0 15px !important;margin-left:10px !important} .v4-hud .v4-cfg{width:24px} .v4-hud .v4-cfg svg{width:22px;height:22px} }
 
 </style>
 </head>
@@ -7333,7 +7427,7 @@ function telaInicio(){
     const r = resDe(L, dHoje), prog = PROG[L.id + "|" + dHoje.data];
     html += `<div class="hm-hoje-top"><span class="hm-sobre">Hoje · ${esc(dHoje.nome)}, ${esc(dataCurta(dHoje.data))}</span>${r ? `<span class="hm-tag ok">✓ Feito</span>` : prog ? `<span class="hm-tag late">Em andamento</span>` : dHoje.perguntas.length ? `<span class="hm-tag">Pendente</span>` : ""}</div>
       <h2>${esc(dHoje.tema)}</h2><p class="hm-sub">${esc(L.numero)} · ${esc(L.titulo)}</p>`;
-    if(r) html += `<div class="hm-res"><div><b>${fmt(r.pts)}</b><span>pontos</span></div><div><b>${r.acertos}/${r.total}</b><span>certas</span></div><div><b>${r.noPrazo ? "✓" : "½"}</b><span>${r.noPrazo ? "no prazo" : "atrasado"}</span></div></div>
+    if(r) html += `<div class="hm-res"><div><b>${fmt(r.pts)}</b><span>pontos</span></div><div><b>${r.acertos}/${r.total}</b><span>certas</span></div><div><b>${r.noPrazo ? "Sim" : "½"}</b><span>${r.noPrazo ? "no prazo" : "atrasado"}</span></div></div>
       <div class="hm-acoes"><button class="btn btn-main" id="inVer">Ver resultado</button><button class="btn btn-ghost" id="inEstudar">Reler</button></div>`;
     else if(prog) html += `<p class="hm-sub">Pergunta ${Math.min(prog.q + 1, prog.n)} de ${prog.n}</p><div class="hm-acoes"><button class="btn btn-main" id="inJogar">Continuar o quiz</button><button class="btn btn-ghost" id="inEstudar">Estudar</button></div>`;
     else if(!dHoje.perguntas.length) html += `<div class="hm-acoes uma"><button class="btn btn-main" id="inEstudar">Estudar a lição de hoje</button></div>`;
@@ -18589,7 +18683,8 @@ function bauDica(alvo){
   document.body.appendChild(d);
   const r = alvo.getBoundingClientRect(), w = d.offsetWidth;
   d.style.top = (r.top + window.scrollY + r.height / 2 - d.offsetHeight / 2) + "px";
-  d.style.left = Math.max(8, r.left - w - 10) + "px";
+  const esq = r.left - w - 10 >= 8; d.classList.toggle("dir", !esq);
+  d.style.left = (esq ? r.left - w - 10 : Math.min(innerWidth - w - 8, r.right + 10)) + "px";
   const tq = setInterval(() => { const t = document.getElementById("bauDicaT"); if(!t){ clearInterval(tq); return; } t.textContent = bauFalta(); }, 1000);
   const fechar = () => { clearInterval(tq); d.remove(); document.removeEventListener("pointerdown", fora, true); window.removeEventListener("scroll", fechar); };
   const fora = e => { if(!d.contains(e.target) && !alvo.contains(e.target)) fechar(); };
@@ -18651,7 +18746,7 @@ function ligarDin(){
   const b = $("rkDin"); if(!b) return;
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); const v = $("rkDinB"); if(v){ v.remove(); return; } if(typeof tocar === "function") tocar("toque");
     const d = document.createElement("div"); d.id = "rkDinB"; d.className = "rk3-din-b"; d.setAttribute("role", "status");
-    d.innerHTML = `<b>💵 Sala monetizada</b><span>Os 3 primeiros da lição ganham dinheiro:</span><ul><li><i class="p1">1º</i>10</li><li><i class="p2">2º</i>7</li><li><i class="p3">3º</i>5</li></ul><small>Precisa de pelo menos ${typeof DIN_MIN_JOGADORES !== "undefined" ? DIN_MIN_JOGADORES : 4} jogadores. Empate: todos ganham.</small>`;
+    d.innerHTML = `<b>💵 Sala monetizada</b><span>Os 3 primeiros da lição ganham dinheiro:</span><ul>${[["p1","1º",10],["p2","2º",7],["p3","3º",5]].map(([c, p, v]) => `<li><i class="${c}">${p}</i><span><b class="dinheiro" aria-hidden="true"></b>${v}</span></li>`).join("")}</ul><small>Precisa de pelo menos ${typeof DIN_MIN_JOGADORES !== "undefined" ? DIN_MIN_JOGADORES : 4} jogadores. Empate: todos ganham.</small>`;
     b.closest('.rk3-topo').appendChild(d);
     const fora = e => { if(!d.contains(e.target) && e.target !== b){ d.remove(); document.removeEventListener("pointerdown", fora, true); } };
     setTimeout(() => document.addEventListener("pointerdown", fora, true), 50); };
@@ -18786,7 +18881,7 @@ function modalConfiguracoes(aba){
       p.querySelector("#gmNome").onclick = () => gmViaConta("mNome", fechar);
       p.querySelector("#gmSenha").onclick = () => gmViaConta("mSenha", fechar);
       p.querySelector("#gmPriv").onclick = () => { fechar(); modalPrivacidade(); };
-      p.querySelector("#gmConta").onclick = () => { fechar(); nav("conta"); };
+      p.querySelector("#gmConta").onclick = () => { fechar(); modalMaisConta(); };
       p.querySelector("#gmSair").onclick = () => gmViaConta("mSair", fechar);
     }
   };
@@ -18835,8 +18930,8 @@ function modalPerfilJogador(aba){
       <div class="gm-tabela">${est.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
     ligar(p, fechar){ p.querySelector("#gmEdit").onclick = () => modalEditarPerfil(() => { fechar(); modalPerfilJogador(); }); }
   };
-  const grupos = gmHtmlConquistas(cqs);
-  const cqAba = { k: "cq", t: "Conquistas", n: feitas || "", html: grupos };
+  const grupos = gmHtmlConquistas(cqs, true);
+  const cqAba = { k: "cq", t: "Conquistas", n: feitas || "", html: grupos, ligar(p){ ligarShareCq(p); } };
   gmModal("Perfil do jogador", [perfilAba, cqAba], aba === "cq" ? "cq" : "perfil");
 }
 
@@ -18880,13 +18975,20 @@ function modalPerfilOutro(uid, base){
 }
 
 /* lista de conquistas por grupo (a mesma para o meu perfil e para o de outro jogador) */
-function gmHtmlConquistas(cqs){
-  return (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).map(g => {
-    const l = cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length;
-    return `<div class="gm-grupo"><div class="gm-grupo-cab"><b>${g.ic} ${esc(g.nome)}</b><span class="gm-barra fina"><i style="width:${Math.round(100 * n / Math.max(1, l.length))}%"></i><em>${n} / ${l.length}</em></span></div>
-      <p class="gm-grupo-premio">Completa o grupo: <b><i class="moeda" aria-hidden="true"></i>${g.premio}</b></p>
-      ${l.map(c => `<div class="gm-cq ${c.on ? "ok" : ""}"><span class="gm-cq-ic" aria-hidden="true">${c.ic}</span><div class="gm-cq-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${c.on ? `<span class="gm-cq-ok">Conquistada</span>` : `<span class="gm-cq-trava" aria-label="Ainda não">🔒</span>`}</div>`).join("")}</div>`;
+function gmHtmlConquistas(cqs, meu){
+  const sh = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>';
+  return (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).map((g, gi) => {
+    const l = cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length, completo = n === l.length && l.length > 0;
+    /* grupo recolhido: a setinha abre a lista, uma por uma */
+    return `<details class="gm-grupo ${completo ? "completo" : ""}" ${gi === 0 ? "open" : ""}><summary class="gm-grupo-cab"><b>${g.ic} ${esc(g.nome)}</b><span class="gm-barra fina"><i style="width:${Math.round(100 * n / Math.max(1, l.length))}%"></i><em>${n} / ${l.length}</em></span><i class="gm-seta-g" aria-hidden="true"></i></summary>
+      <div class="gm-grupo-premio"><span>Completa o grupo: <b><i class="moeda" aria-hidden="true"></i>${g.premio}</b></span>${meu && completo ? `<button type="button" class="gm-share g" data-cqg="${esc(g.id)}" aria-label="Compartilhar o grupo ${esc(g.nome)} completo">${sh}<span>Grupo completo!</span></button>` : ""}</div>
+      ${l.map(c => `<div class="gm-cq ${c.on ? "ok" : ""}"><span class="gm-cq-ic" aria-hidden="true">${c.ic}</span><div class="gm-cq-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${c.on ? (meu ? `<button type="button" class="gm-share" data-cqs="${esc(c.id)}" aria-label="Compartilhar ${esc(c.t)}" title="Compartilhar">${sh}</button>` : `<span class="gm-cq-ok">Conquistada</span>`) : `<span class="gm-cq-trava" aria-label="Ainda não">🔒</span>`}</div>`).join("")}</details>`;
   }).join("");
+}
+function ligarShareCq(p){
+  p.querySelectorAll("[data-cqs]").forEach(b => b.onclick = () => { const c = conquistas().find(x => x.id === b.dataset.cqs); if(c) compartilharConquista(c, b); });
+  p.querySelectorAll("[data-cqg]").forEach(b => b.onclick = () => { const todas = conquistas(), l = todas.filter(c => c.g === b.dataset.cqg);
+    gerarCartao(x => desenharConquistas(x, l, todas), "grupo-" + b.dataset.cqg + "-" + slug(quem() || "quiz") + ".jpg", b); });
 }
 /* conquistas de outro jogador: mesma janela e mesmo visual das minhas (todas as 32, as dele em verde) */
 modalConquistasDoPerfil = function(lista, eu, nome){
@@ -18923,7 +19025,10 @@ telaMuralSalas = function(){
     try{
       if(!semSala() && !$("muSala")){
         const sala = salaAtual(), varias = SALAS.length + SALAS_OUTRAS.length > 1;
-        app.insertAdjacentHTML("afterbegin", `<div class="rk3-topo mu-topo">${rkSalaBtn(sala, varias, "muSala")}</div>`);
+        const cab = app.querySelector(".pg-cab"), h1 = cab && cab.querySelector("h1");
+        const filtro = `<div class="rk3-topo mu-topo">${rkSalaBtn(sala, varias, "muSala")}</div>`;
+        if(h1){ const linha = document.createElement("div"); linha.className = "mu-linha"; h1.parentNode.insertBefore(linha, h1); linha.appendChild(h1); linha.insertAdjacentHTML("beforeend", filtro); }          // título à esquerda, filtro de sala à direita
+        else app.insertAdjacentHTML("afterbegin", filtro);
         const el = $("muSala"); if(el) el.onchange = () => { definirSala(el.value); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaMural(); };
         ligarDin();
       }
@@ -18931,6 +19036,16 @@ telaMuralSalas = function(){
     return r;
   };
 })();
+
+/* "Mais opções da conta": janela com Como funciona, Atualização, Baixar dados e Excluir conta (os mesmos botões de Minha conta) */
+function modalMaisConta(){
+  const it = [["mTutorial", "💡", "Como funciona", "Rever o passo a passo do jogo"], VERSAO ? ["mVersao", "🔄", "Atualização do jogo", "Versão em uso: " + versaoLegivel(VERSAO)] : null,
+    ["mBaixar", "📥", "Baixar dados do jogo", "Busca tudo outra vez neste aparelho"], ["mExcluir", "🗑️", "Excluir minha conta", "Apaga a conta e todos os seus dados"]].filter(Boolean);
+  modal("Conta", `<div class="gm-painel"><div class="gm-opcoes">${it.map(([id, ic, t, d]) => `<button type="button" class="gm-op ${id === "mExcluir" ? "perigo" : ""}" data-op="${id}"><span class="gm-op-ic" aria-hidden="true">${ic}</span><span class="gm-op-tx"><b>${t}</b><small>${esc(d)}</small></span><i class="gm-op-seta" aria-hidden="true">›</i></button>`).join("")}</div></div>`, (m, fechar) => {
+    m.classList.add("gm"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
+    m.querySelectorAll("[data-op]").forEach(b => b.onclick = () => gmViaConta(b.dataset.op, fechar));
+  });
+}
 
 </script>
 <script id="redesign-js">
@@ -18952,6 +19067,7 @@ telaMuralSalas = function(){
     estrela:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
     engrenagem:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
     sino:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+    salas:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     trofeu:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
   };
   var SQ_SVG = '<svg class="sq-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sqA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A88BFF"/><stop offset="1" stop-color="#5B35D9"/></linearGradient><linearGradient id="sqO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E09A1E"/></linearGradient></defs>' +
@@ -19006,6 +19122,7 @@ telaMuralSalas = function(){
       '<div class="v4-av"></div>' +
       '<div class="v4-id"><div class="v4-nome"><b></b><span class="v4-strk" title="Dias seguidos">' + svg('raio') + strk + '</span></div>' +
         '<button type="button" class="v4-nivel" aria-label="Nível ' + nv + ': ver as missões" title="Nível ' + nv + (feitas >= 1 ? ' · faltam ' + falta + ' casas das missões para o próximo' : ' · faça a primeira missão') + '"><span class="v4-estrela">' + svg('estrela') + '<b>' + nv + '</b></span><span class="v4-barra"><i style="width:' + Math.round(prog * 100) + '%"></i></span></button></div>' +
+      '<button type="button" class="v4-sino" aria-label="Notificações">' + svg('sino') + '<b hidden></b></button>' +
       '<button type="button" class="v4-bar v3-moedas" aria-label="Moedas: como ganhar"><i class="moeda" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
       '<button type="button" class="v4-bar v4-din v3-din" aria-label="Dinheiro: como ganhar"><i class="dinheiro" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
       '<button type="button" class="v4-cfg" aria-label="Configurações">' + svg('engrenagem') + '</button>');
@@ -19017,9 +19134,8 @@ telaMuralSalas = function(){
       hav.addEventListener('click', perfilJ); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); perfilJ(); } });
       hud.querySelector('.v4-av').appendChild(hav);
     }
-    var sinoB = el('button', 'v3-sino v4-notif', '<b></b>'); sinoB.type = 'button'; sinoB.hidden = true; sinoB.setAttribute('aria-label', 'Notificações');
-    sinoB.onclick = function(){ var s = document.getElementById('sino'); if(s) s.click(); };
-    hud.querySelector('.v4-av').appendChild(sinoB);
+    /* sino fixo ao lado do nível: mostra o número e balança quando há notificação */
+    hud.querySelector('.v4-sino').onclick = function(){ var s = document.getElementById('sino'); if(s) s.click(); else if(typeof window.toast === 'function') window.toast('Nenhuma notificação por enquanto.'); };
     hud.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('inMoedas') || document.getElementById('topoMoedas'); if(s) s.click(); };          // abre "Ganhar moedas"
     hud.querySelector('.v3-din').onclick = function(){ var s = document.getElementById('topoDin'); if(s) s.click(); };          // abre "Seu dinheiro" (como ganhar)
     hud.querySelector('.v4-cfg').onclick = function(){ if(typeof window.modalConfiguracoes === 'function') window.modalConfiguracoes(); else conta(); };
@@ -19049,21 +19165,23 @@ telaMuralSalas = function(){
       b.addEventListener('click', function(){ tocarNav(x[0]); }); t.appendChild(b);
     });
     if(jogos) t.appendChild(viraAtalho(jogos, 't-jogos', 'jogos', 'Jogos'));
-    if(moedas) t.appendChild(viraAtalho(moedas, 't-moedas', 'moedas', 'Moedas'));
+    var sl = el('button', 't-salas'); sl.type = 'button';
+    sl.appendChild(el('span', 'v2-ic', svg('salas'))); sl.appendChild(el('span', 'v2-lb', 'Salas'));
+    sl.addEventListener('click', function(){ if(typeof window.nav === 'function') window.nav('salas'); });
+    t.appendChild(sl);
     A.appendChild(t);
+    /* o cartão de moedas sai da tela, mas continua existindo (o "+" das moedas no alto toca nele) */
+    var guarda = el('div', 'v2-guardado'); guarda.hidden = true;
+    if(moedas) guarda.appendChild(moedas);
+    if(conq) guarda.appendChild(conq);          /* conquistas agora ficam no perfil do jogador */
+    A.appendChild(guarda);
     if(linha && !linha.children.length) linha.remove();
     /* 4. andamento em carrossel */
-    var cards = [missao, album, corrida].filter(Boolean);
+    if(desemp) desemp.classList.add('v2-desemp');
+    var cards = [missao, album, corrida, desemp].filter(Boolean);
     if(cards.length){
       B.appendChild(el('div', 'v2-titulo', '<span>Seu andamento</span>'));
       var c = el('div', 'v2-carr'); cards.forEach(function(x){ c.appendChild(x); }); B.appendChild(c);
-    }
-    /* 5. o que é para consultar fica recolhido */
-    if(conq || desemp){
-      var d = el('details', 'v2-mais'), cab = conq && conq.querySelector('.hm-cab span'), cont = cab ? (cab.textContent.match(/\d+\s*\/\s*\d+/) || [''])[0] : '';
-      d.appendChild(el('summary', '', svg('trofeu') + '<span>Conquistas e desempenho</span><small>' + cont + '</small>'));
-      if(desemp) d.appendChild(desemp); if(conq) d.appendChild(conq);
-      B.appendChild(d);
     }
     resto.forEach(function(n){ B.appendChild(n); });
     hm.innerHTML = ''; hm.appendChild(A); hm.appendChild(B); hm.classList.add('v2');
@@ -19104,6 +19222,11 @@ telaMuralSalas = function(){
       var lab = ab ? 'Super quiz das missões: aberto, jogar agora' : 'Super quiz das missões: abre em ' + txt + ' (ver as regras)';
       if(b.getAttribute('aria-label') !== lab){ b.setAttribute('aria-label', lab); b.title = 'Super quiz das missões'; }
     });
+    document.querySelectorAll('.v4-sino').forEach(function(b){
+      var n = b.querySelector('b'), tx = sn && !sn.hidden && s && !s.hidden ? sn.textContent.trim() : '', tem = !!tx && tx !== '0';
+      if(n.textContent !== tx) n.textContent = tx; if(n.hidden === tem) n.hidden = !tem;
+      if(b.classList.contains('tem') !== tem){ b.classList.toggle('tem', tem); b.setAttribute('aria-label', tem ? 'Notificações: ' + tx + ' novas' : 'Notificações'); }
+    });
     document.querySelectorAll('.v3-sino').forEach(function(b){ var oc = !s || s.hidden; if(b.hidden !== oc) b.hidden = oc; var n = b.querySelector('b'); if(sn && n.textContent !== sn.textContent) n.textContent = sn.textContent; n.hidden = !sn || sn.hidden || sn.textContent === '0'; });
   }
   setInterval(espelhar, 800);
@@ -19112,6 +19235,10 @@ telaMuralSalas = function(){
     var b = e.target.closest && e.target.closest('#nav button, .v3-rail .bau-btn, .v3-rail .v3-sq'); if(!b) return;
     b.classList.remove('rd-pop'); void b.offsetWidth; b.classList.add('rd-pop');
     setTimeout(function(){ b.classList.remove('rd-pop'); }, 450);
+  }, true);
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('#chipConta'); if(!c || typeof window.modalPerfilJogador !== 'function') return;
+    e.preventDefault(); e.stopImmediatePropagation(); window.modalPerfilJogador();
   }, true);
   function tudo(){ try{ icones(); topo(); inicio(); }catch(e){ if(window.console) console.warn('tema', e); } }
   tudo();
