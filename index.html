@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.110708">
+<meta name="versao" content="20261202.115852">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5724,6 +5724,18 @@ details.gm-grupo.completo{background:#EAFBEA;border-color:#9BDCA0;box-shadow:0 3
 .modal.gm-auto .cq-festa-item .tx span{color:#3B5584 !important}
 .modal.gm-auto .cq-festa-item .btn-sm{flex:none;padding:8px 12px}
 .modal.gm-auto .cq-festa-sub{color:#3B5584 !important}
+/* baú e bandeira com as cores normais mesmo esperando */
+.espera .bau-ic,.v3-sq.espera .v3-sq-ic{filter:none !important;opacity:1 !important}
+/* desafios no trilho da esquerda */
+.v3-des{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center}
+.v3-des-ic{display:block;width:52px;height:52px}
+.v3-des-ic svg{width:100%;height:100%;display:block}
+.v3-des-lb{margin-top:-5px;position:relative;z-index:1;padding:2px 6px;border-radius:999px;background:#0E2A6B;border:2px solid #6FA8FF;color:#fff;font:900 10px/1.2 "Barlow",sans-serif;white-space:nowrap}
+.v3-des-n{position:absolute;top:-3px;right:-4px;z-index:2;min-width:16px;height:16px;padding:0 4px;border-radius:999px;display:grid;place-items:center;box-sizing:border-box;background:#E5372A;color:#fff;border:1.5px solid #fff;font:900 9.5px/1 "Barlow",sans-serif}
+.v3-des-n[hidden]{display:none}
+.v3-des:focus-visible{outline:3px solid #5EE0FF;outline-offset:3px;border-radius:12px}
+.v3-rail .rd-pop .v3-des-ic{animation:rdPop .42s cubic-bezier(.3,1.7,.5,1) !important}
+body.conta-oculta #app{visibility:hidden}
 
 </style>
 </head>
@@ -7041,6 +7053,7 @@ $("nvBtn").onclick = () => aplicarVersaoNova(true);
 })();
 
 function nav(tab){
+  if(tab === "conta" && !window.CONTA_INTERNA) tab = "inicio";
   { const mt = document.getElementById("mjTela"); if(mt){ try{ MJ_ATUAL && MJ_ATUAL.parar && MJ_ATUAL.parar(); }catch(e){} MJ_ATUAL = null; mt.remove(); document.body.classList.remove("mjg-aberto"); } }
   if(typeof fecharAnotacoes === "function") fecharAnotacoes();          // anotações do Estudar ainda não enviadas seguem para a conta
   pararTimer(); if(typeof pararCamera === "function") pararCamera(); if(typeof MUSICA !== "undefined") MUSICA.parar();
@@ -18906,7 +18919,19 @@ function gmModal(titulo, abas, abaIni, rodape){
 const gmSw = (id, on) => `<span class="gm-sw ${on ? "on" : ""}" id="${id}" role="switch" aria-checked="${on}" tabindex="0"><i>${on ? "LIG" : "DESL"}</i></span>`;
 function gmSwSet(el, on){ el.classList.toggle("on", on); el.setAttribute("aria-checked", String(on)); el.querySelector("i").textContent = on ? "LIG" : "DESL"; }
 /* abre um item da tela Minha conta (mesma função, mesmo comportamento) */
-function gmViaConta(idBotao, fechar){ if(fechar) fechar(); nav("conta"); const b = document.getElementById(idBotao); if(b) b.click(); }
+/* a tela "Minha conta" não aparece mais: monta escondida só para tocar no botão e volta na hora para a tela em que a pessoa estava */
+function gmViaConta(idBotao, fechar){
+  if(fechar) fechar();
+  const volta = tabAtual === "conta" ? "inicio" : tabAtual, y = window.scrollY || 0;
+  document.body.classList.add("conta-oculta");
+  window.CONTA_INTERNA = true;
+  try{ nav("conta"); }finally{ window.CONTA_INTERNA = false; }
+  try{ const b = document.getElementById(idBotao); if(b) b.click(); }
+  finally{
+    if(tabAtual === "conta"){ nav(volta); if(y) requestAnimationFrame(() => window.scrollTo(0, y)); }
+    document.body.classList.remove("conta-oculta");
+  }
+}
 
 function modalConfiguracoes(aba){
   const admin = (typeof ehMaster === "function" && ehMaster()) || (typeof souAdminDeSala === "function" && souAdminDeSala());
@@ -19155,6 +19180,10 @@ function modalMaisConta(){
     '<path d="M20 50V14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>' +
     '<path d="M21.5 15h24l-4 8 4 8h-24z" fill="#fff"/><path d="M21.5 15h6v5.3h-6zM33.5 15h6v5.3h-6zM27.5 20.3h6v5.4h-6zM39.5 20.3h4.6l-2.6 5.4h-2zM21.5 25.7h6V31h-6zM33.5 25.7h6V31h-6z" fill="#241A52"/>' +
     '<path d="M44 38l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="url(#sqO)" stroke="#9A6200" stroke-width="1"/></svg>';
+  var DES_SVG = '<svg class="des-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset="1" stop-color="#D8262F"/></linearGradient><linearGradient id="dsL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFD3EE"/></linearGradient><linearGradient id="dsO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E09A1E"/></linearGradient></defs>' +
+    '<circle cx="32" cy="33" r="27" fill="#6a0f16"/><circle cx="32" cy="31" r="27" fill="url(#dsA)" stroke="url(#dsO)" stroke-width="4"/>' +
+    '<g stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"><path d="M17 15l4-1 20 20-3 3z" fill="url(#dsL)"/><path d="M47 15l-4-1-20 20 3 3z" fill="url(#dsL)"/>' +
+    '<path d="M36 33l6 6-3 3-6-6z" fill="url(#dsO)"/><path d="M28 33l-6 6 3 3 6-6z" fill="url(#dsO)"/><circle cx="43" cy="44" r="3.2" fill="#7A3A00"/><circle cx="21" cy="44" r="3.2" fill="#7A3A00"/></g></svg>';
   function svg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true" data-rd="1">' + P[k] + '</svg>'; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 
@@ -19234,6 +19263,11 @@ function modalMaisConta(){
       sb.onclick = function(){ var j = document.getElementById('sqJogar'); if(j) j.click(); else { var c = document.getElementById('sqCard'); if(c) c.click(); } };
       rail.appendChild(sb); rail.appendChild(sq);          /* o cartão original fica escondido aqui: o relógio e as regras continuam sendo dele */
     }
+    /* desafios: embaixo da bandeira; o numerozinho mostra quantos estão valendo agora */
+    var db = el('button', 'v3-des', '<span class="v3-des-ic">' + DES_SVG + '</span><b class="v3-des-n" hidden></b><span class="v3-des-lb">Desafios</span>');
+    db.type = 'button'; db.setAttribute('aria-label', 'Desafios');
+    db.onclick = function(){ if(typeof window.modalDesafios === 'function') window.modalDesafios(); };
+    rail.appendChild(db);
     A.appendChild(palco);
     if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
@@ -19308,12 +19342,19 @@ function modalMaisConta(){
       if(n.textContent !== tx) n.textContent = tx; if(n.hidden === tem) n.hidden = !tem;
       if(b.classList.contains('tem') !== tem){ b.classList.toggle('tem', tem); b.setAttribute('aria-label', tem ? 'Notificações: ' + tx + ' novas' : 'Notificações'); }
     });
+    var nd = 0;
+    try{ if(typeof DESAFIOS !== 'undefined' && typeof estadoDoDesafio === 'function') nd = DESAFIOS.filter(function(d){ var e = estadoDoDesafio(d); return e === 'pendente' || e === 'andamento'; }).length; }catch(e){}
+    document.querySelectorAll('.v3-des').forEach(function(b){
+      var n = b.querySelector('.v3-des-n'), tx = nd ? (nd > 9 ? '9+' : String(nd)) : '';
+      if(n.textContent !== tx) n.textContent = tx; if(n.hidden === !!nd) n.hidden = !nd;
+      var lab = nd ? 'Desafios: ' + nd + ' em andamento' : 'Desafios'; if(b.getAttribute('aria-label') !== lab) b.setAttribute('aria-label', lab);
+    });
     document.querySelectorAll('.v3-sino').forEach(function(b){ var oc = !s || s.hidden; if(b.hidden !== oc) b.hidden = oc; var n = b.querySelector('b'); if(sn && n.textContent !== sn.textContent) n.textContent = sn.textContent; n.hidden = !sn || sn.hidden || sn.textContent === '0'; });
   }
   setInterval(espelhar, 800);
   /* o ícone do menu só se mexe quando é tocado */
   document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('#nav button, .v3-rail .bau-btn, .v3-rail .v3-sq'); if(!b) return;
+    var b = e.target.closest && e.target.closest('#nav button, .v3-rail .bau-btn, .v3-rail .v3-sq, .v3-rail .v3-des'); if(!b) return;
     b.classList.remove('rd-pop'); void b.offsetWidth; b.classList.add('rd-pop');
     setTimeout(function(){ b.classList.remove('rd-pop'); }, 450);
   }, true);
