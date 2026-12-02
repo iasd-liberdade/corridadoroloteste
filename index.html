@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.144917">
+<meta name="versao" content="20261202.145601">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -8822,7 +8822,7 @@ function desenharPodio(x, top, imgs, titulo, sala){
   if(!x.roundRect) x.roundRect = function(a, b, w, h, r){ const q = Array.isArray(r) ? r[0] : r; this.moveTo(a + q, b); this.arcTo(a + w, b, a + w, b + h, q); this.lineTo(a + w, b + h); this.lineTo(a, b + h); this.arcTo(a, b, a + w, b, q); this.closePath(); };
   x.save();
   /* o palco: roxo profundo, luz dourada no meio, raios e um holofote */
-  let g = x.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, "#120E3A"); g.addColorStop(.5, "#2B2280"); g.addColorStop(1, "#4637A8");
+  temaCartao(x); let g = x.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, "#1A3A94"); g.addColorStop(.5, "#2C56C0"); g.addColorStop(1, "#3D6FDC");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   g = x.createRadialGradient(cx, 560, 30, cx, 560, 620); g.addColorStop(0, "rgba(255,215,110,.42)"); g.addColorStop(1, "rgba(255,215,110,0)");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -8890,7 +8890,7 @@ function desenharPodio(x, top, imgs, titulo, sala){
     }
   });
   /* o chão do palco e o rodapé */
-  g = x.createLinearGradient(0, base, 0, H); g.addColorStop(0, "#1C1656"); g.addColorStop(1, "#120E3A");
+  g = x.createLinearGradient(0, base, 0, H); g.addColorStop(0, "#1A3A94"); g.addColorStop(1, "#122A6E");
   x.fillStyle = g; x.fillRect(0, base, W, H - base);
   g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, "rgba(255,226,122,0)"); g.addColorStop(.5, "rgba(255,226,122,.9)"); g.addColorStop(1, "rgba(255,226,122,0)");
   x.fillStyle = g; x.fillRect(0, base, W, 4);
@@ -10094,26 +10094,9 @@ function desenhar(x, foto, i, espelhar){
   x.save(); x.textAlign = "left"; x.clearRect(0, 0, W, H);
   const BB = '"Bebas Neue","Arial Narrow",Impact,sans-serif', BR = '"Barlow",system-ui,sans-serif';
 
-  // Fundo em degradê da capa
-  const g = x.createLinearGradient(0, 0, W*0.45, H);
-  g.addColorStop(0, "#524F9C"); g.addColorStop(.55, "#6889AE"); g.addColorStop(1, "#83C6BD");
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-
-  // Traço de pena
-  x.save(); x.translate(790, 20); x.scale(1.7, 1.7);
-  x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = 1.4; x.lineCap = "round"; x.lineJoin = "round";
-  ["M152 6 C120 18 84 50 64 100 C56 120 52 140 50 160","M152 6 C146 40 126 78 98 102 C86 112 72 118 58 122","M152 6 C124 28 104 56 86 90","M118 34 C112 40 106 48 100 56 M132 52 C122 60 112 70 104 78","M50 160 C46 176 38 188 26 194 C14 200 8 192 16 186 C34 174 66 190 96 184 C118 180 136 196 150 214"]
-    .forEach(d=> x.stroke(new Path2D(d)));
-  x.restore();
-
-  // Etiqueta da lição
-  x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.lineWidth = 4; x.textBaseline = "alphabetic";
-  x.font = "48px " + BB;
-  const tag = LICAO.numero.toUpperCase(), tw = x.measureText(tag).width;
-  x.strokeRect(72, 64, tw + 40, 64);
-  x.fillText(tag, 92, 114);
-  x.fillStyle = "rgba(255,255,255,.85)";
-  x.fillText(LICAO.datas.toUpperCase(), 72 + tw + 64, 114);
+  fundoCartao(x, W, H);
+  const tag = LICAO.numero.toUpperCase(); etiqueta(x, tag, LICAO.datas.toUpperCase());
+  x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
 
   // Título
   const palavras = LICAO.titulo.toUpperCase().split(" "), ult = palavras.pop(), ini = palavras.join(" ") + " ";
@@ -10251,24 +10234,41 @@ function telaFoto(i, src){
    CARTÕES DE CONQUISTAS (compartilhar só a imagem)
    ============================================================ */
 const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji",sans-serif';
+function temaCartao(x){
+  if(x.__tema) return; x.__tema = true; const f = x.fillText.bind(x);
+  x.fillText = function(t, a, b, m){
+    const fo = this.font || "", px = parseFloat((/(\d+(?:\.\d+)?)px/.exec(fo) || [])[1] || 0);
+    if(px >= 60 && !/Emoji/i.test(fo) && t != null && String(t).trim()){
+      if(typeof this.fillStyle === "string" && this.fillStyle.toLowerCase() === "#8fe6ff") this.fillStyle = "#ffd23f";          /* destaque dourado, como o ROLO da logo */
+      const d = px * .06, lw = Math.max(6, px * .13), cor = this.fillStyle;
+      this.save(); this.lineJoin = "round"; this.miterLimit = 2; this.strokeStyle = "#170C4F"; this.fillStyle = "#170C4F"; this.lineWidth = lw;
+      if(m != null){ this.strokeText(t, a, b + d, m); f(t, a, b + d, m); this.strokeText(t, a, b, m); } else { this.strokeText(t, a, b + d); f(t, a, b + d); this.strokeText(t, a, b); }
+      this.restore(); this.fillStyle = cor;
+    }
+    return m != null ? f(t, a, b, m) : f(t, a, b);
+  };
+}
 function fundoCartao(x, W, H){
-  const g = x.createLinearGradient(0, 0, W*0.45, H);
-  g.addColorStop(0, "#524F9C"); g.addColorStop(.55, "#6889AE"); g.addColorStop(1, "#83C6BD");
+  const g = x.createRadialGradient(W / 2, H * .44, 40, W / 2, H * .5, H * .8);
+  g.addColorStop(0, "#4C76D2"); g.addColorStop(.45, "#3A5BAA"); g.addColorStop(.8, "#2B4688"); g.addColorStop(1, "#223A72");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.save(); x.translate(790, 20); x.scale(1.7, 1.7);
-  x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = 1.4; x.lineCap = "round"; x.lineJoin = "round";
-  ["M152 6 C120 18 84 50 64 100 C56 120 52 140 50 160","M152 6 C146 40 126 78 98 102 C86 112 72 118 58 122","M152 6 C124 28 104 56 86 90","M118 34 C112 40 106 48 100 56 M132 52 C122 60 112 70 104 78","M50 160 C46 176 38 188 26 194 C14 200 8 192 16 186 C34 174 66 190 96 184 C118 180 136 196 150 214"]
-    .forEach(d=> x.stroke(new Path2D(d)));
+  x.save(); x.fillStyle = "rgba(16,30,88,.3)";
+  for(let yy = 30; yy < H; yy += 64) for(let xx = 30; xx < W; xx += 64){ x.beginPath(); x.arc(xx, yy, 12, 0, Math.PI * 2); x.fill(); }
   x.restore();
+  x.save(); x.strokeStyle = "#fff"; x.lineWidth = 14; rr(x, 20, 20, W - 40, H - 40, 54); x.stroke(); x.restore();
+  temaCartao(x);
 }
 function etiqueta(x, texto, extra){
   const BB = FONTES;
-  x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.lineWidth = 4; x.textBaseline = "alphabetic"; x.textAlign = "left";
-  x.font = "48px " + BB;
-  const tw = x.measureText(texto).width;
-  x.strokeRect(72, 64, tw + 40, 64);
-  x.fillText(texto, 92, 114);
-  if(extra){ x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(extra, 72 + tw + 64, 114); }
+  x.save(); x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = "46px " + BB;
+  const tw = x.measureText(texto).width, w = tw + 52;
+  x.fillStyle = "#C46F00"; rr(x, 72, 70, w, 68, 34); x.fill();
+  const gg = x.createLinearGradient(0, 60, 0, 130); gg.addColorStop(0, "#FFEE55"); gg.addColorStop(1, "#FFC80A");
+  x.fillStyle = gg; rr(x, 72, 60, w, 68, 34); x.fill();
+  x.strokeStyle = "#fff"; x.lineWidth = 5; rr(x, 72, 60, w, 68, 34); x.stroke();
+  x.fillStyle = "#5a2e00"; x.fillText(texto, 98, 110);
+  if(extra){ x.fillStyle = "#fff"; let fe = 46; const livre = 1080 - 72 - (72 + w + 22); while(x.measureText(extra).width > livre && fe > 24){ fe -= 2; x.font = fe + "px " + BB; } x.fillText(extra, 72 + w + 22, 110); }
+  x.restore();
 }
 function quebrar(x, texto, max){
   const out = []; let linha = "";
@@ -10281,7 +10281,7 @@ function desenharConquistas(x, lista, todas){
   const ganhas = (todas || lista).filter(c=>c.on).length, totalCq = (todas || lista).length;
   x.save(); x.clearRect(0, 0, W, H); fundoCartao(x, W, H);
   etiqueta(x, "CONQUISTAS", ganhas + " DE " + totalCq);
-  x.fillStyle = "#fff"; x.font = "110px " + BB; x.textAlign = "left";
+  x.fillStyle = "#fff"; x.font = "96px " + BB; x.textAlign = "left";
   x.fillText("MINHAS", 72, 250);
   x.fillStyle = "#8FE6FF"; x.fillText("CONQUISTAS", 72 + x.measureText("MINHAS ").width, 250);
   // Grade
@@ -10392,7 +10392,7 @@ function desenharPersonagem(x, p, img){
   const fy = 1178, nv = Math.max(1, meuNivel());
   x.textAlign = "left"; x.font = "700 44px " + BR; x.fillStyle = "#fff"; x.fillText(quem(), 72, fy + 64);
   x.font = "italic 600 32px " + BR; x.fillStyle = "rgba(255,255,255,.88)"; x.fillText("Nível " + nv + " · " + nomeNivel(nv) + " na Corrida do Rolo", 72, fy + 112);
-  x.textAlign = "right"; x.font = "36px " + BB; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText("#EUESTUDOMINHALIÇÃO", W - 72, fy + 150);
+  x.textAlign = "right"; x.font = "30px " + BB; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText("#EUESTUDOMINHALIÇÃO", W - 72, fy + 128);
   x.restore();
 }
 async function compartilharPersonagem(p, btn){
@@ -13706,7 +13706,7 @@ function desenharRetrospectiva(x, d){
   x.save(); x.clearRect(0, 0, W, H); fundoCartao(x, W, H);
   etiqueta(x, "RETROSPECTIVA", nomeTrimestre(d.tri).toUpperCase());
   x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.font = "118px " + BB; x.fillStyle = "#fff"; x.fillText("MEU TRIMESTRE", 72, 256);
+  x.font = "100px " + BB; x.fillStyle = "#fff"; x.fillText("MEU TRIMESTRE", 72, 256);
   x.fillStyle = "#8FE6FF"; x.fillText("NO ROLO", 72, 366);
   if(PROFETA_IMG){ const ih = 250, iw = ih * 24 / 31; x.drawImage(PROFETA_IMG, W - 72 - iw, 150, iw, ih); }
   // Blocos
