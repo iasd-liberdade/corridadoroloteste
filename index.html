@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.003251">
+<meta name="versao" content="20261202.005518">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#070B18">
@@ -5025,6 +5025,10 @@ body{min-height:100vh}
 .pf-av.jg-av{border-radius:16px !important}.pf-av.jg-av.mini{border-radius:12px !important}
 .chip.mold,#chipConta.mold{border-radius:10px !important;padding:2px 3px !important}
 @media (min-width:900px){ .v4-ola{display:none !important} .v4-id{max-width:320px} }
+.mjg-h-livre{min-width:0 !important}
+.v4-nivel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-width:0;width:100%;border-radius:999px}
+.v4-nivel:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.v4-nivel:active{transform:translateY(1px)}
 
 </style>
 </head>
@@ -17068,8 +17072,8 @@ const MJ_ARTE = {"ovelha": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlin
    ============================================================ */
 const MJ_PREMIO = { fim: 2, meta: 4, recorde: 2, topo: 10 };
 const MJ_JOGOS = [
-  { id: "mana", nome: "Pegue o Maná", ic: "🧺", sub: "Recolha o pão do céu no deserto", ref: "Êxodo 16", cor: ["#FFB547", "#FF6A3D"], meta: 40, max: 600,
-    como: ["Arraste o dedo (ou use ← →) para mover o seu personagem com o cesto.", "⚪ Maná +1 · 🐦 Codorna +2 · 🍯 Mel +3 · ✨ Maná dourado +5 e cesto maior.", "Desvie das 🪨 pedras (perde um ❤️) e do maná estragado 🐛 (−2).", "Pegue 5 seguidos sem deixar cair: pontos em dobro!"], dur: "1 min" },
+  { id: "mana", nome: "Pegue o Maná", ic: "🧺", sub: "Recolha o pão do céu no deserto", ref: "Êxodo 16", cor: ["#FFB547", "#FF6A3D"], meta: 40, max: 3000,
+    como: ["Arraste o dedo (ou use ← →) para mover o seu personagem com o cesto.", "⚪ Maná +1 · 🐦 Codorna +2 · 🍯 Mel +3 · ✨ Maná dourado +5 e cesto maior.", "Desvie das 🪨 pedras (perde um ❤️) e do maná estragado 🐛 (−2).", "Pegue 5 seguidos sem deixar cair: pontos em dobro!", "Não tem tempo: o jogo vai até você levar 3 pedradas, e fica mais difícil aos poucos."], dur: "Até 3 pedradas" },
   { id: "ovelhas", nome: "Ajunte as Ovelhas", ic: "🐑", sub: "Leve o rebanho para o curral", ref: "Lucas 15", cor: ["#4CC46B", "#1E8F5A"], meta: 350, max: 1600,
     como: ["Arraste cada ovelha até o curral. Ela só entra pela <b>porteira</b> (embaixo): se bater na cerca, ela escapa.", "5 fases: campina, riacho, noite escura com o 🐺 lobo, a ovelha perdida e a tempestade.", "Na noite, só enxerga perto do dedo. O lobo assusta até a ovelha que você está levando!", "Na tempestade, o vento empurra, os raios espalham o rebanho e a porteira bate e fecha.", "A ovelha perdida (escondida nos arbustos) vale +50. Sobrou tempo? Vira pontos."], dur: "5 fases" },
   { id: "palavra", nome: "Palavra Embaralhada", ic: "🔤", sub: "Desembaralhe as palavras da Bíblia", ref: "Dicas bíblicas", cor: ["#9B5CFF", "#6A2CE0"], meta: 60, max: 400,
@@ -17338,7 +17342,7 @@ function jogoMana(palco, api){
     g.fillStyle = "rgba(160,100,40,.16)"; for(let i = 0; i < W * .25; i++){ const x = Math.random() * W, y = chao + Math.random() * (H - chao); g.fillRect(x, y, 2, 1); }
     g.strokeStyle = "rgba(255,240,210,.35)"; g.lineWidth = 1.5; for(let i = 0; i < 6; i++){ const y = chao + (H - chao) * (i + .5) / 6; g.beginPath(); for(let x = 0; x <= W; x += 10) g.lineTo(x, y + Math.sin(x / 40 + i) * 2); g.stroke(); }
   }
-  function ajustar(){ medir(); P.h = Math.min(S.H * .24, 170); P.w = P.h * .99; if(!P.x){ P.x = P.tx = S.W / 2; } prepararFundo(); }
+  function ajustar(){ medir(); P.h = Math.min(S.H * .17, 120); P.w = P.h * .99; if(!P.x){ P.x = P.tx = S.W / 2; } prepararFundo(); }
   ajustar();
   for(let i = 0; i < 4; i++) nuvens.push({ x: Math.random() * S.W, y: S.H * (.06 + Math.random() * .3), s: .6 + Math.random() * .7, v: 6 + Math.random() * 10 });
   /* controles */
@@ -17349,14 +17353,14 @@ function jogoMana(palco, api){
   window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
   const onResize = () => ajustar(); window.addEventListener("resize", onResize);
   /* sorteio de itens */
-  const sortear = () => { const nivel = t / DUR; const pesos = Object.entries(TIPOS).map(([k, v]) => [k, k === "pedra" ? v.peso * (1 + nivel * 1.2) : v.peso]); const tot = pesos.reduce((s, x) => s + x[1], 0); let r = Math.random() * tot; for(const [k, p] of pesos){ if((r -= p) < 0) return k; } return "mana"; };
+  const sortear = () => { const nivel = Math.min(t, DUR * 2.5) / DUR; const pesos = Object.entries(TIPOS).map(([k, v]) => [k, k === "pedra" ? v.peso * (1 + nivel * 1.2) : v.peso]); const tot = pesos.reduce((s, x) => s + x[1], 0); let r = Math.random() * tot; for(const [k, p] of pesos){ if((r -= p) < 0) return k; } return "mana"; };
   const novoItem = () => { const k = sortear(), e = esc(), tam = (k === "mana" || k === "podre" ? 26 : k === "ouro" ? 34 : k === "pedra" ? 40 : 38) * e;
-    itens.push({ k, x: tam + Math.random() * (S.W - tam * 2), y: -tam, v: (150 + t * 4.2 + Math.random() * 40) * (S.H / 700) * (k === "pedra" ? 1.12 : k === "codorna" ? .85 : 1), r: tam / 2, rot: Math.random() * 6, vr: (Math.random() - .5) * 3, osc: Math.random() * 6 }); };
+    itens.push({ k, x: tam + Math.random() * (S.W - tam * 2), y: -tam, v: (150 + Math.min(t, DUR * 2.5) * 4.2 + Math.random() * 40) * (S.H / 700) * (k === "pedra" ? 1.12 : k === "codorna" ? .85 : 1), r: tam / 2, rot: Math.random() * 6, vr: (Math.random() - .5) * 3, osc: Math.random() * 6 }); };
   const estoura = (x, y, cor, n) => { for(let i = 0; i < n; i++){ const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 180; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, vida: .6 + Math.random() * .4, t: 0, cor, r: 2 + Math.random() * 3 }); } };
   const texto = (x, y, s, cor, grande) => textos.push({ x, y, s, cor, t: 0, grande });
   function hud(){
-    const resta = Math.max(0, DUR - t);
-    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-vidas">${[0, 1, 2].map(i => `<i class="${i < vidas ? "" : "foi"}">❤️</i>`).join("")}</span><span class="mjg-h-tempo"><span class="mjg-h-barra"><i style="width:${100 * resta / DUR}%"></i></span><small>${Math.ceil(resta)}s</small></span>${mult > 1 ? `<span class="mjg-h-combo">×2</span>` : ""}`);
+    const seg = Math.floor(t), relogio = Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0");          // sem limite de tempo: mostra há quanto tempo está jogando
+    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-vidas">${[0, 1, 2].map(i => `<i class="${i < vidas ? "" : "foi"}">❤️</i>`).join("")}</span><span class="mjg-h-tempo mjg-h-livre"><small>⏱️ ${relogio}</small></span>${mult > 1 ? `<span class="mjg-h-combo">×2</span>` : ""}`);
   }
   let hudT = 0;
   /* desenho de cada item */
@@ -17417,7 +17421,7 @@ function jogoMana(palco, api){
     P.pisca -= dt; if(P.pisca < -3 - Math.random() * 2) P.pisca = .14;
     cestoGrande = Math.max(0, cestoGrande - dt); tremor = Math.max(0, tremor - dt * 3); flash = Math.max(0, flash - dt * 2.5);
     /* novos itens */
-    spawn -= dt; if(spawn <= 0){ novoItem(); const ritmo = 0.85 + t / DUR * 1.5; spawn = (1 / ritmo) * (.6 + Math.random() * .7); if(t > 20 && Math.random() < .18) novoItem(); }
+    spawn -= dt; if(spawn <= 0){ novoItem(); const ritmo = 0.85 + Math.min(t, DUR * 2.5) / DUR * 1.5; spawn = (1 / ritmo) * (.6 + Math.random() * .7); if(t > 20 && Math.random() < .18) novoItem(); }
     /* atualiza itens e colisões */
     for(let i = itens.length - 1; i >= 0; i--){
       const it = itens[i]; it.y += it.v * dt;
@@ -17448,11 +17452,10 @@ function jogoMana(palco, api){
     if(flash > 0){ const v = ctx.createRadialGradient(S.W / 2, S.H / 2, S.H * .2, S.W / 2, S.H / 2, S.H * .8); v.addColorStop(0, "rgba(255,0,0,0)"); v.addColorStop(1, `rgba(255,40,60,${.45 * flash})`); ctx.fillStyle = v; ctx.fillRect(0, 0, S.W, S.H); }
     if(t < 2.2){ ctx.globalAlpha = Math.min(1, (2.2 - t)); ctx.font = `800 ${16 * Math.min(1.2, esc())}px Barlow, sans-serif`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(20,10,50,.55)"; const msg = "Arraste para mover ← →"; const mw = ctx.measureText(msg).width + 28; ctx.beginPath(); ctx.roundRect(S.W / 2 - mw / 2, S.H * .55 - 20, mw, 34, 17); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(msg, S.W / 2, S.H * .55 + 3); ctx.globalAlpha = 1; }
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
-    if(t >= DUR) terminar("tempo");
   }
   function terminar(motivo){ if(acabou) return; acabou = true; hud(); cancelAnimationFrame(raf); tocar(motivo === "tempo" ? "missao" : "errado");
     ctx.fillStyle = "rgba(20,10,50,.45)"; ctx.fillRect(0, 0, S.W, S.H); ctx.font = `900 ${44 * Math.min(1.3, esc())}px Barlow, sans-serif`; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.fillText(motivo === "tempo" ? "Tempo!" : "Fim!", S.W / 2, S.H / 2);
-    api.fim(pontos, motivo === "tempo" ? `Você recolheu o maná até o fim do tempo${vidas < 3 ? ` (${3 - vidas} ${3 - vidas === 1 ? "pedrada" : "pedradas"})` : " sem levar nenhuma pedrada"}.` : "As pedras acabaram com os seus corações.");
+    api.fim(pontos, `Três pedradas! Você recolheu maná por ${Math.floor(t / 60) ? Math.floor(t / 60) + " min " : ""}${Math.floor(t % 60)} s.`);
   }
   mjPreCarregar().then(() => { if(acabou) return; prepararFundo(); hud(); raf = requestAnimationFrame(quadro); });
   return { _dbg: () => ({ P, itens, pontos, vidas, S }), _avancar(seg){ t += seg; }, parar(){ acabou = true; cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("resize", onResize); } };
@@ -18215,7 +18218,7 @@ async function telaRankingPontos(){
     var hud = el('div', 'v4-hud',
       '<div class="v4-av"></div>' +
       '<div class="v4-id"><div class="v4-nome"><b></b><span class="v4-strk" title="Dias seguidos">' + svg('raio') + strk + '</span></div>' +
-        '<div class="v4-nivel" title="Nível ' + nv + (feitas >= 1 ? ' · faltam ' + falta + ' casas das missões para o próximo' : ' · faça a primeira missão') + '"><span class="v4-estrela">' + svg('estrela') + '<b>' + nv + '</b></span><span class="v4-barra"><i style="width:' + Math.round(prog * 100) + '%"></i></span></div></div>' +
+        '<button type="button" class="v4-nivel" aria-label="Nível ' + nv + ': ver as missões" title="Nível ' + nv + (feitas >= 1 ? ' · faltam ' + falta + ' casas das missões para o próximo' : ' · faça a primeira missão') + '"><span class="v4-estrela">' + svg('estrela') + '<b>' + nv + '</b></span><span class="v4-barra"><i style="width:' + Math.round(prog * 100) + '%"></i></span></button></div>' +
       '<button type="button" class="v4-bar v3-moedas" aria-label="Moedas: como ganhar"><i class="moeda" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
       '<button type="button" class="v4-bar v4-din v3-din" aria-label="Dinheiro: como ganhar"><i class="dinheiro" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
       '<button type="button" class="v4-cfg" aria-label="Minha conta e configurações">' + svg('engrenagem') + '</button>');
@@ -18232,6 +18235,7 @@ async function telaRankingPontos(){
     hud.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('inMoedas') || document.getElementById('topoMoedas'); if(s) s.click(); };          // abre "Ganhar moedas"
     hud.querySelector('.v3-din').onclick = function(){ var s = document.getElementById('topoDin'); if(s) s.click(); };          // abre "Seu dinheiro" (como ganhar)
     hud.querySelector('.v4-cfg').onclick = conta;
+    hud.querySelector('.v4-nivel').onclick = function(){ tocarNav('missoes'); };          // o nível leva para as missões
     if(chips) chips.remove();
     ola.classList.add('v4-ola');
     A.appendChild(hud); A.appendChild(ola);
@@ -18280,7 +18284,7 @@ async function telaRankingPontos(){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos da Lição', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   function voltar(){
     var app = document.getElementById('app'), v = app && app.querySelector('.pg-voltar, #crVoltar');
     if(v){ v.click(); return; }
