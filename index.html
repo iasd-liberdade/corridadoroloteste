@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.035201">
+<meta name="versao" content="20261202.041422">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5510,6 +5510,22 @@ body[data-tela="ranking"] #app{overflow-x:clip;max-width:100vw}
 .rk3-din-b{left:0;right:auto}
 .rk3-din-b::before{left:auto;right:auto;left:calc(50% - 60px)}
 .rk3-topo .rk3-pill{overflow:visible}
+
+/* ===================== Corrida: pistas de ponta a ponta, sem o quadro em volta (azul) ===================== */
+.rk-corrida .principal>section.panel.pg-card:has(.lanes),.rk-corrida .principal>section.panel.pg-card:has(.vazio){background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 -6px !important}
+.rk-corrida .principal>section.panel.pg-card .hm-cab{margin:0 6px 6px;padding:7px 12px;border-radius:12px;background:rgba(10,25,70,.3)}
+.rk-corrida .escala{margin:0 20px 4px 20px !important;font:900 10.5px "Barlow",sans-serif !important;letter-spacing:.08em;color:#fff !important;text-transform:uppercase;text-shadow:0 1px 0 #0B1F55}
+.rk-corrida .escala span{text-align:center;border:0 !important}
+.rk-corrida .lanes{display:grid;gap:10px}
+.rk-corrida .lanes .lane{margin:0 !important;padding:0 !important;border-radius:18px !important;overflow:hidden}
+.rk-corrida .lane-top{margin:0 !important;padding:7px 12px 6px 8px;align-items:center !important;gap:8px}
+.rk-corrida .lane-top strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px !important}
+.rk-corrida .lane-top strong::before{width:26px !important;height:26px !important;font-size:13px !important}
+.rk-corrida .lane-top>span{flex:none;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,25,70,.35);font-size:12px !important;white-space:nowrap}
+.rk-corrida .track{margin:0 !important;border-radius:0 0 16px 16px !important}
+.mu-topo{margin-bottom:6px}
+body[data-tela="mural"] #app .pg-voltar{display:none !important}
+body[data-tela="mural"] #app .pg-rot{display:none !important}
 
 </style>
 </head>
@@ -18838,6 +18854,28 @@ function htmlCorpoRanking(p){
   return `<div class="mr ${per[1]}"><div class="mr-cab"><span class="mr-tag">🏆 Ranking · ${per[0]}</span><b>${esc(p.titulo || "")}</b><small>${esc(p.texto || "")}</small></div>
     <ol class="mr-pod">${pod}</ol>${resto ? `<ol class="mr-lista">${resto}</ol>` : ""}</div>`;
 }
+
+/* ---------- Mural: abre direto na sala atual, com o filtro de sala no alto (como no Ranking) ---------- */
+telaMuralSalas = function(){
+  if(semSala()) return telaListaDeSalas("mural");
+  if(!SALA && (SALAS[0] || SALAS_OUTRAS[0])) definirSala((SALAS[0] || SALAS_OUTRAS[0]).id);
+  return telaMural();
+};
+(function(){
+  const orig = telaMural;
+  telaMural = function(focoId){
+    const r = orig.apply(this, arguments);
+    try{
+      if(!semSala() && !$("muSala")){
+        const sala = salaAtual(), varias = SALAS.length + SALAS_OUTRAS.length > 1;
+        app.insertAdjacentHTML("afterbegin", `<div class="rk3-topo mu-topo">${rkSalaBtn(sala, varias, "muSala")}</div>`);
+        const el = $("muSala"); if(el) el.onchange = () => { definirSala(el.value); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaMural(); };
+        ligarDin();
+      }
+    }catch(e){ console.warn("mural", e); }
+    return r;
+  };
+})();
 
 </script>
 <script id="redesign-js">
