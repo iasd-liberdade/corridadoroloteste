@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.131304">
+<meta name="versao" content="20261202.132030">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5865,6 +5865,35 @@ body,body[data-tela="ranking"]{background:
   radial-gradient(circle,rgba(18,34,96,.22) 5.4px,transparent 6px) 0 0/27px 27px,
   radial-gradient(ellipse 70% 58% at 50% 50%,#4166BB 0%,#3858A5 42%,#2D4788 72%,#283F7C 100%) !important;background-attachment:fixed !important}
 .mjg-tela{background:radial-gradient(circle,rgba(18,34,96,.22) 5.4px,transparent 6px) 0 0/27px 27px,radial-gradient(ellipse 70% 58% at 50% 50%,#4166BB 0%,#3858A5 42%,#2D4788 72%,#283F7C 100%) !important}
+
+/* ===================== v33: Mural no estilo novo ===================== */
+.fd-nova{background:linear-gradient(180deg,#FFB13C,#F2771E) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 5px 0 #A8450E,0 10px 18px rgba(5,20,70,.3) !important}
+.fd-campo{background:#fff !important;color:#3B5584 !important;font-weight:800 !important;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
+.fd-campo span:first-child{color:#3B5584 !important}
+.fd-conq{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;border:2px solid #fff !important;box-shadow:0 3px 0 #C46F00}
+.post{background:radial-gradient(90% 60% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(180deg,#3D93FF,#1F64DC) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 6px 0 #0C3F94,0 12px 22px rgba(5,20,70,.3) !important;backdrop-filter:none !important}
+.post-top .info strong{color:#fff !important;font-weight:900;text-shadow:0 2px 0 rgba(10,30,90,.45) !important}
+.post-top .info span{color:#EAF2FF !important}
+.post-top .em{background:#fff;border-radius:12px;padding:2px 3px 0;box-shadow:0 2px 0 rgba(10,30,90,.35)}
+.post-x{background:radial-gradient(circle at 40% 35%,#FF6B6B,#D81E2C 70%) !important;border:2px solid #fff !important;box-shadow:0 2px 0 #8A0F17;color:#fff !important;font-weight:900}
+.post-corpo{background:#fff !important;border-radius:14px !important;box-shadow:0 3px 0 rgba(10,30,90,.3)}
+.post-corpo b{color:#A44A1F !important;text-shadow:none !important}
+.post-corpo span{color:#3B5584 !important}
+.fd-texto{color:#fff !important;text-shadow:0 1px 0 rgba(10,30,90,.35)}
+.fd-licao{background:#0E2A6B !important;border:1.5px solid rgba(255,255,255,.6) !important;color:#fff !important}
+.fd-licao span:nth-child(2),.fd-licao i{opacity:1 !important}
+.reacao{background:#fff !important;color:#1A4FB8 !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(10,30,90,.4);font-weight:900 !important}
+.reacao b{color:#1A4FB8 !important}
+.reacao.on{background:linear-gradient(180deg,#FF8A4C,#F05A2A) !important;color:#fff !important;box-shadow:0 3px 0 #A8381A}
+.reacao.on b{background:none !important;color:#fff !important}
+.reacao.mais{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border-style:solid !important;box-shadow:0 3px 0 #C46F00}
+.reacao:active{transform:translateY(2px)}
+.reacao-menu{background:#0E2A6B !important;border:2px solid #fff}
+.reacao-menu button{background:#fff !important;color:#1A4FB8 !important;font-weight:800}
+.reacao-menu button.on{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important}
+.post hr,.post .post-reacoes{border-color:rgba(255,255,255,.35) !important}
+.mu-linha h1{text-shadow:0 2px 0 rgba(10,30,90,.45)}
+.post .mr{border:2.5px solid rgba(255,255,255,.85) !important;background:linear-gradient(180deg,#1E4FC4,#173FA8) !important}
 
 </style>
 </head>
@@ -18924,8 +18953,8 @@ const RK_ICONES = {
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
   coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
 };
-function rkSalaBtn(sala, varias, id){
-  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>${rkDinBtn(sala)}`;
+function rkSalaBtn(sala, varias, id, semDin){
+  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>${semDin ? "" : rkDinBtn(sala)}`;
   if(!varias) return `<div class="rk3-pill so">${tx}</div>`;
   const op = s => `<option value="${esc(s.id)}" ${s.id === sala.id ? "selected" : ""}>${esc(s.nome)}</option>`;
   /* lista de salas no próprio filtro (como o de lições): troca de sala sem sair da tela */
@@ -19256,7 +19285,7 @@ telaMuralSalas = function(){
       if(!semSala() && !$("muSala")){
         const sala = salaAtual(), varias = SALAS.length + SALAS_OUTRAS.length > 1;
         const cab = app.querySelector(".pg-cab"), h1 = cab && cab.querySelector("h1");
-        const filtro = `<div class="rk3-topo mu-topo">${rkSalaBtn(sala, varias, "muSala")}</div>`;
+        const filtro = `<div class="rk3-topo mu-topo">${rkSalaBtn(sala, varias, "muSala", true)}</div>`;
         if(h1){ const linha = document.createElement("div"); linha.className = "mu-linha"; h1.parentNode.insertBefore(linha, h1); linha.appendChild(h1); linha.insertAdjacentHTML("beforeend", filtro); }          // título à esquerda, filtro de sala à direita
         else app.insertAdjacentHTML("afterbegin", filtro);
         const el = $("muSala"); if(el) el.onchange = () => { definirSala(el.value); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaMural(); };
