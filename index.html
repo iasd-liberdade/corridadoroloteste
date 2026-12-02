@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.140836">
+<meta name="versao" content="20261202.142527">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5945,12 +5945,78 @@ body,body[data-tela="ranking"]{background:
 .modal.gm-auto .tr-rodape p.tr-alerta.azul{color:#173F8A !important}
 .modal.gm-auto .tr-rodape p.tr-alerta.azul b{color:#0F2F70 !important}
 
+/* ===================== v36: Salas no estilo novo ===================== */
+.sala{background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(160deg,#3D93FF,#1F5FD8) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 6px 0 #0C3F94,0 12px 22px rgba(5,20,70,.3) !important}
+.sala.ativa{background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.25),transparent 55%),linear-gradient(160deg,#3ED46A,#14953E) !important;box-shadow:0 6px 0 #0E6B2C,0 12px 22px rgba(5,20,70,.3) !important}
+.sala-nome h3{color:#fff !important;font:900 20px/1.15 "Barlow",sans-serif !important;text-shadow:0 2px 0 rgba(10,30,90,.45)}
+.sala.ativa .sala-nome h3{text-shadow:0 2px 0 rgba(6,60,25,.5)}
+.sala-cod{background:#fff;border-radius:14px;padding:5px 10px 6px;box-shadow:0 3px 0 rgba(10,30,90,.35);text-align:center}
+.sala-cod span{color:#5B6B88 !important;font-weight:900 !important}
+.sala-cod b{color:#1A4FB8 !important;font-weight:900;letter-spacing:.06em}
+.sala.ativa .sala-cod b{color:#14953E !important}
+.sala-info,.sala .sala-info span{color:#fff !important;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.sala-pend{background:#FFF4C2 !important;border:2px solid #fff !important;color:#5a3a00 !important;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.sala-pend b{color:#C8222F !important}
+.sala .badge.sala-ativa{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border:1.5px solid #fff !important}
+.sala-acoes .btn{border:2px solid #fff !important;font-weight:900 !important;color:#fff !important;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.sala-acoes .btn[data-ver]{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;text-shadow:none;box-shadow:0 4px 0 #C46F00 !important}
+.sala-acoes .btn[data-mural]{background:linear-gradient(180deg,#B48CFF,#7A45E8) !important;box-shadow:0 4px 0 #4B2399 !important}
+.sala-acoes .btn[data-convidar]{background:linear-gradient(180deg,#5CF07E,#1FC93A) !important;box-shadow:0 4px 0 #13811F !important}
+.sala.ativa .sala-acoes .btn[data-convidar]{background:linear-gradient(180deg,#3FA6FA,#0B7CE8) !important;box-shadow:0 4px 0 #0B4FA8 !important}
+.sala-acoes .btn[data-gerenciar]{background:linear-gradient(180deg,#FFB13C,#F2771E) !important;box-shadow:0 4px 0 #A8450E !important}
+.sala-acoes .btn[data-sair],.sala-acoes .btn[data-voltar]{background:linear-gradient(180deg,#FF6B78,#E52A3A) !important;box-shadow:0 4px 0 #930F1E !important}
+.sala-acoes .btn:active{transform:translateY(3px)}
+.sala-barra .btn{border:2.5px solid #fff !important;font-weight:900 !important}
+.sala-barra #slCriar{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;box-shadow:0 5px 0 #C46F00 !important}
+.sala-barra #slCodigo{background:linear-gradient(180deg,#5CF07E,#1FC93A) !important;color:#fff !important;box-shadow:0 5px 0 #13811F !important;text-shadow:0 1px 0 #13811F}
+.sala-barra #slPublicas{background:linear-gradient(180deg,#B48CFF,#7A45E8) !important;color:#fff !important;box-shadow:0 5px 0 #4B2399 !important}
+#slOutras{background:linear-gradient(180deg,#2E62D6,#2352C0) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 6px 0 rgba(10,25,90,.6) !important}
+.sem-sala{background:linear-gradient(160deg,#3D93FF,#1F5FD8) !important;border:3px solid #fff !important;box-shadow:0 6px 0 #0C3F94 !important}
+
+/* ===================== v37: tela de abertura (carregando e atualização) ===================== */
+.carga{background:
+  radial-gradient(circle,rgba(18,34,96,.22) 5.4px,transparent 6px) 0 0/27px 27px,
+  radial-gradient(ellipse 70% 58% at 50% 50%,#4166BB 0%,#3858A5 42%,#2D4788 72%,#283F7C 100%) !important}
+.carga-in{width:min(330px,88vw) !important;position:relative}
+.carga-tit{margin:0 0 22px !important;display:grid;justify-items:center;gap:0;font:900 30px/1 "Barlow",sans-serif !important;letter-spacing:.06em !important;color:#fff !important;
+  -webkit-text-stroke:7px #170C4F;paint-order:stroke fill;text-shadow:0 5px 0 #170C4F;animation:cgLogo 2.4s ease-in-out infinite}
+.carga-tit b{display:block;font:900 74px/.95 "Barlow",sans-serif !important;letter-spacing:.04em;color:#FFD23F !important;
+  background:linear-gradient(180deg,#FFF6B0 0%,#FFD23F 45%,#F29A12 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:0;filter:drop-shadow(0 0 0 #170C4F) drop-shadow(3px 0 0 #170C4F) drop-shadow(-3px 0 0 #170C4F) drop-shadow(0 3px 0 #170C4F) drop-shadow(0 -3px 0 #170C4F) drop-shadow(0 6px 0 #170C4F);text-shadow:none}
+@keyframes cgLogo{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.carga-in::after{content:"QUIZ DA LIÇÃO DOS JOVENS";position:absolute;left:0;right:0;top:118px;text-align:center;font:900 11px/1 "Barlow",sans-serif;letter-spacing:.22em;color:#8FE6FF;text-shadow:0 2px 0 #170C4F}
+.cb-pista{height:26px !important;margin:62px 0 0 !important;border-radius:99px !important;background:#0E2A6B !important;border:3px solid #fff !important;box-shadow:0 5px 0 #0B1F55,inset 0 3px 4px rgba(0,0,0,.35) !important}
+.cb-fill{border-radius:99px !important;min-width:20px !important;
+  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px),linear-gradient(180deg,#FFEE55,#FFB000) !important;background-size:22px 22px,100% 100% !important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(180,90,0,.35);animation:cgListra .6s linear infinite}
+@keyframes cgListra{to{background-position:22px 0,0 0}}
+.cb-corre{bottom:22px !important;filter:drop-shadow(0 3px 0 rgba(10,20,60,.5))}
+.cb-flag{bottom:20px !important;height:34px !important;background:#fff !important}
+.cb-pct{margin:16px 0 0 !important;font:900 44px/1 "Barlow",sans-serif !important;color:#fff !important;-webkit-text-stroke:6px #170C4F;paint-order:stroke fill;text-shadow:0 4px 0 #170C4F}
+.carga-tx{margin-top:12px !important;color:#fff !important;font:900 14.5px/20px "Barlow",sans-serif !important;text-shadow:0 2px 0 rgba(10,20,60,.6)}
+/* baixando atualização */
+.carga-tx.atualiza{margin-top:16px !important}
+.carga-tx.atualiza span{display:inline-block !important;padding:8px 16px;border-radius:99px;background:linear-gradient(180deg,#5CF07E,#1FC93A);border:2.5px solid #fff;box-shadow:0 4px 0 #13811F;text-shadow:0 1px 0 #13811F;animation:cgAtualiza 1.4s ease-in-out infinite !important}
+@keyframes cgAtualiza{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.carga-nota{margin:14px auto 0 !important;padding:10px 14px;border-radius:16px;background:#FBF1DE;border:3px solid #fff;box-shadow:0 5px 0 #C9A87A;color:#3B5584 !important;font:800 13px/1.4 "Barlow",sans-serif !important}
+.carga-lento p{color:#fff !important;font-weight:800 !important;text-shadow:0 1px 0 rgba(10,20,60,.5)}
+.carga-lento button{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #C46F00 !important;font-weight:900 !important}
+@media (prefers-reduced-motion:reduce){.carga-tit,.cb-fill,.carga-tx.atualiza span{animation:none !important}}
+.carga-ic{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:26px;border:4px solid #fff;box-shadow:0 6px 0 #0B1F55,0 14px 26px rgba(5,15,60,.45);animation:cgIc 1.6s ease-in-out infinite}
+@keyframes cgIc{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+.carga-in::after{top:244px}
+@media (prefers-reduced-motion:reduce){.carga-ic{animation:none}}
+.carga-in::after{content:none !important}
+.carga-sub{margin:-8px 0 0;font:900 11px/1 "Barlow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8FE6FF;text-shadow:0 2px 0 #170C4F}
+.cb-pista{margin-top:58px !important}
+
 </style>
 </head>
 <body class="sem-menu">
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
-    <p class="carga-tit">Corrida do <b>Rolo</b></p>
+    <img class="carga-ic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%22.5%22%20cy%3D%22.42%22%20r%3D%22.75%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235C9BFF%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%231F4BE7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230F2A9E%22%2F%3E%3C%2FradialGradient%3E%3CclipPath%20id%3D%22cl%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cl%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L956.0%20230.0%20L947.1%20341.5Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L863.5%20577.8%20L800.3%20670.2Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L610.4%20833.7%20L509.7%20882.4Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L263.6%20930.0%20L151.9%20922.2Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L-85.2%20841.2%20L-178.3%20779.0Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L-343.8%20590.9%20L-393.7%20490.7Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L-443.8%20245.1%20L-437.3%20133.4Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L-358.8%20-104.6%20L-297.7%20-198.3Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L-111.3%20-365.9%20L-11.7%20-416.8Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L233.3%20-469.6%20L345.1%20-464.3Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L584.0%20-388.4%20L678.3%20-328.3Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cpath%20d%3D%22M256%20230%20L847.9%20-143.7%20L899.9%20-44.6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Cellipse%20cx%3D%22256%22%20cy%3D%22470%22%20rx%3D%22300%22%20ry%3D%2290%22%20fill%3D%22%230a1e6e%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M96%2074%20Q96%2092%20114%2092%20Q96%2092%2096%20110%20Q96%2092%2078%2092%20Q96%2092%2096%2074Z%22%20fill%3D%22%23FFE38A%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M428%2097%20Q428%20110%20441%20110%20Q428%20110%20428%20123%20Q428%20110%20415%20110%20Q428%20110%20428%2097Z%22%20fill%3D%22%23fff%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M440%20386%20Q440%20402%20456%20402%20Q440%20402%20440%20418%20Q440%20402%20424%20402%20Q440%20402%20440%20386Z%22%20fill%3D%22%238FE6FF%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M70%20410%20Q70%20420%2080%20420%20Q70%20420%2070%20430%20Q70%20420%2060%20420%20Q70%20420%2070%20410Z%22%20fill%3D%22%23fff%22%20opacity%3D%220.8%22%2F%3E%3Cg%20transform%3D%22translate%2825.0%20-75.8%29%20scale%281.4%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22icOuro%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%22150%22%20x2%3D%220%22%20y2%3D%22335%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF4B0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23FFC93C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F08A12%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22icTxt%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%22215%22%20x2%3D%220%22%20y2%3D%22372%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF4B0%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23FFC93C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F08A12%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M56%20176%20H112%22%20stroke%3D%22%23170c4f%22%20stroke-width%3D%2222%22%2F%3E%3Cpath%20d%3D%22M28%20226%20H96%22%20stroke%3D%22%23170c4f%22%20stroke-width%3D%2222%22%2F%3E%3Cpath%20d%3D%22M64%20276%20H108%22%20stroke%3D%22%23170c4f%22%20stroke-width%3D%2222%22%2F%3E%3Cpath%20d%3D%22M56%20176%20H112%22%20stroke%3D%22%235EE0FF%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M28%20226%20H96%22%20stroke%3D%22%23FF7AD9%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M64%20276%20H108%22%20stroke%3D%22%237CFFB0%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M230.0%20236.0%20L230.6%20238.6%20L230.7%20241.4%20L230.3%20244.3%20L229.5%20247.2%20L228.1%20250.1%20L226.1%20252.7%20L223.7%20255.1%20L220.9%20257.1%20L217.6%20258.7%20L214.0%20259.8%20L210.2%20260.3%20L206.2%20260.1%20L202.1%20259.3%20L198.2%20257.8%20L194.4%20255.6%20L191.0%20252.7%20L188.0%20249.3%20L185.5%20245.3%20L183.6%20240.8%20L182.4%20236.0%20L182.1%20230.9%20L182.5%20225.8%20L183.8%20220.6%20L186.0%20215.6%20L188.9%20210.9%20L192.7%20206.7%20L197.2%20203.0%20L202.3%20200.1%20L208.0%20197.9%20L214.0%20196.7%20L220.3%20196.4%20L226.6%20197.1%20L232.9%20198.9%20L238.9%20201.7%20L244.6%20205.4%20L249.6%20210.1%20L253.9%20215.7%20L257.3%20221.9%20L259.8%20228.8%20L261.1%20236.0%20L261.3%20243.5%20L260.3%20251.0%20L258.1%20258.4%20L254.6%20265.5%20L250.1%20272.1%20L244.4%20277.9%20L237.9%20282.8%20L230.5%20286.7%20L222.5%20289.4%20L214.0%20290.9%20L205.3%20291.0%20L196.6%20289.7%20L188.0%20287.0%20L179.9%20282.9%20L172.4%20277.6%20L165.8%20271.0%20L160.2%20263.4%20L155.9%20254.9%20L152.9%20245.7%20L151.3%20236.0%20L151.3%20226.1%20L152.9%20216.2%20L156.1%20206.5%20L160.8%20197.3%20L166.9%20188.9%20L174.4%20181.5%20L183.1%20175.3%20L192.7%20170.5%20L203.1%20167.2%20L214.0%20165.6%20L225.1%20165.7%20L236.2%20167.5%20L247.0%20171.2%20L257.2%20176.5%20L266.6%20183.4%20L274.8%20191.9%20L281.6%20201.5%20L286.9%20212.3%20L290.5%20223.9%20L292.2%20236.0%20L292.0%20248.4%20L289.9%20260.7%20L285.8%20272.6%20L279.8%20283.8%20L272.1%20294.1%20L262.7%20303.1%20L252.0%20310.5%20L240.1%20316.3%20L227.3%20320.2%20L214.0%20322.0%20L%2040%20322%22%20stroke%3D%22%23170c4f%22%20stroke-width%3D%2232%22%2F%3E%3Cpath%20d%3D%22M230.0%20236.0%20L230.6%20238.6%20L230.7%20241.4%20L230.3%20244.3%20L229.5%20247.2%20L228.1%20250.1%20L226.1%20252.7%20L223.7%20255.1%20L220.9%20257.1%20L217.6%20258.7%20L214.0%20259.8%20L210.2%20260.3%20L206.2%20260.1%20L202.1%20259.3%20L198.2%20257.8%20L194.4%20255.6%20L191.0%20252.7%20L188.0%20249.3%20L185.5%20245.3%20L183.6%20240.8%20L182.4%20236.0%20L182.1%20230.9%20L182.5%20225.8%20L183.8%20220.6%20L186.0%20215.6%20L188.9%20210.9%20L192.7%20206.7%20L197.2%20203.0%20L202.3%20200.1%20L208.0%20197.9%20L214.0%20196.7%20L220.3%20196.4%20L226.6%20197.1%20L232.9%20198.9%20L238.9%20201.7%20L244.6%20205.4%20L249.6%20210.1%20L253.9%20215.7%20L257.3%20221.9%20L259.8%20228.8%20L261.1%20236.0%20L261.3%20243.5%20L260.3%20251.0%20L258.1%20258.4%20L254.6%20265.5%20L250.1%20272.1%20L244.4%20277.9%20L237.9%20282.8%20L230.5%20286.7%20L222.5%20289.4%20L214.0%20290.9%20L205.3%20291.0%20L196.6%20289.7%20L188.0%20287.0%20L179.9%20282.9%20L172.4%20277.6%20L165.8%20271.0%20L160.2%20263.4%20L155.9%20254.9%20L152.9%20245.7%20L151.3%20236.0%20L151.3%20226.1%20L152.9%20216.2%20L156.1%20206.5%20L160.8%20197.3%20L166.9%20188.9%20L174.4%20181.5%20L183.1%20175.3%20L192.7%20170.5%20L203.1%20167.2%20L214.0%20165.6%20L225.1%20165.7%20L236.2%20167.5%20L247.0%20171.2%20L257.2%20176.5%20L266.6%20183.4%20L274.8%20191.9%20L281.6%20201.5%20L286.9%20212.3%20L290.5%20223.9%20L292.2%20236.0%20L292.0%20248.4%20L289.9%20260.7%20L285.8%20272.6%20L279.8%20283.8%20L272.1%20294.1%20L262.7%20303.1%20L252.0%20310.5%20L240.1%20316.3%20L227.3%20320.2%20L214.0%20322.0%20L%2040%20322%22%20stroke%3D%22url%28%23icOuro%29%22%20stroke-width%3D%2220%22%2F%3E%3Cpath%20d%3D%22M230.0%20236.0%20L230.6%20238.6%20L230.7%20241.4%20L230.3%20244.3%20L229.5%20247.2%20L228.1%20250.1%20L226.1%20252.7%20L223.7%20255.1%20L220.9%20257.1%20L217.6%20258.7%20L214.0%20259.8%20L210.2%20260.3%20L206.2%20260.1%20L202.1%20259.3%20L198.2%20257.8%20L194.4%20255.6%20L191.0%20252.7%20L188.0%20249.3%20L185.5%20245.3%20L183.6%20240.8%20L182.4%20236.0%20L182.1%20230.9%20L182.5%20225.8%20L183.8%20220.6%20L186.0%20215.6%20L188.9%20210.9%20L192.7%20206.7%20L197.2%20203.0%20L202.3%20200.1%20L208.0%20197.9%20L214.0%20196.7%20L220.3%20196.4%20L226.6%20197.1%20L232.9%20198.9%20L238.9%20201.7%20L244.6%20205.4%20L249.6%20210.1%20L253.9%20215.7%20L257.3%20221.9%20L259.8%20228.8%20L261.1%20236.0%20L261.3%20243.5%20L260.3%20251.0%20L258.1%20258.4%20L254.6%20265.5%20L250.1%20272.1%20L244.4%20277.9%20L237.9%20282.8%20L230.5%20286.7%20L222.5%20289.4%20L214.0%20290.9%20L205.3%20291.0%20L196.6%20289.7%20L188.0%20287.0%20L179.9%20282.9%20L172.4%20277.6%20L165.8%20271.0%20L160.2%20263.4%20L155.9%20254.9%20L152.9%20245.7%20L151.3%20236.0%20L151.3%20226.1%20L152.9%20216.2%20L156.1%20206.5%20L160.8%20197.3%20L166.9%20188.9%20L174.4%20181.5%20L183.1%20175.3%20L192.7%20170.5%20L203.1%20167.2%20L214.0%20165.6%20L225.1%20165.7%20L236.2%20167.5%20L247.0%20171.2%20L257.2%20176.5%20L266.6%20183.4%20L274.8%20191.9%20L281.6%20201.5%20L286.9%20212.3%20L290.5%20223.9%20L292.2%20236.0%20L292.0%20248.4%20L289.9%20260.7%20L285.8%20272.6%20L279.8%20283.8%20L272.1%20294.1%20L262.7%20303.1%20L252.0%20310.5%20L240.1%20316.3%20L227.3%20320.2%20L214.0%20322.0%20L%2040%20322%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%225%22%20transform%3D%22translate%28-2.5%20-3%29%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="96" height="96">
+    <p class="carga-tit">Corrida do <b>Rolo</b></p><p class="carga-sub">Quiz da Lição dos Jovens</p>
     <div class="cb-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="cb-fill"></i><span class="cb-corre" aria-hidden="true"><svg class="cg-boneco" viewBox="0 0 9 12" width="27" height="36" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="5" height="1" fill="#3A2416"/><rect x="1" y="1" width="7" height="1" fill="#3A2416"/><rect x="1" y="2" width="7" height="1" fill="#F2BE2E"/><rect x="1" y="3" width="1" height="1" fill="#D9A47A"/><rect x="2" y="3" width="1" height="1" fill="#22183A"/><rect x="3" y="3" width="3" height="1" fill="#D9A47A"/><rect x="6" y="3" width="1" height="1" fill="#22183A"/><rect x="7" y="3" width="1" height="1" fill="#D9A47A"/><rect x="1" y="4" width="7" height="1" fill="#D9A47A"/><rect x="2" y="5" width="5" height="1" fill="#8FE6FF"/><rect x="1" y="6" width="7" height="1" fill="#8FE6FF"/><rect x="0" y="7" width="1" height="1" fill="#D9A47A"/><rect x="1" y="7" width="2" height="1" fill="#8FE6FF"/><rect x="3" y="7" width="3" height="1" fill="#524F9C"/><rect x="6" y="7" width="2" height="1" fill="#8FE6FF"/><rect x="8" y="7" width="1" height="1" fill="#D9A47A"/><rect x="1" y="8" width="7" height="1" fill="#8FE6FF"/><rect x="1" y="9" width="1" height="1" fill="#5CB8D6"/><rect x="2" y="9" width="5" height="1" fill="#8FE6FF"/><rect x="7" y="9" width="1" height="1" fill="#5CB8D6"/><g class="cg-p1"><rect x="2" y="10" width="1" height="1" fill="#D9A47A"/><rect x="6" y="10" width="1" height="1" fill="#D9A47A"/><rect x="1" y="11" width="2" height="1" fill="#6B4A33"/><rect x="6" y="11" width="2" height="1" fill="#6B4A33"/></g><g class="cg-p2"><rect x="3" y="10" width="1" height="1" fill="#D9A47A"/><rect x="5" y="10" width="1" height="1" fill="#D9A47A"/><rect x="3" y="11" width="1" height="1" fill="#6B4A33"/><rect x="5" y="11" width="2" height="1" fill="#6B4A33"/></g></svg></span><span class="cb-flag" aria-hidden="true"></span></div>
     <p class="cb-pct"><b class="cb-n">0%</b></p>
     <p class="carga-tx" aria-hidden="true"><span>Desenrolando o rolo…</span><span>Chamando os personagens…</span><span>Marcando as casas da pista…</span><span>Abrindo a lição da semana…</span><span>Contando as moedas…</span><span>Quase na largada…</span></p>
@@ -12089,7 +12155,7 @@ async function telaSalas(recarregar){
   $("slCodigo").onclick = () => modalEntrarCodigo("");
   $("slPublicas").onclick = modalSalasPublicas;
   app.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => { definirSala(b.dataset.ver); corridaVista = "pista"; nav("ranking"); });
-  app.querySelectorAll("[data-mural]").forEach(b => b.onclick = () => { definirSala(b.dataset.mural); telaMural(); });
+  app.querySelectorAll("[data-mural]").forEach(b => b.onclick = () => { definirSala(b.dataset.mural); nav("mural"); });
   app.querySelectorAll("[data-convidar]").forEach(b => b.onclick = () => convidarSala(achar(b.dataset.convidar)));
   app.querySelectorAll("[data-gerenciar]").forEach(b => b.onclick = () => modalGerenciarSala(achar(b.dataset.gerenciar)));
   app.querySelectorAll("[data-sair]").forEach(b => b.onclick = () => sairDaSala(achar(b.dataset.sair)));
@@ -19517,11 +19583,31 @@ function dinheiroDoAlbum(){ try{ return albumPagas().length * ALBUM_DIN_PAGINA; 
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
   var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos da Lição', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
+  var HIST = [], VOLTANDO = false;
+  (function(){
+    var orig = window.nav; if(typeof orig !== 'function' || orig.__hist) return;
+    var novo = function(tab){
+      try{
+        var at = typeof tabAtual !== 'undefined' ? tabAtual : '';
+        if(!VOLTANDO && !window.CONTA_INTERNA && at && at !== 'conta' && tab !== at){ HIST.push(at); if(HIST.length > 20) HIST.shift(); }
+      }catch(e){}
+      return orig.apply(this, arguments);
+    };
+    novo.__hist = true; window.nav = novo;
+  })();
+  /* botões de voltar que saem da aba (a tela "Minha conta" e a lista de salas da Corrida não existem mais): esses usam o histórico */
+  var SAIDAS = ['crVoltar', 'muVoltar', 'slVoltarConta', 'admVoltar', 'pVoltar'];
   function voltar(){
-    var app = document.getElementById('app'), v = app && app.querySelector('.pg-voltar, #crVoltar');
+    var app = document.getElementById('app');
+    var v = app && [].filter.call(app.querySelectorAll('.pg-voltar'), function(b){ return SAIDAS.indexOf(b.id) < 0; })[0];
     if(v){ v.click(); return; }
-    var tela = document.body.dataset.tela || '';
-    tocarNav(tela === 'quiz' ? 'estudar' : 'inicio');
+    var tela = document.body.dataset.tela || '', atual = typeof tabAtual !== 'undefined' ? tabAtual : tela;
+    var ant = null; while(HIST.length){ var t = HIST.pop(); if(t !== atual && t !== 'conta'){ ant = t; break; } }
+    if(!ant) ant = atual === 'quiz' ? 'estudar' : (atual === 'inicio' ? null : 'inicio');
+    if(!ant) return;
+    VOLTANDO = true;
+    try{ if(ant === 'ranking' && typeof corridaVista !== 'undefined') corridaVista = 'pista'; window.nav(ant); } finally { VOLTANDO = false; }
   }
   function topo(){
     var tb = document.getElementById('topbar'); if(!tb) return;
