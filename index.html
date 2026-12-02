@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.133321">
+<meta name="versao" content="20261202.140836">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5897,6 +5897,53 @@ body,body[data-tela="ranking"]{background:
 .mais2{background:linear-gradient(180deg,#FFEE55,#FFC80A) !important;color:#5a2e00 !important;border:1.5px solid #fff;box-shadow:0 2px 0 #C46F00;padding:2px 7px 2px 3px !important;font-size:11.5px !important;font-weight:900 !important}
 .mais2 .moeda{width:14px !important;height:14px !important}
 .modal.gm-auto .din-saldo b{color:#13811F !important}.modal.gm-auto .din-saldo small{color:#3B5584 !important}
+
+/* ===================== v35: capa do álbum e trocas ===================== */
+.cp-tit{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:#FFE84D !important;color:#FFE84D !important;
+  -webkit-text-stroke:calc(2.2*var(--u)) #1B1150;paint-order:stroke fill;filter:drop-shadow(0 calc(3*var(--u)) 0 rgba(0,0,0,.45)) !important}
+.cp[data-album="nt"] .cp-tit{-webkit-text-fill-color:#FFFFFF !important;color:#fff !important;-webkit-text-stroke-color:#5A0F2A}
+.cp-n{color:#fff !important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cp-sub{color:#fff !important;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+/* trocar: escolher a pessoa */
+.tr-intro{margin:0 0 8px;font:800 13.5px/1.35 "Barlow",sans-serif;color:#3B5584}
+.tr-intro b{color:#A44A1F}
+.tr-lista{gap:8px !important}
+.tr-membro{background:#FFFBF0 !important;border:2.5px solid #E9C99A !important;border-radius:16px !important;box-shadow:0 3px 0 #D9A46F;color:#2B3F6B !important;padding:9px 12px !important}
+.tr-membro.tem-nova{background:#EAFBEA !important;border-color:#7FD68A !important;box-shadow:0 3px 0 #4FA85B}
+.tr-membro:active{transform:translateY(2px)}
+.tr-membro .tr-av{flex:none;width:40px;height:46px;border-radius:10px;background:linear-gradient(180deg,#C9D6EE,#A9BCE0);display:grid;place-items:end center;overflow:hidden;border:2px solid #fff}
+.tr-mb-tx{flex:1;min-width:0;display:grid;gap:4px}
+.tr-mb-tx>b{font:900 15.5px/1.15 "Barlow",sans-serif;color:#1A3A8A !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-mb-info{display:flex;flex-wrap:wrap;gap:5px}
+.tr-mb-rep,.tr-mb-nova,.tr-mb-sem{padding:2px 8px;border-radius:99px;font:900 11.5px/1.3 "Barlow",sans-serif}
+.tr-mb-rep{background:#1A6FD8;color:#fff}
+.tr-mb-nova{background:linear-gradient(180deg,#5CF07E,#1FC93A);color:#fff;text-shadow:0 1px 0 #13811F}
+.tr-mb-sem{background:#E8DCC6;color:#5B4A35}
+.tr-membro>i{color:#1A6FD8 !important;opacity:1 !important;font-weight:900;font-size:20px}
+/* trocar: escolher as figurinhas */
+.modal.gm-auto .tr-bloco{background:#FFFBF0 !important;border:2px solid #E9C99A !important;box-shadow:0 3px 0 #D9A46F}
+.modal.gm-auto .tr-bloco .tr-tit{color:#2B3F6B !important}
+.modal.gm-auto .tr-bloco .tr-tit b{color:#A44A1F !important}
+.modal.gm-auto .tr-bloco .tr-tit em{background:#1A6FD8 !important;color:#fff !important}
+.modal.gm-auto .tr-dica{color:#3B5584 !important}
+.modal.gm-auto .tr-leg.nova,.modal.gm-auto .tr-tag.nova{background:linear-gradient(180deg,#5CF07E,#1FC93A) !important;border:0 !important;color:#fff !important;text-shadow:0 1px 0 #13811F}
+.modal.gm-auto .tr-leg.tem,.modal.gm-auto .tr-tag.tem{background:#E8DCC6 !important;border:0 !important;color:#4A3A28 !important}
+.modal.gm-auto .tr-tag.unica{background:#FFE84D !important;border:0 !important;color:#5a2e00 !important}
+.modal.gm-auto .tr-filtro{color:#2B3F6B !important}
+.modal.gm-auto .tr-rodape{background:#1A4FB8 !important;border:2.5px solid #fff;box-shadow:0 -4px 14px rgba(10,30,90,.35) !important}
+.modal.gm-auto .tr-rodape p{color:#fff !important}
+.modal.gm-auto .tr-rodape p b{color:#FFE84D !important}
+.modal.gm-auto .tr-alerta{background:#FFF4C2 !important;border:1.5px solid #E0B020 !important;color:#5a3a00 !important}
+.modal.gm-auto .tr-alerta b{color:#8A3A00 !important}
+.modal.gm-auto .tr-alerta.azul{background:#E3F0FF !important;border-color:#7FB2F0 !important;color:#173F8A !important}
+.modal.gm-auto .tr-alerta.azul b{color:#0F2F70 !important}
+.modal.gm-auto .tr-meio .ij{filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.modal.gm-auto .pg-voltar{background:linear-gradient(180deg,#2F86F0,#1767D6) !important;color:#fff !important;border:2px solid #fff !important;box-shadow:0 3px 0 #0C3F94 !important}
+.modal.gm-auto .erro{color:#C8222F !important}
+.modal.gm-auto .tr-rodape p.tr-alerta{color:#5a3a00 !important}
+.modal.gm-auto .tr-rodape p.tr-alerta b{color:#8A3A00 !important}
+.modal.gm-auto .tr-rodape p.tr-alerta.azul{color:#173F8A !important}
+.modal.gm-auto .tr-rodape p.tr-alerta.azul b{color:#0F2F70 !important}
 
 </style>
 </head>
@@ -17205,7 +17252,9 @@ async function modalTrocar(op){
     const comRep = membros.filter(x => repDe(x.uid) > 0).sort((a, b) => repDe(b.uid) - repDe(a.uid));
     if(!comRep.length){ el.innerHTML = `<div class="alb-tranca">${iconeSVG("troca")}<p>Ninguém da sala <b>${esc(sala.nome)}</b> tem figurinha repetida agora.<br>Quem tiver repetida aparece aqui.</p></div>`; return; }
     const passo1 = () => {
-      el.innerHTML = `<p class="muted small" style="margin-top:0">Quem da sala <b>${esc(sala.nome)}</b> tem repetidas para trocar:</p><div class="tr-lista">${comRep.map(x => { const r = repDe(x.uid); return `<button type="button" class="tr-membro" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><b>${esc(x.nome || "?")}</b><small>${r} ${r === 1 ? "repetida" : "repetidas"}</small><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
+      const invEu = albumInventario(), novasDe = uid => { const t = albuns[uid] || ""; let n = 0; ALBUM_CARTAS.forEach((c, i) => { if(+t[i] > 1 && !((invEu[c.id] || 0) > 0)) n++; }); return n; };
+      const ord = comRep.slice().sort((a, b) => novasDe(b.uid) - novasDe(a.uid) || repDe(b.uid) - repDe(a.uid));
+      el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">✨ ${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
       el.querySelectorAll("[data-uid]").forEach(b => b.onclick = () => passo2(comRep.find(x => x.uid === b.dataset.uid)));
     };
     const passo2 = async outro => {
