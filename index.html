@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261201.234045">
+<meta name="versao" content="20261202.001622">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#070B18">
@@ -4459,13 +4459,6 @@ input:focus,select:focus,textarea:focus{border-color:#5EE0FF;box-shadow:0 0 0 4p
   .bottomnav button[aria-current="page"]{color:#5EE0FF}
   .bottomnav button[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#5EE0FF;box-shadow:0 0 8px #5EE0FF}
   .nav-pilula{opacity:0 !important}
-  /* Lição: botão central em destaque */
-  #nav button[data-tab="estudar"] .ic{width:54px;height:54px;margin:-26px auto 2px;display:grid;place-items:center;border-radius:18px;
-    background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 4px 0 var(--c3),0 10px 22px rgba(34,166,211,.45),0 0 0 5px #0F142A;transform:rotate(0)}
-  #nav button[data-tab="estudar"] .ic svg{stroke:#04202c;width:26px;height:26px}
-  #nav button[data-tab="estudar"][aria-current="page"]::after{display:none}
-  #nav button[data-tab="estudar"][aria-current="page"] .ic{background:linear-gradient(180deg,var(--o1),var(--o2));box-shadow:0 4px 0 var(--o3),0 10px 22px rgba(245,189,69,.45),0 0 0 5px #0F142A}
-  #nav button[data-tab="estudar"][aria-current="page"]{color:#FFD45E}
   #nav .nav-n{position:absolute !important;top:1px !important;right:calc(50% - 24px) !important;margin:0 !important}
   #nav .nav-cd{position:absolute !important}
   body:not(.sem-menu) .wrap{padding-bottom:112px}
@@ -4880,6 +4873,95 @@ body{min-height:100vh}
 @keyframes bauPisca{0%,100%{box-shadow:0 2px 0 #B07A12,0 0 6px rgba(255,212,94,.4)}50%{box-shadow:0 2px 0 #B07A12,0 0 16px rgba(255,212,94,.95)}}
 .v2 .hm-ola-tx .hm-chips{justify-content:flex-start !important;align-items:center !important;flex-wrap:nowrap;width:max-content}
 @media (max-width:379px){ .v2 .hm-ola-tx .hm-chip{font-size:10.5px;padding:2px 6px} .v2 .hm-ola{gap:7px} }
+
+/* ===================== v4 ===================== */
+/* menu: todos os ícones iguais; só se mexem quando tocados */
+#nav button.novidade{animation:none !important}
+#nav button.rd-pop .ic{animation:rdPop .42s cubic-bezier(.3,1.7,.5,1)}
+@keyframes rdPop{0%{transform:scale(1)}35%{transform:scale(.78)}70%{transform:scale(1.14) translateY(-2px)}100%{transform:scale(1)}}
+.bottomnav button .ic{transition:none}
+
+/* Início: o dia solto na tela + ícones na lateral */
+.v3-palco{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:12px;align-items:start;margin:6px 0 18px;isolation:isolate}
+.v3-palco::before{content:"";position:absolute;z-index:-1;left:-40px;top:-30px;width:300px;height:260px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(124,92,255,.34),rgba(124,92,255,.10) 60%,transparent)}
+.v3-palco::after{content:"";position:absolute;z-index:-1;right:-20px;top:40px;width:180px;height:180px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(94,224,255,.18),transparent)}
+.v2 .v3-palco .hm-hoje{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;overflow:visible;border-radius:0 !important}
+.v2 .v3-palco .hm-hoje::before{display:none}
+.v2 .v3-palco .hm-hoje .hm-sobre{color:#5EE0FF;font-size:11px;letter-spacing:.14em}
+.v2 .v3-palco .hm-hoje .hm-tag{background:rgba(245,189,69,.16);color:#FFD45E;border:1px solid rgba(245,189,69,.4);font-size:10.5px}
+.v2 .v3-palco .hm-hoje h2{font:900 23px/1.12 "Barlow",sans-serif;margin:6px 0 2px;background:linear-gradient(90deg,#fff 0%,#DDF7FF 60%,#A9EBFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.v2 .v3-palco .hm-hoje .hm-sub{font-size:12.5px;color:#A7B1D6}
+/* a semana como trilha de fases */
+.v2 .v3-palco .v2-semana{border:0 !important;padding:0 !important;margin:14px 0 4px !important;background:none !important}
+.v2 .v3-palco .v2-semana .hm-cab{margin:0 0 6px}
+.v2 .v3-palco .v2-semana .hm-cab span{font-size:10.5px !important;color:#8E99C4 !important}
+.v2 .v3-palco .hm-dots{position:relative;gap:0 !important}
+.v2 .v3-palco .hm-dots::before{content:"";position:absolute;left:7%;right:7%;top:11px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(94,224,255,.45),rgba(155,131,255,.45))}
+.v2 .v3-palco .hm-dots div{position:relative;z-index:1}
+.v2 .v3-palco .hm-dots i{width:24px !important;height:24px !important;font-size:11px !important;border:2px solid #2B3566 !important;background:#141B36 !important;box-shadow:0 2px 0 #070B18}
+.v2 .v3-palco .hm-dots .ok i{background:linear-gradient(180deg,#7FE6FF,#22A6D3) !important;border-color:#BFF3FF !important;color:#04202c}
+.v2 .v3-palco .hm-dots .late i{background:linear-gradient(180deg,#FFE38A,#E9A21F) !important;border-color:#FFE9A6 !important;color:#3a2400}
+.v2 .v3-palco .hm-dots .hoje i{border-color:#FFD45E !important;box-shadow:0 0 0 4px rgba(255,212,94,.18),0 0 14px rgba(255,212,94,.55) !important;animation:rdHoje 1.8s ease-in-out infinite}
+@keyframes rdHoje{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.v2 .v3-palco .hm-dots small{font-size:9.5px;color:#7F8AB6}
+.v2 .v3-palco .hm-dots .hoje small{color:#FFD45E}
+/* botões: jogar grande e brilhante, estudar discreto */
+.v2 .v3-palco .hm-acoes{margin-top:14px;gap:8px}
+.v2 .v3-palco .hm-acoes #inJogar{min-height:52px;font-size:17px;border-radius:18px;position:relative;overflow:hidden}
+.v2 .v3-palco .hm-acoes #inJogar::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);animation:rdBrilho 3.4s ease-in-out infinite}
+@keyframes rdBrilho{0%,60%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.v2 .v3-palco .hm-acoes #inEstudar,.v2 .v3-palco .hm-acoes #inVer{min-height:40px;font-size:14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(150,170,255,.22);box-shadow:none;color:#DDE3FF}
+.v2 .v3-palco .hm-contagem{font-size:12px;color:#8E99C4;margin-top:8px}
+/* ícones da lateral */
+.v3-rail{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:2px}
+.v3-rail #sqCard{display:none !important}
+.v3-rail .bau-card{margin:0}
+.v3-rail .bau-card .bau-ic{width:58px;height:50px}
+.v3-sq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.v3-sq:focus-visible{outline:3px solid #5EE0FF;outline-offset:3px;border-radius:12px}
+.v3-sq:active{transform:translateY(2px)}
+.v3-sq-ic{display:block;width:52px;height:52px}
+.v3-sq-ic svg{width:100%;height:100%;display:block}
+.v3-sq.espera .v3-sq-ic{filter:grayscale(1) brightness(.8) contrast(.9);opacity:.85}
+.v3-sq.pronto .v3-sq-ic{filter:drop-shadow(0 0 9px rgba(168,139,255,.85));animation:bauBalanca 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.v3-sq .bau-relogio{margin-top:-5px;max-width:74px;white-space:nowrap}
+.v3-sq .bau-relogio span{overflow:hidden;text-overflow:ellipsis}
+.v3-sq.pronto .bau-relogio{color:#fff;background:linear-gradient(180deg,#A88BFF,#6A4BF0);border-color:#CDBEFF;box-shadow:0 2px 0 #3B23A6,0 0 12px rgba(168,139,255,.7);animation:none}
+@media (max-width:379px){ .v3-palco{grid-template-columns:minmax(0,1fr) 60px;gap:8px} .v2 .v3-palco .hm-hoje h2{font-size:21px} }
+@media (min-width:900px){ .v3-palco{grid-template-columns:minmax(0,1fr) 80px} }
+
+/* Ranking e Corrida: topo com os botões de sala e lição */
+.rk3-topo{max-width:640px;margin:0 auto 12px;display:flex;gap:8px;align-items:stretch}
+.rk-corrida{margin-top:0}
+.rk3-pill{all:unset;box-sizing:border-box;position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:16px;cursor:pointer;
+  background:linear-gradient(180deg,#1b3672,#142a5c);border:1.5px solid rgba(150,190,255,.3);box-shadow:0 3px 0 #08142e}
+.rk3-pill.so{cursor:default}
+.rk3-pill:focus-within,.rk3-pill:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.rk3-pill:active:not(.so){transform:translateY(2px);box-shadow:0 1px 0 #08142e}
+.rk3-pill-ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#0B1834;color:#7FE6FF}
+.rk3-pill-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rk3-pill-tx{flex:1;min-width:0;display:grid}
+.rk3-pill-tx small{font:900 10px/1.2 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7FA0D8}
+.rk3-pill-tx b{font:900 15px/1.2 "Barlow",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk3-pill-seta{flex:none;color:#9DB4E6;display:grid}
+.rk3-pill-seta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rk3-lic select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.rk3-share{all:unset;box-sizing:border-box;flex:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:16px;font:900 13px "Barlow",sans-serif;color:#3a2400;
+  background:linear-gradient(180deg,#FFE38A,#F5BD45);box-shadow:0 3px 0 #B07A12}
+.rk3-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rk3-share:disabled{opacity:.45;cursor:default}
+.rk3-share:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
+.rk3-share:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #B07A12}
+@media (max-width:379px){ .rk3-share span{display:none} .rk3-share{padding:0 12px} }
+.rk3 .rk3-per{margin-top:0}
+/* Corrida: sem o cabeçalho antigo e sem o pódio (o compartilhar está no Ranking) */
+.rk-corrida .lado{display:none !important}
+.rk-corrida.result-area,.rk-corrida{display:block !important}
+.rk-corrida .principal{max-width:none}
+.rk-corrida .pod{display:none !important}
+.rk-corrida{max-width:900px !important;margin:0 auto !important}
 
 </style>
 </head>
@@ -7541,7 +7623,7 @@ function desenharPodio(x, top, imgs, titulo, sala){
   x.globalAlpha = 1;
   /* o alto: a etiqueta Pódio, o título e a sala */
   x.textAlign = "center"; x.textBaseline = "alphabetic";
-  x.font = "800 30px " + BR; const et = "PÓDIO DA CORRIDA", ew = x.measureText(et).width + 64;
+  x.font = "800 30px " + BR; const et = top.length && top[0].passos == null ? "PÓDIO DO RANKING" : "PÓDIO DA CORRIDA", ew = x.measureText(et).width + 64;
   g = x.createLinearGradient(cx - ew / 2, 0, cx + ew / 2, 0); g.addColorStop(0, "#FFE27A"); g.addColorStop(1, "#F2A53A");
   x.fillStyle = g; x.beginPath(); x.roundRect(cx - ew / 2, 70, ew, 58, 29); x.fill();
   x.fillStyle = "#3A2A00"; x.fillText(et, cx, 110);
@@ -7575,7 +7657,7 @@ function desenharPodio(x, top, imgs, titulo, sala){
     let nome = j.nome; while(x.measureText(nome).width > c.w + 40 && nome.length > 3) nome = nome.slice(0, -2).trim() + "…";
     x.fillText(nome, c.x, ny - 40);
     x.font = "600 28px " + BR; x.fillStyle = "#D9D3FF";
-    x.fillText(`${(Math.round(j.passos * 10) / 10).toLocaleString("pt-BR")} ${j.passos === 1 ? "passo" : "passos"} · ${fmt(j.pts)} pts`, c.x, ny);
+    x.fillText(j.passos == null ? `${fmt(j.pts)} pts` : `${(Math.round(j.passos * 10) / 10).toLocaleString("pt-BR")} ${j.passos === 1 ? "passo" : "passos"} · ${fmt(j.pts)} pts`, c.x, ny);          // no Ranking (por pontos) não há passos
     /* o personagem em pé sobre o nome */
     const img = imgs[c.k];
     if(img){ const ih = c.k ? 260 : 330, iw = ih * img.width / img.height, py = ny - 86 - ih;
@@ -14845,7 +14927,7 @@ function modalDinheiro(){
   modal("Seu dinheiro", `<div class="din-modal">
       <div class="din-saldo"><span aria-hidden="true">${DINHEIRO}</span><div><small>Você tem</small><b>${fmt(dinheiro())}</b></div><div><small>Ganhou</small><b>${fmt(dinheiroGanho())}</b></div><div><small>Gastou</small><b>${fmt(dinheiroGasto())}</b></div></div>
       <h4>Como ganhar</h4>
-      <p>Os <b>3 primeiros da semana</b> nas salas que valem dinheiro (<b>💵 Vale dinheiro</b>, quem marca é o master) ganham quando a lição acaba (sábado de madrugada):</p>
+      <p>Os <b>3 primeiros da semana</b> nas salas que valem dinheiro ganham quando a lição acaba (sábado de madrugada):</p>
       <div class="din-podio"><span class="p1"><b>1º</b>${DINHEIRO}10</span><span class="p2"><b>2º</b>${DINHEIRO}7</span><span class="p3"><b>3º</b>${DINHEIRO}5</span></div>
       <p class="muted small">Vale a posição na Corrida da lição (a sala precisa de pelo menos ${DIN_MIN_JOGADORES} jogadores). Empatou? Todos os empatados ganham. Cada pessoa ganha uma vez por lição: se ficar no pódio de duas salas, recebe o melhor prêmio.</p>
       <h4>Prêmios recebidos</h4>
@@ -15095,7 +15177,7 @@ function dicaDaLoja(){
   if(_dicaLoja || !usuario || !perfil || perfil.viuLoja || lsGet(KEY + ":viuLoja:" + usuario.uid, 0)) return;
   _dicaLoja = true;
   const tentar = n => {
-    const alvo = document.querySelector('#nav [data-tab="loja"]');
+    const alvo = document.querySelector('.v2-tiles .t-loja') || document.querySelector('#nav [data-tab="loja"]');          // a Loja saiu do menu: o balão aponta para o atalho do Início
     if(!alvo || $("nav").hidden || tabAtual !== "inicio" || document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav")){ if(n < 90) setTimeout(() => tentar(n + 1), 1000); else _dicaLoja = false; return; }
     const r = alvo.getBoundingClientRect(), emCima = r.top > window.innerHeight / 2, el = document.createElement("div");
     el.className = "dica-nav " + (emCima ? "acima" : "abaixo"); el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Novidade: loja");
@@ -17906,8 +17988,15 @@ const RK_ICONES = {
   sobe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   desce: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
   igual: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',
+  livro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>',
+  seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
   coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
 };
+function rkSalaBtn(sala, varias, id){
+  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>`;
+  return varias ? `<button type="button" class="rk3-pill" id="${id}" aria-label="Sala ${esc(sala.nome)}: trocar de sala">${tx}<span class="rk3-pill-seta">${RK_ICONES.seta}</span></button>` : `<div class="rk3-pill so">${tx}</div>`;
+}
 function rkSeg(){
   return `<div class="rk3-seg" role="tablist" aria-label="Ver ranking ou corrida">
     <button type="button" role="tab" data-rv="ranking" aria-selected="${rkVista === "ranking"}">Ranking</button>
@@ -17921,7 +18010,18 @@ async function telaRanking(){
   if(rkVista === "corrida"){
     const p = telaCorridaPistas();              // a Corrida do jogo, igual a antes (o pódio fica na aba Ranking)
     const raiz = app.firstElementChild;
-    if(raiz){ raiz.classList.add("rk-corrida"); raiz.insertAdjacentHTML("beforebegin", rkSeg()); ligarSeg(); }
+    if(raiz){
+      const sala = salaAtual(), varias = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), tri = corridaModo === "tri";
+      const lic = cfg.lics.find(l => l.id === corridaLicao) || cfg.atual;
+      const rot = tri ? "Trimestre inteiro" : lic ? "Lição " + lic.n : "Lição";
+      raiz.classList.add("rk-corrida");
+      raiz.insertAdjacentHTML("beforebegin", rkSeg() + `<div class="rk3-topo">${rkSalaBtn(sala, varias, "corSala")}
+        <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${tri ? "Período" : "Lição"}</small><b>${esc(rot)}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
+          <select id="corLic" aria-label="Escolher a lição da corrida">${cfg.lics.map(l => `<option value="${l.id}" ${!tri && lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}<option value="tri" ${tri ? "selected" : ""}>Trimestre inteiro</option></select></label></div>`);
+      ligarSeg();
+      const cs = $("corSala"); if(cs) cs.onclick = () => { corridaVista = "salas"; window.scrollTo(0, 0); telaRanking(); };
+      const cl = $("corLic"); if(cl) cl.onchange = () => { if(cl.value === "tri") corridaModo = "tri"; else { corridaModo = "licao"; corridaLicao = cl.value; } if(typeof tocar === "function") tocar("toque"); telaRanking(); };
+    }
     return p;
   }
   return telaRankingPontos();
@@ -17931,7 +18031,7 @@ async function telaRankingPontos(){
   if(["dia", "semana", "tri"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
   const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
-    <div class="rk3-sub"><div><small>Sala</small><b>${esc(sala.nome)}</b></div>${variasSalas ? `<button type="button" class="rk3-salas" id="rkSalas" aria-label="Trocar de sala" title="Trocar de sala">${RK_ICONES.salas}</button>` : ""}</div>
+    <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}<button type="button" class="rk3-share" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}<span>Compartilhar</span></button></div>
     <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}</div>
     <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
   ligarSeg();
@@ -17961,6 +18061,9 @@ async function telaRankingPontos(){
     if(!ids.length) h = `<section class="panel"><p class="vazio">${rkPeriodo === "dia" ? "Ninguém da sala fez o quiz de hoje ainda. Seja o primeiro!" : "Ainda não há pontos " + quando + "."}</p></section>`;
     else {
       const top = ids.slice(0, 3).map(pessoa);
+      /* compartilhar: a mesma imagem do pódio do jogo, com os pontos do período */
+      PODIO_ATUAL = { top: top.map(j => ({ uid: j.uid, nome: j.nome, profeta: j.profeta, nivel: j.nivel, mov: (pessoas[j.uid] || {}).mov || "", pts: agora[j.uid], passos: null })), titulo: "Ranking · " + PER[rkPeriodo], sala: sala.nome };
+      const sh = $("rkShare"); if(sh){ sh.disabled = false; sh.onclick = () => { if(typeof tocar === "function") tocar("toque"); compartilharPodio(sh); }; }
       h += `<section class="rk3-pod" aria-label="Os três primeiros ${quando}"><ol>${[1, 0, 2].map(k => { const j = top[k];
         if(!j) return `<li class="p${k + 1} vago"><span class="rk3-av"><span>?</span></span><b>Ainda livre</b><span class="rk3-pts">—</span><div class="rk3-bloco">${k + 1}</div></li>`;
         return `<li class="p${k + 1} ${j.uid === usuario.uid ? "eu" : ""}">${k === 0 ? `<span class="rk3-coroa">${RK_ICONES.coroa}</span>` : ""}${av(j)}<b>${esc(j.uid === usuario.uid ? "Você" : j.nome)}</b>${pts(agora[j.uid])}<div class="rk3-bloco">${k + 1}</div></li>`; }).join("")}</ol></section>`;
@@ -17996,6 +18099,11 @@ async function telaRankingPontos(){
     sino:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
     trofeu:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
   };
+  var SQ_SVG = '<svg class="sq-svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sqA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A88BFF"/><stop offset="1" stop-color="#5B35D9"/></linearGradient><linearGradient id="sqO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E09A1E"/></linearGradient></defs>' +
+    '<circle cx="32" cy="33" r="27" fill="#2a1a6e"/><circle cx="32" cy="31" r="27" fill="url(#sqA)" stroke="url(#sqO)" stroke-width="4"/>' +
+    '<path d="M20 50V14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<path d="M21.5 15h24l-4 8 4 8h-24z" fill="#fff"/><path d="M21.5 15h6v5.3h-6zM33.5 15h6v5.3h-6zM27.5 20.3h6v5.4h-6zM39.5 20.3h4.6l-2.6 5.4h-2zM21.5 25.7h6V31h-6zM33.5 25.7h6V31h-6z" fill="#241A52"/>' +
+    '<path d="M44 38l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="url(#sqO)" stroke="#9A6200" stroke-width="1"/></svg>';
   function svg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true" data-rd="1">' + P[k] + '</svg>'; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 
@@ -18038,10 +18146,10 @@ async function telaRankingPontos(){
     /* saldo, sino e conta ficam no cabeçalho do jogador (a faixa de cima sai do Início) */
     var dir = el('div', 'v3-dir',
       '<button type="button" class="v3-sino" hidden aria-label="Notificações">' + svg('sino') + '<b></b></button>' +
-      '<button type="button" class="v3-moedas" title="Suas moedas: abrir a loja"><i class="moeda" aria-hidden="true"></i><b></b></button>' +
+      '<button type="button" class="v3-moedas" title="Suas moedas: como ganhar"><i class="moeda" aria-hidden="true"></i><b></b></button>' +
       '<button type="button" class="v3-din" title="Seu dinheiro: como ganhar"><i class="dinheiro" aria-hidden="true"></i><b></b></button>');
     dir.querySelector('.v3-sino').onclick = function(){ var s = document.getElementById('sino'); if(s) s.click(); };
-    dir.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('topoMoedas'); if(s) s.click(); };
+    dir.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('inMoedas') || document.getElementById('topoMoedas'); if(s) s.click(); };          // abre "Ganhar moedas"
     dir.querySelector('.v3-din').onclick = function(){ var s = document.getElementById('topoDin'); if(s) s.click(); };
     ola.appendChild(dir);
     var hav = ola.querySelector('.hm-av');
@@ -18049,11 +18157,19 @@ async function telaRankingPontos(){
       var conta = function(){ var c = document.getElementById('chipConta'); if(c) c.click(); };
       hav.addEventListener('click', conta); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); conta(); } }); }
     A.appendChild(ola);
-    if(typeof window.htmlBau === 'function') dir.insertAdjacentHTML('beforebegin', window.htmlBau());          // baú pequeno, ao lado do saldo
-    if(inst) A.appendChild(inst);
-    /* 2. o dia: o cartão principal, com a semana dentro */
+    /* 2. o dia, solto na tela (sem cartão), com a semana como trilha; na lateral, os ícones do baú e do super quiz */
     if(semana){ semana.classList.add('v2-semana'); semana.classList.remove('panel', 'hm-card'); hoje.appendChild(semana); }
-    A.appendChild(hoje);
+    var palco = el('div', 'v3-palco'), rail = el('div', 'v3-rail');
+    palco.appendChild(hoje); palco.appendChild(rail);
+    if(typeof window.htmlBau === 'function') rail.insertAdjacentHTML('beforeend', window.htmlBau());
+    if(sq){
+      var sb = el('button', 'v3-sq espera', '<span class="v3-sq-ic">' + SQ_SVG + '</span><span class="bau-relogio"></span>');
+      sb.type = 'button';
+      sb.onclick = function(){ var j = document.getElementById('sqJogar'); if(j) j.click(); else { var c = document.getElementById('sqCard'); if(c) c.click(); } };
+      rail.appendChild(sb); rail.appendChild(sq);          /* o cartão original fica escondido aqui: o relógio e as regras continuam sendo dele */
+    }
+    A.appendChild(palco);
+    if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
     /* 3. atalhos */
     var t = el('div', 'v2-tiles');
@@ -18065,7 +18181,6 @@ async function telaRankingPontos(){
     if(jogos) t.appendChild(viraAtalho(jogos, 't-jogos', 'jogos', 'Jogos'));
     if(moedas) t.appendChild(viraAtalho(moedas, 't-moedas', 'moedas', 'Moedas'));
     A.appendChild(t);
-    if(sq) A.appendChild(sq);
     if(linha && !linha.children.length) linha.remove();
     /* 4. andamento em carrossel */
     var cards = [missao, album, corrida].filter(Boolean);
@@ -18109,9 +18224,25 @@ async function telaRankingPontos(){
     var m = document.getElementById('topoMoedasN'), d = document.getElementById('topoDinN'), s = document.getElementById('sino'), sn = document.getElementById('sinoN');
     document.querySelectorAll('.v3-moedas b').forEach(function(b){ if(m && b.textContent !== m.textContent) b.textContent = m.textContent; });
     document.querySelectorAll('.v3-din b').forEach(function(b){ if(d && b.textContent !== d.textContent) b.textContent = d.textContent; });
+    var sqc = document.getElementById('sqCard'), sqr = document.getElementById('sqRelogio');
+    document.querySelectorAll('.v3-sq').forEach(function(b){
+      var ab = !!(sqc && sqc.classList.contains('aberto')), rel = b.querySelector('.bau-relogio');
+      b.classList.toggle('pronto', ab); b.classList.toggle('espera', !ab);
+      var txt = ab ? 'Jogar!' : (sqr ? sqr.textContent.trim() : ''), curto = /^(\d+d \d+h)/.exec(txt); if(curto) txt = curto[1];
+      var h = ab ? txt : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>' + txt + '</span>';
+      if(b.dataset.h !== h){ b.dataset.h = h; rel.innerHTML = h; }
+      var lab = ab ? 'Super quiz das missões: aberto, jogar agora' : 'Super quiz das missões: abre em ' + txt + ' (ver as regras)';
+      if(b.getAttribute('aria-label') !== lab){ b.setAttribute('aria-label', lab); b.title = 'Super quiz das missões'; }
+    });
     document.querySelectorAll('.v3-sino').forEach(function(b){ var oc = !s || s.hidden; if(b.hidden !== oc) b.hidden = oc; var n = b.querySelector('b'); if(sn && n.textContent !== sn.textContent) n.textContent = sn.textContent; n.hidden = !sn || sn.hidden || sn.textContent === '0'; });
   }
   setInterval(espelhar, 800);
+  /* o ícone do menu só se mexe quando é tocado */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#nav button'); if(!b) return;
+    b.classList.remove('rd-pop'); void b.offsetWidth; b.classList.add('rd-pop');
+    setTimeout(function(){ b.classList.remove('rd-pop'); }, 450);
+  }, true);
   function tudo(){ try{ icones(); topo(); inicio(); }catch(e){ if(window.console) console.warn('tema', e); } }
   tudo();
   var app = document.getElementById('app');
