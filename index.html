@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.142527">
+<meta name="versao" content="20261202.142940">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -6009,6 +6009,89 @@ body,body[data-tela="ranking"]{background:
 .carga-in::after{content:none !important}
 .carga-sub{margin:-8px 0 0;font:900 11px/1 "Barlow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8FE6FF;text-shadow:0 2px 0 #170C4F}
 .cb-pista{margin-top:58px !important}
+
+/* ===================== v38: Como funciona ===================== */
+.tutorial.tu2{background:radial-gradient(circle,rgba(18,34,96,.22) 5.4px,transparent 6px) 0 0/27px 27px,radial-gradient(ellipse 70% 58% at 50% 50%,#4166BB 0%,#3858A5 42%,#2D4788 72%,#283F7C 100%) !important;z-index:400;padding:16px}
+.tu2-in{width:100%;max-width:420px;display:grid;justify-items:center;gap:12px;text-align:center}
+.tu2-topo{width:100%;display:flex;justify-content:space-between;align-items:center}
+.tu2-conta{padding:5px 12px;border-radius:99px;background:#0E2A6B;border:2px solid #6FA8FF;color:#fff;font:900 12px/1 "Barlow",sans-serif}
+.tu2-pular{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);color:#fff;font:900 13px/1 "Barlow",sans-serif}
+.tu2-card{width:100%;min-height:200px;border-radius:26px;border:4px solid #fff;display:grid;place-items:center;padding:18px 14px;position:relative;overflow:hidden;box-shadow:0 7px 0 rgba(10,25,90,.6),0 16px 30px rgba(5,15,60,.4)}
+.tu2-card::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.1) 0 10deg,transparent 10deg 20deg);animation:tu2Gira 30s linear infinite;pointer-events:none}
+@keyframes tu2Gira{to{transform:rotate(360deg)}}
+.tu2-card.vai{animation:tu2Vai .38s cubic-bezier(.2,1.3,.4,1)}.tu2-card.volta{animation:tu2Volta .38s cubic-bezier(.2,1.3,.4,1)}
+@keyframes tu2Vai{from{transform:translateX(40px) scale(.94);opacity:0}}@keyframes tu2Volta{from{transform:translateX(-40px) scale(.94);opacity:0}}
+.tu2-card.azul{background:linear-gradient(160deg,#5FB6FF,#1E6FE0)}.tu2-card.verde{background:linear-gradient(160deg,#6CF28C,#16A043)}.tu2-card.laranja{background:linear-gradient(160deg,#FFC04D,#F2661E)}
+.tu2-card.roxo{background:linear-gradient(160deg,#C3A2FF,#6A3FE0)}.tu2-card.amarelo{background:linear-gradient(160deg,#FFF07A,#FFB000)}.tu2-card.rosa{background:linear-gradient(160deg,#FF9BC0,#E23A78)}
+.tu2-arte{position:relative;width:100%;display:grid;place-items:center}
+.tu2-in h2{margin:6px 0 0;font:900 27px/1.1 "Barlow",sans-serif !important;color:#fff;-webkit-text-stroke:6px #170C4F;paint-order:stroke fill;text-shadow:0 4px 0 #170C4F;letter-spacing:.01em}
+.tu2-in>p{margin:0;max-width:360px;color:#fff;font:700 15.5px/1.45 "Barlow",sans-serif;text-shadow:0 1px 0 rgba(10,20,60,.5)}
+.tu2-pontos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tu2-pontos i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .2s}
+.tu2-pontos i.foi{background:#8FE6FF}.tu2-pontos i.on{width:26px;background:#FFE84D;box-shadow:0 0 0 2px #fff}
+.tu2-bts{display:flex;gap:10px;width:100%}
+.tu2-bt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-height:54px;border-radius:18px;border:3px solid #fff;font:900 19px/1 "Barlow",sans-serif}
+.tu2-bt.amarelo{flex:1;background:linear-gradient(180deg,#FFEE55,#FFC80A);color:#5a2e00;box-shadow:0 6px 0 #C46F00}
+.tu2-bt.azul{width:60px;flex:none;background:linear-gradient(180deg,#3FA6FA,#0B7CE8);color:#fff;font-size:30px;box-shadow:0 6px 0 #0B4FA8}
+.tu2-bt:active{transform:translateY(4px)}.tu2-bt:focus-visible,.tu2-pular:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* artes */
+.tu2-pista{width:100%;position:relative;padding-top:64px}
+.tu2-runner{position:absolute;left:30%;top:0;animation:tu2Pula .5s ease-in-out infinite alternate}.tu2-runner .avatar{width:50px;height:64px;display:block}
+@keyframes tu2Pula{to{transform:translateY(-6px)}}
+.tu2-band{position:absolute;right:4px;top:22px;font-size:34px}
+.tu2-trilho{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;border-radius:16px;background:#0E2A6B;border:3px solid #fff}
+.tu2-trilho i{font:900 12px/26px "Barlow",sans-serif;font-style:normal;color:#9FB6E8;border-radius:8px;background:rgba(255,255,255,.1)}
+.tu2-trilho i.on{background:linear-gradient(180deg,#FFEE55,#FFC80A);color:#5a2e00}
+.tu2-quiz{width:100%;display:grid;gap:10px}
+.tu2-quiz p{margin:0;padding:10px 12px;border-radius:14px;background:#fff;color:#1A3A8A;font:900 15px/1.25 "Barlow",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tu2-quiz>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tu2-tile{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;border:2.5px solid #fff;color:#fff;font:900 14px/1 "Barlow",sans-serif;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tu2-tile b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.3)}
+.tu2-tile.ok{background:linear-gradient(180deg,#5CF07E,#1FC93A);animation:tu2Brilha 1.4s ease-in-out infinite}.tu2-tile.b{background:linear-gradient(180deg,#5FB6FF,#1E6FE0)}.tu2-tile.c{background:linear-gradient(180deg,#FFC04D,#F2661E)}.tu2-tile.d{background:linear-gradient(180deg,#FF7A8A,#E52A3A)}
+@keyframes tu2Brilha{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.25)}50%{box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.7)}}
+.tu2-prazo{display:grid;justify-items:center;gap:10px}
+.tu2-relogio{font-size:64px;line-height:1;animation:tu2Balanca 1.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes tu2Balanca{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.tu2-pill{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:99px;border:2.5px solid #fff;font:900 14px/1 "Barlow",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tu2-pill.ok{background:linear-gradient(180deg,#5CF07E,#1FC93A);color:#fff;text-shadow:0 1px 0 #13811F}.tu2-pill.late{background:linear-gradient(180deg,#FFEE55,#FFC80A);color:#5a2e00}
+.tu2-pill .moeda,.tu2-pill .dinheiro{width:18px;height:18px}
+.tu2-ajudas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.tu2-ajudas span{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:16px;background:#fff;color:#4B2399;font:900 13.5px/1.1 "Barlow",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tu2-ajudas b{font-size:28px;line-height:1}
+.tu2-loja{display:grid;justify-items:center;gap:12px}
+.tu2-moedas{display:inline-flex;align-items:center;gap:6px;padding:6px 16px 6px 8px;border-radius:99px;background:#0E2A6B;border:3px solid #fff;animation:tu2Pula .6s ease-in-out infinite alternate}
+.tu2-moedas .moeda{width:34px;height:34px}.tu2-moedas b{font:900 24px/1 "Barlow",sans-serif;color:#FFE84D}
+.tu2-vitrine{display:flex;gap:8px}.tu2-vitrine i{display:grid;place-items:end center;width:62px;height:76px;border-radius:14px;background:linear-gradient(180deg,#9AD9FF,#4F94F2);border:3px solid #fff}
+.tu2-vitrine .avatar{width:50px;height:64px}
+.tu2-mapa{position:relative;width:100%;height:130px;border-radius:16px;background:linear-gradient(180deg,#8EE08A,#4FB54A);border:3px solid #fff;overflow:hidden}
+.tu2-mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.tu2-mapa b{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#D5DDEA;color:#3B5584;border:2.5px solid #fff;font:900 13px/1 "Barlow",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tu2-mapa b.ok{background:linear-gradient(180deg,#FFEE55,#FFC80A);color:#5a2e00}.tu2-mapa b.at{width:36px;height:36px;background:#fff;color:#1A6FD8;animation:tu2Pulsa 1.2s ease-in-out infinite}
+@keyframes tu2Pulsa{50%{box-shadow:0 0 0 6px rgba(255,255,255,.5)}}
+.tu2-nivel{position:absolute;right:8px;bottom:8px;padding:5px 10px;border-radius:99px;background:#0E2A6B;border:2px solid #fff;color:#FFE84D;font:900 12px/1 "Barlow",sans-serif}
+.tu2-album{display:grid;justify-items:center;gap:10px}
+.tu2-pct svg{width:56px;height:82px;transform:rotate(-8deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:tu2Balanca 1.6s ease-in-out infinite}
+.tu2-cartas{display:flex;gap:8px}.tu2-cartas i{width:44px;height:58px;border-radius:10px;background:#fff;border:3px solid #FFE84D;display:grid;place-items:center;font:900 22px/1 "Barlow",sans-serif;font-style:normal;color:#E23A78;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tu2-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.tu2-trio span{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:16px;background:#fff;color:#1A3A8A;font:900 12.5px/1.1 "Barlow",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tu2-trio i{font-style:normal;font-size:34px;line-height:46px;height:46px}.tu2-trio .tu2-bau svg{width:52px;height:46px}
+.tu2-sala{display:grid;justify-items:center;gap:10px}
+.tu2-sala>div{display:flex;gap:6px}.tu2-sala i{display:grid;place-items:end center;width:52px;height:64px;border-radius:12px;background:rgba(255,255,255,.3);border:2px solid #fff}.tu2-sala .avatar{width:44px;height:56px}
+.tu2-cod{display:grid;gap:2px;padding:8px 18px;border-radius:16px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tu2-cod small{font:900 11px/1 "Barlow",sans-serif;color:#5B6B88;text-transform:uppercase;letter-spacing:.1em}.tu2-cod b{font:900 30px/1 "Barlow",sans-serif;color:#E2661E;letter-spacing:.14em}
+.tu2-podio{display:flex;align-items:flex-end;gap:8px}
+.tu2-podio span{display:grid;justify-items:center;gap:6px}
+.tu2-podio b{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:99px;background:#fff;color:#13811F;font:900 15px/1 "Barlow",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tu2-podio .dinheiro{width:22px;height:15px;margin:0}
+.tu2-podio span>i{display:grid;place-items:center;width:72px;border-radius:12px 12px 4px 4px;border:3px solid #fff;font:900 22px/1 "Barlow",sans-serif;font-style:normal;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tu2-podio .p1>i{height:84px;background:linear-gradient(180deg,#FFEE55,#FFC80A);color:#5a2e00}.tu2-podio .p2>i{height:62px;background:linear-gradient(180deg,#EEF3FA,#C9D3E3);color:#3B4A66}.tu2-podio .p3>i{height:46px;background:linear-gradient(180deg,#F5B98A,#D9783A);color:#5a2400}
+@media (prefers-reduced-motion:reduce){.tu2 *{animation:none !important}}
+@media (max-height:700px){.tu2-card{min-height:170px;padding:12px}.tu2-in h2{font-size:23px}.tu2-in>p{font-size:14px}}
+.tu2-bt.azul svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.tu2-podio i.dinheiro{width:22px;height:15px}
+.tu2-podio b{white-space:nowrap}
+.tu2-cod small{color:#5B6B88 !important}
+.tu2-pill .moeda,.tu2-pill .dinheiro{flex:none}
 
 </style>
 </head>
@@ -19428,6 +19511,59 @@ function modalMaisConta(){
 /* álbum: cada página completa vale também 5 de dinheiro (conta pelas páginas já pagas, então vale para quem já completou antes) */
 const ALBUM_DIN_PAGINA = 5;
 function dinheiroDoAlbum(){ try{ return albumPagas().length * ALBUM_DIN_PAGINA; }catch(e){ return 0; } }
+
+/* ============================================================
+   COMO FUNCIONA: passo a passo no tema de jogo (mais passos, arte colorida, deslizar para os lados)
+   ============================================================ */
+function mostrarTutorial(aoFim){
+  const av = p => { try{ return avatarSVG(p); }catch(e){ return ""; } };
+  const eu = (() => { try{ return meuAvatar(); }catch(e){ return ""; } })();
+  const tile = (l, t, c) => `<span class="tu2-tile ${c}"><b>${l}</b>${t}</span>`;
+  const telas = [
+    { cor: "azul", t: "Um passo por dia", d: "Estude a lição do dia e responda o quiz: o seu personagem dá um passo na corrida. São 7 passos por semana, de sábado a sexta.",
+      arte: `<div class="tu2-pista"><span class="tu2-band">🏁</span><div class="tu2-runner">${eu}</div><div class="tu2-trilho">${Array.from({ length: 7 }, (_, i) => `<i class="${i < 3 ? "on" : ""}">${"SDSTQQS"[i]}</i>`).join("")}</div></div>` },
+    { cor: "verde", t: "Responda e ganhe pontos", d: "Cada quiz tem perguntas da lição do dia. Acertou, ganhou pontos; quanto mais rápido, mais pontos. Leia com atenção antes de responder!",
+      arte: `<div class="tu2-quiz"><p>Quem conduziu o povo pelo deserto?</p><div>${tile("A", "Moisés", "ok")}${tile("B", "Davi", "b")}${tile("C", "Elias", "c")}${tile("D", "Jonas", "d")}</div></div>` },
+    { cor: "laranja", t: "Fique de olho no prazo", d: "O quiz de cada dia vale até a meia-noite. Feito depois, vale metade dos pontos e meio passo. Se precisar sair no meio, você continua de onde parou.",
+      arte: `<div class="tu2-prazo"><span class="tu2-relogio">⏰</span><span class="tu2-pill ok">No prazo: 1 passo</span><span class="tu2-pill late">Atrasado: ½ passo</span></div>` },
+    { cor: "roxo", t: "Use as ajudas", d: "Travou numa pergunta? Use uma ajuda: Meio a meio tira duas respostas erradas, Dobro dobra os pontos da próxima certa, 2ª chance troca a pergunta depois de errar e Pular troca a pergunta por outra.",
+      arte: `<div class="tu2-ajudas">${[["✂️", "Meio a meio"], ["⚡", "Dobro"], ["🔁", "2ª chance"], ["⏭️", "Pular"]].map(([i, n]) => `<span><b>${i}</b>${n}</span>`).join("")}</div>` },
+    { cor: "amarelo", t: "Moedas e loja", d: "Cada acerto vale moedas. Missões, conquistas, reflexões no mural e o álbum também dão moedas. Gaste na loja com personagens, acessórios, molduras e pistas.",
+      arte: `<div class="tu2-loja"><span class="tu2-moedas">${MOEDA}<b>+25</b></span><span class="tu2-vitrine">${["miria", "elias", "debora"].map(p => `<i>${av(p)}</i>`).join("")}</span></div>` },
+    { cor: "verde", t: "Missões e níveis", d: "Cumpra as missões para avançar nas casas dos mapas, do Éden ao Apocalipse. As casas dão prêmios, e a cada 5 casas você sobe de nível.",
+      arte: `<div class="tu2-mapa"><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M20 100 C70 100 60 30 120 40 S190 100 240 30" fill="none" stroke="#F2D9A6" stroke-width="16" stroke-linecap="round"/><path d="M20 100 C70 100 60 30 120 40 S190 100 240 30" fill="none" stroke="#C9A060" stroke-width="2" stroke-dasharray="6 8"/></svg>${[[20, 100, "ok"], [78, 52, "ok"], [120, 40, "at"], [182, 78, ""], [240, 30, ""]].map(([x, y, c], i) => `<b class="${c}" style="left:${x / 2.6}%;top:${y / 1.2}%">${i + 1}</b>`).join("")}<span class="tu2-nivel">Nível 2</span></div>` },
+    { cor: "rosa", t: "Álbum de figurinhas", d: "Cada quiz do dia dá um pacote com 3 figurinhas. Complete as páginas: cada uma vale 20 moedas e 5 de dinheiro. As repetidas você troca com a sua sala.",
+      arte: `<div class="tu2-album"><span class="tu2-pct">${typeof FIG_PACOTE !== "undefined" ? FIG_PACOTE : "🎴"}</span><span class="tu2-cartas"><i>?</i><i>⭐</i><i>?</i></span><span class="tu2-pill ok">Página: +20 ${MOEDA} +5 ${typeof DINHEIRO !== "undefined" ? DINHEIRO : "💵"}</span></div>` },
+    { cor: "azul", t: "Baú, super quiz e desafios", d: "Todo dia tem um baú com presente surpresa. No fim de semana abre o super quiz das missões. E você pode desafiar um amigo valendo moedas.",
+      arte: `<div class="tu2-trio"><span><i class="tu2-bau">${typeof BAU_SVG !== "undefined" ? BAU_SVG : "🎁"}</i>Baú diário</span><span><i>🏁</i>Super quiz</span><span><i>⚔️</i>Desafios</span></div>` },
+    { cor: "laranja", t: "Corra com a sua turma", d: "Entre na sala da sua classe com o código, ou crie a sua. Cada sala tem a própria corrida, o ranking e o mural para reagir e compartilhar.",
+      arte: `<div class="tu2-sala"><div>${["daniel", "miria", "elias", "debora"].map(p => `<i>${av(p)}</i>`).join("")}</div><span class="tu2-cod"><small>Código da sala</small><b>K7M2QX</b></span></div>` },
+    { cor: "verde", t: "Pódio que vale dinheiro", d: "Nas salas que valem dinheiro, os 3 primeiros da semana ganham quando a lição acaba. Use o dinheiro na loja nos itens especiais. Bora para a corrida!",
+      arte: `<div class="tu2-podio">${[["2º", 7, "p2"], ["1º", 10, "p1"], ["3º", 5, "p3"]].map(([p, v, c]) => `<span class="${c}"><b>${typeof DINHEIRO !== "undefined" ? DINHEIRO : "💵"}${v}</b><i>${p}</i></span>`).join("")}</div>` }
+  ];
+  let k = 0;
+  const el = document.createElement("div"); el.className = "tutorial tu2"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Como funciona");
+  const fim = () => { el.remove(); document.removeEventListener("keydown", tecla); if(aoFim) aoFim(); };
+  const ir = d => { const n = k + d; if(n < 0) return; if(n >= telas.length){ fim(); return; } k = n; if(typeof tocar === "function") tocar("toque"); desenhar(d); };
+  const tecla = e => { if(e.key === "ArrowRight") ir(1); else if(e.key === "ArrowLeft") ir(-1); else if(e.key === "Escape") fim(); };
+  const desenhar = d => {
+    const s = telas[k], ultima = k === telas.length - 1;
+    el.innerHTML = `<div class="tu2-in">
+      <div class="tu2-topo"><span class="tu2-conta">${k + 1} de ${telas.length}</span>${ultima ? "" : `<button type="button" class="tu2-pular" id="tuPular">Pular</button>`}</div>
+      <div class="tu2-card ${s.cor} ${d < 0 ? "volta" : "vai"}"><div class="tu2-arte">${s.arte}</div></div>
+      <h2>${esc(s.t)}</h2><p>${esc(s.d)}</p>
+      <div class="tu2-pontos" aria-hidden="true">${telas.map((_, i) => `<i class="${i === k ? "on" : i < k ? "foi" : ""}"></i>`).join("")}</div>
+      <div class="tu2-bts">${k ? `<button type="button" class="tu2-bt azul" id="tuVolta" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>` : ""}<button type="button" class="tu2-bt amarelo" id="tuProx">${ultima ? "Começar!" : "Próximo"}</button></div></div>`;
+    el.querySelector("#tuProx").onclick = () => ir(1);
+    const p = el.querySelector("#tuPular"); if(p) p.onclick = fim;
+    const v = el.querySelector("#tuVolta"); if(v) v.onclick = () => ir(-1);
+  };
+  let x0 = null;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", e => { if(x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) ir(dx < 0 ? 1 : -1); });
+  document.addEventListener("keydown", tecla);
+  desenhar(1); document.body.appendChild(el);
+}
 
 </script>
 <script id="redesign-js">
