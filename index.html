@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.175615">
+<meta name="versao" content="20261202.182706">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -6296,6 +6296,38 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .v2 .hm-instalar{margin:0 0 8px !important}
 .v2 .v2-tiles{margin:0 0 6px !important}
 .v2 .v2-titulo{margin:0 2px 6px !important}
+
+/* v50: cartão do quiz do dia na altura dos 3 ícones da lateral; a semana vai para baixo, na largura toda */
+.v2 .v3-palco{align-items:stretch !important;margin:2px 0 8px !important}
+.v2 .v3-rail{gap:10px !important;justify-content:space-between;padding:2px 0 !important}
+.v2 .v3-palco .hm-hoje{display:flex !important;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 11px !important;min-height:0}
+.v2 .v3-palco .hm-hoje h2{font-size:19px !important;margin:2px 0 0 !important;line-height:1.1 !important}
+.v2 .v3-palco .hm-hoje .hm-sub{margin:0 !important;font-size:11px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2 .hm-res{margin:0 !important;gap:5px !important}
+.v2 .hm-res>div{padding:4px 2px !important}
+.v2 .hm-res b{font-size:15px !important}
+.v2 .hm-res span{font-size:9.5px !important}
+.v2 .v3-palco .hm-acoes{margin:0 !important;display:grid !important;grid-template-columns:1.35fr 1fr !important;gap:6px !important}
+.v2 .v3-palco .hm-acoes>*{grid-column:auto !important;order:0 !important;min-height:38px !important;font-size:14px !important;padding:6px 8px !important;border-radius:13px !important}
+.v2 .v3-palco .hm-acoes #inJogar,.v2 .v3-palco .hm-acoes #inVer:not(.btn-ghost){order:-1 !important}
+.v2 .v3-palco .hm-acoes #inJogar svg,.v2 .v3-palco .hm-acoes .btn svg{width:14px;height:14px}
+.v2 .v3-palco .hm-contagem{margin:0 !important;font-size:10.5px !important;line-height:1.25}
+/* a semana: faixa própria embaixo */
+.v2 .v2-semana-fora{margin:0 0 10px !important;padding:8px 12px 6px !important;border-radius:18px !important;border:3px solid #fff !important;
+  background:linear-gradient(180deg,#5E5AB4,#47438F) !important;box-shadow:0 5px 0 #2F2C70 !important}
+.v2 .v2-semana-fora .hm-cab{margin:0 0 4px !important}
+.v2 .v2-semana-fora .hm-cab span{font-size:10.5px !important;color:#EFF0FA !important}
+.v2 .v2-semana-fora .hm-dots{position:relative;gap:0 !important}
+.v2 .v2-semana-fora .hm-dots::before{content:"";position:absolute;left:7%;right:7%;top:10px;height:4px;border-radius:3px;background:linear-gradient(90deg,rgba(109,200,189,.9),rgba(92,240,126,.9))}
+.v2 .v2-semana-fora .hm-dots div{position:relative;z-index:1}
+.v2 .v2-semana-fora .hm-dots i{width:22px !important;height:22px !important;font-size:10px !important;background:#3A3680 !important;border:2px solid #9C98E0 !important}
+.v2 .v2-semana-fora .hm-dots .ok i{background:linear-gradient(180deg,#5CF07E,#1FC93A) !important;border-color:#fff !important;color:#06321a !important}
+.v2 .v2-semana-fora .hm-dots .late i{background:linear-gradient(180deg,#71D2C5,#3DC1AF) !important;border-color:#fff !important;color:#144340 !important}
+.v2 .v2-semana-fora .hm-dots .hoje i{border-color:#6DC8BD !important;box-shadow:0 0 0 3px rgba(109,200,189,.35) !important}
+.v2 .v2-semana-fora .hm-dots small{font-size:9.5px !important;color:#F5F6FC !important}
+.v2 .v2-semana-fora .hm-dots .hoje small{color:#8FF0E4 !important;font-weight:900}
+.v2 .v2-tiles{margin:0 0 4px !important}
+.v2 .v2-titulo{margin:2px 2px 6px !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -19887,7 +19919,7 @@ function mostrarTutorial(aoFim){
     ola.classList.add('v4-ola');
     A.appendChild(hud); A.appendChild(ola);
     /* 2. o dia, solto na tela (sem cartão), com a semana como trilha; na lateral, os ícones do baú e do super quiz */
-    if(semana){ semana.classList.add('v2-semana'); semana.classList.remove('panel', 'hm-card'); hoje.appendChild(semana); }
+    if(semana){ semana.classList.add('v2-semana', 'v2-semana-fora'); semana.classList.remove('panel', 'hm-card'); }          /* a semana fica embaixo, na largura toda */
     var palco = el('div', 'v3-palco'), rail = el('div', 'v3-rail');
     palco.appendChild(hoje); palco.appendChild(rail);
     if(typeof window.htmlBau === 'function') rail.insertAdjacentHTML('beforeend', window.htmlBau());
@@ -19903,6 +19935,7 @@ function mostrarTutorial(aoFim){
     db.onclick = function(){ if(typeof window.modalDesafios === 'function') window.modalDesafios(); };
     rail.appendChild(db);
     A.appendChild(palco);
+    if(semana) A.appendChild(semana);
     if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
     /* 3. atalhos */
