@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.022617">
+<meta name="versao" content="20261202.023859">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#1D49E7">
@@ -5309,6 +5309,107 @@ input:focus,select:focus,textarea:focus{border-color:#6FE6FF !important;box-shad
   body:not(.sem-menu) .wrap{padding-bottom:100px !important}
 }
 @media (min-width:900px){ .bottomnav button .ic svg.nav-arte{width:26px !important;height:26px !important} .bottomnav button{font-size:12px !important} }
+
+/* ===================== Janelas de jogo (Configurações e Perfil do jogador) ===================== */
+.modal.gm{position:relative;overflow:visible !important;background:#FBF1DE !important;border:4px solid #fff !important;border-radius:28px !important;padding:44px 14px 14px !important;
+  box-shadow:0 8px 0 #C9A87A,0 20px 50px rgba(5,20,60,.55) !important;color:#2B3F6B !important;max-height:88vh;max-width:460px}
+.gm-bg{background:rgba(10,20,60,.62) !important}
+.modal.gm .modal-h{position:absolute;left:0;right:0;top:-26px;display:flex;justify-content:center;pointer-events:none;border:0 !important;padding:0 !important;margin:0 !important;background:none !important}
+.modal.gm .modal-h h3{pointer-events:auto;margin:0;padding:8px 26px 9px;border-radius:16px;font:900 24px/1.1 "Barlow",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,#FF8A4C,#F05A2A);border:3px solid #FFB98F;box-shadow:0 5px 0 #A8381A,0 8px 16px rgba(0,0,0,.25);text-shadow:0 2px 0 #A8381A}
+.modal.gm .fechar{pointer-events:auto;position:absolute;right:-14px;top:-4px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 "Barlow",sans-serif;color:#fff !important;
+  background:radial-gradient(circle at 40% 35%,#FF6B6B,#D81E2C 70%) !important;border:3px solid #fff !important;box-shadow:0 4px 0 #8A0F17,0 6px 12px rgba(0,0,0,.3) !important;text-shadow:0 2px 0 #8A0F17}
+.modal.gm .modal-b,.modal.gm>div:not(.modal-h){overflow:auto}
+.gm-abas{display:flex;gap:8px;padding:0 6px;position:relative;z-index:1}
+.gm-aba{all:unset;box-sizing:border-box;cursor:pointer;flex:1;position:relative;text-align:center;padding:11px 8px 10px;border-radius:16px 16px 0 0;font:900 16px "Barlow",sans-serif;color:#9C5A2C;
+  background:#F4E2C2;border:2.5px solid #D9A46F;border-bottom:0}
+.gm-aba[aria-selected="true"]{background:#F8E7C9;color:#8A4A1C;margin-bottom:-2.5px;padding-bottom:12.5px;z-index:2}
+.gm-aba:focus-visible{outline:3px solid #1A8FF2;outline-offset:-3px}
+.gm-n{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;display:inline-grid;place-items:center;background:#E8303F;color:#fff;font:900 12px "Barlow",sans-serif;border:2px solid #fff}
+.gm-btn .gm-n{position:static;margin-left:6px}
+.gm-painel{background:#F8E7C9;border:2.5px solid #D9A46F;border-radius:18px;padding:12px;min-height:220px}
+.gm-painel[hidden]{display:none}
+.gm-lista{display:grid;gap:8px;padding:8px;border-radius:16px;background:#EC9A55;border:2.5px solid #D2743A;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.gm-linha{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 8px 6px 18px;border-radius:14px;
+  background:linear-gradient(180deg,#FFF8E6,#FCE9C2);box-shadow:0 3px 0 #D9A46F;font:900 18px "Barlow",sans-serif;color:#3B5584}
+.gm-linha>span{flex:1;text-align:center}
+.gm-sel{cursor:pointer}
+.gm-sel em{font-style:normal;display:flex;align-items:center;gap:8px;min-width:140px;justify-content:space-between;padding:4px 4px 4px 12px;border-radius:12px;background:#fff;border:2px solid #C9B28E;color:#8C98AE}
+.gm-seta{width:30px;height:28px;border-radius:9px;background:linear-gradient(180deg,#3FA6FA,#0B7CE8);box-shadow:0 2px 0 #0B4FA8;position:relative}
+.gm-seta::after{content:"";position:absolute;left:50%;top:45%;width:9px;height:9px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:translate(-50%,-60%) rotate(45deg)}
+.gm-sw{flex:none;cursor:pointer;position:relative;width:96px;height:44px;border-radius:12px;background:#D97A3C;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.gm-sw i{position:absolute;top:2px;left:2px;width:58px;height:40px;border-radius:11px;display:grid;place-items:center;font:900 14px "Barlow",sans-serif;font-style:normal;color:#fff;
+  background:linear-gradient(180deg,#9AA6B8,#6D7A90);box-shadow:0 3px 0 #4A5568;transition:left .15s}
+.gm-sw.on i{left:36px;background:linear-gradient(180deg,#3FA6FA,#0B7CE8);box-shadow:0 3px 0 #0B4FA8}
+.gm-sw:focus-visible{outline:3px solid #1A8FF2;outline-offset:2px}
+.gm-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 12px;border-radius:16px;font:900 17px/1.1 "Barlow",sans-serif;color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.25);border:2.5px solid rgba(255,255,255,.8)}
+.gm-btn:active{transform:translateY(3px)}
+.gm-btn:focus-visible{outline:3px solid #1A8FF2;outline-offset:2px}
+.gm-btn.azul{background:linear-gradient(180deg,#3FA6FA,#0B7CE8);box-shadow:0 5px 0 #0B4FA8}
+.gm-btn.amarelo{background:linear-gradient(180deg,#FFEE55,#FFC80A);box-shadow:0 5px 0 #C46F00;color:#fff;text-shadow:0 2px 0 #B56A00}
+.gm-btn.laranja{background:linear-gradient(180deg,#FFC24A,#F5961A);box-shadow:0 4px 0 #B66A00;min-height:38px;font-size:15px;padding:4px 22px}
+.gm-larga{width:min(320px,90%);margin:16px auto 0}
+.gm-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.gm-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.gm-links button{all:unset;cursor:pointer;font:800 14px "Barlow",sans-serif;color:#1A6FD8;text-decoration:underline;text-underline-offset:3px}
+.gm-links button.sair{color:#C8222F}
+.gm-rodape{display:grid;justify-items:center;gap:2px;margin-top:12px;color:#5B6B88;font-size:12.5px}
+.gm-rodape b{color:#2B3F6B}
+.gm-sub{margin:2px 4px 6px;color:#5B6B88;font-size:14px;text-align:center}
+.gm-sub b{color:#8A4A1C}
+.gm-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.gm-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:14px;text-align:center;font:800 12.5px/1.15 "Barlow",sans-serif;color:#3B5584;
+  background:linear-gradient(180deg,#FFF8E6,#FCE9C2);box-shadow:0 3px 0 #D9A46F;border:2px solid #E9C99A}
+.gm-card span{font-size:24px}
+.gm-card:active{transform:translateY(2px)}
+/* perfil */
+.gm-pf{display:flex;gap:14px;align-items:flex-start}
+.gm-pf-av{flex:none;width:96px;height:120px;border-radius:16px;background:linear-gradient(180deg,#C9D6EE,#A9BCE0);border:4px solid #fff;box-shadow:0 4px 0 #C9A87A;display:grid;place-items:end center;overflow:hidden;position:relative}
+.gm-pf-av .avatar{width:84px;height:108px;margin-bottom:-2px}
+.gm-pf-tx{flex:1;min-width:0;display:grid;gap:4px}
+.gm-pf-nome{font:900 22px/1.1 "Barlow",sans-serif;color:#3B5584;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-pf-tx small{color:#8A6A4A;font-weight:700;font-size:12.5px}
+.gm-pf-nv{display:flex;align-items:center;gap:6px;margin-top:4px}
+.gm-pf-nv>span:first-child{font:900 17px "Barlow",sans-serif;color:#3B5584}
+.gm-estrela{flex:none;position:relative;width:36px;height:36px;display:grid;place-items:center;margin-right:-14px;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.2 6.6 7.2 1-5.2 5 1.3 7.2L12 17.9l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z' fill='%23FFD23F' stroke='%23C46F00' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.gm-estrela b{font:900 14px "Barlow",sans-serif;color:#7A3A00;margin-top:2px}
+.gm-barra{flex:1;position:relative;height:24px;border-radius:999px;background:#2B4E8C;border:2px solid #1B3466;overflow:hidden}
+.gm-barra i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(180deg,#FFD27A,#F5961A)}
+.gm-barra em{position:relative;display:block;text-align:center;font:900 12px/20px "Barlow",sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 0 #1B3466}
+.gm-barra.fina{height:18px;max-width:150px}.gm-barra.fina em{line-height:14px;font-size:11px}
+.gm-edit{justify-self:start;margin-top:6px}
+.gm-tit{margin:16px 0 8px;text-align:center;font:900 24px "Barlow",sans-serif;color:#fff;text-shadow:0 2px 0 #3B5584,2px 0 0 #3B5584,-2px 0 0 #3B5584,0 -2px 0 #3B5584,0 4px 0 #3B5584}
+.gm-tabela{display:grid;border-radius:10px;overflow:hidden}
+.gm-tabela>div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font:900 16px "Barlow",sans-serif;color:#3B5584}
+.gm-tabela>div:nth-child(odd){background:#EFD8B0}
+.gm-tabela b{color:#A44A1F}
+/* conquistas */
+.gm-grupo{margin-bottom:14px}
+.gm-grupo-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 2px}
+.gm-grupo-cab>b{font:900 17px "Barlow",sans-serif;color:#A44A1F}
+.gm-grupo-premio{margin:0 4px 8px;font-size:12.5px;color:#7A6A55;font-weight:700}
+.gm-grupo-premio .moeda{width:15px;height:15px;vertical-align:-3px}
+.gm-cq{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border-radius:14px;background:#FFFBF0;border:2px solid #E9C99A;box-shadow:0 3px 0 #D9A46F}
+.gm-cq-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#E8DCC6;filter:grayscale(1);opacity:.55}
+.gm-cq.ok{background:#E9FBE9;border-color:#9BDCA0}
+.gm-cq.ok .gm-cq-ic{filter:none;opacity:1;background:radial-gradient(circle at 40% 35%,#FFF4B0,#FFD23F);box-shadow:0 2px 0 #C46F00}
+.gm-cq-tx{flex:1;min-width:0;display:grid}
+.gm-cq-tx b{font:900 16px "Barlow",sans-serif;color:#A44A1F}
+.gm-cq-tx small{font:700 13px/1.3 "Barlow",sans-serif;color:#3B5584}
+.gm-cq-ok{flex:none;padding:6px 10px;border-radius:12px;font:900 12px "Barlow",sans-serif;color:#fff;background:linear-gradient(180deg,#5CF07E,#1FC93A);box-shadow:0 3px 0 #13811F;border:2px solid #fff;text-shadow:0 1px 0 #13811F}
+.gm-cq-trava{flex:none;font-size:18px;opacity:.5}
+@media (max-width:379px){ .gm-linha{font-size:16px;padding-left:12px} .gm-sw{width:84px} .gm-sw.on i{left:24px} .gm-sel em{min-width:110px} .gm-btn{font-size:15px} .modal.gm .modal-h h3{font-size:20px} }
+.modal-bg.gm-bg{display:flex !important;align-items:center !important;justify-content:center !important;padding:34px 16px 16px !important}
+.modal.gm{width:100% !important;margin:0 auto !important;border-radius:28px !important;animation:gmEntra .28s cubic-bezier(.2,1.4,.4,1)}
+.modal.gm .fechar{right:-10px !important;top:-14px !important}
+@keyframes gmEntra{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){ .modal.gm{animation:none} }
+.modal.gm{display:flex !important;flex-direction:column;max-height:calc(100dvh - 60px) !important}
+.modal.gm .modal-c{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:0 2px 2px;margin:0 -2px}
+.gm-pf-nv{flex-wrap:nowrap}
+.gm-pf-nv .gm-barra{min-width:0}
 
 </style>
 </head>
@@ -18449,6 +18550,111 @@ async function telaRankingPontos(){
   }catch(e){ const el = $("rkCorpo"); if(el) el.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p></section>`; }
 }
 
+/* ===================== Janelas no estilo de jogo: Configurações e Perfil do jogador =====================
+   Só reúnem, em abas, o que o jogo já tem (som, música, vibração, avisos, tema, nome, senha, admin, conquistas).
+   Os botões chamam as mesmas funções da tela Minha conta. */
+function gmModal(titulo, abas, abaIni, rodape){
+  const id = "gm" + Date.now();
+  const html = `<div class="gm-abas" role="tablist">${abas.map((a, i) => `<button type="button" role="tab" class="gm-aba" id="${id}t${i}" aria-selected="${a.k === abaIni}" aria-controls="${id}p${i}">${a.t}${a.n ? `<b class="gm-n">${a.n}</b>` : ""}</button>`).join("")}</div>
+    ${abas.map((a, i) => `<div class="gm-painel" id="${id}p${i}" role="tabpanel" ${a.k === abaIni ? "" : "hidden"}>${a.html}</div>`).join("")}${rodape ? `<div class="gm-rodape">${rodape}</div>` : ""}`;
+  let fecharRef = null;
+  modal(titulo, html, (m, fechar) => {
+    fecharRef = fechar;
+    m.classList.add("gm"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
+    abas.forEach((a, i) => { const t = m.querySelector("#" + id + "t" + i); t.onclick = () => { if(typeof tocar === "function") tocar("toque");
+      abas.forEach((b, j) => { m.querySelector("#" + id + "t" + j).setAttribute("aria-selected", String(i === j)); m.querySelector("#" + id + "p" + j).hidden = i !== j; }); }; });
+    abas.forEach((a, i) => { if(a.ligar) a.ligar(m.querySelector("#" + id + "p" + i), fechar); });
+  });
+  return fecharRef;
+}
+const gmSw = (id, on) => `<span class="gm-sw ${on ? "on" : ""}" id="${id}" role="switch" aria-checked="${on}" tabindex="0"><i>${on ? "LIG" : "DESL"}</i></span>`;
+function gmSwSet(el, on){ el.classList.toggle("on", on); el.setAttribute("aria-checked", String(on)); el.querySelector("i").textContent = on ? "LIG" : "DESL"; }
+/* abre um item da tela Minha conta (mesma função, mesmo comportamento) */
+function gmViaConta(idBotao, fechar){ if(fechar) fechar(); nav("conta"); const b = document.getElementById(idBotao); if(b) b.click(); }
+
+function modalConfiguracoes(aba){
+  const admin = (typeof ehMaster === "function" && ehMaster()) || (typeof souAdminDeSala === "function" && souAdminDeSala());
+  const temaNome = (() => { try{ const t = document.documentElement.dataset.theme || "padrão"; return t.charAt(0).toUpperCase() + t.slice(1); }catch(e){ return "Padrão"; } })();
+  const linhas = [["gmSom", "Som", SOM.on], ["gmMus", "Música", SOM.mus], ["gmVib", "Vibração", SOM.vib]];
+  const prefs = {
+    k: "pref", t: "Preferências",
+    html: `<div class="gm-lista">
+        <button type="button" class="gm-linha gm-sel" id="gmTema"><span>Tema:</span><em>${esc(temaNome)}<i class="gm-seta" aria-hidden="true"></i></em></button>
+        ${linhas.map(([id, t, on]) => `<div class="gm-linha"><span>${t}</span>${gmSw(id, on)}</div>`).join("")}
+        <div class="gm-linha"><span>Avisos</span>${gmSw("gmAvisos", typeof avisosLigados === "function" && avisosLigados())}</div>
+      </div>
+      <button type="button" class="gm-btn azul gm-larga" id="gmPers">Alterar personagem</button>
+      <div class="gm-trio"><button type="button" class="gm-btn amarelo" id="gmNome">Nome</button><button type="button" class="gm-btn amarelo" id="gmSenha">Senha</button><button type="button" class="gm-btn amarelo" id="gmPriv">Política</button></div>
+      <div class="gm-links"><button type="button" id="gmConta">Mais opções da conta ›</button><button type="button" id="gmSair" class="sair">Sair da conta</button></div>`,
+    ligar(p, fechar){
+      p.querySelector("#gmTema").onclick = () => { fechar(); modalTemas(); };
+      [["gmSom", "on", "Sons"], ["gmMus", "mus", "Música"], ["gmVib", "vib", "Vibração"]].forEach(([id, ch, nome]) => { const el = p.querySelector("#" + id);
+        const alt = () => { const v = !SOM[ch]; definirSom(ch, v); gmSwSet(el, v); };
+        el.onclick = alt; el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); alt(); } }; });
+      const av = p.querySelector("#gmAvisos"); av.onclick = async () => { await alternarAvisos(av); gmSwSet(av, avisosLigados()); };
+      p.querySelector("#gmPers").onclick = () => { fechar(); telaProfeta(); };
+      p.querySelector("#gmNome").onclick = () => gmViaConta("mNome", fechar);
+      p.querySelector("#gmSenha").onclick = () => gmViaConta("mSenha", fechar);
+      p.querySelector("#gmPriv").onclick = () => { fechar(); modalPrivacidade(); };
+      p.querySelector("#gmConta").onclick = () => { fechar(); nav("conta"); };
+      p.querySelector("#gmSair").onclick = () => gmViaConta("mSair", fechar);
+    }
+  };
+  const abas = [prefs];
+  if(admin){
+    const lista = ehMaster() ? ADM_TABS : [["resultados", "📊", "Resultados", "Acompanhar"], ["salas", "🏫", "Minhas salas", "Acompanhar"], ["avisos", "📣", "Avisos", "Comunicação"]];
+    const pend = typeof admPend === "number" && admPend > 0 ? admPend : 0;
+    abas.push({ k: "adm", t: "Administrador", n: pend || "",
+      html: `<p class="gm-sub">${ehMaster() ? "Você é <b>master</b>: administra o jogo inteiro." : "Você é <b>admin de sala</b>."}</p>
+        <button type="button" class="gm-btn azul gm-larga" id="gmAdmPainel">Abrir o painel do administrador${pend ? ` <b class="gm-n">${pend}</b>` : ""}</button>
+        <div class="gm-grade">${lista.map(([k, ic, t]) => `<button type="button" class="gm-card" data-adm="${k}"><span aria-hidden="true">${ic}</span>${esc(t)}</button>`).join("")}</div>`,
+      ligar(p, fechar){
+        p.querySelector("#gmAdmPainel").onclick = () => { fechar(); nav("admin"); };
+        p.querySelectorAll("[data-adm]").forEach(b => b.onclick = () => { fechar(); admTab = b.dataset.adm; nav("admin"); });
+      } });
+  }
+  gmModal("Configurações", abas, aba === "adm" && admin ? "adm" : "pref",
+    `<small>Conta: <b>${esc(usuario.email || "")}</b></small>${VERSAO ? `<small>Versão: <b>${esc(versaoLegivel(VERSAO))}</b></small>` : ""}`);
+}
+
+function modalPerfilJogador(aba){
+  const rs = Object.values(RES), nv = meuNivel(), casas = missoesFeitas(), noNivel = casas >= 1 ? casas % 5 : 0;
+  const acertos = rs.reduce((s, r) => s + (r.acertos || 0), 0), pergs = rs.reduce((s, r) => s + (r.total || 0), 0);
+  let coladas = 0, totalCartas = 0; try{ const inv = albumInventario(); coladas = albumColadas(inv); totalCartas = ALBUM_CARTAS.length; }catch(e){}
+  const cqs = conquistas(), feitas = cqs.filter(c => c.on).length;
+  const est = [
+    ["Pontos no total", fmt(rs.reduce((s, r) => s + (r.pts || 0), 0))],
+    ["Quizzes feitos", fmt(rs.length)],
+    ["Acertos", pergs ? `${fmt(acertos)} de ${fmt(pergs)}` : "0"],
+    ["Aproveitamento", pergs ? Math.round(100 * acertos / pergs) + "%" : "—"],
+    ["Sequência atual", `${sequencia()} ${sequencia() === 1 ? "dia" : "dias"}`],
+    ["Maior sequência", (m => `${m} ${m === 1 ? "dia" : "dias"}`)(Math.max(sequencia(), melhorSequencia()))],
+    ["Casas nas missões", fmt(casas)],
+    ["Figurinhas coladas", totalCartas ? `${coladas} de ${totalCartas}` : String(coladas)],
+    ["Moedas ganhas", fmt(moedasGanhas())],
+    ["Dinheiro ganho", fmt(typeof dinheiroGanho === "function" ? dinheiroGanho() : 0)],
+    ["Conquistas", `${feitas} de ${cqs.length}`]
+  ];
+  const perfilAba = {
+    k: "perfil", t: "Perfil",
+    html: `<div class="gm-pf"><div class="gm-pf-av${classeMoldura(minhaMoldura())}">${meuAvatar()}</div>
+        <div class="gm-pf-tx"><b class="gm-pf-nome">${esc(perfil.nome || "Jogador")}</b><small>${esc(nomeNivel(nv))} · ${esc(nomeDoPersonagem(meuBoneco(), nv) || "")}</small>
+          <div class="gm-pf-nv"><span>Nível:</span><span class="gm-estrela"><b>${nv}</b></span><span class="gm-barra"><i style="width:${Math.max(6, noNivel * 20)}%"></i><em>${casas >= 1 ? `${noNivel} de 5 casas` : "faça a 1ª missão"}</em></span></div>
+          <button type="button" class="gm-btn laranja gm-edit" id="gmEdit">Editar</button></div></div>
+      <h4 class="gm-tit">Estatísticas</h4>
+      <div class="gm-tabela">${est.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
+    ligar(p, fechar){ p.querySelector("#gmEdit").onclick = () => { fechar(); nav("conta"); }; }
+  };
+  const grupos = (typeof GRUPOS_CQ !== "undefined" ? GRUPOS_CQ : []).map(g => {
+    const l = cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length;
+    return `<div class="gm-grupo"><div class="gm-grupo-cab"><b>${g.ic} ${esc(g.nome)}</b><span class="gm-barra fina"><i style="width:${Math.round(100 * n / Math.max(1, l.length))}%"></i><em>${n} / ${l.length}</em></span></div>
+      <p class="gm-grupo-premio">Completa o grupo: <b><i class="moeda" aria-hidden="true"></i>${g.premio}</b></p>
+      ${l.map(c => `<div class="gm-cq ${c.on ? "ok" : ""}"><span class="gm-cq-ic" aria-hidden="true">${c.ic}</span><div class="gm-cq-tx"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${c.on ? `<span class="gm-cq-ok">Conquistada</span>` : `<span class="gm-cq-trava" aria-label="Ainda não">🔒</span>`}</div>`).join("")}</div>`;
+  }).join("");
+  const cqAba = { k: "cq", t: "Conquistas", n: feitas || "", html: grupos };
+  gmModal("Perfil do jogador", [perfilAba, cqAba], aba === "cq" ? "cq" : "perfil");
+}
+
 </script>
 <script id="redesign-js">
 /* Corrida do Rolo · tema "Arena": ícones da barra e Início enxuto.
@@ -18525,12 +18731,13 @@ async function telaRankingPontos(){
         '<button type="button" class="v4-nivel" aria-label="Nível ' + nv + ': ver as missões" title="Nível ' + nv + (feitas >= 1 ? ' · faltam ' + falta + ' casas das missões para o próximo' : ' · faça a primeira missão') + '"><span class="v4-estrela">' + svg('estrela') + '<b>' + nv + '</b></span><span class="v4-barra"><i style="width:' + Math.round(prog * 100) + '%"></i></span></button></div>' +
       '<button type="button" class="v4-bar v3-moedas" aria-label="Moedas: como ganhar"><i class="moeda" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
       '<button type="button" class="v4-bar v4-din v3-din" aria-label="Dinheiro: como ganhar"><i class="dinheiro" aria-hidden="true"></i><b></b><span class="v4-mais" aria-hidden="true">+</span></button>' +
-      '<button type="button" class="v4-cfg" aria-label="Minha conta e configurações">' + svg('engrenagem') + '</button>');
+      '<button type="button" class="v4-cfg" aria-label="Configurações">' + svg('engrenagem') + '</button>');
     hud.querySelector('.v4-nome b').textContent = nomeEl ? nomeEl.textContent : '';
     var conta = function(){ var c = document.getElementById('chipConta'); if(c) c.click(); };
     if(hav){
-      hav.setAttribute('role', 'button'); hav.tabIndex = 0; hav.setAttribute('aria-label', 'Minha conta');
-      hav.addEventListener('click', conta); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); conta(); } });
+      hav.setAttribute('role', 'button'); hav.tabIndex = 0; hav.setAttribute('aria-label', 'Perfil do jogador');
+      var perfilJ = function(){ if(typeof window.modalPerfilJogador === 'function') window.modalPerfilJogador(); else conta(); };
+      hav.addEventListener('click', perfilJ); hav.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); perfilJ(); } });
       hud.querySelector('.v4-av').appendChild(hav);
     }
     var sinoB = el('button', 'v3-sino v4-notif', '<b></b>'); sinoB.type = 'button'; sinoB.hidden = true; sinoB.setAttribute('aria-label', 'Notificações');
@@ -18538,7 +18745,7 @@ async function telaRankingPontos(){
     hud.querySelector('.v4-av').appendChild(sinoB);
     hud.querySelector('.v3-moedas').onclick = function(){ var s = document.getElementById('inMoedas') || document.getElementById('topoMoedas'); if(s) s.click(); };          // abre "Ganhar moedas"
     hud.querySelector('.v3-din').onclick = function(){ var s = document.getElementById('topoDin'); if(s) s.click(); };          // abre "Seu dinheiro" (como ganhar)
-    hud.querySelector('.v4-cfg').onclick = conta;
+    hud.querySelector('.v4-cfg').onclick = function(){ if(typeof window.modalConfiguracoes === 'function') window.modalConfiguracoes(); else conta(); };
     hud.querySelector('.v4-nivel').onclick = function(){ tocarNav('missoes'); };          // o nível leva para as missões
     if(chips) chips.remove();
     ola.classList.add('v4-ola');
