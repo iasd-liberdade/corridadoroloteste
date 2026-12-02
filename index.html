@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.005518">
+<meta name="versao" content="20261202.010630">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#070B18">
@@ -5029,6 +5029,30 @@ body{min-height:100vh}
 .v4-nivel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-width:0;width:100%;border-radius:999px}
 .v4-nivel:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
 .v4-nivel:active{transform:translateY(1px)}
+
+/* atalhos do Início com movimento leve (cada um no seu jeito) */
+.v2-tiles .v2-ic svg{transform-origin:50% 50%;will-change:transform}
+.v2-tiles .t-missoes .v2-ic svg{animation:rdAlvo 3.2s ease-in-out infinite}
+.v2-tiles .t-loja .v2-ic svg{transform-origin:50% 8%;animation:rdSacola 2.8s ease-in-out infinite .3s}
+.v2-tiles .t-jogos .v2-ic svg{animation:rdControle 2.6s ease-in-out infinite .6s}
+.v2-tiles .t-moedas .v2-ic svg{animation:rdMoedas 3s ease-in-out infinite .9s}
+.v2-tiles .v2-ic::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:250% 100%;background-position:120% 0;animation:rdReflexo 4.5s ease-in-out infinite}
+.v2-tiles .t-loja .v2-ic::after{animation-delay:1.1s}.v2-tiles .t-jogos .v2-ic::after{animation-delay:2.2s}.v2-tiles .t-moedas .v2-ic::after{animation-delay:3.3s}
+@keyframes rdAlvo{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(12deg)}}
+@keyframes rdSacola{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(0)}}
+@keyframes rdControle{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-7deg)}75%{transform:translateY(-3px) rotate(7deg)}}
+@keyframes rdMoedas{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) scale(1.06)}}
+@keyframes rdReflexo{0%,65%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){ .v2-tiles .v2-ic svg,.v2-tiles .v2-ic::after{animation:none !important} }
+/* balão do baú */
+.bau-dica{position:absolute;z-index:80;width:190px;padding:9px 11px;border-radius:14px;background:#141B36;border:1.5px solid rgba(245,189,69,.55);box-shadow:0 10px 24px rgba(0,0,0,.45);
+  display:grid;gap:2px;font:600 12px/1.35 "Barlow",sans-serif;color:#C9D1F0;animation:bauDicaIn .18s ease-out}
+.bau-dica::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:#141B36;border-right:1.5px solid rgba(245,189,69,.55);border-top:1.5px solid rgba(245,189,69,.55);transform:rotate(45deg)}
+.bau-dica b{font:900 13px "Barlow",sans-serif;color:#FFD45E}
+.bau-dica em{font-style:normal;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+@keyframes bauDicaIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+.espera .bau-btn{cursor:pointer}
 
 </style>
 </head>
@@ -18002,14 +18026,14 @@ function bauPremioTexto(p){
 function htmlBau(){
   const pronto = bauPronto();
   return `<section class="bau-card ${pronto ? "pronto" : "espera"}" id="bauCard">
-    <button type="button" class="bau-btn" id="bauAbrir" ${pronto ? "" : "disabled"} aria-label="${pronto ? "Baú diário pronto: abrir o presente" : "Baú diário: abre de novo em " + bauFalta()}" title="${pronto ? "Abrir o baú diário" : "Baú diário"}">
+    <button type="button" class="bau-btn" id="bauAbrir" aria-label="${pronto ? "Baú diário pronto: abrir o presente" : "Baú diário: abre de novo em " + bauFalta()}" title="${pronto ? "Abrir o baú diário" : "Baú diário"}">
       <span class="bau-ic">${BAU_SVG}</span>
       <span class="bau-relogio">${pronto ? "Abrir!" : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="bauTempo" role="timer">${bauFalta()}</span>`}</span>
     </button></section>`;
 }
 let _bauTique = null;
 function ligarBau(){
-  const b = document.getElementById("bauAbrir"); if(b) b.onclick = abrirBau;
+  const b = document.getElementById("bauAbrir"); if(b) b.onclick = () => { if(bauPronto()) abrirBau(); else bauDica(b); };
   clearInterval(_bauTique);
   _bauTique = setInterval(() => {
     const card = document.getElementById("bauCard"); if(!card){ clearInterval(_bauTique); return; }
@@ -18018,6 +18042,22 @@ function ligarBau(){
       const t = document.getElementById("bauTempo"); if(t) t.textContent = bauFalta();
     }
   }, 1000);
+}
+/* balão pequeno explicando o baú (quando ainda está trancado) */
+function bauDica(alvo){
+  const velho = document.getElementById("bauDica"); if(velho){ velho.remove(); return; }
+  if(typeof tocar === "function") tocar("toque");
+  const d = document.createElement("div"); d.id = "bauDica"; d.className = "bau-dica"; d.setAttribute("role", "status");
+  d.innerHTML = `<b>Baú diário</b><span>Um presente surpresa a cada 24 h: moedas, ajuda, dinheiro ou figurinhas.</span><em>Abre em <span id="bauDicaT">${bauFalta()}</span></em>`;
+  document.body.appendChild(d);
+  const r = alvo.getBoundingClientRect(), w = d.offsetWidth;
+  d.style.top = (r.top + window.scrollY + r.height / 2 - d.offsetHeight / 2) + "px";
+  d.style.left = Math.max(8, r.left - w - 10) + "px";
+  const tq = setInterval(() => { const t = document.getElementById("bauDicaT"); if(!t){ clearInterval(tq); return; } t.textContent = bauFalta(); }, 1000);
+  const fechar = () => { clearInterval(tq); d.remove(); document.removeEventListener("pointerdown", fora, true); window.removeEventListener("scroll", fechar); };
+  const fora = e => { if(!d.contains(e.target) && !alvo.contains(e.target)) fechar(); };
+  setTimeout(() => { document.addEventListener("pointerdown", fora, true); window.addEventListener("scroll", fechar, { passive: true }); }, 50);
+  setTimeout(fechar, 4500);
 }
 let _bauAbrindo = false;
 async function abrirBau(){
