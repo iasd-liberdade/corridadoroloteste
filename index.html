@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.010630">
+<meta name="versao" content="20261202.012800">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#070B18">
@@ -5053,6 +5053,27 @@ body{min-height:100vh}
 .bau-dica em{font-style:normal;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 @keyframes bauDicaIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
 .espera .bau-btn{cursor:pointer}
+
+/* ===== Jogos da Lição: abas "como no navegador" (Ranking | Como jogar) ===== */
+.mjg-intro .mjg-btn-jogar{margin-bottom:14px}
+.mjg-abas{display:flex;align-items:flex-end;gap:4px;padding:0 8px;margin:0;position:relative;z-index:1}
+.mjg-aba{all:unset;box-sizing:border-box;cursor:pointer;flex:1;max-width:190px;text-align:center;padding:9px 12px 8px;border-radius:12px 12px 0 0;
+  font:800 13px/1.2 "Barlow",sans-serif;color:rgba(255,255,255,.7);background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-bottom:0;position:relative;transition:background .15s,color .15s}
+.mjg-aba:hover{color:#fff;background:rgba(0,0,0,.15)}
+.mjg-aba[aria-selected="true"]{color:#fff;background:#1a2147;border-color:rgba(255,255,255,.22);padding-top:11px;margin-bottom:-1px}
+/* as curvinhas na base da aba ativa, como na aba do navegador */
+.mjg-aba[aria-selected="true"]::before,.mjg-aba[aria-selected="true"]::after{content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none}
+.mjg-aba[aria-selected="true"]::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,#1a2147 10px)}
+.mjg-aba[aria-selected="true"]::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,#1a2147 10px)}
+.mjg-aba:focus-visible{outline:3px solid #5EE0FF;outline-offset:-3px}
+.mjg-aba-painel{text-align:left;padding:14px 12px 12px;border-radius:14px;background:#1a2147;border:1px solid rgba(255,255,255,.22);min-height:150px;animation:mjgAba .18s ease-out}
+.mjg-aba-painel[hidden]{display:none}
+@keyframes mjgAba{from{opacity:.4}to{opacity:1}}
+.mjg-aba-painel .mjg-rank{margin:0}
+.mjg-aba-painel .mjg-rank-cab b{display:none}
+.mjg-aba-painel .mjg-como{margin:0;background:none;padding:2px 2px;gap:9px}
+.mjg-aba-painel .mjg-como li{font-size:13.5px;line-height:1.45;color:#E6EAFF;padding-left:18px}
+.mjg-aba-painel .mjg-como li::before{top:7px;width:7px;height:7px}
 
 </style>
 </head>
@@ -17284,10 +17305,17 @@ const mjHtmlRanking = J => `<section class="mjg-rank mjg-rank-jogo"><div class="
 function mjIntro(J){
   const m = mjDados(), pego = m.dia[hoje() + "|" + J.id], c = $("mjCamada"); $("mjHud").innerHTML = ""; $("mjPalco").innerHTML = `<div class="mjg-fundo-intro"></div>`;
   c.innerHTML = `<div class="mjg-cartao mjg-intro"><div class="mjg-intro-arte">${mjArteCartao(J.id)}</div><h2>${esc(J.nome)}</h2><p class="mjg-intro-sub">${esc(J.sub)} · <em>${esc(J.ref)}</em></p>
-    <ul class="mjg-como">${J.como.map(x => `<li>${x}</li>`).join("")}</ul>
     <div class="mjg-intro-info"><span>🏆 Recorde <b>${fmt(+m.rec[J.id] || 0)}</b></span><span>🎯 Meta <b>${J.meta}</b></span><span>⏱️ <b>${J.dur}</b></span></div>
     <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : `Primeira partida de hoje: até <b>+${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
-    <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button>${mjHtmlRanking(J)}</div>`;
+    <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button>
+    <div class="mjg-abas" role="tablist" aria-label="${esc(J.nome)}">
+      <button type="button" role="tab" class="mjg-aba" id="mjAbaRank" aria-selected="true" aria-controls="mjPainelRank">🏆 Ranking</button>
+      <button type="button" role="tab" class="mjg-aba" id="mjAbaComo" aria-selected="false" aria-controls="mjPainelComo" tabindex="-1">📖 Como jogar</button></div>
+    <div class="mjg-aba-painel" id="mjPainelRank" role="tabpanel" aria-labelledby="mjAbaRank">${mjHtmlRanking(J)}</div>
+    <div class="mjg-aba-painel" id="mjPainelComo" role="tabpanel" aria-labelledby="mjAbaComo" hidden><ul class="mjg-como">${J.como.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
+  { const abas = [["mjAbaRank", "mjPainelRank"], ["mjAbaComo", "mjPainelComo"]];          // troca de aba
+    const abrir = id => abas.forEach(([a, p]) => { const on = a === id; $(a).setAttribute("aria-selected", String(on)); $(a).tabIndex = on ? 0 : -1; $(p).hidden = !on; });
+    abas.forEach(([a]) => { $(a).onclick = () => { tocar("toque"); abrir(a); }; $(a).onkeydown = e => { if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); const o = a === "mjAbaRank" ? "mjAbaComo" : "mjAbaRank"; abrir(o); $(o).focus(); } }; }); }
   mjRankSel = J.id; mjPintarRanking();
   $("mjJogar").onclick = () => { contextoAudio(); mjContagem(J); };
 }
