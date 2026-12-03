@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.232646">
+<meta name="versao" content="20261203.025106">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6328,6 +6328,14 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .v2 .v2-semana-fora .hm-dots .hoje small{color:#8FF0E4 !important;font-weight:900}
 .v2 .v2-tiles{margin:0 0 4px !important}
 .v2 .v2-titulo{margin:2px 2px 6px !important}
+/* quadrinhos do resultado do dia: número e legenda juntos no centro */
+.v2 .hm-res>div{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:1px !important;text-align:center}
+.v2 .hm-res b,.v2 .hm-res span{margin:0 !important;line-height:1.1 !important}
+/* álbum: textos pequenos na folha clara do álbum ficam escuros */
+.lv-cab small{color:#5A4A3A !important;font-weight:700 !important;opacity:1 !important}
+.lv-premio small{color:#144340 !important;opacity:1 !important;font-weight:900 !important}
+.lv-premio b{color:#144340 !important}
+.lv-premio{border-color:#C9A060 !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -6379,6 +6387,15 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .rk3-pod .rk3-pts i::after{background:#8a5a00 !important}
 /* perfil: botão Editar azul */
 .gm-btn.gm-edit{background:linear-gradient(180deg,#3FA6FA,#0B6FE0) !important;box-shadow:0 5px 0 #0A4AA0 !important;color:#fff !important}
+/* v58: ranking — aba e período selecionados brancos */
+body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[aria-selected="true"]{background:#fff !important;color:#3A3680 !important;box-shadow:0 4px 0 rgba(20,15,70,.45) !important}
+/* salas com menos cor: cartões todos anil, botões brancos (Sair com texto vermelho) */
+.sala,.sala.ativa{background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 55%),linear-gradient(160deg,#5E5AB4,#47438F) !important;box-shadow:0 6px 0 #2F2C70,0 12px 22px rgba(20,15,70,.3) !important}
+.sala .sala-cod b,.sala.ativa .sala-cod b{color:#3A3680 !important}
+.sala-acoes .btn,.sala-acoes .btn[data-ver],.sala-acoes .btn[data-mural],.sala-acoes .btn[data-convidar],.sala.ativa .sala-acoes .btn[data-convidar],.sala-acoes .btn[data-gerenciar],.sala-acoes .btn[data-usar]{background:#fff !important;color:#3A3680 !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
+.sala-acoes .btn[data-sair],.sala-acoes .btn[data-voltar]{background:#fff !important;color:#C8222F !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
+.sala-barra #slCriar{background:#fff !important;color:#3A3680 !important;box-shadow:0 4px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
+.sala-barra #slCodigo,.sala-barra #slPublicas{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;color:#fff !important;box-shadow:0 4px 0 #2F2C70 !important;text-shadow:none !important}
 
 </style>
 </head>
@@ -17628,7 +17645,7 @@ let albumTrocasAberta = false;
 function htmlProposta(t){
   const minha = t.de === usuario.uid, dou = trLista(t.dou).map(id => ALBUM_IDX[id]), quero = trLista(t.quero).map(id => ALBUM_IDX[id]); if(!dou.length || !quero.length) return "";
   const inv = albumInventario(), recebo = minha ? quero : dou, dando = minha ? dou : quero;
-  const tag = (c, lado) => { const n = inv[c.id] || 0; return lado === "recebe" ? (n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">✨ Você não tem</span>`) : `<span class="tr-tag ${n > 1 ? "tem" : "unica"}">${n > 1 ? "Você tem " + n : "Sua única!"}</span>`; };
+  const tag = (c, lado) => { const n = inv[c.id] || 0; return lado === "recebe" ? (n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">Você não tem</span>`) : `<span class="tr-tag ${n > 1 ? "tem" : "unica"}">${n > 1 ? "Você tem " + n : "Sua única!"}</span>`; };
   const cartas = (l, boa, lado) => `<div class="trp-cartas">${l.map(c => `<div class="trp-cel">${tag(c, lado)}${htmlFigurinha(c, 1, { cls: "mini" + (boa(c) ? " boa" : ""), attr: `data-ver="${c.id}"`, semConta: true })}</div>`).join("")}</div>`;
   const brigas = trocasEmConflito(t), _idsB = new Set(brigas.map(c => c.t.id)), _res = {}; trocasMinhasAbertas().filter(o => !_idsB.has(o.id) && o.id !== t.id).forEach(o => trLista(o.dou).forEach(i => { _res[i] = (_res[i] || 0) + 1; }));
   const unicas2 = minha ? [] : dando.filter(c => (inv[c.id] || 0) - (_res[c.id] || 0) === 1);
@@ -17651,7 +17668,7 @@ function telaTrocas(){
   const paraMim = trocasParaMim(), minhas = trocasMinhasAbertas();
   app.innerHTML = `<div class="estudo-area alb trp-tela">
       <div class="lv-topo"><button type="button" class="pg-voltar" id="trpVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Propostas de troca</b><small>${paraMim.length} para responder · ${minhas.length} ${minhas.length === 1 ? "enviada" : "enviadas"}</small></div></div>
-      ${paraMim.length || minhas.length ? `<p class="trp-dica">${iconeSVG("lupa")}<span>Toque numa figurinha para ver a carta inteira. <b class="tr-leg nova">✨ Você não tem</b> é figurinha nova para o seu álbum; <b class="tr-leg tem">Você já tem</b> vai virar repetida.</span></p>` : ""}
+      ${paraMim.length || minhas.length ? `<p class="trp-dica">${iconeSVG("lupa")}<span>Toque numa figurinha para ver a carta inteira. <b class="tr-leg nova">Você não tem</b> é figurinha nova para o seu álbum; <b class="tr-leg tem">Você já tem</b> vai virar repetida.</span></p>` : ""}
       ${paraMim.length ? `<h2 class="trp-tit">Para você responder</h2>${paraMim.map(htmlProposta).join("")}` : ""}
       ${minhas.length ? `<h2 class="trp-tit">Enviadas por você</h2>${minhas.map(htmlProposta).join("")}` : ""}
       ${!paraMim.length && !minhas.length ? `<section class="panel trp-vazio">${iconeSVG("troca")}<p>Nenhuma proposta aberta agora.</p></section>` : ""}
@@ -17691,7 +17708,7 @@ async function modalTrocar(op){
     const passo1 = () => {
       const invEu = albumInventario(), novasDe = uid => { const t = albuns[uid] || ""; let n = 0; ALBUM_CARTAS.forEach((c, i) => { if(+t[i] > 1 && !((invEu[c.id] || 0) > 0)) n++; }); return n; };
       const ord = comRep.slice().sort((a, b) => novasDe(b.uid) - novasDe(a.uid) || repDe(b.uid) - repDe(a.uid));
-      el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">✨ ${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
+      el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
       el.querySelectorAll("[data-uid]").forEach(b => b.onclick = () => passo2(comRep.find(x => x.uid === b.dataset.uid)));
     };
     const passo2 = async outro => {
@@ -17704,17 +17721,17 @@ async function modalTrocar(op){
       if(!pedir.length || !dar.length){ el.innerHTML = voltar + `<p class="vazio">${!pedir.length ? `${esc(outro.nome || "Essa pessoa")} não tem figurinhas repetidas agora.` : "Você não tem figurinhas repetidas livres para oferecer."}</p>`; el.querySelector("#trVoltar").onclick = passo1; return; }
       const quero = [], dou = [], primeiro = esc(String(outro.nome || "essa pessoa").split(" ")[0]);
       const pedidas = {}; trocasMinhasAbertas().forEach(t => trLista(t.quero).forEach(id => { (pedidas[id] = pedidas[id] || []).push(t.paraNome || "?"); }));
-      const etiqueta = (c, attr) => { if(attr === "data-quero"){ const n = inv[c.id] || 0; return n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">✨ Você não tem</span>`; }
-        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem</span>` : `<span class="tr-tag nova">✨ ${primeiro} não tem</span>`; };
+      const etiqueta = (c, attr) => { if(attr === "data-quero"){ const n = inv[c.id] || 0; return n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">Você não tem</span>`; }
+        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem</span>` : `<span class="tr-tag nova">${primeiro} não tem</span>`; };
       const grade = (lista, attr, marca) => `<div class="tr-grade" data-grade="${attr}">${lista.map(c => `<div class="tr-cel ${marca(c) ? "falta" : "tem"}">${etiqueta(c, attr)}${htmlFigurinha(c, 1, { cls: "mini", attr: `${attr}="${c.id}" aria-pressed="false"`, semConta: true })}<button type="button" class="tr-ver" data-ver="${c.id}" aria-label="Ver a carta: ${esc(c.nome)}">${iconeSVG("lupa")}</button></div>`).join("")}</div>`;
       const nFalta = pedir.filter(c => !((inv[c.id] || 0) > 0)).length;
       el.innerHTML = voltar + `
         <section class="tr-bloco"><p class="tr-tit"><span class="tr-n">1</span><span>Você recebe de <b>${esc(outro.nome || "?")}</b></span><em id="trQn">0</em></p>
-          <p class="tr-dica">Toque para escolher. <b class="tr-leg nova">✨ Você não tem</b> = figurinha nova para você. <b class="tr-leg tem">Você já tem</b> = vai ficar repetida.</p>
+          <p class="tr-dica">Toque para escolher. <b class="tr-leg nova">Você não tem</b> = figurinha nova para você. <b class="tr-leg tem">Você já tem</b> = vai ficar repetida.</p>
           <label class="tr-filtro"><input type="checkbox" id="trSoFalta" ${nFalta ? "" : "disabled"}><span>Mostrar só as que me faltam (${nFalta})</span></label>${grade(pedir, "data-quero", c => !((inv[c.id] || 0) > 0))}</section>
         <div class="tr-meio" aria-hidden="true">${iconeSVG("troca")}</div>
         <section class="tr-bloco"><p class="tr-tit"><span class="tr-n">2</span><span>Você dá em troca</span><em id="trDn">0</em></p>
-          <p class="tr-dica">São as suas repetidas livres. <b class="tr-leg nova">✨ ${primeiro} não tem</b> = mais chance de ${primeiro} aceitar.</p>${grade(dar, "data-dou", c => !(dele[c.id] > 0))}</section>
+          <p class="tr-dica">São as suas repetidas livres. <b class="tr-leg nova">${primeiro} não tem</b> = mais chance de ${primeiro} aceitar.</p>${grade(dar, "data-dou", c => !(dele[c.id] > 0))}</section>
         <p class="erro" id="trErro"></p>
         <div class="tr-rodape"><div class="tr-alertas" id="trAlertas" aria-live="polite"></div><p id="trResumo">Escolha as figurinhas dos dois lados.</p><button type="button" class="btn btn-main" id="trPropor" disabled>Propor a troca</button></div>`;
       desenharFigurinhas(el);
@@ -17723,7 +17740,7 @@ async function modalTrocar(op){
       const alertas = () => { const l = [];
         quero.filter(id => (inv[id] || 0) > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ Você já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. Se receber, ela vai ficar repetida.</p>`));
         quero.filter(id => pedidas[id]).forEach(id => l.push(`<p class="tr-alerta azul">🔁 Você já pediu <b>${esc(ALBUM_IDX[id].nome)}</b> para ${esc(pedidas[id].join(", "))}. Se uma das propostas for aceita, as outras pela mesma figurinha são canceladas sozinhas.</p>`));
-        dou.filter(id => dele[id] > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ ${primeiro} já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. ${primeiro} pode não aceitar: prefira as marcadas com ✨.</p>`));
+        dou.filter(id => dele[id] > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ ${primeiro} já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. ${primeiro} pode não aceitar: prefira as marcadas em verde.</p>`));
         el.querySelector("#trAlertas").innerHTML = l.join(""); };
       const soFalta = el.querySelector("#trSoFalta"); if(soFalta) soFalta.onchange = () => el.querySelector('[data-grade="data-quero"]').classList.toggle("so-falta", soFalta.checked);
       const resumo = () => { alertas(); el.querySelector("#trQn").textContent = quero.length; el.querySelector("#trDn").textContent = dou.length; bt.disabled = !(quero.length && dou.length);
@@ -19601,10 +19618,10 @@ function modalConfiguracoes(aba){
         const alt = () => { const v = !SOM[ch]; definirSom(ch, v); gmSwSet(el, v); };
         el.onclick = alt; el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); alt(); } }; });
       const av = p.querySelector("#gmAvisos"); av.onclick = async () => { await alternarAvisos(av); gmSwSet(av, avisosLigados()); };
-      p.querySelector("#gmNome").onclick = () => gmViaConta("mNome", fechar);
-      p.querySelector("#gmSenha").onclick = () => gmViaConta("mSenha", fechar);
-      p.querySelector("#gmPriv").onclick = () => { fechar(); modalPrivacidade(); };
-      p.querySelector("#gmConta").onclick = () => { fechar(); modalMaisConta(); };
+      p.querySelector("#gmNome").onclick = () => { voltarCfgDepois("pref"); gmViaConta("mNome", fechar); };
+      p.querySelector("#gmSenha").onclick = () => { voltarCfgDepois("pref"); gmViaConta("mSenha", fechar); };
+      p.querySelector("#gmPriv").onclick = () => { voltarCfgDepois("pref"); fechar(); modalPrivacidade(); };
+      p.querySelector("#gmConta").onclick = () => { voltarCfgDepois("pref"); fechar(); modalMaisConta(); };
       p.querySelector("#gmSair").onclick = () => gmViaConta("mSair", fechar);
     }
   };
@@ -19854,6 +19871,23 @@ function mostrarTutorial(aoFim){
   el.addEventListener("touchend", e => { if(x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) ir(dx < 0 ? 1 : -1); });
   document.addEventListener("keydown", tecla);
   desenhar(1); document.body.appendChild(el);
+}
+
+/* ao fechar a janela aberta pelas Configurações, volta para as Configurações (e não para o Início) */
+let VOLTA_CFG = null;
+function voltarCfgDepois(aba){
+  if(VOLTA_CFG) clearInterval(VOLTA_CFG.t);
+  const v = { aba, viu: false, vazio: 0, ini: Date.now() };
+  const temJanela = () => !!document.querySelector(".modal-bg, .tutorial");
+  v.t = setInterval(() => {
+    if(typeof tabAtual !== "undefined" && tabAtual === "conta"){ return; }
+    if(temJanela()){ v.viu = true; v.vazio = 0; return; }
+    if(!v.viu){ if(Date.now() - v.ini > 4000){ clearInterval(v.t); VOLTA_CFG = null; } return; }
+    if(++v.vazio < 2) return;                                   /* espera um instante: pode estar abrindo a próxima janela */
+    clearInterval(v.t); VOLTA_CFG = null;
+    if(typeof usuario !== "undefined" && usuario && document.getElementById("app")) modalConfiguracoes(v.aba);
+  }, 300);
+  VOLTA_CFG = v;
 }
 
 </script>
