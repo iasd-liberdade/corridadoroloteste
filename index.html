@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.121058">
+<meta name="versao" content="20261203.125225">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6585,7 +6585,7 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .cr-op{position:relative;display:grid;justify-items:center;gap:3px;padding:6px 4px 7px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:transform .14s,background .2s,border-color .2s}
 .cr-op b{font-size:.72rem;font-weight:800;line-height:1.15;text-align:center}
 .cr-op-arte{display:block;width:62px;height:70px;border-radius:11px;overflow:hidden;background:radial-gradient(70% 50% at 50% 100%,rgba(255,255,255,.35),transparent 70%),linear-gradient(180deg,rgba(143,217,208,.35),rgba(102,103,189,.25))}
-.cr-ops.zoom .cr-op-arte .cr-bon{transform:scale(1.85);transform-origin:50% 3%}
+.cr-ops.zoom .cr-op-arte .cr-bon{transform:scale(1.7);transform-origin:50% 0}
 .cr-op.on{background:linear-gradient(180deg,#5FD3C6,#2BA486);border-color:#fff;box-shadow:0 3px 0 #1B6E62}
 .cr-op.on::after{content:"✓";position:absolute;top:-7px;right:-7px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1B6E62;font-weight:900;font-size:.8rem;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .cr-op:active,.cr-cor:active{transform:scale(.94)}
@@ -15126,7 +15126,8 @@ function gerarSprite(p, W, H){
     /* cabelo de trás */
     if(cabelo){
       const fimL=[0,22,28.5][tam];
-      if((fm==="liso"||fm==="ondulado") && tam>0){
+      if(fm==="sertanejo") camada(RR(7,9,25,[15.2,17.4,19.8][tam],3,2),cabT,"tras");
+      if((fm==="liso"||fm==="ondulado"||fm==="partido"||fm==="lado") && tam>0){
         let f=RR(6,8,26,fimL,4,2.5);
         if(fm==="ondulado"){ const o=[]; for(let x=7;x<=25.1;x+=2.25) o.push(E(x,fimL-1,1.45,1.35)); f=U(RR(6,8,26,fimL-1,4,1),...o); }
         camada(f,cabT,"tras");
@@ -15301,6 +15302,12 @@ function gerarSprite(p, W, H){
     else if(fm==="careca") forma=U(I(E(16,10.5,9.5,7.8),Rt(0,0,40,10.4)),RR(6.9,9,9.2,12.8,0,1),RR(22.8,9,25.1,12.8,0,1));
     else if(fm==="espetado"){ const h=[.55,1,1.35][tam], pts=[[6.4,6],[8.4,3],[10,4.2],[12.4,0.8],[14.6,3.2],[16.6,0.2],[18.6,3.2],[21,0.8],[22.6,4.2],[24.4,3],[25.8,6]].map(([x,y])=>[x,6+(y-6)*h]); forma=U(tampa,lados(13),franja,P(pts)); }
     else if(fm==="coque"){ const r=[2.2,2.8,3.4][tam]; forma=U(tampa,lados(13),preso,E(16,3.3-r*.35,r+.3,r*.85)); }
+    else if(fm==="topete"){ const h=[.4,1,1.6][tam]; forma=U(I(E(16,10.6,9.5,7.6),Rt(0,0,40,10.3)),lados(12.6),P([[8.6,8.2],[9.6,4.6],[12.4,Math.max(.9,2.6-.9*h)],[16.8,Math.max(.3,1.4-1.2*h)],[21.6,Math.max(.8,2.3-1*h)],[24,4.6],[23.6,7],[20.4,5.6],[16,6.6],[11.8,7.6]])); }
+    else if(fm==="sertanejo"){ const v=[.5,1,1.5][tam]; forma=U(I(E(16,10.4,9.6,7.8),Rt(0,0,40,9.4)),RR(6.8,8.6,8.9,14.6,0,1),RR(23.1,8.6,25.2,14.6,0,1),P([[8.2,9.6],[8.6,5.6],[11.8,Math.max(.9,2.8-v*.8)],[17.4,Math.max(.3,1.8-v)],[22.6,Math.max(.8,2.8-v*.9)],[25.3,5.6],[25.3,9.8],[23.4,8.8],[19.6,8.1],[15,8.4],[11,9.2]])); }
+    else if(fm==="partido"){ const cort=P([[16,4.6],[15.2,8.6],[12.2,10.4],[9.6,12.2],[8.2,13.2],[8,10],[10,6.4]]); forma=U(tampa,lados(fimLado),cort,F.M(cort)); }
+    else if(fm==="lado"){ forma=U(tampa,lados([13,15.8,20][tam]),P([[10.6,5.6],[18,5.4],[24.4,8.4],[24.6,12.6],[22.4,11.4],[19,10.7],[14.6,10.4],[10.4,10.6],[8.4,11.4],[8.6,9.2]])); }
+    else if(fm==="despojado"){ const k=[.8,1,1.25][tam], o=[[9,5.4,2.6],[12,3.4,2.8],[15.6,2.4,3],[19.4,3,2.8],[22.6,4.8,2.6],[24.4,8,1.9],[7.6,8.2,1.9]].map(([x,y,r])=>E(x,y+(1-k)*2,r*k,r*.85*k));
+      forma=U(tampa,lados([13,15,18][tam]),...o,P([[9,10],[11,12.8],[12.4,10.6],[14.6,12.6],[16,10.6],[18.2,12.2],[19.6,10.4],[21.8,12.6],[23.4,10.2],[23.4,9],[9,9]])); }
     else forma=U(tampa,lados(13.4),fm==="trancas"?franja:preso);
     if(fm==="careca"){ const rc=rampa(mistura(cabelo.b,p.pele,.42)); camada(forma,rc,"cabelo",{dx:1.8,dy:.7,hx:.9,hy:.9}); if(tier>1) for(let y=4;y<10.3;y+=1.3) for(let x=8+(y*7%1.6);x<24;x+=1.6) camada(I(forma,E(x,y,.22,.22)),rc.s,"",{plano:1}); }
     else {
@@ -15308,7 +15315,10 @@ function gerarSprite(p, W, H){
     camada(I(forma,U(E(12.2,5.2,3.4,1.1),E(10,6.8,1.1,.7))),{b:cabelo.l},"cabelo",{plano:1});
     }
     if(fm==="crespo"&&tier>1){ const pts=[]; for(let y=1;y<10.4;y+=1.5) for(let x=4+(Math.round(y/1.5)%2)*.8;x<28;x+=1.6) pts.push(E(x,y,.3,.3)); camada(I(forma,U(...pts)),cabelo.l,"",{plano:1}); }
-    if(fm!=="cacheado"&&fm!=="crespo"&&fm!=="careca") camada(I(forma,U(Rt(13.6,4,14.2,8.4),Rt(18.2,4.4,18.8,8.8))),{b:cabelo.s},"cabelo",{plano:1});
+    if(fm==="partido") camada(I(forma,Rt(15.75,2.6,16.25,8)),{b:cabelo.d},"cabelo",{plano:1});
+    if(fm==="lado") camada(I(forma,P([[10.6,3.4],[11.2,3.4],[11.4,7.8],[10.8,7.8]])),{b:cabelo.d},"cabelo",{plano:1});
+    if(fm==="topete"||fm==="sertanejo") camada(I(forma,U(P([[12,4.4],[17,2.2],[17.4,2.8],[12.4,5.1]]),P([[14.6,6.6],[20.4,4.4],[20.8,5],[15,7.2]]))),{b:cabelo.s},"cabelo",{plano:1});
+    if(fm!=="cacheado"&&fm!=="crespo"&&fm!=="careca"&&fm!=="topete"&&fm!=="sertanejo"&&fm!=="despojado"&&fm!=="lado"&&fm!=="partido") camada(I(forma,U(Rt(13.6,4,14.2,8.4),Rt(18.2,4.4,18.8,8.8))),{b:cabelo.s},"cabelo",{plano:1});
     if(fm==="coque"){ const r=[2.2,2.8,3.4][tam], yb=3.3-r*.35+r*.85; camada(Rt(14.6,yb-.6,17.4,yb+.1),{b:cabelo.d},"cabelo",{plano:1}); }
     if(fm==="rabo") camada(Rt(24.2,11.2,26.9,12.1),{b:cabelo.d},"cabelo",{plano:1});
     if(fm==="trancas"){ const fim=[21,26,31][tam];
@@ -20425,7 +20435,7 @@ const CR_CABELOS = [["#1E1A22","Preto"],["#3B2418","Castanho-escuro"],["#6B3F22"
 const CR_OLHOS = [["#3A2416","Castanho"],["#7A4A1E","Mel"],["#A87420","Âmbar"],["#3E7A3A","Verde"],["#3F8C78","Verde-água"],["#3E5C8A","Azul"],["#6A9AD0","Azul-claro"],["#6A7480","Cinza"],["#151012","Preto"]];
 const CR_CORES = [["#F4F1EA","Branco"],["#E8D9B5","Creme"],["#D8C3A0","Bege"],["#B9BCC6","Cinza-claro"],["#6E7486","Cinza"],["#2A2733","Preto"],["#24356E","Marinho"],["#2F6FD0","Azul"],["#7FB6EA","Celeste"],["#3D5A8C","Jeans"],["#2BA486","Verde-água"],["#3E8E4A","Verde"],["#6E7A3A","Oliva"],["#F2BE2E","Amarelo"],["#C99A2B","Mostarda"],["#F08A4B","Laranja"],["#F2735E","Coral"],["#D63A3A","Vermelho"],["#8E2A3E","Vinho"],["#F48FB1","Rosa"],["#B49AE0","Lilás"],["#6A4FC0","Roxo"],["#7A4E2E","Marrom"],["#B5834A","Caramelo"]];
 const CR_ARMACAO = [["#2A2733","Preta"],["#C9952B","Dourada"],["#C0303A","Vermelha"],["#2F6FD0","Azul"],["#8A5A2B","Tartaruga"],["#E07AAE","Rosa"]];
-const CR_FORMAS = [["liso","Liso"],["ondulado","Ondulado"],["cacheado","Cacheado"],["crespo","Black power"],["espetado","Espetado"],["coque","Coque"],["rabo","Rabo de cavalo"],["trancas","Tranças"],["careca","Raspado"]];
+const CR_FORMAS = [["liso","Liso"],["ondulado","Ondulado"],["cacheado","Cacheado"],["crespo","Black power"],["espetado","Espetado"],["coque","Coque"],["rabo","Rabo de cavalo"],["trancas","Tranças"],["careca","Raspado"],["topete","Topete"],["sertanejo","Sertanejo"],["partido","Partido no meio"],["lado","Penteado de lado"],["despojado","Despojado"]];
 const CR_TAMANHOS = ["Curto", "Médio", "Longo"];
 const CR_CORPOS = [["Magrinho", .86], ["Médio", 1], ["Gordinho", 1.17]];
 const CR_CIMA = [["camiseta","Camiseta","c"],["longa","Manga longa","l"],["social","Camisa social","l"],["gravata","Social com gravata","l"],["polo","Polo","c"],["listrada","Listrada","c"],["moletom","Moletom","l"],["bata","Bata","m"]];
