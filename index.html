@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.104237">
+<meta name="versao" content="20261203.110152">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6384,6 +6384,112 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .modal.gm-auto .aq-vazio{background:#FFFBF0 !important;border:2px solid #E9C99A !important}
 .modal.gm-auto .aq-vazio b{color:#302D69 !important}
 .modal.gm-auto .aq-cedo{background:#FFF4C2 !important;color:#164740 !important}
+/* escolher salas (publicar no mural): nome da sala escuro */
+.modal.gm-auto .sl-item{background:#FFFBF0 !important;border:2px solid #E9C99A !important;color:#302D69 !important}
+.modal.gm-auto .sl-item:has(input:checked){background:#EDE9FF !important;border-color:#6A66BE !important}
+.modal.gm-auto .sl-tx b{color:#302D69 !important;text-shadow:none !important}
+.modal.gm-auto .sl-tx small{color:#4F6286 !important}
+.modal.gm-auto .sl-item .badge.sala-ativa{background:#4E4A9E !important;color:#fff !important;border:0 !important}
+/* regra geral: títulos em <b>/<strong> dentro de cartões claros das janelas nunca brancos */
+.modal.gm-auto .modal-c :is(label,li,.panel,[class*="-item"]) :is(b,strong):not(.badge):not([class*="pill"]){text-shadow:none}
+.modal.gm-auto .sl-lista{display:grid;gap:8px;min-width:0}
+.modal.gm-auto .sl-item{box-sizing:border-box;width:100% !important;max-width:100%;margin:0 !important;min-width:0}
+.modal.gm-auto .sl-tx{min-width:0;flex:1}
+.modal.gm-auto .sl-tx small{overflow:hidden;text-overflow:ellipsis}
+
+/* ===================== v65: Central de trocas ===================== */
+.tc{display:grid;gap:14px}
+.tc-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:104px 1fr;gap:4px 12px;align-items:center;padding:16px 14px 14px;border-radius:24px;border:3px solid #fff;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(150deg,#6A66BE 0%,#4E4A9E 55%,#3A968D 130%);box-shadow:0 7px 0 #2F2C70,0 16px 28px rgba(20,15,70,.35)}
+.tc-hero::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.06) 0 9deg,transparent 9deg 18deg);animation:tu2Gira 40s linear infinite;pointer-events:none}
+.tc-hero>*{position:relative}
+.tc-hero-arte{grid-row:1/3;height:104px;position:relative}
+.tc-c{position:absolute;width:52px;height:70px;border-radius:10px;border:3px solid #fff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(20,15,70,.45);font:900 26px/1 "Barlow",sans-serif}
+.tc-c i{font-style:normal}
+.tc-c.a{left:4px;top:8px;background:linear-gradient(160deg,#7DD6CA,#41C3B2);color:#144340;transform:rotate(-12deg);animation:tcA 3.2s ease-in-out infinite}
+.tc-c.b{right:2px;top:26px;background:linear-gradient(160deg,#8FF0E4,#3A968D);color:#fff;transform:rotate(10deg);animation:tcB 3.2s ease-in-out infinite}
+@keyframes tcA{0%,100%{transform:translate(0,0) rotate(-12deg)}45%,55%{transform:translate(42px,18px) rotate(8deg)}}
+@keyframes tcB{0%,100%{transform:translate(0,0) rotate(10deg)}45%,55%{transform:translate(-42px,-18px) rotate(-10deg)}}
+.tc-fx{position:absolute;left:36px;top:40px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(20,15,70,.4);z-index:2;animation:tcGira 3.2s ease-in-out infinite}
+.tc-fx .ij,.tc-fx svg{width:20px;height:20px}
+@keyframes tcGira{0%,30%{transform:rotate(0)}50%{transform:rotate(180deg)}80%,100%{transform:rotate(360deg)}}
+.tc-hero-tx small{font:900 11px/1 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8FF0E4}
+.tc-hero-tx h2{margin:4px 0 4px;font:900 19px/1.15 "Barlow",sans-serif !important;color:#fff;text-shadow:0 2px 0 rgba(20,15,70,.5)}
+.tc-hero-tx p{margin:0;font:700 12.5px/1.35 "Barlow",sans-serif;color:#EFF0FA}
+.tc-hero-tx p b{color:#7DD6CA}
+.tc-trocar{all:unset;box-sizing:border-box;cursor:pointer;grid-column:1/-1;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:18px;border:3px solid #fff;
+  background:linear-gradient(180deg,#71D2C5,#3DC1AF);color:#144340;font:900 19px/1 "Barlow",sans-serif;box-shadow:0 6px 0 #215853;animation:tcPulsa 2.4s ease-in-out infinite}
+.tc-trocar .ij,.tc-trocar svg{width:26px;height:26px}
+.tc-trocar:active{transform:translateY(4px);box-shadow:0 2px 0 #215853}
+.tc-trocar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes tcPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.tc-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tc-kpis>div{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 0 rgba(20,15,70,.45)}
+.tc-kpis b{font:900 24px/1 "Barlow",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tc-kpis span{font:800 10.5px/1.1 "Barlow",sans-serif;color:#fff;text-align:center}
+.tc-kpis .k1{background:linear-gradient(160deg,#5E5AB4,#3F3B86)}.tc-kpis .k2{background:linear-gradient(160deg,#3FB8A8,#1E7E73)}
+.tc-kpis .k3{background:linear-gradient(160deg,#2E7A73,#C24A0A)}.tc-kpis .k4{background:linear-gradient(160deg,#E8508A,#B01C58)}
+.tc-bloco{padding:12px;border-radius:22px;border:3px solid #fff;background:linear-gradient(180deg,#5E5AB4,#47438F);box-shadow:0 6px 0 #2F2C70}
+.tc-bloco h3{margin:0 0 10px;font:900 16px/1 "Barlow",sans-serif !important;color:#fff;letter-spacing:.02em}
+.tc-parc-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tc-p{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(20,15,70,.4);text-align:center}
+.tc-p b{font:900 13px/1.1 "Barlow",sans-serif;color:#302D69;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-p small{font:800 11px/1 "Barlow",sans-serif;color:#5B6B88}
+.tc-p.p1{background:linear-gradient(180deg,#FFF7CC,#fff)}
+.tc-coroa{position:absolute;top:-12px;font-style:normal;font-size:20px}
+.tc-ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 14px/1 "Barlow",sans-serif;color:#fff;background:hsl(var(--h) 55% 48%);border:2.5px solid #fff;box-shadow:0 2px 0 rgba(20,15,70,.35)}
+.tc-ini.g{width:46px;height:46px;font-size:16px}
+.tc-tit{display:flex;align-items:center;gap:8px;margin:4px 2px -4px !important;color:#fff !important}
+.tc-tit em{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:#fff;color:#3A3680;font:900 12px/1 "Barlow",sans-serif}
+.tc-dot{width:10px;height:10px;border-radius:50%;background:#8FF0E4;box-shadow:0 0 0 3px rgba(143,240,228,.3)}
+.tc-dot.novo{background:#FF5A5A;box-shadow:0 0 0 3px rgba(255,90,90,.3);animation:tu2Pulsa 1.2s ease-in-out infinite}
+.tc .trp{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;border:3px solid #fff !important;border-radius:22px !important;box-shadow:0 6px 0 #2F2C70 !important}
+.tc .trp.chegou{background:linear-gradient(180deg,#3FB8A8,#2A8C80) !important;box-shadow:0 6px 0 #1B5E56 !important}
+.tc-filtros{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.tc-filtros::-webkit-scrollbar{display:none}
+.tc-filtros button{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);color:#fff;font:900 12.5px/1 "Barlow",sans-serif}
+.tc-filtros button i{font-style:normal;padding:2px 6px;border-radius:99px;background:rgba(0,0,0,.25);font-size:11px}
+.tc-filtros button[aria-selected="true"]{background:#fff;color:#3A3680;border-color:#fff}
+.tc-filtros button[aria-selected="true"] i{background:#3A3680;color:#fff}
+.tc-lista{list-style:none;margin:0;padding:0 0 0 14px;display:grid;gap:12px;position:relative}
+.tc-lista::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:3px;border-radius:3px;background:rgba(255,255,255,.3)}
+.tc-it{position:relative;padding:10px;border-radius:18px;background:#fff;box-shadow:0 3px 0 rgba(20,15,70,.4)}
+.tc-it::before{content:"";position:absolute;left:-16px;top:20px;width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;background:#9AA6B8}
+.tc-it.feita::before{background:#1FC93A}.tc-it.recusada::before{background:#E5372A}.tc-it.cancelada::before{background:#9AA6B8}
+.tc-it-cab{display:flex;align-items:center;gap:9px}
+.tc-it-tx{flex:1;min-width:0;display:grid;gap:2px}
+.tc-it-tx b{font:900 14px/1.2 "Barlow",sans-serif;color:#302D69}
+.tc-it-tx small{font:700 11.5px/1.25 "Barlow",sans-serif;color:#5B6B88}
+.tc-st{flex:none;padding:4px 9px;border-radius:99px;font:900 10.5px/1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.tc-it.feita .tc-st{background:#E2F8E6;color:#13811F}.tc-it.recusada .tc-st{background:#FFE6E3;color:#B3121F}.tc-it.cancelada .tc-st{background:#ECEFF4;color:#4F5B70}
+.tc-it-troca{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:10px;padding:8px;border-radius:14px;background:#F3F1FF}
+.tc-it.recusada .tc-it-troca,.tc-it.cancelada .tc-it-troca{background:#F4F5F8;filter:saturate(.6)}
+.tc-lado{display:grid;justify-items:center;gap:5px;min-width:0}
+.tc-lado em{font-style:normal;font:900 10.5px/1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#4E4A9E}
+.tc-figs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.tc-fig{display:block;width:46px}
+.tc-fig .fig{width:46px !important}
+.tc-seta{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#4E4A9E;box-shadow:0 2px 0 #2F2C70}
+.tc-seta .ij,.tc-seta svg{width:18px;height:18px;filter:brightness(0) invert(1)}
+.tc-vazio{display:grid;justify-items:center;gap:6px;padding:18px 10px;text-align:center;border-radius:16px;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.45)}
+.tc-vazio>span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 rgba(20,15,70,.4)}
+.tc-vazio>span .ij,.tc-vazio>span svg{width:30px;height:30px}
+.tc-vazio b{font:900 16px/1.2 "Barlow",sans-serif;color:#fff}
+.tc-vazio p{margin:0;font:700 13px/1.4 "Barlow",sans-serif;color:#EFF0FA;max-width:280px}
+.tc-vazio p b{font-size:13px;color:#7DD6CA}
+@media (prefers-reduced-motion:reduce){.tc *{animation:none !important}}
+.tc{grid-template-columns:minmax(0,1fr)}.tc>*{min-width:0}
+.tc .tc-p small,.tc .tc-it-tx small{color:#5B6B88 !important}
+.tc .tc-vazio p,.tc .tc-hero-tx p{color:#EFF0FA !important}
+/* propostas abertas: os dois lados lado a lado */
+.tc .trp-lados{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:start}
+.tc .trp-seta{align-self:center;margin:0 !important}
+.tc .trp-lado{padding:8px !important;min-width:0}
+.tc .trp-cartas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tc .trp-cel{display:grid;justify-items:center;gap:4px}
+.tc .trp-cel .fig.mini{width:62px !important}
+.tc .trp-cab span,.tc .trp-cab b{color:#fff !important}
+.tc .trp-cab small{color:#EFF0FA !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -17933,7 +18039,7 @@ function telaAlbum(){
   const td = $("albTodos"); if(td) td.onclick = () => abrirPacotes(fechados.slice(0, 10));
   const zr = $("albZerar"); if(zr) zr.onclick = zerarAlbumDeTeste;
   $("albComprar").onclick = comprarPacote;
-  $("albTrocar").onclick = modalTrocar;
+  $("albTrocar").onclick = () => { if(!albumLiberado()){ modalAlbumTrancado(); return; } tocar("toque"); window.scrollTo(0, 0); telaTrocas(); };
   const pr = $("albTrocas"); if(pr && pr.tagName === "BUTTON") pr.onclick = () => { tocar("toque"); window.scrollTo(0, 0); telaTrocas(); };
   /* confere as trocas (propostas novas e respostas) sem travar a tela */
   if(Date.now() - trocasEm > 60000){ const a = trocasParaMim().length + "|" + trocasMinhasAbertas().length + "|" + Object.keys(trocaNotas()).length;
@@ -19953,6 +20059,60 @@ function dicaPequena(alvo, titulo, texto){
   const fora = e => { if(!d.contains(e.target) && !alvo.contains(e.target)) fechar(); };
   setTimeout(() => { document.addEventListener("pointerdown", fora, true); window.addEventListener("scroll", fechar, { passive: true }); }, 50);
   setTimeout(fechar, 4000);
+}
+
+/* ============================================================
+   CENTRAL DE TROCAS: tocar em "Trocar" abre esta página (histórico, propostas abertas e o botão de trocar)
+   ============================================================ */
+let tcFiltro = "todas";
+function telaTrocas(){
+  tabAtual = "album"; albumTrocasAberta = true; albumAberto = ""; atualizarCasca(); pararTimer();
+  const eu = usuario.uid, paraMim = trocasParaMim(), minhas = trocasMinhasAbertas();
+  const feitas = TROCAS.filter(t => t.status === "aceito");
+  const hist = TROCAS.filter(t => t.status !== "pendente").sort((a, b) => (b.respondido || b.criado || 0) - (a.respondido || a.criado || 0));
+  const lados = t => { const minha = t.de === eu; return { minha, outro: minha ? (t.paraNome || "?") : (t.deNome || "?"), recebi: trLista(minha ? t.quero : t.dou).map(id => ALBUM_IDX[id]), dei: trLista(minha ? t.dou : t.quero).map(id => ALBUM_IDX[id]) }; };
+  let nRec = 0, nDei = 0; const parc = {};
+  feitas.forEach(t => { const l = lados(t); nRec += l.recebi.length; nDei += l.dei.length; parc[l.outro] = (parc[l.outro] || 0) + 1; });
+  const top = Object.entries(parc).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const inv = albumInventario(), rep = Object.values(repetidasLivres(inv)).reduce((s, n) => s + n, 0);
+  const ini = n => esc(String(n || "?").trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase());
+  const cor = n => { let h = 0; for(const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+  const mini = l => l.map(c => `<span class="tc-fig">${htmlFigurinha(c, 1, { cls: "mini", attr: `data-ver="${c.id}"`, semConta: true })}</span>`).join("");
+  const ST = { aceito: ["feita", "Troca feita"], recusado: ["recusada", "Recusada"], cancelado: ["cancelada", "Cancelada"] };
+  const filtros = [["todas", "Todas", hist.length], ["aceito", "Feitas", feitas.length], ["recusado", "Recusadas", hist.filter(t => t.status === "recusado").length], ["cancelado", "Canceladas", hist.filter(t => t.status === "cancelado").length]];
+  const lista = hist.filter(t => tcFiltro === "todas" || t.status === tcFiltro);
+  const quando = t => { const ts = t.respondido || t.criado; return ts && typeof haQuanto === "function" ? haQuanto(ts) : ""; };
+  const itemHist = t => { const l = lados(t), s = ST[t.status] || ["cancelada", t.status]; return `<li class="tc-it ${s[0]}">
+      <div class="tc-it-cab"><span class="tc-ini" style="--h:${cor(l.outro)}">${ini(l.outro)}</span><div class="tc-it-tx"><b>${t.status === "aceito" ? `Você e ${esc(l.outro)} trocaram` : l.minha ? `Sua proposta para ${esc(l.outro)}` : `Proposta de ${esc(l.outro)}`}</b><small>${quando(t)}${t.motivo ? " · " + esc(t.motivo) : ""}</small></div><span class="tc-st">${s[1]}</span></div>
+      <div class="tc-it-troca"><div class="tc-lado"><em>${t.status === "aceito" ? "Recebeu" : "Receberia"}</em><div class="tc-figs">${mini(l.recebi)}</div></div><span class="tc-seta" aria-hidden="true">${iconeSVG("troca")}</span><div class="tc-lado"><em>${t.status === "aceito" ? "Deu" : "Daria"}</em><div class="tc-figs">${mini(l.dei)}</div></div></div></li>`; };
+  app.innerHTML = `<div class="estudo-area alb tc">
+      <div class="lv-topo"><button type="button" class="pg-voltar" id="trpVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Trocas</b><small>${feitas.length} ${feitas.length === 1 ? "troca feita" : "trocas feitas"}</small></div></div>
+      <section class="tc-hero">
+        <div class="tc-hero-arte" aria-hidden="true"><span class="tc-c a"><i>★</i></span><span class="tc-c b"><i>?</i></span><span class="tc-fx">${iconeSVG("troca")}</span></div>
+        <div class="tc-hero-tx"><small>Central de trocas</small><h2>Troque as repetidas e complete o álbum</h2><p>${rep ? `Você tem <b>${rep} ${rep === 1 ? "repetida livre" : "repetidas livres"}</b> para trocar.` : "Junte repetidas nos pacotes para trocar com a sua sala."}</p></div>
+        <button type="button" class="tc-trocar" id="tcTrocar">${iconeSVG("troca")}<span>Trocar figurinhas</span></button>
+      </section>
+      <div class="tc-kpis">
+        <div class="k1"><b>${feitas.length}</b><span>trocas feitas</span></div><div class="k2"><b>${nRec}</b><span>recebidas</span></div>
+        <div class="k3"><b>${nDei}</b><span>doadas</span></div><div class="k4"><b>${Object.keys(parc).length}</b><span>parceiros</span></div>
+      </div>
+      ${top.length ? `<section class="tc-bloco tc-parc"><h3>Parceiros de troca</h3><div class="tc-parc-l">${top.map(([n, q], i) => `<div class="tc-p p${i + 1}"><span class="tc-ini g" style="--h:${cor(n)}">${ini(n)}</span><b>${esc(n)}</b><small>${q} ${q === 1 ? "troca" : "trocas"}</small>${i === 0 ? `<i class="tc-coroa" aria-hidden="true">👑</i>` : ""}</div>`).join("")}</div></section>` : ""}
+      ${paraMim.length ? `<h2 class="trp-tit tc-tit"><span class="tc-dot novo"></span>Para você responder <em>${paraMim.length}</em></h2>${paraMim.map(htmlProposta).join("")}` : ""}
+      ${minhas.length ? `<h2 class="trp-tit tc-tit"><span class="tc-dot"></span>Esperando resposta <em>${minhas.length}</em></h2>${minhas.map(htmlProposta).join("")}` : ""}
+      <section class="tc-bloco"><h3>Histórico</h3>
+        <div class="tc-filtros" role="tablist">${filtros.map(([k, t, n]) => `<button type="button" role="tab" aria-selected="${tcFiltro === k}" data-tcf="${k}">${t}${n ? ` <i>${n}</i>` : ""}</button>`).join("")}</div>
+        ${lista.length ? `<ol class="tc-lista">${lista.map(itemHist).join("")}</ol>` : `<div class="tc-vazio"><span aria-hidden="true">${iconeSVG("troca")}</span><b>${hist.length ? "Nada neste filtro." : "Nenhuma troca ainda"}</b><p>${hist.length ? "Escolha outro filtro acima." : "Toque em <b>Trocar figurinhas</b>, escolha alguém da sala e proponha a sua primeira troca."}</p></div>`}
+      </section></div>`;
+  figEscala(app); desenharFigurinhas(app);
+  $("trpVoltar").onclick = () => { albumTrocasAberta = false; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); };
+  $("tcTrocar").onclick = () => { tocar("toque"); modalTrocar(); };
+  app.querySelectorAll("[data-tcf]").forEach(b => b.onclick = () => { tcFiltro = b.dataset.tcf; tocar("toque"); const y = scrollY; telaTrocas(); scrollTo(0, y); });
+  app.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => modalFigurinha(b.dataset.ver, { ver: true }));
+  app.querySelectorAll("[data-tr-aceitar]").forEach(b => b.onclick = () => responderTroca(b.dataset.trAceitar, true));
+  app.querySelectorAll("[data-tr-recusar]").forEach(b => b.onclick = () => responderTroca(b.dataset.trRecusar, false));
+  app.querySelectorAll("[data-tr-cancelar]").forEach(b => b.onclick = () => cancelarTroca(b.dataset.trCancelar));
+  if(Date.now() - trocasEm > 60000){ const a = TROCAS.length + "|" + trocasParaMim().length;
+    carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== TROCAS.length + "|" + trocasParaMim().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
 
 </script>
