@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.112508">
+<meta name="versao" content="20261203.121058">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6492,6 +6492,127 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .tc .trp-cab small{color:#EFF0FA !important}
 .tc-kpis .k3{background:linear-gradient(160deg,#6364BC,#44429A) !important}
 
+/* ===================== ATELIÊ DO PERSONAGEM ===================== */
+.cr-bon{position:relative;display:block;width:100%;height:100%}
+.cr-bon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;image-rendering:pixelated;pointer-events:none;user-select:none}
+.cr-bon .f{opacity:0}
+.cr-bon.pisca .f{animation:crPisca 4.6s infinite steps(1)}
+.cr-bon.pisca .o{animation:crPiscaO 4.6s infinite steps(1)}
+@keyframes crPisca{0%,93%{opacity:0}94%,97%{opacity:1}98%{opacity:0}}
+@keyframes crPiscaO{0%,93%{opacity:1}94%,97%{opacity:0}98%{opacity:1}}
+
+/* convite (aba Criar de Personalizar) */
+.cr-convite{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center;padding:14px;border-radius:20px;border:2.5px solid #fff;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(150deg,#6A66C8,#4A4696 60%,#4645A1);box-shadow:0 5px 0 #2E2B6E,0 10px 22px rgba(20,18,60,.3);overflow:hidden}
+.cr-conv-arte{position:relative;width:96px;height:108px;border-radius:16px;background:radial-gradient(70% 55% at 50% 100%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#8FD9D0,#6667BD);border:2px solid rgba(255,255,255,.9)}
+.cr-conv-arte .cr-bon{position:absolute;left:8px;right:8px;top:6px;bottom:4px;width:auto;height:auto}
+.cr-fio{position:absolute;width:10px;height:10px;border-radius:50%;background:#7DD6CA;box-shadow:0 0 0 2px #fff;animation:crBrilho 2.4s ease-in-out infinite}
+.cr-fio.a{top:-3px;right:10px}.cr-fio.b{bottom:18px;left:-4px;animation-delay:.8s;background:#FF9BE8}.cr-fio.c{top:30px;right:-4px;animation-delay:1.5s;background:#9BF0E4}
+@keyframes crBrilho{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.cr-conv-txt{display:grid;gap:4px;color:#fff}
+.cr-conv-txt b{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.02em;line-height:1}
+.cr-conv-txt span{font-size:.9rem;line-height:1.35;color:#F3F4FC}
+.cr-conv-txt small{font-weight:800;font-size:.78rem;color:#B6FFE4 !important}
+.cr-conv-bts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.cr-conv-bts .btn{flex:1 1 140px}
+.pz-op .cr-mais{width:60px;height:78px;display:grid;place-items:center;font-size:30px;border-radius:14px;border:2px dashed rgba(255,255,255,.8);background:rgba(255,255,255,.14)}
+.pz-st.novo{color:#B6FFE4 !important}
+
+/* tela do Ateliê */
+.cr{padding-bottom:96px}
+.cr-topo{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.cr-topo h1{margin:0;font-family:"Bebas Neue",sans-serif;font-size:2.1rem;line-height:.95;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 rgba(30,26,90,.55)}
+.cr-topo p{margin:2px 0 0;color:#ECEDF9;font-weight:700;font-size:.88rem}
+.cr-topo > div{flex:1}
+.cr-voltar{width:42px;height:42px;border-radius:14px;border:2.5px solid #fff;background:linear-gradient(180deg,#6A66BE,#4E4A9E);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #2E2B6E;cursor:pointer;flex:none}
+.cr-voltar svg{width:22px;height:22px}
+.cr-selo{width:46px;height:46px;display:grid;place-items:center;font-size:24px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(30,26,90,.4);transform:rotate(-12deg)}
+
+/* palco: camarim com espelho de luzes */
+.cr-palco{position:relative;height:286px;border-radius:24px;border:3px solid #fff;overflow:hidden;
+  background:radial-gradient(60% 46% at 50% 92%,rgba(255,255,255,.45),transparent 70%),radial-gradient(circle,rgba(255,255,255,.1) 2px,transparent 2.6px) 0 0/18px 18px,linear-gradient(180deg,#4A4696 0%,#5858AE 62%,#6DC8BD 100%);
+  box-shadow:0 6px 0 #2E2B6E,0 14px 28px rgba(20,18,60,.35)}
+.cr-luzes i{position:absolute;top:-30px;width:120px;height:330px;background:linear-gradient(180deg,rgba(255,250,220,.4),rgba(255,250,220,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;animation:crLuz 7s ease-in-out infinite;pointer-events:none}
+.cr-luzes i:nth-child(1){left:-10px;transform:rotate(-18deg)}
+.cr-luzes i:nth-child(2){left:calc(50% - 60px);opacity:.75;animation-delay:-2.3s}
+.cr-luzes i:nth-child(3){right:-10px;transform:rotate(18deg);animation-delay:-4.6s}
+@keyframes crLuz{0%,100%{opacity:.45}50%{opacity:.95}}
+.cr-espelho{position:absolute;left:50%;top:16px;width:178px;height:226px;transform:translateX(-50%);border-radius:90px 90px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 45%,rgba(255,255,255,.16));border:5px solid #F4F1EA;box-shadow:inset 0 0 0 3px rgba(46,43,110,.25),0 0 0 3px rgba(46,43,110,.35)}
+.cr-moldura{position:absolute;inset:-14px;border-radius:100px 100px 26px 26px;
+  background:radial-gradient(circle,#FFF6C8 0 3.2px,#4DC7B6 3.6px 4.6px,transparent 5px) 0 0/26px 26px;
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude;padding:9px;animation:crLampadas 1.8s steps(2) infinite}
+@keyframes crLampadas{50%{filter:brightness(1.25) saturate(1.2)}}
+.cr-ator{position:absolute;left:50%;bottom:30px;width:190px;height:202px;transform:translateX(-50%);z-index:2}
+.cr-ator .cr-bon{animation:crRespira 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.cr-ator.troca .cr-bon{animation:crTroca .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes crRespira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes crTroca{0%{transform:scale(.86) rotate(-3deg);filter:brightness(1.8)}60%{transform:scale(1.05) rotate(1deg)}100%{transform:none;filter:none}}
+.cr-ator.troca::after{content:"";position:absolute;inset:-10px;background:radial-gradient(circle,#fff 0 2px,transparent 3px) 20% 30%/40px 40px,radial-gradient(circle,#7DD6CA 0 2px,transparent 3px) 70% 10%/52px 52px;animation:crPoeira .7s ease-out forwards;pointer-events:none}
+@keyframes crPoeira{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.25)}}
+.cr-base{position:absolute;left:50%;bottom:16px;width:176px;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#F4F1EA,#D8D4EA 70%,#B9B3D9);box-shadow:0 6px 0 #8F89C4,0 10px 18px rgba(20,18,60,.35);z-index:1}
+.cr-acoes{position:absolute;right:10px;top:10px;display:grid;gap:8px;z-index:3}
+.cr-acoes button{width:44px;height:44px;border-radius:50%;border:2.5px solid #fff;background:linear-gradient(180deg,#6A66BE,#4E4A9E);color:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 4px 0 #2E2B6E;cursor:pointer}
+.cr-acoes button svg{width:20px;height:20px}
+.cr-acoes button:disabled{opacity:.45;cursor:default}
+.cr-acoes button:active{transform:translateY(2px);box-shadow:0 2px 0 #2E2B6E}
+#crSorte.gira span{display:inline-block;animation:crDado .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes crDado{from{transform:rotate(-360deg) scale(.6)}to{transform:none}}
+.cr-ficha{position:absolute;left:8px;top:10px;display:grid;gap:4px;z-index:3;max-width:118px}
+.cr-ficha span{justify-self:start;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#2E2B6E;font-size:.68rem;font-weight:800;line-height:1.2;box-shadow:0 2px 0 rgba(30,26,90,.35)}
+
+/* visuais prontos */
+.cr-h{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:.98rem;font-weight:900;color:#fff;letter-spacing:.01em}
+.cr-h em{font-style:normal;font-weight:800;font-size:.78rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.cr-looks{margin:16px 0 4px}
+.cr-looks-l{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+.cr-looks-l::-webkit-scrollbar{display:none}
+.cr-look{flex:0 0 86px;scroll-snap-align:start;display:grid;justify-items:center;gap:4px;padding:6px 4px 8px;border-radius:16px;border:2.5px solid #fff;background:linear-gradient(180deg,#5C58B0,#4A4696);box-shadow:0 4px 0 #2E2B6E;color:#fff;cursor:pointer}
+.cr-look-arte{display:block;width:62px;height:70px;border-radius:12px;background:radial-gradient(70% 50% at 50% 100%,rgba(255,255,255,.4),transparent 70%),rgba(255,255,255,.12)}
+.cr-look b{font-size:.72rem;font-weight:800;line-height:1.15;text-align:center}
+.cr-look:active{transform:translateY(2px);box-shadow:0 2px 0 #2E2B6E}
+
+/* abas das partes */
+.cr-abas{position:sticky;top:calc(var(--hud-h,56px) + 4px);z-index:5;display:flex;gap:6px;overflow-x:auto;margin:10px -4px 12px;padding:6px 4px 8px;scrollbar-width:none;background:linear-gradient(180deg,rgba(76,72,154,.96),rgba(76,72,154,.86));border-radius:18px;backdrop-filter:blur(6px)}
+.cr-abas::-webkit-scrollbar{display:none}
+.cr-abas button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;font-size:.82rem;cursor:pointer;transition:background .2s,transform .15s}
+.cr-abas button b{font-weight:800}
+.cr-abas button span{font-size:1.05rem}
+.cr-abas button.on{background:#fff;color:#2E2B6E;border-color:#fff;box-shadow:0 3px 0 rgba(30,26,90,.45);transform:translateY(-1px)}
+
+/* painel de opções */
+.cr-painel{display:grid;gap:16px;padding:14px 12px 16px;border-radius:22px;border:2.5px solid #fff;background:linear-gradient(180deg,rgba(83,79,161,.94),rgba(74,70,150,.94));box-shadow:0 5px 0 #2E2B6E}
+.cr-bloco{min-width:0}
+.cr-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.cr-op{position:relative;display:grid;justify-items:center;gap:3px;padding:6px 4px 7px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:transform .14s,background .2s,border-color .2s}
+.cr-op b{font-size:.72rem;font-weight:800;line-height:1.15;text-align:center}
+.cr-op-arte{display:block;width:62px;height:70px;border-radius:11px;overflow:hidden;background:radial-gradient(70% 50% at 50% 100%,rgba(255,255,255,.35),transparent 70%),linear-gradient(180deg,rgba(143,217,208,.35),rgba(102,103,189,.25))}
+.cr-ops.zoom .cr-op-arte .cr-bon{transform:scale(1.85);transform-origin:50% 3%}
+.cr-op.on{background:linear-gradient(180deg,#5FD3C6,#2BA486);border-color:#fff;box-shadow:0 3px 0 #1B6E62}
+.cr-op.on::after{content:"✓";position:absolute;top:-7px;right:-7px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1B6E62;font-weight:900;font-size:.8rem;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.cr-op:active,.cr-cor:active{transform:scale(.94)}
+.cr-cores{display:flex;flex-wrap:wrap;gap:9px}
+.cr-cor{position:relative;width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 42%),var(--c);box-shadow:0 2px 0 rgba(20,18,60,.4);cursor:pointer;transition:transform .14s}
+.cr-cor.on{transform:scale(1.14);border-color:#fff;box-shadow:0 0 0 3px #2BA486,0 3px 0 rgba(20,18,60,.4)}
+.cr-cor.on::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:15px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:translate(-50%,-62%) rotate(45deg);filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85))}
+.cr-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,18,60,.3)}
+.cr-seg button{flex:1;padding:9px 6px;border-radius:999px;border:0;background:transparent;color:#fff;font-weight:800;font-size:.86rem;cursor:pointer}
+.cr-seg button.on{background:#fff;color:#2E2B6E;box-shadow:0 2px 0 rgba(20,18,60,.4)}
+.cr-nota{margin:0;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.14);color:#F6F7FD;font-size:.84rem;line-height:1.35;font-weight:600}
+
+/* rodapé fixo */
+.cr-rodape{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(76,72,154,0),rgba(62,58,140,.95) 30%);}
+.cr-rodape .btn{max-width:240px;flex:1}
+.cr-rodape .btn-main{flex:1.6}
+body:has(.cr) .bottomnav{display:none !important}
+@media (prefers-reduced-motion: reduce){.cr-luzes i,.cr-moldura,.cr-ator .cr-bon,.cr-fio{animation:none !important}}
+@media (min-width:720px){.cr-palco{height:320px}.cr-ator{width:220px;height:234px}.cr-espelho{width:206px;height:258px}}
+
+/* espelhinho no canto quando o palco sai da tela */
+.cr-mini{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:39;width:84px;height:100px;border-radius:42px 42px 16px 16px;border:3px solid #fff;
+  background:radial-gradient(70% 45% at 50% 100%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#5858AE,#6DC8BD);box-shadow:0 5px 0 #2E2B6E,0 10px 20px rgba(20,18,60,.35);
+  padding:8px 6px 4px;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.cr-mini.ver{opacity:1;transform:none}
+.cr-mini.pula .cr-bon{animation:crTroca .55s cubic-bezier(.3,1.6,.5,1)}
+
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
 body,body[data-tela]{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#534FA1 0%,#5560A8 30%,#5878AE 55%,#6297B7 78%,#6DC8BD 100%) !important;background-attachment:fixed !important}
@@ -6552,6 +6673,10 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .sala-barra #slCriar{background:#fff !important;color:#3A3680 !important;box-shadow:0 4px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
 .sala-barra #slCodigo,.sala-barra #slPublicas{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;color:#fff !important;box-shadow:0 4px 0 #2F2C70 !important;text-shadow:none !important}
 .tc-kpis .k3{background:linear-gradient(160deg,#2F86F0,#1458C8) !important}
+
+/* Ateliê: lâmpadas do espelho e brilhos continuam amarelos */
+.cr-moldura{background:radial-gradient(circle,#FFF6C8 0 3.2px,#F2BE2E 3.6px 4.6px,transparent 5px) 0 0/26px 26px !important}
+.cr-fio.a{background:#FFE27A !important}
 
 </style>
 </head>
@@ -6707,6 +6832,7 @@ const PROFETAS = [
 PROFETAS.sort((a,b)=> a.nome.localeCompare(b.nome, "pt-BR"));
 function acharProfeta(v){
   if(!v) return null;
+  if(typeof v === "string" && /^eu[0-9a-z]{19,}$/.test(v) && typeof personagemCriado === "function") return personagemCriado(v);
   const n = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   return PROFETAS.find(p => p.id === v || n(p.nome) === n(v)) || null;
 }
@@ -14976,16 +15102,138 @@ function gerarSprite(p, W, H){
     }
   };
   const pid=p.modelo||p.id;          // variações de um personagem (com acessório) usam o mesmo modelo
-  const fem=FEMININAS.has(pid), cob=p.cob?p.cob.t:null, C=p.cob&&p.cob.c?rampa(p.cob.c):null;
+  const fem=p.cr?!!p.cr.cilios:FEMININAS.has(pid), cob=p.cob?p.cob.t:null, C=p.cob&&p.cob.c?rampa(p.cob.c):null;
   const cabelo=p.cabelo?rampa(p.cabelo):null;
   const pele={ b:p.pele, s:mistura(p.pele,"#7A3E4A",.28), d:mistura(p.pele,"#4A2236",.48), l:mistura(p.pele,"#FFE9D0",.3) };
   const listras=p.listras?p.listras.map(rampa):null;
-  const V=y=> listras ? listras[Math.max(0,Math.floor((y-20)/2))%listras.length] : rampa(p.veste);
+  const VCR=p.cr?rampa(p.cr.manga):null;
+  const V=y=> VCR ? VCR : listras ? listras[Math.max(0,Math.floor((y-20)/2))%listras.length] : rampa(p.veste);
   const manto=MANTOS[pid]?rampa(MANTOS[pid]):null;
   const cinto=rampa(CINTOS[pid] || (C ? p.cob.c : mistura(p.veste,"#2A1A30",.45)));
   const longo = p.longo || (cabelo && !cob && fem);
   const {E,R:Rt,P,RR,U,I,N}=F;
 
+
+  /* ---------- personagem criado no Ateliê ---------- */
+  const CR=p.cr||null, sx=x=>CR?16+(x-16)*CR.lg:x;
+  if(CR){
+    const K=CR, X0=sx, chao=dyK?Rt(0,0,40,37-dyK):null, cl=f=>chao?I(f,chao):f;
+    const atras=R=>({b:R.s,s:R.d,d:mistura(R.d,"#1A1030",.35),l:R.b}), escuro=R=>({b:R.d,s:mistura(R.d,"#1A1030",.3),d:mistura(R.d,"#1A1030",.5),l:R.s});
+    const tomY=(c,y)=>typeof c==="function"?c(y):c, atrasF=c=>typeof c==="function"?(y=>atras(c(y))):atras(c);
+    const cimaR=rampa(K.cima.cor), baixoR=rampa(K.baixo.cor), sapR=rampa(K.sap.cor), palR=K.pal?rampa(K.pal.cor):null;
+    const vest=K.tipo===2 && K.baixo.m!==4, fm=K.forma, tam=K.tam, cin=27.4;
+    const cabT=cabelo?{b:cabelo.s,s:cabelo.d,d:mistura(cabelo.d,"#1A1030",.35),l:cabelo.b}:null;
+    /* cabelo de trás */
+    if(cabelo){
+      const fimL=[0,22,28.5][tam];
+      if((fm==="liso"||fm==="ondulado") && tam>0){
+        let f=RR(6,8,26,fimL,4,2.5);
+        if(fm==="ondulado"){ const o=[]; for(let x=7;x<=25.1;x+=2.25) o.push(E(x,fimL-1,1.45,1.35)); f=U(RR(6,8,26,fimL-1,4,1),...o); }
+        camada(f,cabT,"tras");
+      }
+      if(fm==="cacheado" && tam>0){ const o=[]; for(let y=11;y<=fimL-1;y+=2.3) o.push(E(6.7,y,2.3,2.1),E(25.3,y,2.3,2.1)); if(tam===2) for(let x=8.6;x<=23.5;x+=2.45) o.push(E(x,fimL-1.4,1.9,1.9)); camada(U(...o),cabT,"tras",{dx:1,dy:.8}); }
+      if(fm==="crespo"){ const rx=[9.8,11.4,12.8][tam], ry=[8.6,9.6,10.4][tam]; camada(E(16,ry+.4,rx,ry),cabelo,"tras",{dx:1.6,dy:1}); }
+      if(fm==="rabo"){ const fr=[18.5,23.5,28.5][tam]; camada(U(E(24.6,9.8,2.4,2.2),RR(23.4,10.4,27.4,fr,1.8,2)),cabT,"tras",{dx:1,dy:.6}); }
+    }
+    /* pernas e sapatos */
+    const pe=PO&&PO.pe||[0,0], semPes=!!(dyK||(PO&&PO.semPes));
+    const bermuda=K.tipo===0&&K.baixo.m===3, pernasVis=K.tipo!==0||bermuda;
+    const peleT={b:pele.s,s:pele.d,d:pele.d,l:pele.s};
+    const sapato=(lado,y)=>{ const e=lado==="e", x0=e?X0(10):16.8, x1=e?15.2:X0(22), m=K.sap.m, R=e?sapR:atras(sapR);
+      if(m===2) camada(RR(e?X0(10.8):16.9,32.9+y,e?15:X0(21.2),36.2+y,.5,0),R,"sap",{dx:1,dy:.4});
+      if(m===3){ camada(RR(x0+.3,35.3+y,x1-.3,36.7+y,.7,.4),e?pele:peleT,"pele",{dx:.8,dy:.5}); camada(Rt(x0,36.4+y,x1,37+y),R,"sap",{plano:1}); camada(Rt(x0+.5,35.6+y,x1-.5,36.05+y),R,"sap",{plano:1}); return; }
+      if(m===4){ camada(RR(x0+.3,35.1+y,x1-.3,36.4+y,.7,0),e?pele:peleT,"pele",{dx:.8,dy:.5}); camada(RR(x0,35.95+y,x1,37+y,.5,.6),R,"sap",{dx:.8,dy:.4}); camada(E(e?x1-1.3:x0+1.3,36.25+y,.6,.4),mistura(K.sap.cor,"#FFFFFF",.55),"",{plano:1}); return; }
+      camada(RR(x0,35.5+y,x1,37+y,.9,.6),R,"sap",{dx:1,dy:.5});
+      if(m===0){ camada(Rt(x0,36.45+y,x1,37+y),"#F4F1EA","sap",{plano:1}); if(tier>1) camada(U(Rt(x0+1.5,35.85+y,x0+1.9,36.15+y),Rt(x0+2.5,35.85+y,x0+2.9,36.15+y)),"#F4F1EA","",{plano:1}); }
+      if(m===1) camada(E(e?x0+1.6:x1-1.6,35.95+y,.9,.28),R.l,"",{plano:1});
+      if(m===2) camada(Rt(x0,36.5+y,x1,37+y),R.d,"sap",{plano:1});
+    };
+    if(!semPes) ["e","d"].forEach((l,i)=>{ const d=pe[i]<0?pe[i]:0, e=l==="e";
+      if(pernasVis) camada(Rt(e?X0(11):17,29,e?15:X0(21),36+d),{b:e?pele.b:pele.s},"pele",{plano:1});
+      sapato(l,d); });
+    /* parte de baixo */
+    const corpoT=P([[X0(11.2),20],[X0(20.8),20],[X0(22.2),21.2],[X0(22.2),28.4],[X0(9.8),28.4],[X0(9.8),21.2]]);
+    const tronco=K.lg>1.1?U(corpoT,E(16,26.2,X0(22.8)-16,2.5)):corpoT;
+    const saiaF=(fim,ab)=>P([[X0(9.9),cin],[X0(22.1),cin],[X0(22.1)+ab,fim],[X0(9.9)-ab,fim]]);
+    const desenharSaia=(m,R,fim,ab,jeans)=>{ const sa=cl(saiaF(fim,ab));
+      camada(sa,R,"saia",{dx:1.8,dy:.6});
+      if(m==="plis") for(let x=X0(9.9)-ab+1.2;x<X0(22.1)+ab-.6;x+=1.45){ const t=(x-16)/((X0(22.1)+ab)-16); camada(I(sa,P([[16+(x-16)*.8+.0,cin+1],[16+(x-16)*.8+.3,cin+1],[x+.3,fim],[x,fim]])),R.s,"",{plano:1}); }
+      if(m==="gode") [13,19].forEach(x=>camada(I(sa,P([[x,29.6],[x+.3,29.6],[x+(x-16)*.35+.3,fim],[x+(x-16)*.35,fim]])),R.s,"",{plano:1}));
+      if(jeans){ camada(I(sa,U(Rt(15.85,cin+1,16.15,fim))),mistura(K.baixo.cor,"#F2BE2E",.4),"",{plano:1}); camada(E(16,cin+.5,.35,.3),"#C9CEDA","",{plano:1}); }
+      else camada(I(sa,Rt(0,fim-.6,40,fim)),R.l,"",{plano:1});
+      camada(cl(Rt(X0(9.9),cin,X0(22.1),cin+.85)),escuro(R),"saia",{plano:1});
+    };
+    const calca=()=>{ const m=K.baixo.m, R=baixoR, fim0=bermuda?31.8:35.9;
+      const fE=semPes?35.2:fim0+(bermuda?0:(pe[0]<0?pe[0]:0)), fD=semPes?35.2:fim0+(bermuda?0:(pe[1]<0?pe[1]:0));
+      const estr=m===4?.9:0;
+      const lE=P([[X0(9.8),28.5],[15.8,28.5],[15.7-estr*.3,fE],[X0(10.3)+estr,fE]]), lD=P([[16.2,28.5],[X0(22.2),28.5],[X0(21.7)-estr,fD],[16.3+estr*.3,fD]]);
+      const tudo=cl(U(Rt(X0(9.8),cin,X0(22.2),30.2),lE,lD));
+      camada(tudo,R,"calca",{dx:1.6,dy:.6});
+      camada(I(tudo,Rt(15.7,30.2,16.3,40)),R.d,"",{plano:1});
+      if(m===1){ const pesp=mistura(K.baixo.cor,"#F2BE2E",.22); camada(I(tudo,U(Rt(X0(10.7),29.2,X0(10.95),fE),Rt(X0(21.05),29.2,X0(21.3),fD),P([[X0(10.4),28.4],[X0(12.6),28.4],[X0(10.4),30.2]]),F.M(P([[X0(10.4),28.4],[X0(12.6),28.4],[X0(10.4),30.2]])))),pesp,"",{plano:1}); camada(E(16,cin+.5,.4,.32),"#C9CEDA","",{plano:1}); }
+      if(m===2) camada(I(tudo,U(Rt(12.85,29.4,13.1,fE),Rt(18.9,29.4,19.15,fD))),R.s,"",{plano:1});
+      if(m===3) camada(I(tudo,Rt(0,fim0-.65,40,fim0)),R.d,"",{plano:1});
+      if(m===4) camada(I(tudo,U(Rt(0,fE-.9,15.9,fE),Rt(16.1,fD-.9,40,fD))),escuro(R),"",{plano:1});
+    };
+    if(K.tipo===0) calca();
+    else if(K.tipo===1){ const m=K.baixo.m; desenharSaia(["reta","gode","longa","plis","reta"][m],baixoR,[32.4,32.9,35.5,33,32.2][m],[.5,2.7,1.7,2.3,.4][m],m===4); }
+    else { const m=K.baixo.m; desenharSaia(["gode","longa","reta","gode","reta"][m],baixoR,[33.1,35.6,31.9,32.6,32.2][m],[2.7,1.8,.4,2.3,.6][m],false);
+      if(m===3){ const ba=rampa(mistura(K.baixo.cor,"#FFFFFF",.22)), sa=cl(saiaF(32.6,2.3)); [29.9,32.2].forEach(yb=>{ const o=[]; for(let x=7;x<=25.4;x+=1.3) o.push(E(x,yb,.75,.5)); camada(I(U(Rt(0,yb-.9,40,yb),...o),U(sa,Rt(X0(9.9)-2.6,yb-1,X0(22.1)+2.6,yb+.6))),ba,"",{dx:.8,dy:.4}); }); }
+    }
+    /* parte de cima: camisa (ou o corpo do vestido) */
+    const listr=K.cima.k==="listrada"&&!vest, claraL=rampa(mistura(K.cima.cor,"#FFFFFF",.78));
+    const corT= vest ? baixoR : listr ? (y=>Math.floor((y-19.6)/1.35)%2?claraL:cimaR) : cimaR;
+    const dentro=K.cima.k==="social"||K.cima.k==="gravata";
+    const tr=cl(dentro&&!vest?I(tronco,Rt(0,0,40,28)):tronco);
+    camada(tr,corT,"veste",{dx:2,dy:.6});
+    const RT=vest?baixoR:cimaR;
+    if(!vest){
+      const k=K.cima.k;
+      if(k!=="social"&&k!=="gravata"&&k!=="polo") camada(I(E(16,20.1,2.8,1.35),Rt(0,20,40,22)),RT.d,"",{plano:1});
+      if(k==="social"||k==="gravata"){ const gola=P([[12.6,19.8],[15.7,20.3],[14.5,22.6]]), go=rampa(mistura(K.cima.cor,"#FFFFFF",.2)); camada(U(gola,F.M(gola)),go,"gola",{dx:.8,dy:.5}); }
+      if(k==="social") [23.2,24.9,26.6].forEach(y=>camada(E(16,y,.32,.32),RT.d,"",{plano:1}));
+      if(k==="gravata"){ const gc=K.gravata||"#B8323F", G2=rampa(gc); camada(E(16,21.7,.85,.65),G2,"gravata",{dx:.5,dy:.4}); camada(P([[15.45,22.2],[16.55,22.2],[17,26.4],[16,27.5],[15,26.4]]),G2,"gravata",{dx:.8,dy:.4}); }
+      if(k==="polo"){ const gola=P([[12.6,19.8],[15.6,20.2],[14.8,21.8],[12.4,21.2]]); camada(U(gola,F.M(gola)),rampa(mistura(K.cima.cor,"#FFFFFF",.25)),"gola",{dx:.8,dy:.5}); camada(Rt(15.55,20.4,16.45,23.6),RT.s,"",{plano:1}); [21.6,22.9].forEach(y=>camada(E(16,y,.28,.28),RT.l,"",{plano:1})); }
+      if(k==="moletom"){ camada(U(E(12.7,20.7,2.7,1.25),E(19.3,20.7,2.7,1.25)),RT.s,"gola",{dx:.8,dy:.5}); camada(U(Rt(14.5,21.2,14.8,24),Rt(17.2,21.2,17.5,24)),"#F4F1EA","",{plano:1}); camada(P([[12.4,25.2],[19.6,25.2],[20.6,28],[11.4,28]]),{b:RT.s,s:RT.d,d:RT.d,l:RT.b},"bolso",{dx:.8,dy:.4}); }
+      if(k==="bata"){ const o=[]; for(let x=12.3;x<=19.8;x+=1.25) o.push(E(x,20.9+Math.abs(x-16)*-.12,.78,.62)); camada(U(...o),rampa(mistura(K.cima.cor,"#FFFFFF",.45)),"gola",{dx:.6,dy:.4}); }
+      if(!dentro && K.tipo===0) camada(I(tr,Rt(0,27.7,40,28.4)),escuro(RT),"",{plano:1});
+      if(dentro && K.tipo===0){ camada(cl(Rt(X0(9.8),27.25,X0(22.2),28.2)),{b:"#3A2A22",s:"#2A1C16",d:"#1E140F",l:"#5A4232"},"cinto",{dx:1,dy:0,hy:0}); camada(Rt(15.3,27.35,16.7,28.1),"#C9CEDA","",{plano:1}); }
+    } else {
+      camada(I(E(16,20.1,3,1.5),Rt(0,20,40,22.2)),baixoR.d,"",{plano:1});
+      if(K.baixo.m===0||K.baixo.m===3){ camada(cl(Rt(X0(9.8),26.9,X0(22.2),27.8)),rampa(mistura(K.baixo.cor,"#FFFFFF",.6)),"faixa",{dx:1,dy:0,hy:0}); }
+    }
+    if(K.tipo===2&&K.baixo.m===4){ const R=baixoR, tira=P([[12,20],[13.5,20],[13.8,22.8],[12.3,22.8]]);
+      camada(cl(Rt(X0(12.2),22.6,X0(19.8),28)),R,"jard",{dx:1.2,dy:.5}); camada(U(tira,F.M(tira)),R,"jard",{dx:.8,dy:.5});
+      [[12.9,22.9],[19.1,22.9]].forEach(([x,y])=>camada(E(x,y,.42,.42),"#F2BE2E","",{plano:1})); camada(Rt(14.6,23.8,17.4,25.6),R.s,"",{plano:1}); }
+    /* paletó, colete, jaqueta ou cardigã */
+    if(palR){ const m=K.pal.m, fim=[0,29.7,28.7,28.3,30.3][m];
+      const cj=P([[X0(11),19.8],[X0(21),19.8],[X0(22.5),21],[X0(22.6),fim],[X0(9.4),fim],[X0(9.5),21]]);
+      const corpoJ=K.lg>1.1?U(cj,I(E(16,26.4,X0(23.1)-16,2.6),Rt(0,0,40,fim))):cj;
+      const abre= m===3?null : m===1?P([[14.1,19.5],[17.9,19.5],[16.5,25.4],[16.5,fim+1],[15.5,fim+1],[15.5,25.4]]) : m===2?P([[13.4,19.5],[18.6,19.5],[16.3,26.2],[15.7,26.2]]) : P([[14.5,19.5],[17.5,19.5],[16.35,23.6],[16.35,fim+1],[15.65,fim+1],[15.65,23.6]]);
+      const J=cl(abre?I(corpoJ,N(abre)):corpoJ);
+      camada(J,palR,"pal",{dx:2,dy:.6});
+      if(m===1){ const lap=P([[14.1,19.8],[12.4,20.2],[13.3,22.1],[14.4,22.3],[15.5,25.4]]); camada(U(lap,F.M(lap)),{b:palR.l,s:palR.b,d:palR.s,l:palR.l},"lapela",{dx:.8,dy:.5}); [26.4,28].forEach(y=>camada(E(15,y,.36,.36),palR.d,"",{plano:1})); camada(Rt(X0(19.1),26.5,X0(21.2),26.85),palR.d,"",{plano:1}); }
+      if(m===2) [26.9,27.9].forEach(y=>camada(E(16,y,.34,.34),palR.l,"",{plano:1}));
+      if(m===3){ camada(Rt(15.85,20.5,16.15,fim),palR.d,"",{plano:1}); camada(U(E(12.9,20.3,2.5,.95),E(19.1,20.3,2.5,.95)),palR.s,"gola",{dx:.6,dy:.4}); camada(I(J,Rt(0,fim-.8,40,fim)),escuro(palR),"",{plano:1}); camada(U(Rt(X0(10.6),25.2,X0(13),25.5),Rt(X0(19),25.2,X0(21.4),25.5)),palR.d,"",{plano:1}); }
+      if(m===4){ [24.6,26.2,27.8].forEach(y=>camada(E(15.1,y,.3,.3),palR.l,"",{plano:1})); camada(I(J,Rt(0,fim-.8,40,fim)),palR.s,"",{plano:1}); }
+    }
+    /* braços (nas poses eles saem no fim, na cor da manga) */
+    if(!PO){
+      const temMangaPal=palR&&K.pal.m!==2;
+      const corM = temMangaPal ? palR : corT;
+      const mg = temMangaPal ? "l" : vest ? "c" : K.cima.mg;
+      const corte = mg==="c"?24.3:mg==="m"?26.6:99;
+      const bE=P([[X0(7.8),21],[X0(11),21],[X0(11),29.2],[X0(6.8),29.2],[X0(7),26]]);
+      const bD=P([[X0(21),21],[X0(24),21.5],[X0(25),27.2],[X0(21),27.2]]);
+      if(mg!=="l"){ camada(bE,pele,"pele",{dx:1.2,dy:.5}); camada(bD,peleT,"pele",{dx:1.2,dy:.5}); }
+      camada(I(bE,Rt(0,0,40,corte)),corM,"veste",{dx:1.2,dy:.5});
+      camada(I(bD,Rt(0,0,40,corte)),atrasF(corM),"veste",{dx:1.2,dy:.5});
+      if(mg==="l") camada(I(bE,Rt(0,28.2,40,29.2)),y=>{ const R=tomY(corM,y); return {b:R.s,s:R.d,d:R.d,l:R.b}; },"punho",{dy:0,dx:1.2});
+      else { camada(I(bE,Rt(0,corte-.7,40,corte)),y=>{ const R=tomY(corM,y); return {b:R.s,s:R.d,d:R.d,l:R.b}; },"punho",{dy:0,dx:1.2}); camada(I(bD,Rt(0,corte-.7,40,corte)),y=>{ const R=tomY(corM,y); return {b:R.d,s:R.d,d:R.d,l:R.s}; },"punho",{dy:0,dx:1.2}); }
+      camada(E(X0(9),30.1,1.4,1.1),pele,"pele",{dx:.8,dy:.6});
+    }
+  }
+  if(!CR){
   /* trás */
   if(cob==="veu"||cob==="capuz"){ const fim=cob==="veu"?31:25; camada(RR(5.8,8,26.2,fim,3,2),{b:C.d,s:mistura(C.d,"#1A1030",.3),d:mistura(C.d,"#1A1030",.5),l:C.s},"tras"); }
   if(longo) camada(RR(6,8,26,27.5,4,2.5),{b:cabelo.s,s:cabelo.d,d:mistura(cabelo.d,"#1A1030",.35),l:cabelo.b},"tras");
@@ -14995,8 +15243,8 @@ function gerarSprite(p, W, H){
   const pernaD=d=>{ camada(Rt(17,34.5+d,21,36+d),{b:pele.s},"pele",{plano:1}); camada(RR(16.8,35.6+d,22,37+d,.8,.8),"#4E3424","sand"); };
   if(!dyK && !(PO && PO.semPes)){ if(pe[0]>=0) pernaE(0); if(pe[1]>=0) pernaD(0); }
   /* túnica (ajoelhado: a barra encosta no chão) */
-  const tunica0=P([[11.2,20],[20.8,20],[22.2,21.2],[22.2,28],[24.4,35],[7.6,35],[9.8,28],[9.8,21.2]]);
-  const tunica = dyK ? I(tunica0,Rt(0,0,40,37-dyK)) : tunica0;
+  var tunica0=P([[11.2,20],[20.8,20],[22.2,21.2],[22.2,28],[24.4,35],[7.6,35],[9.8,28],[9.8,21.2]]);
+  var tunica = dyK ? I(tunica0,Rt(0,0,40,37-dyK)) : tunica0;
   camada(tunica,V,"veste",{dx:2,dy:.6});
   camada(I(tunica,Rt(0,33.7,40,35)),y=>({b:V(y).d,s:mistura(V(y).d,"#1A1030",.3),d:mistura(V(y).d,"#1A1030",.5),l:V(y).s}),"barra",{dx:2,dy:0,hx:.9,hy:0});
   if(!dyK){ if(pe[0]<0) pernaE(pe[0]); if(pe[1]<0) pernaD(pe[1]); }     // o pé levantado aparece na frente da barra
@@ -15019,6 +15267,7 @@ function gerarSprite(p, W, H){
     camada(P([[12.6,27.4],[14.2,27.4],[14.6,31],[13.4,30.4],[12.4,31.2]]),cinto,"cinto",{dx:.8,dy:.6});
   }
   if(p.gola) camada(P([[11.8,19.8],[20.2,19.8],[19.6,22.4],[16,21.2],[12.4,22.4]]),{b:"#FFFFFF",s:"#D9D4EA",d:"#B9B3D9",l:"#FFFFFF"},"gola",{dx:1,dy:.6});
+  }
   /* pescoço e cabeça */
   camada(Rt(14,18,18,21),{b:pele.s},"pele",{plano:1});
   const cabeca=RR(8,7,24,20.2,4.2,5.8);
@@ -15040,6 +15289,34 @@ function gerarSprite(p, W, H){
       camada(Rt(8.6,9.3,23.4,10.5),{b:"#C9952B"},"cob",{plano:1});
       camada(U(E(16,8.6,1.1,1.5),Rt(15.5,6.6,16.5,8.2)),{b:"#E0483C"},"cob",{plano:1}); camada(E(16,6.4,.8,.8),{b:"#FFE58A"},"cob",{plano:1});
     }
+  } else if(CR && cabelo){
+    const fm=CR.forma, tam=CR.tam, fimLado=[13.6,17.2,22.8][tam];
+    const franja=P([[8,10],[24,10],[24,12.4],[22.6,11.2],[21.2,12.4],[19.6,11],[18,12.2],[16.6,10.8],[15.2,11.8],[13.6,10.8],[12,12.2],[10.4,11.2],[9.2,12.6],[8,11.8]]);
+    const lados=fim=>U(RR(6.8,9,9.4,fim,0,1.2),RR(22.6,9,25.2,fim,0,1.2)), preso=I(franja,Rt(0,0,40,11));
+    let forma;
+    if(fm==="liso") forma=U(tampa,lados(fimLado),franja);
+    else if(fm==="ondulado"){ const o=[]; let k=0; for(let y=9.8;y<=fimLado-.6;y+=2.1,k++){ const d=k%2?.55:-.15; o.push(E(7.9-d,y,1.55,1.3),E(24.1+d,y,1.55,1.3)); } forma=U(tampa,franja,...o); }
+    else if(fm==="cacheado"){ const o=[]; for(let a=Math.PI*1.04;a<=Math.PI*1.97;a+=Math.PI/9) o.push(E(16+9.1*Math.cos(a),10.6+7.7*Math.sin(a),2.25,2.05)); for(let x=9.3;x<=22.8;x+=2.25) o.push(E(x,10.8,1.35,1.25)); for(let y=11.2;y<=fimLado;y+=2.15) o.push(E(7.5,y,1.65,1.45),E(24.5,y,1.65,1.45)); forma=U(tampa,...o); }
+    else if(fm==="crespo"){ const rx=[9.8,11.4,12.8][tam], ry=[8.6,9.6,10.4][tam]; forma=U(I(E(16,ry+.4,rx,ry),Rt(0,0,40,10.7)),RR(6.5,9,9,12.8,0,1),RR(23,9,25.5,12.8,0,1)); }
+    else if(fm==="careca") forma=U(I(E(16,10.5,9.5,7.8),Rt(0,0,40,10.4)),RR(6.9,9,9.2,12.8,0,1),RR(22.8,9,25.1,12.8,0,1));
+    else if(fm==="espetado"){ const h=[.55,1,1.35][tam], pts=[[6.4,6],[8.4,3],[10,4.2],[12.4,0.8],[14.6,3.2],[16.6,0.2],[18.6,3.2],[21,0.8],[22.6,4.2],[24.4,3],[25.8,6]].map(([x,y])=>[x,6+(y-6)*h]); forma=U(tampa,lados(13),franja,P(pts)); }
+    else if(fm==="coque"){ const r=[2.2,2.8,3.4][tam]; forma=U(tampa,lados(13),preso,E(16,3.3-r*.35,r+.3,r*.85)); }
+    else forma=U(tampa,lados(13.4),fm==="trancas"?franja:preso);
+    if(fm==="careca"){ const rc=rampa(mistura(cabelo.b,p.pele,.42)); camada(forma,rc,"cabelo",{dx:1.8,dy:.7,hx:.9,hy:.9}); if(tier>1) for(let y=4;y<10.3;y+=1.3) for(let x=8+(y*7%1.6);x<24;x+=1.6) camada(I(forma,E(x,y,.22,.22)),rc.s,"",{plano:1}); }
+    else {
+    camada(forma,cabelo,"cabelo",{dx:1.8,dy:.7,hx:.9,hy:.9});
+    camada(I(forma,U(E(12.2,5.2,3.4,1.1),E(10,6.8,1.1,.7))),{b:cabelo.l},"cabelo",{plano:1});
+    }
+    if(fm==="crespo"&&tier>1){ const pts=[]; for(let y=1;y<10.4;y+=1.5) for(let x=4+(Math.round(y/1.5)%2)*.8;x<28;x+=1.6) pts.push(E(x,y,.3,.3)); camada(I(forma,U(...pts)),cabelo.l,"",{plano:1}); }
+    if(fm!=="cacheado"&&fm!=="crespo"&&fm!=="careca") camada(I(forma,U(Rt(13.6,4,14.2,8.4),Rt(18.2,4.4,18.8,8.8))),{b:cabelo.s},"cabelo",{plano:1});
+    if(fm==="coque"){ const r=[2.2,2.8,3.4][tam], yb=3.3-r*.35+r*.85; camada(Rt(14.6,yb-.6,17.4,yb+.1),{b:cabelo.d},"cabelo",{plano:1}); }
+    if(fm==="rabo") camada(Rt(24.2,11.2,26.9,12.1),{b:cabelo.d},"cabelo",{plano:1});
+    if(fm==="trancas"){ const fim=[21,26,31][tam];
+      [7.5,24.5].forEach(xc=>{ const o=[]; for(let y=13.4;y<=fim;y+=1.7) o.push(E(xc,y,1.3,1.05)); const tr=U(...o);
+        camada(tr,cabelo,"cabelo",{dx:1,dy:.6});
+        if(tier>1) for(let y=13.4;y<=fim;y+=1.7) camada(I(tr,Rt(xc-1.3,y+.7,xc+1.3,y+.92)),cabelo.d,"",{plano:1});
+        camada(E(xc,fim+1.05,.75,.55),cabelo.d,"cabelo",{plano:1}); camada(P([[xc-.9,fim+1.4],[xc+.9,fim+1.4],[xc+1.1,fim+2.8],[xc-1.1,fim+2.8]]),cabelo,"cabelo",{dx:.6,dy:.4}); });
+    }
   } else if(cabelo){
     const fimLado = longo?23:((p.curto||!fem)?14:17);
     let forma=U(tampa,RR(6.8,9,9.4,fimLado,0,1.2),RR(22.6,9,25.2,fimLado,0,1.2));
@@ -15055,14 +15332,14 @@ function gerarSprite(p, W, H){
   } else {
     camada(tampa,pele,"rosto",{dx:2.2,dy:.9,hx:1.2,hy:1.2});
     camada(E(12.4,5.4,1.8,1.1),{b:pele.l},"rosto",{plano:1});
-    const lado=rampa("#5A4636");
+    const lado=rampa(p.barbaCor||"#5A4636");
     camada(U(RR(6.8,10,9.2,16,0,1),RR(22.8,10,25.2,16,0,1)),lado,"cabelo",{dx:1,dy:.6});
   }
   if(cob==="faixa"){ camada(I(Rt(6.6,7.4,25.4,8.9),E(16,10.4,9.8,8)),C,"cob",{dx:2,dy:0,hy:0}); camada(P([[24.4,8],[26.2,8.4],[27.2,12],[26,12.4],[25.4,10],[24.6,9.6]]),C,"cob",{dx:.8,dy:.6}); }
 
   /* barba */
   if(p.barba){
-    const bc=p.cabelo?rampa(p.cabelo):rampa("#5A3A22");
+    const bc=rampa(p.cabelo||p.barbaCor||"#5A3A22");
     const lados=U(Rt(7.8,13.6,10,18),Rt(22,13.6,24.2,18));
     const queixo = p.barba==="longa"
       ? P([[7.8,16.6],[24.2,16.6],[23.6,20],[19.6,24.4],[16,27],[12.4,24.4],[8.4,20]])
@@ -15073,7 +15350,7 @@ function gerarSprite(p, W, H){
   }
 
   /* ---- detalhes em pixel ---- */
-  if(tier<4){
+  if(CR){} else if(tier<4){
   // dobras e bordado da barra
   for(let py=Y(29);py<Y(33.6);py++) [X(13.2),X(18.8)].forEach(px=>{ if(T[py]&&T[py][px]==="veste" && (py%2===0||tier===0)) G[py][px]=V((py-oy)/s).s; });
   if(tier>0){ const pyb=Y(34.1); for(let px=0;px<W;px++) if(T[pyb]&&T[pyb][px]==="barra" && px%3===0) G[pyb][px]=mistura(V(34).l,"#F2BE2E",.5); }
@@ -15102,16 +15379,16 @@ function gerarSprite(p, W, H){
   const ic2=ICONES[p.emb2], naMao2 = ic2 && !FIXOS.has(p.emb2);
   if(!PO){
   /* segundo objeto (acessório): na mão esquerda, que é desenhada de novo por cima para segurar de verdade */
-  if(ic2) emblema(ic2, naMao2 ? pegar(p.emb2, 9, 30.1) : (p.emb2o || ic2.o), p.emb2atras);
-  if(ic) emblema(ic, p.embMao ? pegar(p.emb, 25.3, 26.2) : ic.o);
-  if(naMao2){ camada(E(9,30.1,1.55,1.25),mistura(pele.d,"#1A1030",.45),"",{plano:1}); camada(E(9,30.1,1.4,1.1),pele,"pele",{dx:.8,dy:.6}); }
+  if(ic2) emblema(ic2, naMao2 ? pegar(p.emb2, sx(9), 30.1) : (p.emb2o || ic2.o), p.emb2atras);
+  if(ic) emblema(ic, p.embMao ? pegar(p.emb, sx(25.3), 26.2) : ic.o);
+  if(naMao2){ camada(E(sx(9),30.1,1.55,1.25),mistura(pele.d,"#1A1030",.45),"",{plano:1}); camada(E(sx(9),30.1,1.4,1.1),pele,"pele",{dx:.8,dy:.6}); }
   // mão direita
   if(tier<4){
-  for(let py=Y(25.9);py<Y(28);py++) for(let px=X(21.9);px<X(25);px++) G[py][px] = py===Y(28)-1 ? pele.s : (px===X(21.9)&&py===Y(25.9) ? pele.l : pele.b);
-  if(tier>0) put(Y(26.9),X(25)-1,pele.s);
+  for(let py=Y(25.9);py<Y(28);py++) for(let px=X(sx(21.9));px<X(sx(25));px++) G[py][px] = py===Y(28)-1 ? pele.s : (px===X(sx(21.9))&&py===Y(25.9) ? pele.l : pele.b);
+  if(tier>0) put(Y(26.9),X(sx(25))-1,pele.s);
   } else {
-    camada(RR(21.7,25.7,25.2,28.2,1,1),pele,"pele",{dx:.9,dy:.7,hx:.5,hy:.5});
-    camada(U(Rt(22.6,26.5,24.9,26.68),Rt(22.6,27.25,24.9,27.43)),pele.s,"",{});
+    camada(RR(sx(21.7),25.7,sx(25.2),28.2,1,1),pele,"pele",{dx:.9,dy:.7,hx:.5,hy:.5});
+    camada(U(Rt(sx(22.6),26.5,sx(24.9),26.68),Rt(sx(22.6),27.25,sx(24.9),27.43)),pele.s,"",{});
   }
   }
 
@@ -15172,6 +15449,12 @@ function gerarSprite(p, W, H){
   else { put(my,cx-1,dark); put(my,cx,lip); }
   }
 
+  if(CR && CR.oc){
+    const ar=CR.oc===1?E(11.7,14.15,2.65,2.4):RR(9,11.85,14.4,16.35,.8,.8), lente=CR.oc===1?E(11.7,14.15,2.05,1.85):RR(9.6,12.4,13.8,15.8,.5,.5);
+    camada(U(lente,F.M(lente)),mistura(p.pele,"#E8F2FF",.32),"",{plano:1});
+    camada(U(I(ar,N(lente)),F.M(I(ar,N(lente))),Rt(14.2,13.25,17.8,13.8),Rt(7.4,13.2,9.3,13.7),Rt(22.7,13.2,24.6,13.7)),CR.ocCor||"#2A2733","",{plano:1});
+    camada(U(E(10.6,12.9,.5,.3),E(21.4-.0,12.9,.5,.3)),"#FFFFFF","",{plano:1});
+  }
   /* ---- pose: braços, objetos na mão e mãos ---- */
   if(PO){
     const linha=mistura(V(24).d,"#1A1030",.62), linhaPele=mistura(pele.d,"#1A1030",.45);
@@ -15232,7 +15515,7 @@ function gerarSprite(p, W, H){
 
   /* olhos (camadas para piscar) */
   const O=Array.from({length:H},()=>Array(W).fill(null)), Fc=Array.from({length:H},()=>Array(W).fill(null));
-  const iris=pid==="ellen"?"#3E5C8A":"#3A2416", cores={L:"#22183A",w:"#FFFFFF",I:iris,i:(tier<3 ? mistura(iris,"#FFFFFF",.35) : mistura(iris,"#D9954E",.55)),D:"#1E1410"};
+  const iris=p.cr?p.cr.olho:pid==="ellen"?"#3E5C8A":"#3A2416", cores={L:"#22183A",w:"#FFFFFF",I:iris,i:(tier<3 ? mistura(iris,"#FFFFFF",.35) : mistura(iris,"#D9954E",.55)),D:"#1E1410"};
   if(tier===4){
     const pin=(f,cor,alvo)=>{ camada(f,cor,"",{plano:1},alvo); camada(F.M(f),cor,"",{plano:1},alvo); };
     pin(RR(10.4,12.75,13,15.75,1,1.2),cores.I,O);
@@ -15589,7 +15872,8 @@ const ART = (() => {
   function pes(p){
     const ps = mix(p.pele, "#7A3E4A", .28);
     const pe = (cls, lx, cor, sand) => `<g class="${cls}"><rect x="${lx}" y="26.3" width="3" height=".9" fill="${cor}"/><rect x="${(lx - .75).toFixed(2)}" y="26.72" width="3.9" height="1.05" rx=".5" fill="${sand}" stroke="${mix(sand, "#1A1030", .72)}" stroke-width=".22"/></g>`;
-    return pe("ar-pee", 7.25, p.pele, "#6B4A33") + pe("ar-ped", 11.75, ps, "#4E3424");
+    const pc = p.cr, perna = pc && pc.tipo === 0 && pc.baixo.m !== 3 ? pc.baixo.cor : null, sc = pc ? pc.sap.cor : null;
+    return pe("ar-pee", 7.25, perna || p.pele, sc || "#6B4A33") + pe("ar-ped", 11.75, perna ? mix(perna, "#1A1030", .2) : ps, sc ? mix(sc, "#1A1030", .25) : "#4E3424");
   }
   return { bracos: (p, cfg) => braco("e", p, cfg) + braco("d", p, cfg), pes };
 })();
@@ -16276,6 +16560,7 @@ function ligarVitrine(){
    ============================================================ */
 let lojaAba = "loja", pzAba = "p", pzDepois = null;
 const PZ_IC = {
+  cr: `<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/><circle cx="5.2" cy="5.2" r="2.3"/><circle cx="5.2" cy="18.8" r="2.3"/><path d="M15 3.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>`,
   p: `<path d="M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2zM4.5 20.5c.8-4 3.8-6.3 7.5-6.3s6.7 2.3 7.5 6.3"/>`,
   a: `<path d="M8 3.5h8l-1 5.5a3 3 0 0 1-6 0zM12 12v4.5M8.5 20.5h7M10 16.5h4"/>`,
   mao: `<path d="M8.5 12V6.2a1.4 1.4 0 0 1 2.8 0V11M11.3 10.6V4.9a1.4 1.4 0 0 1 2.8 0v5.7M14.1 10.8V6.4a1.4 1.4 0 0 1 2.8 0v7.1c0 3.9-2.4 6.9-5.9 6.9-2.3 0-3.7-1-5-3l-2.2-3.6a1.3 1.3 0 0 1 2.1-1.6l1.7 2"/>`,
@@ -16286,6 +16571,7 @@ const PZ_IC = {
 };
 const PZ_ABAS = [
   { k: "p",   nome: "Personagem",   sub: "Quem corre com você no rolo." },
+  { k: "cr",  nome: "Criar",        sub: "Monte um personagem do seu jeito." },
   { k: "a",   nome: "Acessório",    sub: "Na mão direita, na cabeça ou nas costas." },
   { k: "mao", nome: "Mão esquerda", sub: "O objeto do personagem, a mão vazia ou outro acessório seu." },
   { k: "m",   nome: "Moldura",      sub: "Em volta do seu personagem no perfil." },
@@ -16312,7 +16598,8 @@ function pzOpcoes(k){
   if(k === "p"){
     const g = (tit, l) => l.length ? [{ grupo: tit }].concat(l.map(p => { const livre = profetaLiberado(p);
       return { key: p.id, nome: p.nome, on: perfil.profeta === p.id, arte: av(p.id), estado: livre ? "meu" : p.preco ? "loja" : "nivel", preco: precoDaLoja("p", p), din: !!dinDe("p:" + p.id), nivel: p.nivel, id: "p:" + p.id, raro: !!p.nivel, lend: !!p.lendario }; })) : [];
-    return g("Personagens", PROFETAS.filter(p => !p.nivel && !p.preco)).concat(g("Da loja", PROFETAS.filter(p => p.preco)), g("Raros das missões", PROFETAS.filter(p => p.nivel)));
+    const meuCr = perfil.criado && acharProfeta(perfil.criado) ? [{ grupo: "Criado por você" }, { key: perfil.criado, nome: "Seu personagem", on: perfil.profeta === perfil.criado, arte: av(perfil.criado), estado: "meu" }, { key: "__criar", nome: "Editar no Ateliê", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }] : [{ grupo: "Criado por você" }, { key: "__criar", nome: "Criar o seu", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }];
+    return meuCr.concat(g("Personagens", PROFETAS.filter(p => !p.nivel && !p.preco))).concat(g("Da loja", PROFETAS.filter(p => p.preco)), g("Raros das missões", PROFETAS.filter(p => p.nivel)));
   }
   if(k === "a") return [nada("Nenhum", !ac, av(montar("", m)))].concat(LOJA_ACESSORIOS.map(x => loja("a", x, ac === x.id, av(montar(x.id, m === x.id ? "" : m)))));
   if(k === "mao"){
@@ -16332,7 +16619,7 @@ function pzOpcoes(k){
 function pzCartao(o){
   if(o.grupo) return `<h3 class="pz-grupo">${esc(o.grupo)}</h3>`;
   const st = o.on ? `<small class="pz-st uso">✓ Em uso</small>` : o.estado === "loja" ? `<small class="pz-st preco">${o.din ? DINHEIRO : MOEDA}<b>${o.preco}</b></small>`
-    : o.estado === "nivel" ? `<small class="pz-st trava">🔒 ${esc(ondeLibera(o.nivel, true))}</small>` : o.troca ? `<small class="pz-st">↔ trocar de mão</small>` : o.raro ? `<small class="pz-st raro">${o.lend ? "★ Lendário" : "★ Raro"}</small>` : `<small class="pz-st">Seu</small>`;
+    : o.estado === "nivel" ? `<small class="pz-st trava">🔒 ${esc(ondeLibera(o.nivel, true))}</small>` : o.criar ? `<small class="pz-st novo">Ateliê</small>` : o.troca ? `<small class="pz-st">↔ trocar de mão</small>` : o.raro ? `<small class="pz-st raro">${o.lend ? "★ Lendário" : "★ Raro"}</small>` : `<small class="pz-st">Seu</small>`;
   return `<button type="button" class="pz-op ${o.on ? "on" : ""} ${o.estado}" data-op="${esc(o.key)}" aria-pressed="${!!o.on}"><span class="pz-op-arte">${o.arte}</span><b>${esc(o.nome)}</b>${st}</button>`;
 }
 /* ---------- o palco: o personagem grande na sala ---------- */
@@ -16391,6 +16678,7 @@ function pzDesenharAmostras(raiz){
 }
 function pzDesenharPainel(novo){
   const el = $("pzPainel"); if(!el) return;
+  if(pzAba === "cr" && typeof crPainel === "function"){ crPainel(el); return; }
   const aba = PZ_ABAS.find(a => a.k === pzAba) || PZ_ABAS[0], ops = pzOpcoes(aba.k), meus = ops.filter(o => !o.grupo && o.estado === "meu" && o.key).length;
   /* o que já estava desenhado e não mudou fica no lugar (sem piscar) */
   const velhos = {}; if(!novo) el.querySelectorAll(".pz-op").forEach(b => { const a = b.querySelector(".pz-op-arte"); velhos[b.dataset.op] = a; });
@@ -16411,6 +16699,7 @@ async function pzSalvar(muda){
 }
 async function pzEscolher(k, key, botao){
   pzDepois = null;
+  if(key === "__criar"){ tocar("toque"); telaCriador(); return; }
   const LJ = { m: "moldura", t: "pista", v: "mov", c: "festa" };
   let muda = null;
   if(k === "p"){
@@ -20124,6 +20413,228 @@ function tcMotivo(t){
   const outro = String(t.de === usuario.uid ? (t.paraNome || "") : (t.deNome || "")).split(" ")[0] || "a outra pessoa";
   return eu ? (m.tipo === "recebeu" ? `você já recebeu ${nome} em outra troca` : `${nome} já saiu do seu álbum em outra troca`)
             : (m.tipo === "recebeu" ? `${outro} já recebeu ${nome} em outra troca` : `${nome} já foi trocada por ${outro}`);
+}
+
+/* ============================================================
+   ATELIÊ DO PERSONAGEM (Loja › Personalizar › Criar)
+   O personagem criado vira um código ("eu" + 19 letras) guardado em perfil.profeta (e em perfil.criado, para editar depois).
+   Quem vê o código desenha o mesmo boneco: nada novo no banco além desses dois textos.
+   ============================================================ */
+const CR_PELES = [["#FBE3D2","Clara"],["#F6D3B8","Clara rosada"],["#EFC29F","Bege"],["#E3AD85","Morena clara"],["#D0956A","Morena"],["#B97B50","Parda"],["#9C633D","Morena escura"],["#7E4C2E","Negra"],["#613822","Negra escura"],["#472818","Retinta"]];
+const CR_CABELOS = [["#1E1A22","Preto"],["#3B2418","Castanho-escuro"],["#6B3F22","Castanho"],["#9A6236","Castanho-claro"],["#C9A04E","Loiro-escuro"],["#E8CC80","Loiro"],["#F3E7C9","Platinado"],["#B5462A","Ruivo"],["#D27A40","Acobreado"],["#9A97A3","Grisalho"],["#EDEBE6","Branco"]];
+const CR_OLHOS = [["#3A2416","Castanho"],["#7A4A1E","Mel"],["#A87420","Âmbar"],["#3E7A3A","Verde"],["#3F8C78","Verde-água"],["#3E5C8A","Azul"],["#6A9AD0","Azul-claro"],["#6A7480","Cinza"],["#151012","Preto"]];
+const CR_CORES = [["#F4F1EA","Branco"],["#E8D9B5","Creme"],["#D8C3A0","Bege"],["#B9BCC6","Cinza-claro"],["#6E7486","Cinza"],["#2A2733","Preto"],["#24356E","Marinho"],["#2F6FD0","Azul"],["#7FB6EA","Celeste"],["#3D5A8C","Jeans"],["#2BA486","Verde-água"],["#3E8E4A","Verde"],["#6E7A3A","Oliva"],["#F2BE2E","Amarelo"],["#C99A2B","Mostarda"],["#F08A4B","Laranja"],["#F2735E","Coral"],["#D63A3A","Vermelho"],["#8E2A3E","Vinho"],["#F48FB1","Rosa"],["#B49AE0","Lilás"],["#6A4FC0","Roxo"],["#7A4E2E","Marrom"],["#B5834A","Caramelo"]];
+const CR_ARMACAO = [["#2A2733","Preta"],["#C9952B","Dourada"],["#C0303A","Vermelha"],["#2F6FD0","Azul"],["#8A5A2B","Tartaruga"],["#E07AAE","Rosa"]];
+const CR_FORMAS = [["liso","Liso"],["ondulado","Ondulado"],["cacheado","Cacheado"],["crespo","Black power"],["espetado","Espetado"],["coque","Coque"],["rabo","Rabo de cavalo"],["trancas","Tranças"],["careca","Raspado"]];
+const CR_TAMANHOS = ["Curto", "Médio", "Longo"];
+const CR_CORPOS = [["Magrinho", .86], ["Médio", 1], ["Gordinho", 1.17]];
+const CR_CIMA = [["camiseta","Camiseta","c"],["longa","Manga longa","l"],["social","Camisa social","l"],["gravata","Social com gravata","l"],["polo","Polo","c"],["listrada","Listrada","c"],["moletom","Moletom","l"],["bata","Bata","m"]];
+const CR_TIPOS = ["Calça", "Saia", "Vestido"];
+const CR_BAIXO = [["Reta","Jeans","Social","Bermuda","Jogger"], ["Reta","Godê","Longa","Plissada","Jeans"], ["Rodado","Longo","Tubinho","Babados","Jardineira"]];
+const CR_PALETOS = ["Nenhum", "Paletó", "Colete", "Jaqueta", "Cardigã"];
+const CR_SAPATOS = ["Tênis", "Social", "Bota", "Sandália", "Sapatilha"];
+const CR_BARBAS = ["Sem barba", "Curta", "Longa"];
+const CR_CILIOS = ["Discretos", "Marcados"];
+const CR_OCULOS = ["Sem óculos", "Redondos", "Quadrados"];
+/* a ordem dos campos no código (uma letra em base 36 cada) */
+const CR_CAMPOS = ["pele","corpo","forma","tam","corCab","olho","cilios","barba","oculos","corOc","cima","corCima","tipo","baixo","corBaixo","pal","corPal","sap","corSap"];
+const CR_LIMITES = { pele: CR_PELES.length, corpo: 3, forma: CR_FORMAS.length, tam: 3, corCab: CR_CABELOS.length, olho: CR_OLHOS.length, cilios: 2, barba: 3, oculos: 3, corOc: CR_ARMACAO.length,
+  cima: CR_CIMA.length, corCima: CR_CORES.length, tipo: 3, baixo: 5, corBaixo: CR_CORES.length, pal: CR_PALETOS.length, corPal: CR_CORES.length, sap: CR_SAPATOS.length, corSap: CR_CORES.length };
+const CR_PADRAO = { pele: 3, corpo: 1, forma: 0, tam: 1, corCab: 2, olho: 0, cilios: 0, barba: 0, oculos: 0, corOc: 0, cima: 0, corCima: 10, tipo: 0, baixo: 1, corBaixo: 9, pal: 0, corPal: 6, sap: 0, corSap: 0 };
+const crCor = i => CR_CORES[i] ? CR_CORES[i][0] : CR_CORES[0][0];
+function crDecodificar(id){
+  const s = String(id || ""), c = {};
+  if(!/^eu[0-9a-z]{19,}$/.test(s)) return null;
+  CR_CAMPOS.forEach((k, i) => { const v = parseInt(s[2 + i], 36); c[k] = isNaN(v) || v >= CR_LIMITES[k] ? CR_PADRAO[k] : v; });
+  return c;
+}
+function crCodificar(c){ return "eu" + CR_CAMPOS.map(k => Math.max(0, Math.min(CR_LIMITES[k] - 1, +c[k] || 0)).toString(36)).join(""); }
+const _crPers = {};
+/* o objeto no formato dos personagens do jogo (o desenho usa p.cr) */
+function personagemCriado(id){
+  if(_crPers[id]) return _crPers[id];
+  const c = crDecodificar(id); if(!c) return null;
+  const cima = CR_CIMA[c.cima], forma = CR_FORMAS[c.forma][0], corCima = crCor(c.corCima), corBaixo = crCor(c.corBaixo);
+  const vest = c.tipo === 2 && c.baixo !== 4, pal = c.pal ? { m: c.pal, cor: crCor(c.corPal) } : null;
+  const manga = pal && c.pal !== 2 ? pal.cor : vest ? corBaixo : corCima;
+  /* gravata: vermelha em camisa clara, clara em camisa escura (e azul se a camisa já for vermelha) */
+  const luz = (() => { const n = parseInt(corCima.slice(1), 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) / 255; })();
+  const gravata = c.corCima === 17 || c.corCima === 18 ? "#24356E" : luz > .55 ? "#B8323F" : "#E8D9B5";
+  const p = { id, nome: "Personagem original", bg: vest ? corBaixo : corCima, pele: CR_PELES[c.pele][0], cabelo: CR_CABELOS[c.corCab][0],
+    barba: [null, "curta", "longa"][c.barba], barbaCor: CR_CABELOS[c.corCab][0], veste: manga, criado: true,
+    cr: { lg: CR_CORPOS[c.corpo][1], forma, tam: c.tam, olho: CR_OLHOS[c.olho][0], cilios: c.cilios, oc: c.oculos, ocCor: CR_ARMACAO[c.corOc][0],
+      cima: { k: cima[0], mg: cima[2], cor: corCima }, gravata, tipo: c.tipo, baixo: { m: c.baixo, cor: corBaixo }, pal, sap: { m: c.sap, cor: crCor(c.corSap) }, manga } };
+  return (_crPers[id] = p);
+}
+
+/* ---------- desenho rápido para o Ateliê (sem guardar nada no aparelho) ---------- */
+const _crImg = new Map();
+function crImagem(id, W, H){
+  const ch = id + "|" + W;
+  if(_crImg.has(ch)) return _crImg.get(ch);
+  const p = personagemCriado(id), res = gerarSpriteModelo(p, W, H);
+  const k = W < 100 ? 3 : 2, pq = document.createElement("canvas"); pq.width = W; pq.height = H;
+  const xp = pq.getContext("2d"), cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k;
+  const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
+  const png = olhos => { const im = xp.createImageData(W, H), d = im.data;
+    for(let r = 0; r < H; r++) for(let c = 0; c < W; c++){ const cor = (olhos[r][c]) || res.G[r][c]; if(!cor) continue; const n = parseInt(cor.slice(1), 16), i = (r * W + c) * 4; d[i] = n >> 16; d[i + 1] = (n >> 8) & 255; d[i + 2] = n & 255; d[i + 3] = 255; }
+    xp.putImageData(im, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(pq, 0, 0, cv.width, cv.height); return cv.toDataURL("image/png"); };
+  const r = { u: png(res.O), f: png(res.F) };
+  _crImg.set(ch, r); if(_crImg.size > 260) _crImg.delete(_crImg.keys().next().value);
+  return r;
+}
+const crBonecoHTML = (id, W, H, cls) => { const im = crImagem(id, W, H); return `<span class="cr-bon ${cls || ""}" aria-hidden="true"><img class="o" src="${im.u}" alt=""><img class="f" src="${im.f}" alt=""></span>`; };
+
+/* ---------- estado do Ateliê ---------- */
+let crRasc = null, crAba = "cabelo", crHist = [], crOrig = "";
+const CR_ABAS = [
+  { k: "cabelo", nome: "Cabelo",   ic: "💇" },
+  { k: "corpo",  nome: "Corpo",    ic: "🧍" },
+  { k: "rosto",  nome: "Rosto",    ic: "👀" },
+  { k: "cima",   nome: "Em cima",  ic: "👕" },
+  { k: "baixo",  nome: "Embaixo",  ic: "👖" },
+  { k: "pal",    nome: "Paletó",   ic: "🧥" },
+  { k: "sap",    nome: "Sapatos",  ic: "👟" }
+];
+/* visuais prontos (só as roupas mudam) */
+const CR_LOOKS = [
+  { n: "Sábado",       ic: "⛪", r: { cima: 3, corCima: 0, tipo: 0, baixo: 2, corBaixo: 6, pal: 1, corPal: 6, sap: 1, corSap: 5 } },
+  { n: "Vestido",      ic: "🌸", r: { tipo: 2, baixo: 0, corBaixo: 20, pal: 0, sap: 4, corSap: 0 } },
+  { n: "Casual",       ic: "😎", r: { cima: 0, corCima: 7, tipo: 0, baixo: 1, corBaixo: 9, pal: 0, sap: 0, corSap: 0 } },
+  { n: "Esporte",      ic: "⚽", r: { cima: 4, corCima: 13, tipo: 0, baixo: 3, corBaixo: 5, pal: 0, sap: 0, corSap: 17 } },
+  { n: "Acampamento",  ic: "🏕️", r: { cima: 0, corCima: 11, tipo: 0, baixo: 4, corBaixo: 12, pal: 3, corPal: 22, sap: 2, corSap: 22 } },
+  { n: "Inverno",      ic: "❄️", r: { cima: 6, corCima: 18, tipo: 0, baixo: 1, corBaixo: 9, pal: 4, corPal: 1, sap: 2, corSap: 23 } },
+  { n: "Saia e blusa", ic: "🎀", r: { cima: 7, corCima: 0, tipo: 1, baixo: 1, corBaixo: 21, pal: 0, sap: 4, corSap: 5 } },
+  { n: "Festa",        ic: "🎉", r: { tipo: 2, baixo: 3, corBaixo: 13, pal: 0, sap: 4, corSap: 13 } }
+];
+const crId = () => crCodificar(crRasc);
+const crCom = muda => crCodificar(Object.assign({}, crRasc, muda));
+
+/* painel da aba "Criar" dentro de Personalizar: um convite para o Ateliê */
+function crPainel(el){
+  const tem = perfil && perfil.criado && crDecodificar(perfil.criado), usa = tem && perfil.profeta === perfil.criado;
+  const id = tem ? perfil.criado : crCodificar(CR_PADRAO);
+  el.innerHTML = `<div class="cr-convite">
+    <div class="cr-conv-arte">${crBonecoHTML(id, 64, 72, "pisca")}<i class="cr-fio a"></i><i class="cr-fio b"></i><i class="cr-fio c"></i></div>
+    <div class="cr-conv-txt"><b>Ateliê do personagem</b><span>Cabelo, corpo, olhos e um guarda-roupa inteiro: monte alguém que é a sua cara.</span>
+      ${tem ? `<small>${usa ? "✓ Você está usando o seu personagem" : "Você já tem um personagem criado"}</small>` : ""}</div>
+    <div class="cr-conv-bts"><button type="button" class="btn btn-main" id="crAbrir">${tem ? "Editar no Ateliê" : "Criar meu personagem"}</button>
+      ${tem && !usa ? `<button type="button" class="btn btn-ghost" id="crUsar">Usar o meu</button>` : ""}</div>
+  </div>`;
+  el.querySelector("#crAbrir").onclick = () => { tocar("toque"); telaCriador(); };
+  const u = el.querySelector("#crUsar"); if(u) u.onclick = async () => { tocar("missao"); await pzSalvar({ profeta: perfil.criado }); pzAtualizar(); };
+}
+
+function telaCriador(){
+  crOrig = perfil && perfil.criado && crDecodificar(perfil.criado) ? perfil.criado : "";
+  crRasc = crOrig ? crDecodificar(crOrig) : Object.assign({}, CR_PADRAO);
+  crHist = [];
+  window.scrollTo(0, 0);
+  app.innerHTML = `<div class="estudo-area ljn cr">
+    <div class="cr-topo"><button type="button" class="cr-voltar" id="crVoltar" aria-label="Voltar para Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div><h1>Ateliê</h1><p>Monte o seu personagem</p></div><span class="cr-selo">✂️</span></div>
+    <section class="cr-palco" id="crPalco">
+      <div class="cr-luzes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cr-espelho" aria-hidden="true"><i class="cr-moldura"></i></div>
+      <div class="cr-ator" id="crAtor"></div>
+      <div class="cr-base" aria-hidden="true"></div>
+      <div class="cr-acoes">
+        <button type="button" id="crDesfazer" aria-label="Desfazer" title="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H4V2M4.3 7A8.5 8.5 0 1 1 3.5 13"/></svg></button>
+        <button type="button" id="crSorte" aria-label="Sortear um visual" title="Sortear"><span aria-hidden="true">🎲</span></button>
+      </div>
+      <div class="cr-ficha" id="crFicha"></div>
+    </section>
+    <section class="cr-looks"><h2 class="cr-h">Visuais prontos</h2><div class="cr-looks-l" id="crLooks"></div></section>
+    <div class="cr-abas" role="tablist" aria-label="Partes do personagem">${CR_ABAS.map(a => `<button type="button" role="tab" data-cra="${a.k}" aria-selected="${a.k === crAba}" class="${a.k === crAba ? "on" : ""}"><span aria-hidden="true">${a.ic}</span><b>${a.nome}</b></button>`).join("")}</div>
+    <section class="cr-painel" id="crPainel" role="tabpanel"></section>
+    <div class="cr-mini" id="crMini" aria-hidden="true"></div>
+    <div class="cr-rodape"><button type="button" class="btn btn-ghost" id="crCancelar">Cancelar</button><button type="button" class="btn btn-main" id="crSalvar">Usar este personagem</button></div>
+  </div>`;
+  crDesenharAtor(false); crDesenharLooks(); crDesenharPainel();
+  /* espelhinho: quando o palco sai da tela, o personagem aparece pequeno no canto */
+  try{ const mini = $("crMini"), io = new IntersectionObserver(es => es.forEach(e => mini && mini.classList.toggle("ver", !e.isIntersecting)), { threshold: .12 }); io.observe($("crPalco")); }catch(e){}
+  app.querySelectorAll("[data-cra]").forEach(b => b.onclick = () => { crAba = b.dataset.cra; tocar("toque");
+    app.querySelectorAll("[data-cra]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
+    b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    crDesenharPainel(); });
+  const sair = () => { tocar("toque"); lojaAba = "pers"; pzAba = "cr"; telaPersonalizar(); };
+  $("crVoltar").onclick = sair; $("crCancelar").onclick = sair;
+  $("crDesfazer").onclick = () => { if(!crHist.length){ tocar("toque"); return; } crRasc = crHist.pop(); tocar("toque"); crTudo(); };
+  $("crSorte").onclick = () => { crMudar(crSorteio(), true); const d = $("crSorte"); d.classList.remove("gira"); void d.offsetWidth; d.classList.add("gira"); };
+  $("crSalvar").onclick = async () => {
+    const id = crId(), b = $("crSalvar"); b.disabled = true; tocar("missao");
+    await pzSalvar({ profeta: id, criado: id });
+    if(typeof festejar === "function") try{ festejar("estrelas", 2200); }catch(e){}
+    aviso("Pronto! O seu personagem já está correndo no rolo.");
+    lojaAba = "pers"; pzAba = "p"; telaPersonalizar();
+  };
+}
+function crSorteio(){
+  const r = n => Math.floor(Math.random() * n), c = {};
+  CR_CAMPOS.forEach(k => c[k] = r(CR_LIMITES[k]));
+  c.oculos = Math.random() < .25 ? 1 + r(2) : 0; c.barba = Math.random() < .2 ? 1 + r(2) : 0; c.pal = Math.random() < .35 ? 1 + r(4) : 0;
+  c.corCab = Math.random() < .85 ? r(6) : r(CR_CABELOS.length);
+  return c;
+}
+function crMudar(muda, tudo){
+  const novo = Object.assign({}, crRasc, muda);
+  if(crCodificar(novo) === crId()){ tocar("toque"); return; }
+  crHist.push(Object.assign({}, crRasc)); if(crHist.length > 40) crHist.shift();
+  crRasc = novo; tocar("toque");
+  if(tudo) crTudo(); else { crDesenharAtor(true); crDesenharPainel(true); }
+}
+const crTudo = () => { crDesenharAtor(true); crDesenharPainel(); };
+function crDesenharAtor(anima){
+  const a = $("crAtor"); if(!a) return;
+  a.innerHTML = crBonecoHTML(crId(), 128, 136, "pisca grande");
+  const mi = $("crMini"); if(mi){ mi.innerHTML = crBonecoHTML(crId(), 128, 136, "pisca"); if(anima){ mi.classList.remove("pula"); void mi.offsetWidth; mi.classList.add("pula"); } }
+  if(anima){ a.classList.remove("troca"); void a.offsetWidth; a.classList.add("troca"); }
+  const c = crRasc, f = $("crFicha"), vest = c.tipo === 2 && c.baixo !== 4;
+  if(f) f.innerHTML = [CR_FORMAS[c.forma][1] + (c.forma === 8 || c.forma === 3 ? "" : " " + CR_TAMANHOS[c.tam].toLowerCase()), vest ? "Vestido " + CR_BAIXO[2][c.baixo].toLowerCase() : CR_CIMA[c.cima][1], vest ? "" : (c.tipo === 2 ? "Jardineira" : CR_TIPOS[c.tipo] + " " + CR_BAIXO[c.tipo][c.baixo].toLowerCase()), c.pal ? CR_PALETOS[c.pal] : "", CR_SAPATOS[c.sap]]
+    .filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
+  const d = $("crDesfazer"); if(d) d.disabled = !crHist.length;
+}
+function crDesenharLooks(){
+  const el = $("crLooks"); if(!el) return;
+  el.innerHTML = CR_LOOKS.map((l, i) => `<button type="button" class="cr-look" data-look="${i}"><span class="cr-look-arte" data-crp="${crCom(l.r)}"></span><b><span aria-hidden="true">${l.ic}</span> ${esc(l.n)}</b></button>`).join("");
+  el.querySelectorAll("[data-look]").forEach(b => b.onclick = () => { crMudar(CR_LOOKS[+b.dataset.look].r, true); crDesenharLooks(); });
+  crDesenharMinis(el);
+}
+/* miniaturas: desenhadas aos poucos para a tela não travar */
+function crDesenharMinis(raiz){
+  const l = [...raiz.querySelectorAll("[data-crp]:not([data-ok])")]; let k = 0;
+  const vai = () => { const fim = Math.min(l.length, k + 3); for(; k < fim; k++){ const e = l[k]; if(!e.isConnected) continue; e.innerHTML = crBonecoHTML(e.dataset.crp, 64, 72, ""); e.dataset.ok = "1"; } if(k < l.length) setTimeout(vai, 16); };
+  vai();
+}
+function crDesenharPainel(manter){
+  const el = $("crPainel"); if(!el) return;
+  const c = crRasc, vest = c.tipo === 2 && c.baixo !== 4;
+  const velhos = {}; if(manter) el.querySelectorAll("[data-crp][data-ok]").forEach(x => velhos[x.dataset.crp] = x.innerHTML);
+  /* opções com miniatura do personagem (zoom: só a cabeça) */
+  const ops = (tit, campo, nomes, zoom, extra) => `<div class="cr-bloco"><h3 class="cr-h">${tit}</h3><div class="cr-ops ${zoom ? "zoom" : ""}" role="radiogroup" aria-label="${tit}">${nomes.map((n, i) => {
+      const muda = Object.assign({ [campo]: i }, extra ? extra(i) : {}), on = c[campo] === i && (!extra || Object.keys(extra(i)).every(k => c[k] === extra(i)[k]));
+      return `<button type="button" role="radio" aria-checked="${on}" class="cr-op ${on ? "on" : ""}" data-m='${JSON.stringify(muda)}'><span class="cr-op-arte" data-crp="${crCom(muda)}"></span><b>${esc(n)}</b></button>`; }).join("")}</div></div>`;
+  const cores = (tit, campo, lista) => `<div class="cr-bloco"><h3 class="cr-h">${tit}<em>${esc(lista[c[campo]][1])}</em></h3><div class="cr-cores" role="radiogroup" aria-label="${tit}">${lista.map((x, i) =>
+      `<button type="button" role="radio" aria-checked="${c[campo] === i}" aria-label="${esc(x[1])}" title="${esc(x[1])}" class="cr-cor ${c[campo] === i ? "on" : ""}" style="--c:${x[0]}" data-m='${JSON.stringify({ [campo]: i })}'></button>`).join("")}</div></div>`;
+  const seg = (tit, campo, nomes, extra) => `<div class="cr-bloco"><h3 class="cr-h">${tit}</h3><div class="cr-seg" role="radiogroup" aria-label="${tit}">${nomes.map((n, i) =>
+      `<button type="button" role="radio" aria-checked="${c[campo] === i}" class="${c[campo] === i ? "on" : ""}" data-m='${JSON.stringify(Object.assign({ [campo]: i }, extra ? extra(i) : {}))}'>${esc(n)}</button>`).join("")}</div></div>`;
+  const nota = t => `<p class="cr-nota">${t}</p>`;
+  let h = "";
+  if(crAba === "cabelo") h = ops("Formato", "forma", CR_FORMAS.map(x => x[1]), true)
+    + (c.forma === 8 ? nota("Raspado na máquina: a cor aparece bem de leve, e também na barba e nas sobrancelhas.") : ops("Tamanho", "tam", CR_TAMANHOS, c.forma !== 3 && c.forma !== 7 && c.forma !== 6 ? true : false))
+    + cores("Cor do cabelo", "corCab", CR_CABELOS);
+  else if(crAba === "corpo") h = cores("Tom de pele", "pele", CR_PELES) + ops("Corpo", "corpo", CR_CORPOS.map(x => x[0]), false);
+  else if(crAba === "rosto") h = cores("Cor dos olhos", "olho", CR_OLHOS) + ops("Cílios", "cilios", CR_CILIOS, true) + ops("Óculos", "oculos", CR_OCULOS, true)
+    + (c.oculos ? cores("Cor da armação", "corOc", CR_ARMACAO) : "") + ops("Barba", "barba", CR_BARBAS, true);
+  else if(crAba === "cima") h = (vest ? nota("Com vestido, a parte de cima é o próprio vestido. Escolha uma camisa para usar com calça, saia ou jardineira.") : "")
+    + ops("Modelo", "cima", CR_CIMA.map(x => x[1]), false, vest ? () => ({ tipo: 0 }) : null) + cores("Cor", "corCima", CR_CORES);
+  else if(crAba === "baixo") h = seg("Tipo", "tipo", CR_TIPOS, i => i === c.tipo ? {} : { baixo: 0 }) + ops("Modelo", "baixo", CR_BAIXO[c.tipo], false) + cores("Cor", "corBaixo", CR_CORES);
+  else if(crAba === "pal") h = ops("Por cima", "pal", CR_PALETOS, false) + (c.pal ? cores("Cor", "corPal", CR_CORES) : nota("Paletó, colete, jaqueta ou cardigã: escolha um para ver as cores."));
+  else h = ops("Modelo", "sap", CR_SAPATOS, false) + cores("Cor", "corSap", CR_CORES);
+  el.innerHTML = h;
+  el.querySelectorAll("[data-crp]").forEach(x => { if(velhos[x.dataset.crp] != null){ x.innerHTML = velhos[x.dataset.crp]; x.dataset.ok = "1"; } });
+  el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => crMudar(JSON.parse(b.dataset.m)));
+  crDesenharMinis(el);
 }
 
 </script>
