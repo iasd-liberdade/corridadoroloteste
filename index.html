@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261202.230617">
+<meta name="versao" content="20261202.232646">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6348,6 +6348,37 @@ body,body[data-tela]{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px
 .gm-lista{background:#EFD8B0 !important;border-color:#D9A46F !important}
 .gm-sw{background:#CDBB98 !important}
 .gm-sw.on{background:#B9AEE0 !important}
+/* borda do cartão em destaque (livro do trimestre, mapa atual): branca */
+.livro.atual,.mapa-card.atual{border-color:#fff !important;box-shadow:0 6px 0 #2F2C70,0 12px 22px rgba(20,15,70,.3) !important}
+/* cartão do quiz do dia: borda branca; etiqueta do dia e quadrinhos dos resultados brancos */
+.v2 .v3-palco .hm-hoje{border-color:#fff !important;box-shadow:0 6px 0 #2F2C70,0 12px 22px rgba(20,15,70,.3) !important}
+.v2 .v3-palco .hm-hoje .hm-sobre{background:#fff !important;color:#4E4A9E !important;border:0 !important;box-shadow:0 2px 0 rgba(20,15,70,.35) !important}
+.v2 .hm-res>div,.v2 .hm-res>div:nth-child(n){background:#fff !important;border:0 !important;box-shadow:0 3px 0 rgba(20,15,70,.35) !important}
+.v2 .hm-res b{color:#3A3680 !important;text-shadow:none !important}
+.v2 .hm-res span{color:#5B6B88 !important;text-shadow:none !important}
+/* fundo fixo na tela (não estica com a página nem anda ao rolar; no iPhone o background-attachment:fixed não funciona) */
+html{background:#534FA1 !important}
+body,body[data-tela]{background:transparent !important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#534FA1 0%,#5560A8 30%,#5878AE 55%,#6297B7 78%,#6DC8BD 100%)}
+/* mural: botão Reagir branco */
+.reacao.mais{background:#fff !important;color:#4E4A9E !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(20,15,70,.4) !important}
+/* v56: sino e estrela do nível amarelos, engrenagem cinza */
+.v4-sino{background:linear-gradient(180deg,#FFE066,#F5A91A) !important;box-shadow:0 3px 0 #B06A00 !important}
+.v4-sino svg{fill:#fff !important;stroke:#9A5A00 !important}
+.v4-estrela svg{fill:#FFD23F !important;stroke:#B07A12 !important}
+.v4-estrela b{color:#5a3800 !important}
+.v4-cfg svg{fill:#C3C8D2 !important;stroke:#5B6270 !important}
+.v4-cfg svg circle{fill:#5B6270 !important}
+/* ranking: aba e período selecionados em preto; Compartilhar azul; pontos do pódio amarelos */
+body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[aria-selected="true"]{background:#16151F !important;color:#fff !important;box-shadow:0 4px 0 #000 !important;text-shadow:none !important}
+.rk3-share{background:linear-gradient(180deg,#3FA6FA,#0B6FE0) !important;color:#fff !important;box-shadow:0 4px 0 #0A4AA0 !important;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.rk3-share svg{stroke:#fff !important}
+.rk3-pod .rk3-pts{color:#FFD23F !important;text-shadow:0 2px 0 rgba(30,20,0,.45) !important}
+.rk3-pod .rk3-pts i{background:radial-gradient(circle at 35% 30%,#FFF4B8,#F5BD45 55%,#B98112) !important}
+.rk3-pod .rk3-pts i::after{background:#8a5a00 !important}
+/* perfil: botão Editar azul */
+.gm-btn.gm-edit{background:linear-gradient(180deg,#3FA6FA,#0B6FE0) !important;box-shadow:0 5px 0 #0A4AA0 !important;color:#fff !important}
 
 </style>
 </head>
