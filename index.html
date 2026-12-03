@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.030641">
+<meta name="versao" content="20261203.101316">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6347,6 +6347,15 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .v3-copa:active .v3-copa-ic{transform:translateY(2px)}
 .v2 .v3-palco .hm-acoes>*{white-space:nowrap}
 @media (max-width:379px){ .v2 .v3-palco .hm-acoes>*{font-size:13px !important;padding:6px 5px !important} .v2 .v3-palco .hm-acoes #inJogar svg{width:11px;height:11px} }
+/* v61: coluna dos 4 ícones com espaço igual */
+.v2 .v3-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.v2 .v3-col .v2-semana-fora{margin:0 !important}
+.v2 .v3-col .hm-hoje{flex:1}
+.v2 .v3-rail{display:flex !important;flex-direction:column;justify-content:space-between !important;align-items:center;gap:6px !important;padding:2px 0 !important}
+.v2 .v3-rail>*{margin:0 !important}
+.v2 .v3-palco .v3-col .v2-semana.v2-semana-fora{margin:0 !important;padding:8px 12px 6px !important;border-radius:18px !important;border:3px solid #fff !important;background:linear-gradient(180deg,#5E5AB4,#47438F) !important;box-shadow:0 5px 0 #2F2C70 !important}
+.v2 .v3-palco .v3-col .v2-semana-fora .hm-dots i{width:20px !important;height:20px !important}
+.v2 .v3-palco .v3-col .v2-semana-fora .hm-dots::before{top:9px !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -20043,9 +20052,12 @@ function dicaPequena(alvo, titulo, texto){
     var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">Em breve</span>');
     copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
     copa.onclick = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
-    topo2.appendChild(copa);
-    if(semana) topo2.appendChild(semana);
-    A.appendChild(topo2);
+    /* os 4 ícones (Copa, Baú, Super quiz, Desafios) numa coluna só à esquerda, com a mesma distância entre eles;
+       à direita, a semana em cima e o cartão do quiz do dia embaixo */
+    rail.insertBefore(copa, rail.firstChild);
+    var col = el('div', 'v3-col');
+    if(semana) col.appendChild(semana);
+    palco.insertBefore(col, hoje); col.appendChild(hoje);
     A.appendChild(palco);
     if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
