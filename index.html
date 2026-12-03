@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.110152">
+<meta name="versao" content="20261203.112508">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6490,6 +6490,7 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .tc .trp-cel .fig.mini{width:62px !important}
 .tc .trp-cab span,.tc .trp-cab b{color:#fff !important}
 .tc .trp-cab small{color:#EFF0FA !important}
+.tc-kpis .k3{background:linear-gradient(160deg,#6364BC,#44429A) !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -6550,6 +6551,7 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .sala-acoes .btn[data-sair],.sala-acoes .btn[data-voltar]{background:#fff !important;color:#C8222F !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
 .sala-barra #slCriar{background:#fff !important;color:#3A3680 !important;box-shadow:0 4px 0 rgba(20,15,70,.45) !important;text-shadow:none !important}
 .sala-barra #slCodigo,.sala-barra #slPublicas{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;color:#fff !important;box-shadow:0 4px 0 #2F2C70 !important;text-shadow:none !important}
+.tc-kpis .k3{background:linear-gradient(160deg,#2F86F0,#1458C8) !important}
 
 </style>
 </head>
@@ -20083,7 +20085,7 @@ function telaTrocas(){
   const lista = hist.filter(t => tcFiltro === "todas" || t.status === tcFiltro);
   const quando = t => { const ts = t.respondido || t.criado; return ts && typeof haQuanto === "function" ? haQuanto(ts) : ""; };
   const itemHist = t => { const l = lados(t), s = ST[t.status] || ["cancelada", t.status]; return `<li class="tc-it ${s[0]}">
-      <div class="tc-it-cab"><span class="tc-ini" style="--h:${cor(l.outro)}">${ini(l.outro)}</span><div class="tc-it-tx"><b>${t.status === "aceito" ? `Você e ${esc(l.outro)} trocaram` : l.minha ? `Sua proposta para ${esc(l.outro)}` : `Proposta de ${esc(l.outro)}`}</b><small>${quando(t)}${t.motivo ? " · " + esc(t.motivo) : ""}</small></div><span class="tc-st">${s[1]}</span></div>
+      <div class="tc-it-cab"><span class="tc-ini" style="--h:${cor(l.outro)}">${ini(l.outro)}</span><div class="tc-it-tx"><b>${t.status === "aceito" ? `Você e ${esc(l.outro)} trocaram` : l.minha ? `Sua proposta para ${esc(l.outro)}` : `Proposta de ${esc(l.outro)}`}</b><small>${quando(t)}${tcMotivo(t) ? " · " + esc(tcMotivo(t)) : ""}</small></div><span class="tc-st">${s[1]}</span></div>
       <div class="tc-it-troca"><div class="tc-lado"><em>${t.status === "aceito" ? "Recebeu" : "Receberia"}</em><div class="tc-figs">${mini(l.recebi)}</div></div><span class="tc-seta" aria-hidden="true">${iconeSVG("troca")}</span><div class="tc-lado"><em>${t.status === "aceito" ? "Deu" : "Daria"}</em><div class="tc-figs">${mini(l.dei)}</div></div></div></li>`; };
   app.innerHTML = `<div class="estudo-area alb tc">
       <div class="lv-topo"><button type="button" class="pg-voltar" id="trpVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Trocas</b><small>${feitas.length} ${feitas.length === 1 ? "troca feita" : "trocas feitas"}</small></div></div>
@@ -20096,7 +20098,7 @@ function telaTrocas(){
         <div class="k1"><b>${feitas.length}</b><span>trocas feitas</span></div><div class="k2"><b>${nRec}</b><span>recebidas</span></div>
         <div class="k3"><b>${nDei}</b><span>doadas</span></div><div class="k4"><b>${Object.keys(parc).length}</b><span>parceiros</span></div>
       </div>
-      ${top.length ? `<section class="tc-bloco tc-parc"><h3>Parceiros de troca</h3><div class="tc-parc-l">${top.map(([n, q], i) => `<div class="tc-p p${i + 1}"><span class="tc-ini g" style="--h:${cor(n)}">${ini(n)}</span><b>${esc(n)}</b><small>${q} ${q === 1 ? "troca" : "trocas"}</small>${i === 0 ? `<i class="tc-coroa" aria-hidden="true">👑</i>` : ""}</div>`).join("")}</div></section>` : ""}
+      ${top.length ? `<section class="tc-bloco tc-parc"><h3>Parceiros de troca</h3><div class="tc-parc-l">${top.map(([n, q], i) => `<div class="tc-p p${i + 1}"><span class="tc-ini g" style="--h:${cor(n)}">${ini(n)}</span><b>${esc(n)}</b><small>${q} ${q === 1 ? "troca" : "trocas"}</small></div>`).join("")}</div></section>` : ""}
       ${paraMim.length ? `<h2 class="trp-tit tc-tit"><span class="tc-dot novo"></span>Para você responder <em>${paraMim.length}</em></h2>${paraMim.map(htmlProposta).join("")}` : ""}
       ${minhas.length ? `<h2 class="trp-tit tc-tit"><span class="tc-dot"></span>Esperando resposta <em>${minhas.length}</em></h2>${minhas.map(htmlProposta).join("")}` : ""}
       <section class="tc-bloco"><h3>Histórico</h3>
@@ -20113,6 +20115,15 @@ function telaTrocas(){
   app.querySelectorAll("[data-tr-cancelar]").forEach(b => b.onclick = () => cancelarTroca(b.dataset.trCancelar));
   if(Date.now() - trocasEm > 60000){ const a = TROCAS.length + "|" + trocasParaMim().length;
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== TROCAS.length + "|" + trocasParaMim().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
+}
+
+/* texto curto do motivo de uma proposta cancelada sozinha */
+function tcMotivo(t){
+  const m = t.motivo; if(!m) return ""; if(typeof m === "string") return m;
+  const cs = trLista(m.cartas), nome = cs.length ? (typeof trNomes === "function" ? trNomes(cs) : cs.length + " figurinha(s)") : "a figurinha", eu = m.quem === usuario.uid;
+  const outro = String(t.de === usuario.uid ? (t.paraNome || "") : (t.deNome || "")).split(" ")[0] || "a outra pessoa";
+  return eu ? (m.tipo === "recebeu" ? `você já recebeu ${nome} em outra troca` : `${nome} já saiu do seu álbum em outra troca`)
+            : (m.tipo === "recebeu" ? `${outro} já recebeu ${nome} em outra troca` : `${nome} já foi trocada por ${outro}`);
 }
 
 </script>
