@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.025106">
+<meta name="versao" content="20261203.030641">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6336,6 +6336,17 @@ body[data-tela="inicio"] .v2-carr{margin-bottom:0 !important}
 .lv-premio small{color:#144340 !important;opacity:1 !important;font-weight:900 !important}
 .lv-premio b{color:#144340 !important}
 .lv-premio{border-color:#C9A060 !important}
+/* v60: Copa (em breve) + semana em cima do cartão do quiz do dia */
+.v2 .v3-topo2{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:center;margin:2px 0 10px}
+.v2 .v3-topo2 .v2-semana-fora{margin:0 !important}
+.v3-copa{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-self:center}
+.v3-copa-ic{display:block;width:52px;height:52px;filter:drop-shadow(0 3px 0 rgba(20,15,70,.45))}
+.v3-copa-ic svg{width:100%;height:100%;display:block}
+.v3-copa-lb{margin-top:-4px;position:relative;z-index:1;padding:2px 6px;border-radius:999px;background:#282455;border:2px solid #9A9ED4;color:#fff;font:900 9.5px/1.2 "Barlow",sans-serif;white-space:nowrap}
+.v3-copa:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.v3-copa:active .v3-copa-ic{transform:translateY(2px)}
+.v2 .v3-palco .hm-acoes>*{white-space:nowrap}
+@media (max-width:379px){ .v2 .v3-palco .hm-acoes>*{font-size:13px !important;padding:6px 5px !important} .v2 .v3-palco .hm-acoes #inJogar svg{width:11px;height:11px} }
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -19890,6 +19901,23 @@ function voltarCfgDepois(aba){
   VOLTA_CFG = v;
 }
 
+/* balãozinho pequeno (igual ao do baú) para avisos rápidos, ex.: Copa Rolo em breve */
+function dicaPequena(alvo, titulo, texto){
+  const velho = document.getElementById("dicaPeq"); if(velho){ velho.remove(); return; }
+  if(typeof tocar === "function") tocar("toque");
+  const d = document.createElement("div"); d.id = "dicaPeq"; d.className = "bau-dica"; d.setAttribute("role", "status");
+  d.innerHTML = `<b>${esc(titulo)}</b><span>${esc(texto)}</span>`;
+  document.body.appendChild(d);
+  const r = alvo.getBoundingClientRect(), w = d.offsetWidth;
+  d.style.top = (r.top + window.scrollY + r.height / 2 - d.offsetHeight / 2) + "px";
+  const esq = r.left - w - 10 >= 8; d.classList.toggle("dir", !esq);
+  d.style.left = (esq ? r.left - w - 10 : Math.min(innerWidth - w - 8, r.right + 10)) + "px";
+  const fechar = () => { d.remove(); document.removeEventListener("pointerdown", fora, true); window.removeEventListener("scroll", fechar); };
+  const fora = e => { if(!d.contains(e.target) && !alvo.contains(e.target)) fechar(); };
+  setTimeout(() => { document.addEventListener("pointerdown", fora, true); window.addEventListener("scroll", fechar, { passive: true }); }, 50);
+  setTimeout(fechar, 4000);
+}
+
 </script>
 <script id="redesign-js">
 /* Corrida do Rolo · tema "Arena": ícones da barra e Início enxuto.
@@ -19922,6 +19950,10 @@ function voltarCfgDepois(aba){
     '<circle cx="32" cy="33" r="27" fill="#6a0f16"/><circle cx="32" cy="31" r="27" fill="url(#dsA)" stroke="url(#dsO)" stroke-width="4"/>' +
     '<g stroke="#3a1a10" stroke-width="1.6" stroke-linejoin="round"><path d="M17 15l4-1 20 20-3 3z" fill="url(#dsL)"/><path d="M47 15l-4-1-20 20 3 3z" fill="url(#dsL)"/>' +
     '<path d="M36 33l6 6-3 3-6-6z" fill="url(#dsO)"/><path d="M28 33l-6 6 3 3 6-6z" fill="url(#dsO)"/><circle cx="43" cy="44" r="3.2" fill="#7A3A00"/><circle cx="21" cy="44" r="3.2" fill="#7A3A00"/></g></svg>';
+  var COPA_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cpO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A0"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#E0900E"/></linearGradient></defs>' +
+    '<g stroke="#5a3200" stroke-width="2.2" stroke-linejoin="round"><path d="M18 10h28v10c0 9-6 16-14 16s-14-7-14-16z" fill="url(#cpO)"/><path d="M18 14H9c0 8 4 12 10 13M46 14h9c0 8-4 12-10 13" fill="none"/>' +
+    '<path d="M28 36h8v8h-8z" fill="url(#cpO)"/><path d="M20 44h24l2 8H18z" fill="#7A45E8"/><path d="M15 52h34v5H15z" fill="#5A2BC8"/></g>' +
+    '<path d="M32 16l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#fff" opacity=".9"/></svg>';
   function svg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true" data-rd="1">' + P[k] + '</svg>'; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
 
@@ -20006,8 +20038,15 @@ function voltarCfgDepois(aba){
     db.type = 'button'; db.setAttribute('aria-label', 'Desafios');
     db.onclick = function(){ if(typeof window.modalDesafios === 'function') window.modalDesafios(); };
     rail.appendChild(db);
+    /* linha de cima: Copa (em breve) à esquerda e a semana ao lado; o cartão do quiz do dia vem logo abaixo */
+    var topo2 = el('div', 'v3-topo2');
+    var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">Em breve</span>');
+    copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
+    copa.onclick = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
+    topo2.appendChild(copa);
+    if(semana) topo2.appendChild(semana);
+    A.appendChild(topo2);
     A.appendChild(palco);
-    if(semana) A.appendChild(semana);
     if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
     /* 3. atalhos */
