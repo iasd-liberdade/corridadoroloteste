@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.125225">
+<meta name="versao" content="20261203.131235">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -19866,7 +19866,7 @@ function bauDica(alvo){
   const velho = document.getElementById("bauDica"); if(velho){ velho.remove(); return; }
   if(typeof tocar === "function") tocar("toque");
   const d = document.createElement("div"); d.id = "bauDica"; d.className = "bau-dica"; d.setAttribute("role", "status");
-  d.innerHTML = `<b>Baú diário</b><span>Um presente surpresa a cada 24 h: de 1 a 5 moedas, 1 ou 2 de dinheiro, um pacote de figurinhas ou uma ajuda.</span><em>Abre em <span id="bauDicaT">${bauFalta()}</span></em>`;
+  d.innerHTML = `<span>Um presente diário a cada 24h.</span><em>Abre em <span id="bauDicaT">${bauFalta()}</span></em>`;
   document.body.appendChild(d);
   const r = alvo.getBoundingClientRect(), w = d.offsetWidth;
   d.style.top = (r.top + window.scrollY + r.height / 2 - d.offsetHeight / 2) + "px";
