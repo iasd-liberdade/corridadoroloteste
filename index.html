@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.125619">
+<meta name="versao" content="20261204.152940">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6920,6 +6920,30 @@ html body .tiles:not(.zz) .tile.tile{border-width:1.5px !important}
 
 /* botões comuns: contorno fino (vence as regras antigas) */
 html body :is(.btn,.fechar,.v3-voltar,.ljn-btn,.act,.ljn-filtros button,.ljn-abas button,.pz-abas button,.tabs button,.adm-nav button,.tu2-bt,.tc-trocar,.hm-chip,.cr-voltar,.cr-lixo,.cn-b-prox,.cn-btn-ir,.cr-acoes button,.tile):not(#zz1):not(#zz2){border-width:1.5px !important}
+
+/* Central de trocas: proposta para responder na mesma cor de "esperando resposta" */
+html body .tc .trp.chegou{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;box-shadow:0 6px 0 #2F2C70 !important}
+html body .tc .trp.chegou .trp-lado.recebe{background:rgba(10,8,40,.3) !important;border-color:rgba(255,255,255,.18) !important}
+
+/* trocas: "Para você responder" igual a "Esperando resposta" (anil), caixas iguais e sem bolinha verde nas cartas */
+html body .trp.chegou,html body .tc .trp.chegou,html body .trp.minha,html body .tc .trp.minha{background:linear-gradient(180deg,#5E5AB4,#47438F) !important;box-shadow:0 6px 0 #2F2C70 !important;border-color:#fff !important}
+html body .trp .trp-lado,html body .tc .trp .trp-lado,html body .tc .trp.chegou .trp-lado.recebe,html body .tc .trp.minha .trp-lado.recebe{background:rgba(10,8,40,.3) !important;border-color:rgba(255,255,255,.18) !important}
+.fig.mini.boa::before{display:none !important}
+
+/* propostas de troca em creme (como as janelas do perfil) */
+html body .trp.chegou,html body .tc .trp.chegou,html body .trp.minha,html body .tc .trp.minha{background:#FBF1DE !important;border-color:#fff !important;box-shadow:0 5px 0 #C9A87A,0 10px 18px rgba(20,15,70,.25) !important;color:#2E2B6E !important}
+html body .trp .trp-cab,html body .trp .trp-cab span,html body .trp .trp-cab b{color:#2E2B6E !important;text-shadow:none !important}
+html body .trp .trp-cab small{color:#6A6390 !important}
+html body .trp .trp-lado,html body .tc .trp .trp-lado,html body .tc .trp.chegou .trp-lado.recebe,html body .tc .trp.minha .trp-lado.recebe{background:#F3E2C3 !important;border:1.5px solid #E2C89E !important}
+html body .trp .trp-rot,html body .trp .trp-rot span{color:#4A4470 !important;text-shadow:none !important}
+html body .trp .trp-rot em{background:#2E2B6E !important;color:#fff !important}
+html body .trp .tr-tag.tem,html body .trp .tr-tag.unica{background:#fff !important;color:#4A4470 !important;border-color:#D8C9A8 !important}
+html body .trp .tr-tag.nova{background:#E3F7EE !important;color:#1C7A54 !important;border-color:#9ED9BD !important}
+html body .trp .trp-nota{color:#4A4470 !important;background:#F3E2C3 !important}
+html body .trp .btn-ghost{background:linear-gradient(180deg,#7E7AD2,#5F5BB6) !important;color:#fff !important}
+
+/* trocas: Recusar em vermelho rubi */
+html body .trp [data-tr-recusar]{background:linear-gradient(180deg,#E0485E,#B02340) !important;color:#fff !important;border:1.5px solid #fff !important;box-shadow:0 4px 0 #7A1428 !important;text-shadow:none !important}
 
 </style>
 </head>
