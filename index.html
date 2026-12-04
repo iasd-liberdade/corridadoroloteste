@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.153532">
+<meta name="versao" content="20261204.195234">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6949,6 +6949,35 @@ html body .trp [data-tr-recusar]{background:linear-gradient(180deg,#E0485E,#B023
 html body .tc-seta{width:auto !important;height:auto !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
 html body .tc-seta .ij,html body .tc-seta svg{width:36px !important;height:36px !important;filter:none !important}
 
+/* lições: feitas em anil (texto branco) e passadas sem fazer em azul-aço com texto acinzentado */
+html body .lic.cheia{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#6A66BE,#4E4A9E) !important;box-shadow:0 4px 0 #2E2B6E !important}
+html body .lic.cheia .lic-n{background:#fff !important;color:#3E3A90 !important}
+html body .lic.passada{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.12),transparent 55%),linear-gradient(160deg,#6E8FCC,#4F6DAE) !important;box-shadow:0 4px 0 #33508C !important}
+html body .lic.passada .lic-tx b,html body .lic.passada b{color:#D5DCEB !important;text-shadow:none !important}
+html body .lic.passada small,html body .lic.passada .lic-tx small,html body .lic.passada .lic-feito,html body .lic.passada .lic-feito *:not(i){color:#B9C3D8 !important;text-shadow:none !important}
+html body .lic.passada .lic-n{background:#E2E7F1 !important;color:#7A879F !important}
+
+/* quizzes: "Enviar resumo da semana" branco */
+html body #waSemana{background:#fff !important;color:#2E2B6E !important;border:1.5px solid #fff !important;box-shadow:0 4px 0 rgba(30,26,90,.45) !important;text-shadow:none !important}
+html body #waSemana *{color:#2E2B6E !important}
+/* mural: texto da publicação em anil (opção C) */
+html body .post .post-corpo{background:#3C3A82 !important;border:1px solid rgba(255,255,255,.16) !important;box-shadow:none !important;border-radius:14px !important}
+html body .post .post-corpo b{color:#fff !important}
+html body .post .post-corpo span{color:#BDB8E8 !important}
+html body .post .fd-licao{background:#3C3A82 !important;border:1px solid rgba(255,255,255,.16) !important}
+/* mural: reações com ícones de traço (como a referência) */
+html body .post-reacoes .reacao:not(#zz1){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important;box-shadow:none !important;padding:6px 13px !important;gap:7px !important;font-weight:800 !important}
+html body .post-reacoes .reacao:not(#zz1) b{color:#fff !important;background:none !important}
+html body .post-reacoes .reacao.on:not(#zz1){background:rgba(94,220,255,.12) !important;border-color:#5EDCFF !important}
+html body .post-reacoes .reacao.mais:not(#zz1){background:transparent !important;border:1px dashed rgba(255,255,255,.4) !important;color:#DCD9FA !important}
+.ri-box{display:inline-grid !important;place-items:center;width:17px;height:17px;font-size:0 !important}
+.ri-box svg.ri{width:17px;height:17px;display:block;stroke-width:2 !important}
+.ri-box svg.ri *{fill:none !important}
+html body .reacao-menu:not(#zz1){background:rgba(20,18,60,.35) !important;border:1px solid rgba(255,255,255,.16) !important}
+html body .reacao-menu button:not(#zz1){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.2) !important;color:#fff !important}
+html body .reacao-menu button.on:not(#zz1){background:rgba(94,220,255,.12) !important;border-color:#5EDCFF !important;color:#fff !important}
+html body .reacao-menu .ri-box,html body .reacao-menu .ri-box svg.ri{width:19px;height:19px}
+
 </style>
 </head>
 <body class="sem-menu">
@@ -9327,7 +9356,7 @@ function telaEstudarLicoes(){
   app.innerHTML = `<div class="estudo-area">${botaoVoltar("elVoltar", "os livros")}
     <div class="livro-topo">${capaLivro(t)}${cabPagina("Lição", esc(nomeTrimestre(t)), esc(tituloLivro(t)), `${ls.length} ${ls.length === 1 ? "lição" : "lições"}. Toque numa semana para estudar e fazer o quiz.`)}</div>
     <div class="lic-lista">${ls.map(l => { const f = diasFeitos(l), at = l === daSemana;
-      return `<button type="button" class="lic ${at ? "atual" : ""} ${f === 7 ? "cheia" : ""}" data-l="${LICOES.indexOf(l)}" ${at ? 'aria-current="true"' : ""}><span class="lic-n">${l.n}</span>
+      return `<button type="button" class="lic ${at ? "atual" : ""} ${f === 7 ? "cheia" : ""} ${f < 7 && !at && LICOES.indexOf(l) < indiceLicaoAtual() ? "passada" : ""}" data-l="${LICOES.indexOf(l)}" ${at ? 'aria-current="true"' : ""}><span class="lic-n">${l.n}</span>
         <span class="lic-tx">${at ? `<span class="badge sala-ativa">Esta semana</span>` : ""}<b>${esc(l.titulo)}</b><small>${esc(l.datas || (dataCurta(l.dias[0].data) + " a " + dataCurta(l.dias[6].data)))}${licaoTravada(l) ? " · 🔒 quiz bloqueado" : licaoFutura(l) ? " · em breve" : ""}</small></span>
         <span class="lic-feito" aria-label="${f} de 7 dias feitos"><b>${f} de 7 ${f === 1 ? "feito" : "feitos"}</b><span aria-hidden="true">${l.dias.map(d => `<i class="${resDe(l, d) ? "on" : ""}"></i>`).join("")}</span></span></button>`; }).join("")}</div></div>`;
   $("elVoltar").onclick = () => { estudoVista = "livros"; window.scrollTo(0, 0); telaEstudarLivros(); };
@@ -21178,6 +21207,35 @@ window.ICN2.copa=`<svg viewBox="0 0 64 64"><defs>${g('cpG','#FFE58A','#F5A623')}
   try{ new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
   document.addEventListener('DOMContentLoaded',agenda); agenda();
 })();
+
+/* ============================================================
+   Ícones de traço (estilo linha) nas reações do mural
+   Troca só o desenho dentro de .reacao / .reacao-menu; dados e chaves continuam os mesmos.
+   ============================================================ */
+const RI_P = (c, d) => `<svg class="ri" data-ri viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const RI = {
+  amem: RI_P("#7DD3FC", '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>'),
+  coracao: RI_P("#F472B6", '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+  parabens: RI_P("#C4B5FD", '<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>'),
+  palmas: RI_P("#FDBA74", '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>'),
+  fogo: RI_P("#FB923C", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+  forca: RI_P("#60A5FA", '<path d="M12.41 13.02A5 5 0 0 1 22 15c0 3.87-4 7-9 7-4.08 0-8.15-.82-10.37-2.46-.43-.32-.63-.83-.62-1.36C2.12 12.72 2.63 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.1 0-1.64-.44-2-1"/><path d="M15 14a5 5 0 0 0-7.58 2"/><path d="M9.96 6.83C8.02 7.98 9.5 13 8 15"/>'),
+  gloria: RI_P("#FDE047", '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>'),
+  uau: RI_P("#FCD34D", '<circle cx="12" cy="12" r="10"/><path d="M9 9h.01M15 9h.01"/><circle cx="12" cy="15.5" r="2"/>'),
+  riso: RI_P("#FCD34D", '<circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-12 0h12Z"/><path d="M9 9h.01M15 9h.01"/>'),
+  reagir: RI_P("#FCD34D", '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>'),
+  fechar: RI_P("#C9C5F2", '<path d="M18 6 6 18M6 6l12 12"/>')
+};
+function riAplicar(raiz){
+  (raiz || document).querySelectorAll(".post-reacoes .reacao, .reacao-menu button").forEach(b => {
+    const sp = b.querySelector(":scope > span"); if(!sp) return;
+    const k = b.matches("[data-reagir-abrir]") ? (b.getAttribute("aria-expanded") === "true" ? "fechar" : "reagir") : b.dataset.reagir;
+    if(!RI[k] || sp.dataset.ri === k) return;
+    sp.dataset.ri = k; sp.classList.add("ri-box"); sp.innerHTML = RI[k];
+  });
+}
+new MutationObserver(ms => { for(const m of ms){ if(m.addedNodes.length && !(m.target.closest && m.target.closest(".ri-box"))){ riAplicar(); return; } } })
+  .observe(document.documentElement, { childList: true, subtree: true });
 
 </script>
 <script id="redesign-js">
