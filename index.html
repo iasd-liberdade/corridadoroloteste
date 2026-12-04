@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.104124">
+<meta name="versao" content="20261204.123021">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6846,7 +6846,7 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .btn-main:active{transform:translateY(3px);box-shadow:0 1px 0 #1366B8 !important}
 .adm2 .adm-c .btn-ghost,.adm2 .adm-c .btn:not(.btn-main):not(.btn-danger):not(.btn-wa){background:linear-gradient(180deg,#7E7AD2,#5F5BB6) !important;color:#fff !important;border:2px solid #fff !important;box-shadow:0 4px 0 #2E2B6E !important}
 /* lição da semana: contorno azul (no lugar do verde) */
-.lic.atual{border-color:#1FA3EC !important;box-shadow:0 4px 0 #1366B8,0 0 0 3px rgba(31,163,236,.28) !important}
+.lic.atual{border-color:#5652AA !important;border-width:4px !important;box-shadow:0 4px 0 #2E2B6E,0 0 0 3px rgba(86,82,170,.3) !important}
 .lic.atual .lic-n{background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important;color:#0B2A5A !important;box-shadow:0 2px 0 #1366B8 !important}
 .lic.atual .lic-feito span i.on{background:#1FA3EC !important}
 .hub-b.comprar{--hb:linear-gradient(160deg,#5EDCFF,#1FA3EC) !important;--hs:rgba(19,102,184,.9) !important;background:linear-gradient(160deg,#5EDCFF,#1FA3EC) !important}
@@ -6879,6 +6879,27 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .rk3-pod .p2 .rk3-bloco{height:46px !important}
 .rk3-pod .p3 .rk3-bloco{height:36px !important}
 @media (prefers-reduced-motion: reduce){.rk3-pod::before{animation:none}}
+
+
+/* ===== ícones 3D novos ===== */
+.icn svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(20,15,60,.25));stroke:none !important;fill:none}
+.icn svg *:not([stroke]){stroke:none !important}
+#nav button .ic.icn{width:38px !important;height:38px !important;min-width:38px;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important}
+#nav button .ic.icn svg{width:38px !important;height:38px !important;max-width:none !important}
+#nav button.novidade .ic,#nav button.novidade .ic.icn{filter:none !important;animation:none !important}
+.v3-copa-ic.icn,.bau-ic.icn,.v3-sq-ic.icn,.v3-des-ic.icn{width:46px !important;height:46px !important;margin:0 auto;background:none !important;border:0 !important;box-shadow:none !important}
+.pronto .bau-ic.icn,.bau-ic.icn{filter:none !important;animation:none !important}
+.bau-ic.icn::before,.bau-ic.icn::after,.bau-btn::before,.bau-btn::after{display:none !important}
+.v2-tiles{background:rgba(255,255,255,.1) !important;border-radius:22px !important;padding:12px 8px 10px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important}
+.v2-tiles .v2-ic.icn{width:58px !important;height:58px !important;background:none !important;border:0 !important;box-shadow:none !important}
+.v2-tiles .v2-ic.icn::before,.v2-tiles .v2-ic.icn::after{display:none !important}
+.v2-tiles > *{background:none !important;box-shadow:none !important}
+.v2-tiles > *::before,.v2-tiles > *::after{display:none !important}
+/* cartões da tela inicial: quiz do dia preenchido e bordas mais finas */
+.v2 .v3-palco .hm-hoje,.hm-hoje{background:linear-gradient(160deg,#5C58B0,#4A4696) !important;backdrop-filter:none !important;border-width:2px !important}
+.hm-hoje::before,.hm-hoje::after{opacity:0 !important}
+html .v2 .v3-palco .v3-col .v2-semana.v2-semana-fora{border-width:2px !important}
+html .v2-carr>.panel{border-width:2px !important}
 
 </style>
 </head>
@@ -20990,6 +21011,125 @@ function cnTour(o){
   o.addEventListener("scroll", posiciona, true); window.addEventListener("scroll", posiciona, { passive: true });
   vai();
 }
+
+/* ícones modernos — estilo 3D suave (gradientes, brilho interno, sombra macia), viewBox 64 */
+(function(){
+const lg=(id,a,b,x1=0,y1=0,x2=0,y2=1)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const rg=(id,a,b,cx=.35,cy=.3,r=.75)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const brilho=`<linearGradient id="BRx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+const S=(id,defs,body)=>`<svg viewBox="0 0 64 64"><defs>${defs.replace(/BRx/g,'BR'+id)}${brilho.replace('BRx','BR'+id)}</defs>${body.replace(/BRx/g,'BR'+id)}</svg>`;
+window.ICN2={
+inicio:S('in',lg('inT','#FF8A7A','#E2384A')+lg('inW','#FFF6E6','#FFD9A8')+lg('inD','#B97A4E','#7A4626')+lg('inJ','#9BEBFF','#3DB8F0'),
+ `<ellipse cx="32" cy="58" rx="20" ry="3" fill="#1B1550" opacity=".25"/>
+  <rect x="15" y="28" width="34" height="27" rx="5" fill="url(#inW)"/>
+  <path d="M7 31.5 29.3 11a4 4 0 0 1 5.4 0L57 31.5a3 3 0 0 1-2 5.2H9a3 3 0 0 1-2-5.2z" fill="url(#inT)"/>
+  <path d="M14 30 31 14.5a1.5 1.5 0 0 1 2 0L37 18" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="26.5" y="40" width="11" height="15" rx="3" fill="url(#inD)"/><circle cx="34.5" cy="48" r="1.2" fill="#FFD36E"/>
+  <rect x="18" y="38" width="6.5" height="6.5" rx="1.8" fill="url(#inJ)"/><rect x="39.5" y="38" width="6.5" height="6.5" rx="1.8" fill="url(#inJ)"/>`),
+ranking:S('rk',lg('rkG','#FFE58A','#F5A623')+lg('rkH','#FFC94D','#D98A0B')+lg('rkB','#8C7BFF','#5A43D6'),
+ `<ellipse cx="32" cy="59" rx="16" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M19 14h-7a3 3 0 0 0-3 3c0 8 5 13 12 14M45 14h7a3 3 0 0 1 3 3c0 8-5 13-12 14" fill="none" stroke="url(#rkH)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M18 8h28v15c0 9-6.3 16-14 16S18 32 18 23z" fill="url(#rkG)"/>
+  <path d="M22 11v11c0 4 1.6 7.5 4 9.5" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M28 38h8l1.5 8h-11z" fill="url(#rkH)"/>
+  <rect x="17" y="45" width="30" height="12" rx="4" fill="url(#rkB)"/><rect x="20" y="46.5" width="24" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+  <path d="m32 15 2.4 4.9 5.4.8-3.9 3.8.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.9-3.8 5.4-.8z" fill="#fff" opacity=".95"/>`),
+licao:S('lc',lg('lcC','#FF6B6B','#C92A3E')+lg('lcP','#FFFFFF','#F1E3C8')+lg('lcM','#6FB6FF','#2F6FD0')+lg('lcX','#FFE58A','#F5B21A'),
+ `<ellipse cx="33" cy="59" rx="19" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M14 9h30a7 7 0 0 1 7 7v40H20a7 7 0 0 1-7-7V10z" fill="url(#lcC)"/>
+  <path d="M20 45h31v11H20a5.5 5.5 0 0 1 0-11z" fill="url(#lcP)"/>
+  <path d="M18 13v29" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 16v19M25 23h14" stroke="url(#lcX)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M41 45v15l4.5-3.4L50 60V45z" fill="url(#lcM)"/>`),
+album:S('al',lg('alA','#FFD873','#F59E0B')+lg('alB','#A68BFF','#6A4FD8')+lg('alS','#FFF3B0','#FFC83D'),
+ `<ellipse cx="32" cy="59" rx="18" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <g transform="rotate(13 42 30)"><rect x="28" y="8" width="27" height="38" rx="6" fill="url(#alA)"/><rect x="32" y="12" width="19" height="3" rx="1.5" fill="#fff" opacity=".45"/></g>
+  <g transform="rotate(-9 24 34)"><rect x="10" y="14" width="28" height="40" rx="6" fill="url(#alB)"/><path d="M14 19v30" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m24 24 3 6.2 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1z" fill="url(#alS)"/></g>`),
+mural:S('mu',lg('muA','#7FD8FF','#2E9BE6')+lg('muB','#FF9ACB','#E8508F'),
+ `<ellipse cx="34" cy="59" rx="20" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M31 22h22a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-2v7l-8.5-7H31a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="url(#muB)"/>
+  <path d="M11 9h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9.5 8v-8H11a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6z" fill="url(#muA)"/>
+  <path d="M10 13h21" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="22" r="2.6" fill="#fff"/><circle cx="32" cy="22" r="2.6" fill="#fff"/>
+  <path d="M48.5 41.5c-4-2.6-6.5-4.9-6.5-7.7a3.3 3.3 0 0 1 6.5-.9 3.3 3.3 0 0 1 6.5.9c0 2.8-2.5 5.1-6.5 7.7z" fill="#fff"/>`),
+bau:S('ba',lg('baT','#E08A45','#A8541F')+lg('baF','#C06A2C','#7E3C14')+lg('baO','#FFE58A','#F0A818')+rg('baL','#FFF6C8','#FFC83D'),
+ `<ellipse cx="32" cy="59" rx="22" ry="3" fill="#1B1550" opacity=".28"/>
+  <rect x="7" y="29" width="50" height="27" rx="5" fill="url(#baF)"/>
+  <path d="M7 27c0-9.5 6.5-16 16-16h18c9.5 0 16 6.5 16 16v3H7z" fill="url(#baT)"/>
+  <path d="M14 21c2-4 5.5-6 10-6h16" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="7" y="27.5" width="50" height="5" fill="url(#baO)"/>
+  <rect x="14" y="11.5" width="5.5" height="44.5" rx="1.5" fill="url(#baO)"/><rect x="44.5" y="11.5" width="5.5" height="44.5" rx="1.5" fill="url(#baO)"/>
+  <rect x="25.5" y="24" width="13" height="15" rx="4" fill="url(#baL)"/><circle cx="32" cy="30.5" r="2.3" fill="#7A4012"/><rect x="31" y="31" width="2" height="5" rx="1" fill="#7A4012"/>
+  <path d="M53 7l1.3 3.2 3.2 1.3-3.2 1.3L53 16l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#FFF6C8"/>`),
+superquiz:S('sq',rg('sqA','#B39BFF','#5A3FD0',.35,.3,.8)+lg('sqR','#FFFFFF','#D9CCFF')+lg('sqZ','#FFF1A8','#FFB21A'),
+ `<ellipse cx="32" cy="59" rx="18" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <circle cx="32" cy="31" r="26" fill="url(#sqR)"/>
+  <circle cx="32" cy="31" r="22" fill="url(#sqA)"/>
+  <path d="M16 22a18 18 0 0 1 11-9" fill="none" stroke="url(#BRx)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M35.5 10 19 35h11.5L26.5 53 45 27H33.5z" fill="url(#sqZ)"/>
+  <path d="m49 44 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/>`),
+desafios:S('de',lg('deA','#FF8A7A','#D9283C')+lg('deB','#FFB0A6','#FF6B6B')+lg('deS','#FFFFFF','#BFC8DE')+lg('deH','#FFE58A','#F0A818'),
+ `<ellipse cx="32" cy="60" rx="17" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M32 5 54 12.5v16C54 43 44 53 32 58 20 53 10 43 10 28.5v-16z" fill="url(#deA)"/>
+  <path d="M15 15.5v13c0 4 .8 7.5 2.5 10.5" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m21 18 22 22M43 18 21 40" stroke="url(#deS)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="m17.5 39.5 5.5 5.5M46.5 39.5 41 45" stroke="url(#deH)" stroke-width="5.5" stroke-linecap="round"/>`),
+missoes:S('mi',lg('miA','#9BEA7E','#3FAE55')+lg('miB','#7FD36B','#2F8F45')+lg('miP','#FF8A7A','#D9283C'),
+ `<ellipse cx="32" cy="59" rx="22" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M5 17.5 21.5 11l21 6 16.5-6.5v38L42.5 55l-21-6L5 55.5z" fill="url(#miA)"/>
+  <path d="M21.5 11v38" stroke="#2F8F45" stroke-opacity=".5" stroke-width="1.5"/><path d="M42.5 17v38" stroke="#2F8F45" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M8 21v28" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M11 45c6-4 10 2 16-2s6-10 12-12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <path d="M45 6a9 9 0 0 1 9 9c0 6.5-9 15.5-9 15.5S36 21.5 36 15a9 9 0 0 1 9-9z" fill="url(#miP)"/><circle cx="45" cy="15" r="3.4" fill="#fff"/>`),
+loja:S('lo',lg('loA','#FF9ACB','#E43F86')+lg('loB','#D9367A','#A81F5C')+rg('loM','#FFF3B0','#F5A623'),
+ `<ellipse cx="32" cy="59" rx="19" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M22.5 23v-5a9.5 9.5 0 0 1 19 0v5" fill="none" stroke="url(#loB)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M13.5 21h37a3 3 0 0 1 3 3.3L51 52a5 5 0 0 1-5 4.5H18a5 5 0 0 1-5-4.5l-2.5-27.7a3 3 0 0 1 3-3.3z" fill="url(#loA)"/>
+  <path d="M17 27l1.8 22" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="40" r="9" fill="url(#loM)"/><path d="m32 35 1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#fff"/>`),
+jogos:S('jo',lg('joA','#7FD8FF','#2A8FE0'),
+ `<ellipse cx="32" cy="57" rx="22" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <path d="M20 17h24c9.5 0 14.5 7 15.5 17.5l1 9c.7 6.5-6.5 9.5-10.5 4.3L45 42H19l-5 5.8c-4 5.2-11.2 2.2-10.5-4.3l1-9C5.5 24 10.5 17 20 17z" fill="url(#joA)"/>
+  <path d="M12 26c1.3-3.3 3.8-5 7-5h8" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 26v10M15 31h10" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="43" cy="27" r="3.3" fill="#FFD23F"/><circle cx="50" cy="32.5" r="3.3" fill="#FF6B6B"/><circle cx="43" cy="38" r="3.3" fill="#7FE0A0"/><circle cx="36" cy="32.5" r="3.3" fill="#C9B8FF"/>`),
+salas:S('sa',lg('saA','#9BEA7E','#3FAE55')+lg('saB','#FF9ACB','#E43F86')+lg('saC','#7FD8FF','#2A8FE0')+lg('saP1','#FFD2B0','#F2A97A')+lg('saP2','#E3A57A','#B9784C')+lg('saP3','#FFE0C8','#F2C29E'),
+ `<ellipse cx="32" cy="59" rx="24" ry="2.6" fill="#1B1550" opacity=".25"/>
+  <circle cx="15" cy="23" r="7" fill="url(#saP1)"/><path d="M3 50c0-9 5-15.5 12-15.5S27 41 27 50a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#saA)"/>
+  <circle cx="49" cy="23" r="7" fill="url(#saP2)"/><path d="M37 50c0-9 5-15.5 12-15.5S61 41 61 50a3 3 0 0 1-3 3H40a3 3 0 0 1-3-3z" fill="url(#saB)"/>
+  <circle cx="32" cy="19" r="9" fill="url(#saP3)"/><path d="M23.5 15.5c2.5-6.5 14.5-7 17 0-5.5-2-11.5-2-17 0z" fill="#4A2C1A"/>
+  <path d="M15 53c0-11.5 7.5-19.5 17-19.5S49 41.5 49 53a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="url(#saC)"/>
+  <path d="M21 45c1.5-4 4.5-6.5 8.5-7.3" fill="none" stroke="url(#BRx)" stroke-width="3" stroke-linecap="round"/>`)
+};
+})();
+(function(){
+const g=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+window.ICN2.copa=`<svg viewBox="0 0 64 64"><defs>${g('cpG','#FFE58A','#F5A623')}${g('cpH','#FFC94D','#C97C08')}${g('cpR','#FF8A7A','#D9283C')}${g('cpB','#5EDCFF','#1FA3EC')}<linearGradient id="cpBR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <ellipse cx="32" cy="60" rx="15" ry="2.5" fill="#1B1550" opacity=".25"/>
+ <path d="M14 9h36c0 15-6 25-18 27C20 34 14 24 14 9z" fill="url(#cpG)"/>
+ <path d="M14 11H6c0 9 4 14 11 15M50 11h8c0 9-4 14-11 15" fill="none" stroke="url(#cpH)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M19 12c0 9 2.5 15 7 18.5" fill="none" stroke="url(#cpBR)" stroke-width="3" stroke-linecap="round"/>
+ <path d="M32 14a7 7 0 1 1-7 7 4.6 4.6 0 0 1 4.6-4.6A3 3 0 0 1 32.6 19.4a1.6 1.6 0 0 1-1.6 1.6" fill="none" stroke="#C97C08" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M28 36h8v8h-8z" fill="url(#cpH)"/>
+ <path d="M20 44h24l2 12H18z" fill="url(#cpB)"/><rect x="22" y="47" width="20" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+ <path d="M10 24 4 30l6 1 1 6 6-6" fill="url(#cpR)"/><path d="M54 24l6 6-6 1-1 6-6-6" fill="url(#cpR)"/>
+ <path d="M53 4l1.2 3 3 1.2-3 1.2L53 12.4l-1.2-3-3-1.2 3-1.2z" fill="#FFF6C8"/></svg>`;
+})();
+
+/* aplica os ícones 3D novos (menu, lateral e atalhos) e mantém quando a tela é redesenhada */
+(function(){
+  const ALVOS=[['#nav button[data-tab="inicio"] .ic','inicio','2'],['#nav button[data-tab="ranking"] .ic','ranking','2'],['#nav button[data-tab="estudar"] .ic','licao','2'],
+    ['#nav button[data-tab="album"] .ic','album','2'],['#nav button[data-tab="mural"] .ic','mural','2'],
+    ['.v3-copa-ic','copa','1'],['.bau-ic','bau','1'],['.v3-sq-ic','superquiz','1'],['.v3-des-ic','desafios','1'],
+    ['.v2-tiles .t-missoes .v2-ic','missoes','1'],['.v2-tiles .t-loja .v2-ic','loja','1'],['.v2-tiles .t-jogos .v2-ic','jogos','1'],['.v2-tiles .t-salas .v2-ic','salas','1']];
+  function aplicar(){ if(!window.ICN2) return;
+    ALVOS.forEach(([q,k,rd])=>document.querySelectorAll(q).forEach(e=>{ if(e.querySelector('svg[data-icn="'+k+'"]')) return;
+      e.innerHTML=ICN2[k]; e.classList.add('icn'); const s=e.querySelector('svg'); s.setAttribute('data-icn',k); s.setAttribute('data-rd',rd); s.setAttribute('aria-hidden','true'); })); }
+  let pend=false; const agenda=()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ pend=false; aplicar(); }); };
+  try{ new MutationObserver(agenda).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  document.addEventListener('DOMContentLoaded',agenda); agenda();
+})();
 
 </script>
 <script id="redesign-js">
