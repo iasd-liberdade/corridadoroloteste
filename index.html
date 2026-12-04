@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.034051">
+<meta name="versao" content="20261204.104124">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6862,6 +6862,23 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .modal.gm-auto .sl-item .badge.sala-ativa{background:#4E4A9E !important;color:#fff !important;border:0 !important}
 .pz-painel-ic{background:#fff !important;color:#3E3A90 !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(30,26,90,.45) !important}
 .pz-painel-ic svg{stroke:#3E3A90 !important;color:#3E3A90 !important}
+
+/* Ranking: pódio baixo, sem coroa, com sol claro girando devagar no fundo (sempre no mesmo sentido) */
+.rk3-coroa{display:none !important}
+.rk3-pod{position:relative;margin:26px 0 14px !important;isolation:isolate;clip-path:inset(-520px -18px -520px -18px)}
+.rk3-pod::before{content:"";position:absolute;left:50%;top:34%;width:680px;height:680px;margin:-340px 0 0 -340px;z-index:-1;pointer-events:none;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.15) 0 7deg,transparent 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.8) 18%,rgba(0,0,0,.3) 38%,transparent 50%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.8) 18%,rgba(0,0,0,.3) 38%,transparent 50%);
+  animation:rkSol 160s linear infinite;will-change:transform}
+.rk3-pod::after{content:"";position:absolute;left:50%;top:34%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,240,200,.42),transparent 65%)}
+@keyframes rkSol{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.rk3-lista{position:relative;z-index:1}
+.rk3-bloco{font-size:30px !important}
+.rk3-bloco::before{height:8px !important}
+.rk3-pod .p1 .rk3-bloco{height:62px !important}
+.rk3-pod .p2 .rk3-bloco{height:46px !important}
+.rk3-pod .p3 .rk3-bloco{height:36px !important}
+@media (prefers-reduced-motion: reduce){.rk3-pod::before{animation:none}}
 
 </style>
 </head>
