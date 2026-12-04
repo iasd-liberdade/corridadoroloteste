@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.004632">
+<meta name="versao" content="20261204.015329">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6736,6 +6736,26 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .lic.cheia .lic-feito span i{background:#BDF5EC !important;box-shadow:none !important}
 .lic-feito span i.on{background:#B6F7EA !important;box-shadow:0 0 3px rgba(182,247,234,.6) !important}
 
+/* lição da semana: cartão branco com contorno verde */
+.lic.atual{background:#fff !important;border:3px solid #2BB673 !important;box-shadow:0 4px 0 #1E8A55,0 0 0 3px rgba(43,182,115,.25) !important}
+.lic.atual .lic-n{background:linear-gradient(180deg,#3FCB86,#23A464) !important;color:#fff !important;box-shadow:0 2px 0 #1E8A55 !important}
+.lic.atual .lic-tx b,.lic.atual b{color:#2E2B6E !important;text-shadow:none !important}
+.lic.atual .lic-tx small,.lic.atual small{color:#5A5690 !important}
+.lic.atual .lic-feito,.lic.atual .lic-feito *:not(i){color:#2E2B6E !important;text-shadow:none !important}
+.lic.atual .lic-feito span i{background:rgba(46,43,110,.16) !important;box-shadow:none !important}
+.lic.atual .lic-feito span i.on{background:#2BB673 !important}
+/* abas (dias da semana, Minha pontuação etc.): a selecionada fica branca */
+.tabs button[aria-selected="true"],.tabs.dias button[aria-selected="true"]{background:#fff !important;color:#2E2B6E !important;box-shadow:0 3px 0 rgba(30,26,90,.4) !important;text-shadow:none !important}
+.tabs button[aria-selected="true"] *,.tabs.dias button[aria-selected="true"] *{color:#2E2B6E !important}
+/* "Enviar resumo da semana": azul do atalho Missões */
+#waSemana,#selfie{background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important;color:#0B2A5A !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #1366B8 !important;text-shadow:none !important}
+/* resultado do quiz: contorno branco; "Enviar no grupo" com contorno branco e ícone do WhatsApp */
+.panel.result,.result{border:3px solid #fff !important}
+#wa{border:2.5px solid #fff !important;display:inline-flex !important;align-items:center;justify-content:center;gap:8px}
+#wa::before{content:"";flex:none;width:20px;height:20px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.selo-sala{display:inline-block;width:1.05em;height:1.05em;min-width:14px;min-height:14px;margin-left:.3em;vertical-align:-.16em;flex:none;filter:drop-shadow(0 1px 0 rgba(20,15,70,.3))}
+
 </style>
 </head>
 <body class="sem-menu">
@@ -8560,7 +8580,7 @@ async function posicaoCorrida(L){
     if(pos) lsSet(KEY + ":pos:" + usuario.uid, { chave: chavePos, pos });
     const fmt1 = n => (Math.round(n*10)/10).toLocaleString("pt-BR");
     el.innerHTML = `<div class="hm-cab"><span>Corrida do Rolo</span><button type="button" class="hm-link" id="inRolo">Ver pista <span aria-hidden="true">›</span></button></div>
-      <div class="hm-pos"><b>${pos ? pos + "º" : "—"}</b><div><strong>${pos ? `de ${ordem.length} na pista` : !souMembroDaSala(sala) ? "Você só está vendo esta sala" : ordem.length ? "Entre na pista!" : "Pista vazia: seja o primeiro!"}</strong><span>${!souMembroDaSala(sala) ? `${ordem.length} ${ordem.length === 1 ? "corredor" : "corredores"} na pista` : `${fmt1(meus)} ${meus === 1 ? "passo" : "passos"}`} · ${esc(L.numero)}</span></div><button type="button" class="hm-chip sala" id="inSala" title="Trocar de sala">${esc(sala.nome)}</button></div>
+      <div class="hm-pos"><b>${pos ? pos + "º" : "—"}</b><div><strong>${pos ? `de ${ordem.length} na pista` : !souMembroDaSala(sala) ? "Você só está vendo esta sala" : ordem.length ? "Entre na pista!" : "Pista vazia: seja o primeiro!"}</strong><span>${!souMembroDaSala(sala) ? `${ordem.length} ${ordem.length === 1 ? "corredor" : "corredores"} na pista` : `${fmt1(meus)} ${meus === 1 ? "passo" : "passos"}`} · ${esc(L.numero)}</span></div><button type="button" class="hm-chip sala" id="inSala" title="Trocar de sala">${esc(sala.nome)}${seloSala(sala)}</button></div>
       <div class="track hm-track${classePista(minhaPista())}" style="--seg:7"><span class="flag" aria-hidden="true">🏁</span><div class="runner${classeMovimento(meuMovimento(), meuBoneco(), meuNivel())}" style="--p:${Math.min(1, meus/7)}">${avatarSVG(meuBoneco(), null, meuNivel(), null, movDe(meuMovimento(), meuBoneco(), meuNivel()))}</div></div>`;
     $("inRolo").onclick = ()=>{ corridaVista = "pista"; nav("ranking"); };
     $("inSala").onclick = ()=> nav("salas");
@@ -9208,7 +9228,7 @@ async function telaCorridaPistas(){
   if(corridaModo !== "licao" && corridaModo !== "tri") corridaModo = "licao";
   const porLicao = corridaModo === "licao", licSel = cfg.lics.find(l=>l.id===corridaLicao) || cfg.atual;
   app.innerHTML = `<div class="result-area duas"><div class="lado">
-    ${variasSalas ? botaoVoltar("crVoltar", "a lista de salas") : ""}${cabPagina(esc(sala.nome), `<i id="crPeriodo">${porLicao && licSel ? `Lição ${licSel.n}` : (cfg.pista.length ? `Lições ${cfg.pista[0].n} a ${cfg.pista[cfg.pista.length-1].n}` : esc(cfg.tri))}</i>`, "Corrida do Rolo", "No prazo vale um passo; com atraso, meio passo.")}
+    ${variasSalas ? botaoVoltar("crVoltar", "a lista de salas") : ""}${cabPagina(esc(sala.nome) + seloSala(sala), `<i id="crPeriodo">${porLicao && licSel ? `Lição ${licSel.n}` : (cfg.pista.length ? `Lições ${cfg.pista[0].n} a ${cfg.pista[cfg.pista.length-1].n}` : esc(cfg.tri))}</i>`, "Corrida do Rolo", "No prazo vale um passo; com atraso, meio passo.")}
     <section class="panel pg-card">
       <div class="tabs" role="tablist" style="margin-bottom:${porLicao?"10px":"0"}"><button role="tab" aria-selected="${porLicao}" data-m="licao">Por lição</button><button role="tab" aria-selected="${corridaModo==="tri"}" data-m="tri">Trimestre</button></div>
       ${porLicao ? `<div class="field" style="margin:0"><select id="crLic" aria-label="Lição">${cfg.lics.map(l=>`<option value="${l.id}" ${l.id===corridaLicao?"selected":""}>${esc(l.numero)}: ${esc(l.titulo)}${l===cfg.atual?" (esta semana)":""}</option>`).join("")}</select></div>` : ""}
@@ -9554,7 +9574,7 @@ function modalExcluirConta(){
     if(!c.isConnected) return;
     if(presas.length){
       c.innerHTML = `<p>Antes de excluir a conta, passe a administração ${presas.length === 1 ? "desta sala" : "destas salas"} para alguém. Senão a turma fica sem ninguém para cuidar:</p>
-        <ul class="ex-salas">${presas.map(s => `<li><b>${esc(s.nome)}</b></li>`).join("")}</ul>
+        <ul class="ex-salas">${presas.map(s => `<li><b>${esc(s.nome)}${seloSala(s)}</b></li>`).join("")}</ul>
         <p class="muted small">Em <b>Salas</b>, toque em <b>Sair</b> na sala e escolha quem vai administrar. Depois volte aqui.</p>
         <div class="btn-row"><button class="btn btn-main" id="exSalas">Ir para Salas</button><button class="btn btn-ghost" id="exNao">Agora não</button></div>`;
       c.querySelector("#exSalas").onclick = () => { fechar(); nav("salas"); };
@@ -12570,7 +12590,7 @@ function fichaResumo(u, k, priv){
       ${GRUPOS_CQ.map(g => { const l = k.cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length; return `<div class="jg-cq"><div class="jg-cq-cab"><b>${g.ic} ${g.nome}</b><small>${n}/${l.length}${n === l.length ? ` · ✓ +${g.premio} moedas` : ""}</small></div><div class="jg-cq-l">${l.map(c => `<span class="${c.on ? "on" : ""}" title="${esc(c.t)}: ${esc(c.d)}">${c.ic}</span>`).join("")}</div></div>`; }).join("")}
     </section>
     <section class="panel"><h3 class="h3">Salas</h3>
-      ${salas.length ? `<ul class="jg-lista">${salas.map(s => linha("🏫", esc(s.nome), s.dono === u.id ? "criou" : (s.admins || []).includes(u.id) ? "admin" : "membro")).join("")}</ul>` : `<p class="vazio">Não está em nenhuma sala (só na global).</p>`}
+      ${salas.length ? `<ul class="jg-lista">${salas.map(s => linha("🏫", esc(s.nome) + seloSala(s), s.dono === u.id ? "criou" : (s.admins || []).includes(u.id) ? "admin" : "membro")).join("")}</ul>` : `<p class="vazio">Não está em nenhuma sala (só na global).</p>`}
       <h3 class="h3 jg-h3b">Aparelhos</h3>
       ${aps.length ? `<ul class="jg-lista">${aps.map(a => linha(a.so === "iPhone" || a.so === "Android" || a.so === "iPad" ? "📱" : "💻", esc(a.so || "Aparelho"), `${esc(versaoLegivel(a.v))}${a.inst ? " · instalado" : ""}${a.av ? " · 🔔" : ""}<small class="jg-qd">${jgQuando(a.em)}</small>`)).join("")}</ul>` : `<p class="vazio">Ainda não abriu a versão nova do jogo.</p>`}
       <p class="muted small">${Object.keys(priv.avisoTokens || {}).length ? `🔔 Avisos ligados em ${Object.keys(priv.avisoTokens).length} ${Object.keys(priv.avisoTokens).length === 1 ? "aparelho" : "aparelhos"}.` : "🔕 Avisos no celular desligados."}</p>
@@ -12851,7 +12871,7 @@ async function telaSalas(recarregar){
   const cartao = s => {
     const ehAtiva = s.id === ativa.id;
     return `<article class="sala ${ehAtiva ? "ativa" : ""}" data-sala="${esc(s.id)}">
-      <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}</h3><div>${badgesSala(s)}${ehAtiva ? '<span class="badge sala-ativa">Sala ativa</span>' : ""}</div></div>
+      <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}${seloSala(s)}</h3><div>${badgesSala(s)}${ehAtiva ? '<span class="badge sala-ativa">Sala ativa</span>' : ""}</div></div>
         <div class="sala-cod"><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
       <p class="muted small sala-info">${s.descricao ? esc(s.descricao) + "<br>" : ""}<span data-conta="${esc(s.id)}">${s.global ? "Todos os jogadores" : "Contando membros…"}</span>${!s.global && s.donoNome ? " · criada por " + esc(ehDonoSala(s) ? "você" : s.donoNome) : ""}</p>
       ${s.pendentes ? `<p class="sala-pend"><b>${s.pendentes}</b> ${s.pendentes === 1 ? "pessoa pediu" : "pessoas pediram"} para entrar. Toque em Gerenciar para aprovar.</p>` : ""}
@@ -12871,11 +12891,11 @@ async function telaSalas(recarregar){
     ${SALAS_OUTRAS.length ? `<section class="panel" id="slOutras"><h3 class="h3">Outras salas do jogo <span class="badge adm">${SALAS_OUTRAS.length}</span></h3>
       <p class="muted small" style="margin-top:0">Salas de que você não participa. Os jogadores não veem você nelas, mas como master você vê a corrida e o mural de cada uma e pode gerenciá-las.</p>
       <div class="salas-grid">${SALAS_OUTRAS.map(s => `<article class="sala ${s.id === ativa.id ? "ativa" : ""}" data-sala="${esc(s.id)}">
-        <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}</h3><div>${badgesSala(s)}${s.id === ativa.id ? '<span class="badge sala-ativa">Você está vendo</span>' : ""}</div></div>
+        <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}${seloSala(s)}</h3><div>${badgesSala(s)}${s.id === ativa.id ? '<span class="badge sala-ativa">Você está vendo</span>' : ""}</div></div>
           <div class="sala-cod"><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
         <p class="muted small sala-info">${s.descricao ? esc(s.descricao) + "<br>" : ""}<span data-conta="${esc(s.id)}">Contando membros…</span>${s.donoNome ? " · criada por " + esc(s.donoNome) : ""}</p>
         <div class="sala-acoes"><button class="btn btn-ghost btn-sm" data-ver="${esc(s.id)}">Ver a corrida</button><button class="btn btn-ghost btn-sm" data-mural="${esc(s.id)}">Mural</button><button class="btn btn-ghost btn-sm" data-gerenciar="${esc(s.id)}">Gerenciar</button><button class="btn btn-ghost btn-sm" data-voltar="${esc(s.id)}">Entrar na sala</button></div></article>`).join("")}</div></section>` : ""}
-    ${SALAS_PEDIDOS.length ? `<section class="panel"><h3 class="h3">Aguardando aprovação</h3><ul class="lista">${SALAS_PEDIDOS.map(s => `<li><div class="info"><strong>${esc(s.nome)}</strong><span>Sala privada${s.donoNome ? " de " + esc(s.donoNome) : ""}. O dono precisa aprovar a sua entrada.</span></div><button class="btn btn-ghost btn-sm" data-cancelar="${esc(s.id)}">Cancelar</button></li>`).join("")}</ul></section>` : ""}
+    ${SALAS_PEDIDOS.length ? `<section class="panel"><h3 class="h3">Aguardando aprovação</h3><ul class="lista">${SALAS_PEDIDOS.map(s => `<li><div class="info"><strong>${esc(s.nome)}${seloSala(s)}</strong><span>Sala privada${s.donoNome ? " de " + esc(s.donoNome) : ""}. O dono precisa aprovar a sua entrada.</span></div><button class="btn btn-ghost btn-sm" data-cancelar="${esc(s.id)}">Cancelar</button></li>`).join("")}</ul></section>` : ""}
   </div></div>`;
   const achar = id => SALAS.find(x => x.id === id) || SALAS_PEDIDOS.find(x => x.id === id) || SALAS_OUTRAS.find(x => x.id === id);
   $("slVoltarConta").onclick = () => nav("conta");
@@ -12972,7 +12992,7 @@ function confirmarEntrada(s){
   const ja = SALAS.find(x => x.id === s.id), pedido = SALAS_PEDIDOS.find(x => x.id === s.id);
   if(ja){ definirSala(s.id); aviso(`Você já está na sala ${s.nome}`); if(tabAtual === "salas") telaSalas(false); return; }
   if(pedido){ aviso("Você já pediu para entrar nesta sala. Aguarde a aprovação."); return; }
-  modal("Entrar na sala", `<div class="sala-achada"><h3>${esc(s.nome)}</h3><div>${badgesSala(s)}</div>${s.descricao ? `<p>${esc(s.descricao)}</p>` : ""}<p class="muted small">${s.donoNome ? "Criada por " + esc(s.donoNome) + ". " : ""}${s.publica ? "Sala pública: você entra na hora." : "Sala privada: o dono precisa aprovar a sua entrada."}</p></div>
+  modal("Entrar na sala", `<div class="sala-achada"><h3>${esc(s.nome)}${seloSala(s)}</h3><div>${badgesSala(s)}</div>${s.descricao ? `<p>${esc(s.descricao)}</p>` : ""}<p class="muted small">${s.donoNome ? "Criada por " + esc(s.donoNome) + ". " : ""}${s.publica ? "Sala pública: você entra na hora." : "Sala privada: o dono precisa aprovar a sua entrada."}</p></div>
     <p class="erro" id="ceErro"></p><div class="btn-row"><button class="btn btn-main" id="ceOk">${s.publica ? "Entrar na sala" : "Pedir para entrar"}</button><button class="btn btn-ghost" id="ceNao">Agora não</button></div>`, (m, fechar) => {
     m.querySelector("#ceNao").onclick = fechar;
     m.querySelector("#ceOk").onclick = async () => {
@@ -13059,7 +13079,7 @@ async function modalSalasPublicas(){
     const render = () => {
       const q = norm(m.querySelector("#spBusca").value.trim());
       const lista = salas.filter(s => !q || norm(s.nome).includes(q) || norm(s.descricao || "").includes(q)).slice(0, 50);
-      m.querySelector("#spLista").innerHTML = lista.length ? `<ul class="lista">${lista.map(s => `<li><div class="info"><strong>${esc(s.nome)}</strong><span>${s.descricao ? esc(s.descricao) + " · " : ""}${s.donoNome ? "criada por " + esc(s.donoNome) : ""}</span></div><button class="btn btn-main btn-sm" data-entrar="${esc(s.id)}">Entrar</button></li>`).join("")}</ul>`
+      m.querySelector("#spLista").innerHTML = lista.length ? `<ul class="lista">${lista.map(s => `<li><div class="info"><strong>${esc(s.nome)}${seloSala(s)}</strong><span>${s.descricao ? esc(s.descricao) + " · " : ""}${s.donoNome ? "criada por " + esc(s.donoNome) : ""}</span></div><button class="btn btn-main btn-sm" data-entrar="${esc(s.id)}">Entrar</button></li>`).join("")}</ul>`
         : `<p class="vazio">${salas.length ? "Nenhuma sala com esse nome." : "Ainda não há outras salas públicas. Que tal criar a primeira?"}</p>`;
       m.querySelectorAll("[data-entrar]").forEach(b => b.onclick = () => { const s = salas.find(x => x.id === b.dataset.entrar); fechar(); confirmarEntrada(s); });
     };
@@ -13194,7 +13214,7 @@ function modalGerenciarSala(s){
 /* ---------- Resultados da sala (para quem criou a sala) ---------- */
 function telaResultadosSala(s){
   const volta = tabAtual === "admin" ? "admin" : "salas";
-  app.innerHTML = `<div class="admin-area"><div class="inline" style="justify-content:space-between;margin-bottom:12px"><h2 class="h2" style="margin:0">Resultados · ${esc(s.nome)}</h2><button class="btn btn-ghost btn-sm" id="rsVoltar">Voltar</button></div><div id="rsC"></div></div>`;
+  app.innerHTML = `<div class="admin-area"><div class="inline" style="justify-content:space-between;margin-bottom:12px"><h2 class="h2" style="margin:0">Resultados · ${esc(s.nome)}${seloSala(s)}</h2><button class="btn btn-ghost btn-sm" id="rsVoltar">Voltar</button></div><div id="rsC"></div></div>`;
   window.scrollTo(0, 0);
   $("rsVoltar").onclick = () => nav(volta);
   painelResultados($("rsC"), { salaFixa: s });
@@ -13226,7 +13246,7 @@ async function admSalas(){
     c.innerHTML = `<section class="panel larga"><div class="adm-cab"><h3 class="h3">Todas as salas (${lista.length})</h3><button class="btn btn-main btn-sm" id="asCriar">➕ Criar sala</button></div>
       <p class="muted small">Como master, você vê todas as salas criadas por qualquer pessoa, cria quantas quiser e gerencia qualquer uma. Para dar a alguém a administração de uma sala, edite a pessoa em Usuários. Cada pessoa cria até ${MAX_SALAS_CRIADAS} e participa de até ${MAX_SALAS_PARTICIPA} (fora a global).</p>
       ${lista.length ? `<ul class="lista cols">${lista.map((s, i) => { const ms = contagens[i]; const at = ms ? ms.filter(x => x.status === "ativo").length : usuarios.filter(u => u.aprovado || u.admin).length; const pe = ms ? ms.filter(x => x.status === "pendente").length : 0;
-        return `<li><div class="info"><strong>${esc(s.nome)}</strong><span>${badgesSala(s)} código ${esc(s.codigo || "")} · ${at} ${at === 1 ? "membro" : "membros"}${pe ? ` · <b>${pe} pedido${pe > 1 ? "s" : ""}</b>` : ""}${s.global ? "" : " · criada por " + esc((uMap[s.dono] && uMap[s.dono].nome) || s.donoNome || "?")}</span></div><div class="sl-acoes">${s.global ? "" : `<button type="button" class="sl-din" role="switch" aria-checked="${!!s.dinheiro}" data-din="${esc(s.id)}" title="Os 3 primeiros desta sala ganham dinheiro toda semana"><i aria-hidden="true"></i>💵 Vale dinheiro</button>`}<button class="btn btn-ghost btn-sm" data-gs="${esc(s.id)}">Gerenciar</button></div></li>`; }).join("")}</ul>` : `<p class="vazio">Nenhuma sala ainda.</p>`}</section>`;
+        return `<li><div class="info"><strong>${esc(s.nome)}${seloSala(s)}</strong><span>${badgesSala(s)} código ${esc(s.codigo || "")} · ${at} ${at === 1 ? "membro" : "membros"}${pe ? ` · <b>${pe} pedido${pe > 1 ? "s" : ""}</b>` : ""}${s.global ? "" : " · criada por " + esc((uMap[s.dono] && uMap[s.dono].nome) || s.donoNome || "?")}</span></div><div class="sl-acoes">${s.global ? "" : `<button type="button" class="sl-din" role="switch" aria-checked="${!!s.dinheiro}" data-din="${esc(s.id)}" title="Os 3 primeiros desta sala ganham dinheiro toda semana"><i aria-hidden="true"></i>💵 Vale dinheiro</button>`}<button class="btn btn-ghost btn-sm" data-gs="${esc(s.id)}">Gerenciar</button></div></li>`; }).join("")}</ul>` : `<p class="vazio">Nenhuma sala ainda.</p>`}</section>`;
     $("asCriar").onclick = modalCriarSala;
     c.querySelectorAll("[data-din]").forEach(b => b.onclick = async () => {
       const s = lista.find(x => x.id === b.dataset.din); if(!s) return;
@@ -14724,7 +14744,7 @@ function escolherSalasParaPublicar(){
   return new Promise(res => {
     let feito = false; const atual = salaAtual().id;
     modal("Publicar no mural", `<p class="muted small" style="margin-top:0">Você está em ${SALAS.length} salas. Marque em quais quer publicar:</p>
-      <div class="sl-lista">${SALAS.map(s => `<label class="sl-item"><input type="checkbox" value="${esc(s.id)}" ${s.id === atual ? "checked" : ""}><span class="sl-tx"><b>${esc(s.nome)}</b><small>${esc(resumoDaSala(s))}</small></span>${s.id === atual ? `<span class="badge sala-ativa">ativa</span>` : ""}</label>`).join("")}</div>
+      <div class="sl-lista">${SALAS.map(s => `<label class="sl-item"><input type="checkbox" value="${esc(s.id)}" ${s.id === atual ? "checked" : ""}><span class="sl-tx"><b>${esc(s.nome)}${seloSala(s)}</b><small>${esc(resumoDaSala(s))}</small></span>${s.id === atual ? `<span class="badge sala-ativa">ativa</span>` : ""}</label>`).join("")}</div>
       <p class="erro" id="slErro"></p>
       <div class="btn-row"><button type="button" class="btn btn-main" id="slOk">Publicar</button><button type="button" class="btn btn-ghost" id="slTodas">Marcar todas</button></div>`, (m, fechar) => {
         m.querySelector("#slTodas").onclick = () => { m.querySelectorAll(".sl-item input").forEach(c => { c.checked = true; }); m.querySelector("#slErro").textContent = ""; };
@@ -14831,7 +14851,7 @@ function telaListaDeSalas(para){
   if(SALAS.length + SALAS_OUTRAS.length <= 1){ const unica = SALAS[0] || SALAS_OUTRAS[0]; if(salaAtual().id !== unica.id) definirSala(unica.id); abrir(); return; }
   tabAtual = corrida ? "ranking" : "mural"; atualizarCasca(); pararTimer();
   const atual = salaAtual().id;
-  const item = (s, minha) => `<button type="button" class="sl-item" data-sala="${esc(s.id)}"><span class="sl-ic" aria-hidden="true">${corrida ? "🏁" : "📌"}</span><span class="sl-tx"><b>${esc(s.nome)}</b><small>${esc(minha ? resumoDaSala(s) : (s.publica ? "Sala pública" : "Sala privada") + (s.donoNome ? " · criada por " + s.donoNome : ""))}</small></span>${s.id === atual ? `<span class="badge sala-ativa">${minha ? "ativa" : "vendo"}</span>` : ""}<span class="seta" aria-hidden="true">›</span></button>`;
+  const item = (s, minha) => `<button type="button" class="sl-item" data-sala="${esc(s.id)}"><span class="sl-ic" aria-hidden="true">${corrida ? "🏁" : "📌"}</span><span class="sl-tx"><b>${esc(s.nome)}${seloSala(s)}</b><small>${esc(minha ? resumoDaSala(s) : (s.publica ? "Sala pública" : "Sala privada") + (s.donoNome ? " · criada por " + s.donoNome : ""))}</small></span>${s.id === atual ? `<span class="badge sala-ativa">${minha ? "ativa" : "vendo"}</span>` : ""}<span class="seta" aria-hidden="true">›</span></button>`;
   app.innerHTML = `<div class="result-area">${corrida ? cabPagina("Corrida", (SALAS.length + SALAS_OUTRAS.length) + " salas", "Corrida de qual sala?", "Escolha a sala para ver quem está na frente na pista.")
       : cabPagina("Mural", (SALAS.length + SALAS_OUTRAS.length) + " salas", "Mural de qual sala?", "Escolha a sala para ver o que a turma publicou.")}
     <section class="panel pg-card"><div class="sl-lista">${SALAS.map(s => item(s, true)).join("")}</div>
@@ -14907,7 +14927,7 @@ async function modalNotificacoes(){
   const ntr = typeof trocasParaMim === "function" ? trocasParaMim().length : 0;
   const linhaTr = ntr ? `<div class="nt-lista" style="margin-bottom:8px"><button type="button" class="nt-item nova troca" id="ntTroca"><span class="nt-ic" aria-hidden="true"><span class="pct">${FIG_PACOTE}</span></span><span class="nt-tx"><b>${ntr} ${ntr === 1 ? "proposta de troca" : "propostas de troca"}</b> de figurinha<small>Abra o álbum para aceitar ou recusar.</small></span><span class="seta" aria-hidden="true">›</span></button></div>` : "";
   modal("Notificações", linhaTr + (itens.length ? `<div class="nt-lista">${itens.map((x, i) => { const s = SALAS.find(y => y.id === x.p.salaId);
-      return `<button type="button" class="nt-item ${x.novas > 0 ? "nova" : ""}" data-nt="${i}"><span class="nt-ic" aria-hidden="true">${icones(x)}</span><span class="nt-tx">${textoQuemReagiu(x)}<small>${esc(x.p.titulo || "")}${s ? " · " + esc(s.nome) : ""}</small></span>${x.novas > 0 ? `<span class="nt-n" aria-label="${x.novas} ${x.novas === 1 ? "nova" : "novas"}">+${x.novas}</span>` : ""}<span class="seta" aria-hidden="true">›</span></button>`; }).join("")}</div>
+      return `<button type="button" class="nt-item ${x.novas > 0 ? "nova" : ""}" data-nt="${i}"><span class="nt-ic" aria-hidden="true">${icones(x)}</span><span class="nt-tx">${textoQuemReagiu(x)}<small>${esc(x.p.titulo || "")}${s ? " · " + esc(s.nome) + seloSala(s) : ""}</small></span>${x.novas > 0 ? `<span class="nt-n" aria-label="${x.novas} ${x.novas === 1 ? "nova" : "novas"}">+${x.novas}</span>` : ""}<span class="seta" aria-hidden="true">›</span></button>`; }).join("")}</div>
       <p class="note">Toque numa notificação para abrir a publicação no mural (ou o seu perfil).</p>`
     : ntr ? "" : `<p class="vazio">Nenhuma reação por enquanto. Publique algo no mural e veja a turma reagir!</p>`), (m, fechar) => {
     const bt = m.querySelector("#ntTroca"); if(bt) bt.onclick = () => { fechar(); nav("album"); };
@@ -14926,7 +14946,7 @@ async function telaMural(focoId){
   tabAtual = "mural"; atualizarCasca(); pararTimer();
   const sala = salaAtual(), eu = usuario.uid;
   app.innerHTML = `<div class="result-area duas"><div class="lado">
-    ${SALAS.length + SALAS_OUTRAS.length > 1 ? botaoVoltar("muVoltar", "a lista de salas") : ""}${cabPagina(esc(sala.nome), "Mural", "Mural da sala", "Reflexões sobre a lição e conquistas da turma.")}
+    ${SALAS.length + SALAS_OUTRAS.length > 1 ? botaoVoltar("muVoltar", "a lista de salas") : ""}${cabPagina(esc(sala.nome) + seloSala(sala), "Mural", "Mural da sala", "Reflexões sobre a lição e conquistas da turma.")}
     </div>
     <div class="principal"><div class="fd-nova"><span class="fd-av">${meuAvatar()}</span><button type="button" class="fd-campo" id="muReflexao"><span>Compartilhe uma reflexão sobre a lição…</span>${reflexaoDeHojePaga() ? "" : MAIS2}</button><button type="button" class="fd-conq" id="muNovo" title="Compartilhar uma conquista" aria-label="Compartilhar uma conquista">🏅</button></div>
     <div id="muCorpo"><section class="panel"><p class="vazio">Carregando o mural…</p></section></div></div></div>`;
@@ -18217,11 +18237,11 @@ async function modalTrocar(op){
     if(!el.isConnected) return;
     const repDe = uid => { let r = 0; for(const ch of albuns[uid] || "") if(+ch > 1) r += +ch - 1; return r; };
     const comRep = membros.filter(x => repDe(x.uid) > 0).sort((a, b) => repDe(b.uid) - repDe(a.uid));
-    if(!comRep.length){ el.innerHTML = `<div class="alb-tranca">${iconeSVG("troca")}<p>Ninguém da sala <b>${esc(sala.nome)}</b> tem figurinha repetida agora.<br>Quem tiver repetida aparece aqui.</p></div>`; return; }
+    if(!comRep.length){ el.innerHTML = `<div class="alb-tranca">${iconeSVG("troca")}<p>Ninguém da sala <b>${esc(sala.nome)}${seloSala(sala)}</b> tem figurinha repetida agora.<br>Quem tiver repetida aparece aqui.</p></div>`; return; }
     const passo1 = () => {
       const invEu = albumInventario(), novasDe = uid => { const t = albuns[uid] || ""; let n = 0; ALBUM_CARTAS.forEach((c, i) => { if(+t[i] > 1 && !((invEu[c.id] || 0) > 0)) n++; }); return n; };
       const ord = comRep.slice().sort((a, b) => novasDe(b.uid) - novasDe(a.uid) || repDe(b.uid) - repDe(a.uid));
-      el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
+      el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}${seloSala(sala)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
       el.querySelectorAll("[data-uid]").forEach(b => b.onclick = () => passo2(comRep.find(x => x.uid === b.dataset.uid)));
     };
     const passo2 = async outro => {
@@ -19977,7 +19997,7 @@ const RK_ICONES = {
   coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
 };
 function rkSalaBtn(sala, varias, id, semDin){
-  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b><span class="rk3-nm">${esc(sala.nome)}</span>${semDin ? "" : rkDinBtn(sala)}</b></span>`;
+  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b><span class="rk3-nm">${esc(sala.nome)}</span>${semDin ? seloSala(sala) : rkDinBtn(sala)}</b></span>`;
   if(!varias) return `<div class="rk3-pill so">${tx}</div>`;
   const op = s => `<option value="${esc(s.id)}" ${s.id === sala.id ? "selected" : ""}>${esc(s.nome)}</option>`;
   /* lista de salas no próprio filtro (como o de lições): troca de sala sem sair da tela */
@@ -20541,20 +20561,20 @@ function crImagem(id, W, H){
   const ch = id + "|" + W;
   if(_crImg.has(ch)) return _crImg.get(ch);
   const p = personagemCriado(id), res = gerarSpriteModelo(p, W, H);
-  const k = W < 100 ? 3 : 2, pq = document.createElement("canvas"); pq.width = W; pq.height = H;
+  const k = W < 100 ? 3 : W < 200 ? 2 : 1, pq = document.createElement("canvas"); pq.width = W; pq.height = H;
   const xp = pq.getContext("2d"), cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k;
   const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
   const png = olhos => { const im = xp.createImageData(W, H), d = im.data;
     for(let r = 0; r < H; r++) for(let c = 0; c < W; c++){ const cor = (olhos[r][c]) || res.G[r][c]; if(!cor) continue; const n = parseInt(cor.slice(1), 16), i = (r * W + c) * 4; d[i] = n >> 16; d[i + 1] = (n >> 8) & 255; d[i + 2] = n & 255; d[i + 3] = 255; }
     xp.putImageData(im, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(pq, 0, 0, cv.width, cv.height); return cv.toDataURL("image/png"); };
   const r = { u: png(res.O), f: png(res.F) };
-  _crImg.set(ch, r); if(_crImg.size > 260) _crImg.delete(_crImg.keys().next().value);
+  _crImg.set(ch, r); if(_crImg.size > 160) _crImg.delete(_crImg.keys().next().value);
   return r;
 }
 const crBonecoHTML = (id, W, H, cls) => { const im = crImagem(id, W, H); return `<span class="cr-bon ${cls || ""}" aria-hidden="true"><img class="o" src="${im.u}" alt=""><img class="f" src="${im.f}" alt=""></span>`; };
 
 /* ---------- estado do Ateliê ---------- */
-let crRasc = null, crAba = "cabelo", crHist = [], crOrig = "";
+let crHDt = 0, crRasc = null, crAba = "cabelo", crHist = [], crOrig = "";
 const CR_ABAS = [
   { k: "cabelo", nome: "Cabelo",   ic: "💇" },
   { k: "corpo",  nome: "Corpo",    ic: "🧍" },
@@ -20583,7 +20603,7 @@ function crPainel(el){
   const tem = perfil && perfil.criado && crDecodificar(perfil.criado), usa = tem && perfil.profeta === perfil.criado;
   const id = tem ? perfil.criado : crCodificar(CR_PADRAO);
   el.innerHTML = `<div class="cr-convite">
-    <div class="cr-conv-arte">${crBonecoHTML(id, 64, 72, "pisca")}<i class="cr-fio a"></i><i class="cr-fio b"></i><i class="cr-fio c"></i></div>
+    <div class="cr-conv-arte">${crBonecoHTML(id, 128, 136, "pisca")}<i class="cr-fio a"></i><i class="cr-fio b"></i><i class="cr-fio c"></i></div>
     <div class="cr-conv-txt"><b>Ateliê do personagem</b><span>Cabelo, corpo, olhos e um guarda-roupa inteiro: monte alguém que é a sua cara.</span>
       ${tem ? `<small>${usa ? "✓ Você está usando o seu personagem" : "Você já tem um personagem criado"}</small>` : ""}</div>
     <div class="cr-conv-bts"><button type="button" class="btn btn-main" id="crAbrir">${tem ? "Editar no Ateliê" : "Criar meu personagem"}</button>
@@ -20656,6 +20676,10 @@ function crDesenharAtor(anima){
   const a = $("crAtor"); if(!a) return;
   a.innerHTML = crBonecoHTML(crId(), 128, 136, "pisca grande");
   const mi = $("crMini"); if(mi){ mi.innerHTML = crBonecoHTML(crId(), 128, 136, "pisca"); if(anima){ mi.classList.remove("pula"); void mi.offsetWidth; mi.classList.add("pula"); } }
+  /* alta definição: logo depois da troca, o palco recebe o desenho grande (o rápido aparece primeiro) */
+  clearTimeout(crHDt); const idHD = crId();
+  crHDt = setTimeout(() => { if(crId() !== idHD) return; const im = crImagem(idHD, 372, 396);
+    [$("crAtor"), $("crMini")].forEach(el => { const o = el && el.querySelector(".o"), f = el && el.querySelector(".f"); if(o && f){ o.src = im.u; f.src = im.f; el.classList.add("hd"); } }); }, 140);
   if(anima){ a.classList.remove("troca"); void a.offsetWidth; a.classList.add("troca"); }
   const c = crRasc, f = $("crFicha"), vest = c.tipo === 2 && c.baixo !== 4;
   if(f) f.innerHTML = [CR_FORMAS[c.forma][1] + (c.forma === 8 || c.forma === 3 ? "" : " " + CR_TAMANHOS[c.tam].toLowerCase()), vest ? "Vestido " + CR_BAIXO[2][c.baixo].toLowerCase() : CR_CIMA[c.cima][1], vest ? "" : (c.tipo === 2 ? "Jardineira" : CR_TIPOS[c.tipo] + " " + CR_BAIXO[c.tipo][c.baixo].toLowerCase()), c.pal ? CR_PALETOS[c.pal] : "", CR_SAPATOS[c.sap]]
@@ -20671,7 +20695,7 @@ function crDesenharLooks(){
 /* miniaturas: desenhadas aos poucos para a tela não travar */
 function crDesenharMinis(raiz){
   const l = [...raiz.querySelectorAll("[data-crp]:not([data-ok])")]; let k = 0;
-  const vai = () => { const fim = Math.min(l.length, k + 3); for(; k < fim; k++){ const e = l[k]; if(!e.isConnected) continue; e.innerHTML = crBonecoHTML(e.dataset.crp, 64, 72, ""); e.dataset.ok = "1"; } if(k < l.length) setTimeout(vai, 16); };
+  const vai = () => { const fim = Math.min(l.length, k + 2); for(; k < fim; k++){ const e = l[k]; if(!e.isConnected) continue; e.innerHTML = crBonecoHTML(e.dataset.crp, 128, 136, ""); e.dataset.ok = "1"; } if(k < l.length) setTimeout(vai, 16); };
   vai();
 }
 function crDesenharPainel(manter){
@@ -20704,6 +20728,10 @@ function crDesenharPainel(manter){
   el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => crMudar(JSON.parse(b.dataset.m)));
   crDesenharMinis(el);
 }
+
+/* selo azul de sala verificada (a sala que vale dinheiro), ao lado do nome da sala em todo o jogo */
+function salaVerificada(s){ return !!(s && s.dinheiro === true && !s.global && (typeof SALA_GLOBAL_ID === "undefined" || s.id !== SALA_GLOBAL_ID)); }
+function seloSala(s){ return salaVerificada(s) ? `<svg class="selo-sala" viewBox="0 0 24 24" role="img" aria-label="Sala verificada"><title>Sala verificada</title><path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.54 16.6 6.93 13l1.41-1.42 2.2 2.2 5.12-5.12 1.41 1.41z"/></svg>` : ""; }
 
 </script>
 <script id="redesign-js">
