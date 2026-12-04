@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.020634">
+<meta name="versao" content="20261204.022535">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6612,6 +6612,27 @@ body:has(.cr) .bottomnav{display:none !important}
   padding:8px 6px 4px;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .cr-mini.ver{opacity:1;transform:none}
 .cr-mini.pula .cr-bon{animation:crTroca .55s cubic-bezier(.3,1.6,.5,1)}
+
+/* seus personagens (vários) */
+.cr-meus{margin:0 0 12px}
+.cr-meus-l{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.cr-meus-l::-webkit-scrollbar{display:none}
+.cr-meu{position:relative;flex:0 0 66px;height:78px;padding:0;border-radius:16px;border:2.5px solid rgba(255,255,255,.6);background:linear-gradient(180deg,#5C58B0,#4A4696);box-shadow:0 4px 0 #2E2B6E;cursor:pointer;display:grid;place-items:center;overflow:visible}
+.cr-meu-arte{display:block;width:56px;height:64px;border-radius:11px;overflow:hidden;background:radial-gradient(70% 50% at 50% 100%,rgba(255,255,255,.35),transparent 70%)}
+.cr-meu.novo .cr-meu-arte{display:grid;place-items:center;border:2px dashed rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+.cr-meu.novo b{font:900 30px/1 "Barlow",sans-serif;color:#fff}
+.cr-meu i{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:1px 7px;border-radius:99px;font:800 10px/1.4 "Barlow",sans-serif;font-style:normal;white-space:nowrap;background:#2E2B6E;color:#fff;border:1.5px solid #fff}
+.cr-meu.on{background:#fff;border-color:#fff;box-shadow:0 4px 0 rgba(30,26,90,.45),0 0 0 3px rgba(255,255,255,.4)}
+.cr-meu.on .cr-meu-arte{background:radial-gradient(70% 50% at 50% 100%,rgba(83,79,161,.18),transparent 70%)}
+.cr-meu.novo.on b{color:#2E2B6E}.cr-meu.novo.on .cr-meu-arte{border-color:#6A66BE}
+.cr-lixo{flex:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:14px;border:2.5px solid #fff;background:linear-gradient(180deg,#6A66BE,#4E4A9E);color:#fff;font:800 13px "Barlow",sans-serif;box-shadow:0 4px 0 #2E2B6E;cursor:pointer}
+.cr-lixo svg{width:18px;height:18px}
+.cr-lixo.certeza{background:linear-gradient(180deg,#F26B6B,#D63A3A);box-shadow:0 4px 0 #8E1F1F}
+.cr-rodape .btn{flex:1}
+.cr-rodape #crCancelar{flex:.8}
+.cr-rodape #crSalvar{flex:1.25}
+.cr-guardar{background:linear-gradient(180deg,#7E7AD2,#5F5BB6) !important;color:#fff !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #2E2B6E !important}
+@media (max-width:379px){.cr-rodape{gap:6px;padding-left:10px;padding-right:10px}.cr-rodape .btn{font-size:14px;padding-left:6px;padding-right:6px}}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -16699,7 +16720,8 @@ function pzOpcoes(k){
   if(k === "p"){
     const g = (tit, l) => l.length ? [{ grupo: tit }].concat(l.map(p => { const livre = profetaLiberado(p);
       return { key: p.id, nome: p.nome, on: perfil.profeta === p.id, arte: av(p.id), estado: livre ? "meu" : p.preco ? "loja" : "nivel", preco: precoDaLoja("p", p), din: !!dinDe("p:" + p.id), nivel: p.nivel, id: "p:" + p.id, raro: !!p.nivel, lend: !!p.lendario }; })) : [];
-    const meuCr = perfil.criado && acharProfeta(perfil.criado) ? [{ grupo: "Criado por você" }, { key: "__criar", nome: "Editar no Ateliê", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }, { key: perfil.criado, nome: "Seu personagem", on: perfil.profeta === perfil.criado, arte: av(perfil.criado), estado: "meu" }] : [{ grupo: "Criado por você" }, { key: "__criar", nome: "Criar o seu", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }];
+    const meusCr = typeof crLista === "function" ? crLista() : [], cheioCr = meusCr.length >= (typeof CR_MAX !== "undefined" ? CR_MAX : 6);
+    const meuCr = [{ grupo: "Criados por você" }, { key: "__criar", nome: meusCr.length ? "Ateliê: criar ou editar" : "Criar o seu", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }].concat(meusCr.map((id, i) => ({ key: id, nome: "Personagem " + (i + 1), on: perfil.profeta === id, arte: av(id), estado: "meu" })));
     return meuCr.concat(g("Personagens", PROFETAS.filter(p => !p.nivel && !p.preco))).concat(g("Da loja", PROFETAS.filter(p => p.preco)), g("Raros das missões", PROFETAS.filter(p => p.nivel)));
   }
   if(k === "a") return [nada("Nenhum", !ac, av(montar("", m)))].concat(LOJA_ACESSORIOS.map(x => loja("a", x, ac === x.id, av(montar(x.id, m === x.id ? "" : m)))));
@@ -20625,14 +20647,29 @@ function crPainel(el){
   const u = el.querySelector("#crUsar"); if(u) u.onclick = async () => { tocar("missao"); await pzSalvar({ profeta: perfil.criado }); pzAtualizar(); };
 }
 
-function telaCriador(){
-  crOrig = perfil && perfil.criado && crDecodificar(perfil.criado) ? perfil.criado : "";
+/* vários personagens criados: perfil.criados (até CR_MAX); perfil.criado continua sendo o último salvo */
+const CR_MAX = 6;
+function crLista(){
+  const l = Array.isArray(perfil && perfil.criados) ? perfil.criados.filter(x => crDecodificar(x)) : [];
+  if(perfil && perfil.criado && crDecodificar(perfil.criado) && !l.includes(perfil.criado)) l.unshift(perfil.criado);
+  return [...new Set(l)].slice(0, CR_MAX);
+}
+let crIdx = -1;
+function telaCriador(idx){
+  const lista = crLista();
+  if(idx === undefined){ idx = lista.indexOf(perfil.profeta); if(idx < 0) idx = lista.length ? 0 : -1; }
+  if(idx >= lista.length) idx = -1;
+  crIdx = idx; crOrig = idx >= 0 ? lista[idx] : "";
   crRasc = crOrig ? crDecodificar(crOrig) : Object.assign({}, CR_PADRAO);
   crHist = [];
   window.scrollTo(0, 0);
   app.innerHTML = `<div class="estudo-area ljn cr">
     <div class="cr-topo"><button type="button" class="cr-voltar" id="crVoltar" aria-label="Voltar para Personalizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div><h1>Ateliê</h1><p>Monte o seu personagem</p></div><span class="cr-selo">✂️</span></div>
+      <div><h1>Ateliê</h1><p>${crIdx >= 0 ? "Editando o personagem " + (crIdx + 1) : "Novo personagem"}</p></div>${crIdx >= 0 ? `<button type="button" class="cr-lixo" id="crExcluir" aria-label="Excluir este personagem" title="Excluir este personagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg><span>Excluir</span></button>` : `<span class="cr-selo">✂️</span>`}</div>
+    <section class="cr-meus" aria-label="Seus personagens"><h2 class="cr-h">Seus personagens<em>${lista.length} de ${CR_MAX}</em></h2><div class="cr-meus-l">
+      ${lista.map((id, i) => `<button type="button" class="cr-meu ${i === crIdx ? "on" : ""}" data-meu="${i}" aria-pressed="${i === crIdx}" aria-label="Editar o personagem ${i + 1}"><span class="cr-meu-arte">${crBonecoHTML(id, 128, 136, "")}</span>${perfil.profeta === id ? `<i class="cr-meu-uso">Em uso</i>` : ""}</button>`).join("")}
+      ${lista.length < CR_MAX ? `<button type="button" class="cr-meu novo ${crIdx < 0 ? "on" : ""}" data-meu="-1" aria-pressed="${crIdx < 0}" aria-label="Criar um personagem novo"><span class="cr-meu-arte"><b aria-hidden="true">+</b></span><i>Novo</i></button>` : ""}
+    </div></section>
     <section class="cr-palco" id="crPalco">
       <div class="cr-luzes" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="cr-espelho" aria-hidden="true"><i class="cr-moldura"></i></div>
@@ -20648,7 +20685,7 @@ function telaCriador(){
     <div class="cr-abas" role="tablist" aria-label="Partes do personagem">${CR_ABAS.map(a => `<button type="button" role="tab" data-cra="${a.k}" aria-selected="${a.k === crAba}" class="${a.k === crAba ? "on" : ""}"><span aria-hidden="true">${a.ic}</span><b>${a.nome}</b></button>`).join("")}</div>
     <section class="cr-painel" id="crPainel" role="tabpanel"></section>
     <div class="cr-mini" id="crMini" aria-hidden="true"></div>
-    <div class="cr-rodape"><button type="button" class="btn btn-ghost" id="crCancelar">Cancelar</button><button type="button" class="btn btn-main" id="crSalvar">Usar este personagem</button></div>
+    <div class="cr-rodape"><button type="button" class="btn btn-ghost" id="crCancelar">Cancelar</button><button type="button" class="btn btn-ghost cr-guardar" id="crGuardar">Salvar</button><button type="button" class="btn btn-main" id="crSalvar">Salvar e usar</button></div>
   </div>`;
   crDesenharAtor(false); crDesenharLooks(); crDesenharPainel();
   /* espelhinho: quando o palco sai da tela, o personagem aparece pequeno no canto */
@@ -20661,9 +20698,29 @@ function telaCriador(){
   $("crVoltar").onclick = sair; $("crCancelar").onclick = sair;
   $("crDesfazer").onclick = () => { if(!crHist.length){ tocar("toque"); return; } crRasc = crHist.pop(); tocar("toque"); crTudo(); };
   $("crSorte").onclick = () => { crMudar(crSorteio(), true); const d = $("crSorte"); d.classList.remove("gira"); void d.offsetWidth; d.classList.add("gira"); };
-  $("crSalvar").onclick = async () => {
-    const id = crId(), b = $("crSalvar"); b.disabled = true; tocar("missao");
-    await pzSalvar({ profeta: id, criado: id });
+  app.querySelectorAll("[data-meu]").forEach(b => b.onclick = () => { const i = +b.dataset.meu; if(i === crIdx) return; tocar("toque");
+    if(crId() !== (crOrig || crCodificar(CR_PADRAO)) && crHist.length && !b.dataset.ok){ b.dataset.ok = "1"; aviso("Você tem mudanças sem salvar. Toque de novo para trocar mesmo assim."); setTimeout(() => delete b.dataset.ok, 3500); return; }
+    window.scrollTo(0, 0); telaCriador(i); });
+  const ex = $("crExcluir"); if(ex) ex.onclick = async () => {
+    if(!ex.classList.contains("certeza")){ ex.classList.add("certeza"); ex.querySelector("span").textContent = "Tocar de novo"; tocar("toque"); setTimeout(() => { if(ex.isConnected){ ex.classList.remove("certeza"); ex.querySelector("span").textContent = "Excluir"; } }, 3500); return; }
+    const l = crLista(), velho = l[crIdx]; l.splice(crIdx, 1);
+    const muda = { criados: l, criado: l[l.length - 1] || "" };
+    if(perfil.profeta === velho) muda.profeta = l[0] || (typeof PROFETA_PADRAO !== "undefined" ? PROFETA_PADRAO : (PROFETAS[0] && PROFETAS[0].id));
+    tocar("toque"); await pzSalvar(muda); aviso("Personagem excluído."); telaCriador(l.length ? 0 : -1);
+  };
+  const guardar = async usar => {
+    const id = crId(), l = crLista(), velho = crIdx >= 0 ? l[crIdx] : null;
+    if(crIdx >= 0) l[crIdx] = id; else { if(l.length >= CR_MAX){ aviso(`Você já tem ${CR_MAX} personagens. Exclua um para criar outro.`); return false; } l.push(id); }
+    const lista = [...new Set(l)], muda = { criados: lista, criado: id };
+    if(usar || (velho && perfil.profeta === velho)) muda.profeta = id;
+    [$("crSalvar"), $("crGuardar")].forEach(b => b && (b.disabled = true)); tocar("missao");
+    await pzSalvar(muda);
+    return lista.indexOf(id);
+  };
+  $("crGuardar").onclick = async () => { const i = await guardar(false); if(i === false) return;
+    aviso(perfil.profeta === crId() ? "Personagem salvo! Ele continua correndo no rolo." : "Personagem salvo! Ele fica guardado em Personagem › Criados por você.");
+    telaCriador(i); };
+  $("crSalvar").onclick = async () => { const i = await guardar(true); if(i === false) return;
     if(typeof festejar === "function") try{ festejar("estrelas", 2200); }catch(e){}
     aviso("Pronto! O seu personagem já está correndo no rolo.");
     lojaAba = "pers"; pzAba = "p"; telaPersonalizar();
