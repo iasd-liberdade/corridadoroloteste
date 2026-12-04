@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.030217">
+<meta name="versao" content="20261204.031357">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6670,6 +6670,17 @@ body:has(.cr) .bottomnav{display:none !important}
 .cn-b-prox{border:2.5px solid #fff;background:linear-gradient(180deg,#7072C2,#4644A0);color:#fff;text-shadow:0 1px 0 rgba(33,30,70,.55);font:900 15px "Barlow",sans-serif;padding:9px 16px;border-radius:13px;box-shadow:0 4px 0 #3F3D8E;cursor:pointer}
 .cn-b-prox:active{transform:translateY(2px);box-shadow:0 2px 0 #3F3D8E}
 @media (prefers-reduced-motion: reduce){.cn-buraco,.cn-conf{animation:none}}
+
+/* Loja: saldo num cartão só, com moedas e dinheiro lado a lado */
+.ljn-saldos{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 16px;border-radius:22px;border:3px solid #fff;background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(160deg,#6A66BE,#4E4A9E);box-shadow:0 5px 0 #2E2B6E,0 10px 18px rgba(20,15,70,.25);overflow:hidden}
+.ljn-saldo{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:left;min-width:0}
+.ljn-saldo + .ljn-saldo{border-left:2px solid rgba(255,255,255,.35)}
+.ljn-saldo:active{background:rgba(255,255,255,.1)}
+.ljn-saldo .moeda{flex:none;width:38px !important;height:38px !important}
+.ljn-saldo .dinheiro{flex:none;width:44px !important;height:30px !important}
+.ljn-saldo span{display:grid;min-width:0;line-height:1}
+.ljn-saldo b{font:400 34px/1 "Bebas Neue","Barlow",sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 rgba(30,26,90,.5)}
+.ljn-saldo small{margin-top:2px;font:800 11px "Barlow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ECEDF9 !important}
 
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
@@ -16242,12 +16253,10 @@ function telaLoja(){
     /* o que ainda não é meu, do mais barato ao mais caro: dá a meta da carteira ("faltam N para ...") */
     const faltam = LOJA_CATS.flatMap(c => c.lista().map(x => ({ id: c.k + ":" + x.id, nome: x.nome, preco: x.preco }))).filter(x => !comprado(x.id) && !dinDe(x.id)).sort((a, b) => a.preco - b.preco);
     const posso = faltam.filter(x => x.preco <= saldo).length, prox = faltam.find(x => x.preco > saldo);
-    const carteira = `<section class="ljn-cart"><span class="ljn-cart-luz" aria-hidden="true"></span>
-        <div class="ljn-cart-l"><small>Seu saldo</small><div class="ljn-cart-n">${MOEDA}<b>${fmt(saldo)}</b><span>${saldo === 1 ? "moeda" : "moedas"}</span></div></div>
-        <button type="button" class="ljn-cart-btn" id="inMoedas">${MOEDA_MAIS}<span>Ganhar moedas</span></button>
-        <button type="button" class="ljn-din" id="ljDin">${DINHEIRO}<b>${fmt(dinheiro())}</b><span>de dinheiro · como ganhar</span></button>
-        <div class="ljn-cart-meta">${!faltam.length ? `<span class="ljn-alc">Você já tem tudo o que a loja vende!</span>`
-          : `${posso ? `<span class="ljn-alc">${posso} ${posso === 1 ? "item" : "itens"} ao seu alcance</span>` : ""}${prox ? `<span class="ljn-meta"><span>Faltam <b>${prox.preco - saldo}</b> para <b>${esc(prox.nome)}</b></span><span class="ljn-barra"><i style="width:${Math.max(4, Math.round(100 * saldo / prox.preco))}%"></i></span></span>` : ""}`}</div></section>`;
+    const carteira = `<section class="ljn-saldos" aria-label="Seu saldo">
+        <button type="button" class="ljn-saldo moedas" id="inMoedas" aria-label="${fmt(saldo)} ${saldo === 1 ? "moeda" : "moedas"}: ver como ganhar">${MOEDA}<span><b>${fmt(saldo)}</b><small>${saldo === 1 ? "moeda" : "moedas"}</small></span></button>
+        <button type="button" class="ljn-saldo din" id="ljDin" aria-label="${fmt(dinheiro())} de dinheiro: ver como ganhar">${DINHEIRO}<span><b>${fmt(dinheiro())}</b><small>dinheiro</small></span></button>
+      </section>`;
     /* o destaque muda todo dia: um personagem da loja que ainda não é meu (ou, sem eles, um acessório) */
     const dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
     const pers = PROFETAS.filter(p => p.preco && !comprado("p:" + p.id)), acs = LOJA_ACESSORIOS.filter(a => !comprado("a:" + a.id));
@@ -16260,8 +16269,6 @@ function telaLoja(){
       ${htmlAbasLoja()}
       ${cabPagina("Loja", "", "Loja do Rolo", "Gaste as suas moedas e deixe o seu personagem com a sua cara.")}
       ${carteira}
-      ${destaque}
-      ${typeof htmlPacoteLoja === "function" ? htmlPacoteLoja() : ""}
       <h2 class="ljn-sec">Categorias</h2>
       <div class="lj-cats ljn-cats">${LOJA_CATS.map(c => { const l = c.lista(), meus = l.filter(x => comprado(c.k + ":" + x.id)).length, cor = LOJA_CORES[c.k];
         return `<button type="button" class="lj-cat ljn-tile ljn-t-${c.k}" data-cat="${c.k}" style="--g1:${cor[0]};--g2:${cor[1]}"><span class="ljn-tile-arte">${amostra[c.k]}</span><b>${c.nome}</b><small>${l.length} ${l.length === 1 ? "item" : "itens"}${meus ? ` · ${meus} ${meus === 1 ? "seu" : "seus"}` : ""}</small><span class="ljn-prog" aria-hidden="true"><i style="width:${Math.round(100 * meus / l.length)}%"></i></span>${emUso[c.k] ? `<em>em uso: ${esc(emUso[c.k])}</em>` : ""}<span class="lj-cat-seta" aria-hidden="true">›</span></button>`; }).join("")}</div>
