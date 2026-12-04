@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.002706">
+<meta name="versao" content="20261204.004632">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6720,6 +6720,21 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 @keyframes figFaixa{from{background-position:100% 0}to{background-position:-100% 0}}
 .fig.cheia .fig-faixa{display:none}
 @media (prefers-reduced-motion: reduce){.fig.r-lendaria .fig-faixa{animation:none}}
+
+/* brilho das raras/lendárias: só aparece enquanto atravessa a carta (parado fica invisível) */
+.fig-brilho{animation-name:figFoil2 !important;opacity:0}
+@keyframes figFoil2{0%,55%{background-position:120% 0;opacity:0}60%{opacity:1}80%{opacity:1}85%,100%{background-position:-60% 0;opacity:0}}
+/* abas Lição | Quiz: a aba de fora em anil claro (sem verde) */
+.aba-l:not([aria-selected="true"]){background:linear-gradient(180deg,#7E7AD2,#5F5BB6) !important;color:#fff !important;box-shadow:0 4px 0 #2E2B6E !important}
+.aba-l:not([aria-selected="true"]) .aba-tx small{color:#E6E8FF !important}
+.aba-l:not([aria-selected="true"]) .aba-tx b{color:#fff !important}
+/* "Trimestre atual" ao lado da capa: selo branco */
+.livro .badge,.livro-tx .badge{background:#fff !important;color:#3E3A90 !important;border:2px solid #fff !important;box-shadow:0 2px 0 rgba(30,26,90,.45) !important}
+/* lições concluídas: azul-aço da capa no lugar do verde forte */
+.lic.cheia{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#6E8FCC,#4F6DAE) !important;box-shadow:0 4px 0 #33508C !important}
+.lic.cheia .lic-n{background:#fff !important;color:#3E5C99 !important}
+.lic.cheia .lic-feito span i{background:#BDF5EC !important;box-shadow:none !important}
+.lic-feito span i.on{background:#B6F7EA !important;box-shadow:0 0 3px rgba(182,247,234,.6) !important}
 
 </style>
 </head>
