@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.015329">
+<meta name="versao" content="20261204.020634">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6748,13 +6748,27 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .tabs button[aria-selected="true"],.tabs.dias button[aria-selected="true"]{background:#fff !important;color:#2E2B6E !important;box-shadow:0 3px 0 rgba(30,26,90,.4) !important;text-shadow:none !important}
 .tabs button[aria-selected="true"] *,.tabs.dias button[aria-selected="true"] *{color:#2E2B6E !important}
 /* "Enviar resumo da semana": azul do atalho Missões */
-#waSemana,#selfie{background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important;color:#0B2A5A !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #1366B8 !important;text-shadow:none !important}
+#waSemana,#selfie,#crSalvar,#crAbrir{background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important;color:#0B2A5A !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #1366B8 !important;text-shadow:none !important}
 /* resultado do quiz: contorno branco; "Enviar no grupo" com contorno branco e ícone do WhatsApp */
 .panel.result,.result{border:3px solid #fff !important}
 #wa{border:2.5px solid #fff !important;display:inline-flex !important;align-items:center;justify-content:center;gap:8px}
 #wa::before{content:"";flex:none;width:20px;height:20px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/%3E%3C/svg%3E") center/contain no-repeat}
 
 .selo-sala{display:inline-block;width:1.05em;height:1.05em;min-width:14px;min-height:14px;margin-left:.3em;vertical-align:-.16em;flex:none;filter:drop-shadow(0 1px 0 rgba(20,15,70,.3))}
+
+/* tela de carregamento: "Baixando a atualização" em anil (sem verde) */
+.carga-tx.atualiza span{background:linear-gradient(180deg,#7E7AD2,#5652AA) !important;color:#fff !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #2E2B6E !important;text-shadow:0 1px 0 #2E2B6E !important}
+
+/* REGRA GERAL: o que está selecionado fica BRANCO (com texto anil), nunca verde */
+.ljn-abas button.on,.pz-abas button.on,.adm-nav button[aria-selected="true"],.adm2 .adm-nav button[aria-selected="true"]{background:#fff !important;color:#2E2B6E !important;border-color:#fff !important;box-shadow:0 4px 0 rgba(30,26,90,.45) !important;text-shadow:none !important}
+.ljn-abas button.on *,.pz-abas button.on *,.adm-nav button[aria-selected="true"] *{color:#2E2B6E !important}
+.ljn-abas button.on svg,.pz-abas button.on svg{stroke:#2E2B6E !important}
+.pz-op.on{background:#fff !important;border-color:#fff !important;box-shadow:0 4px 0 rgba(30,26,90,.45),0 0 0 3px rgba(255,255,255,.45) !important}
+.pz-op.on b,.pz-op.on small,.pz-op.on .pz-st,.pz-op.on .pz-st.uso{color:#2E2B6E !important;text-shadow:none !important}
+.cr-op.on{background:#fff !important;border-color:#fff !important;color:#2E2B6E !important;box-shadow:0 3px 0 rgba(30,26,90,.45) !important}
+.cr-op.on b{color:#2E2B6E !important}
+.cr-op.on::after{background:#2E2B6E !important;color:#fff !important;border:2px solid #fff}
+.cr-cor.on{box-shadow:0 0 0 3px #fff,0 0 0 5.5px rgba(46,43,110,.55),0 3px 0 rgba(20,18,60,.4) !important}
 
 </style>
 </head>
@@ -16659,7 +16673,6 @@ const PZ_IC = {
 };
 const PZ_ABAS = [
   { k: "p",   nome: "Personagem",   sub: "Quem corre com você no rolo." },
-  { k: "cr",  nome: "Criar",        sub: "Monte um personagem do seu jeito." },
   { k: "a",   nome: "Acessório",    sub: "Na mão direita, na cabeça ou nas costas." },
   { k: "mao", nome: "Mão esquerda", sub: "O objeto do personagem, a mão vazia ou outro acessório seu." },
   { k: "m",   nome: "Moldura",      sub: "Em volta do seu personagem no perfil." },
@@ -16686,7 +16699,7 @@ function pzOpcoes(k){
   if(k === "p"){
     const g = (tit, l) => l.length ? [{ grupo: tit }].concat(l.map(p => { const livre = profetaLiberado(p);
       return { key: p.id, nome: p.nome, on: perfil.profeta === p.id, arte: av(p.id), estado: livre ? "meu" : p.preco ? "loja" : "nivel", preco: precoDaLoja("p", p), din: !!dinDe("p:" + p.id), nivel: p.nivel, id: "p:" + p.id, raro: !!p.nivel, lend: !!p.lendario }; })) : [];
-    const meuCr = perfil.criado && acharProfeta(perfil.criado) ? [{ grupo: "Criado por você" }, { key: perfil.criado, nome: "Seu personagem", on: perfil.profeta === perfil.criado, arte: av(perfil.criado), estado: "meu" }, { key: "__criar", nome: "Editar no Ateliê", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }] : [{ grupo: "Criado por você" }, { key: "__criar", nome: "Criar o seu", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }];
+    const meuCr = perfil.criado && acharProfeta(perfil.criado) ? [{ grupo: "Criado por você" }, { key: "__criar", nome: "Editar no Ateliê", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }, { key: perfil.criado, nome: "Seu personagem", on: perfil.profeta === perfil.criado, arte: av(perfil.criado), estado: "meu" }] : [{ grupo: "Criado por você" }, { key: "__criar", nome: "Criar o seu", on: false, arte: `<div class="cr-mais" aria-hidden="true">✂️</div>`, estado: "meu", criar: 1 }];
     return meuCr.concat(g("Personagens", PROFETAS.filter(p => !p.nivel && !p.preco))).concat(g("Da loja", PROFETAS.filter(p => p.preco)), g("Raros das missões", PROFETAS.filter(p => p.nivel)));
   }
   if(k === "a") return [nada("Nenhum", !ac, av(montar("", m)))].concat(LOJA_ACESSORIOS.map(x => loja("a", x, ac === x.id, av(montar(x.id, m === x.id ? "" : m)))));
@@ -16766,7 +16779,6 @@ function pzDesenharAmostras(raiz){
 }
 function pzDesenharPainel(novo){
   const el = $("pzPainel"); if(!el) return;
-  if(pzAba === "cr" && typeof crPainel === "function"){ crPainel(el); return; }
   const aba = PZ_ABAS.find(a => a.k === pzAba) || PZ_ABAS[0], ops = pzOpcoes(aba.k), meus = ops.filter(o => !o.grupo && o.estado === "meu" && o.key).length;
   /* o que já estava desenhado e não mudou fica no lugar (sem piscar) */
   const velhos = {}; if(!novo) el.querySelectorAll(".pz-op").forEach(b => { const a = b.querySelector(".pz-op-arte"); velhos[b.dataset.op] = a; });
@@ -20645,7 +20657,7 @@ function telaCriador(){
     app.querySelectorAll("[data-cra]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
     b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     crDesenharPainel(); });
-  const sair = () => { tocar("toque"); lojaAba = "pers"; pzAba = "cr"; telaPersonalizar(); };
+  const sair = () => { tocar("toque"); lojaAba = "pers"; pzAba = "p"; telaPersonalizar(); };
   $("crVoltar").onclick = sair; $("crCancelar").onclick = sair;
   $("crDesfazer").onclick = () => { if(!crHist.length){ tocar("toque"); return; } crRasc = crHist.pop(); tocar("toque"); crTudo(); };
   $("crSorte").onclick = () => { crMudar(crSorteio(), true); const d = $("crSorte"); d.classList.remove("gira"); void d.offsetWidth; d.classList.add("gira"); };
