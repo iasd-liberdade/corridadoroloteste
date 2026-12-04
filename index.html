@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.022535">
+<meta name="versao" content="20261204.024028">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6634,6 +6634,43 @@ body:has(.cr) .bottomnav{display:none !important}
 .cr-guardar{background:linear-gradient(180deg,#7E7AD2,#5F5BB6) !important;color:#fff !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #2E2B6E !important}
 @media (max-width:379px){.cr-rodape{gap:6px;padding-left:10px;padding-right:10px}.cr-rodape .btn{font-size:14px;padding-left:6px;padding-right:6px}}
 
+/* ===== "O jogo está de cara nova": aviso + tour ===== */
+.cn-fundo{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:16px;background:rgba(18,15,55,.72);backdrop-filter:blur(3px);animation:cnEntra .25s ease}
+.cn-fundo.tour{display:block;padding:0;background:transparent;backdrop-filter:none}
+@keyframes cnEntra{from{opacity:0}to{opacity:1}}
+.cn-novo{position:relative;width:min(360px,100%);padding:20px 18px 18px;border-radius:26px;background:#FBF1DE;border:4px solid #fff;box-shadow:0 8px 0 #C9A87A,0 18px 40px rgba(10,8,40,.5);text-align:center;color:#2E2B6E;animation:cnPula .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cnPula{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.cn-novo-arte{position:relative;width:120px;height:120px;margin:-62px auto 6px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 50% 30%,#8FD9D0,#5858AE 70%,#534FA1);box-shadow:0 6px 0 rgba(46,43,110,.35)}
+.cn-novo-av{position:absolute;inset:12px 18px 6px}
+.cn-novo-av svg{width:100%;height:100%}
+.cn-conf{position:absolute;width:12px;height:12px;border-radius:3px;animation:cnConf 1.6s ease-in-out infinite}
+.cn-conf.a{left:-14px;top:18px;background:#4DC7B6;transform:rotate(20deg)}.cn-conf.b{right:-12px;top:8px;background:#FF7AB8;animation-delay:.3s}
+.cn-conf.c{left:-6px;bottom:6px;background:#5EDCFF;animation-delay:.6s}.cn-conf.d{right:-16px;bottom:22px;background:#B49AE0;animation-delay:.9s;border-radius:50%}
+@keyframes cnConf{50%{transform:translateY(-8px) rotate(90deg)}}
+.cn-novo-tag{display:inline-block;padding:3px 12px;border-radius:99px;background:#534FA1;color:#fff;font:900 11px/1.5 "Barlow",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cn-novo h2{margin:8px 0 6px;font:400 32px/1 "Bebas Neue","Barlow",sans-serif;letter-spacing:.02em;color:#2E2B6E}
+.cn-novo p{margin:0 0 14px;font-size:15px;line-height:1.4;color:#3E3A70}
+.cn-novo-bts{display:grid;gap:8px}
+.cn-btn-ir{background:linear-gradient(180deg,#5EDCFF,#5556B6) !important;color:#fff !important;text-shadow:0 1px 0 #3F3D8E,0 0 6px rgba(48,45,105,.35) !important;border:2.5px solid #fff !important;box-shadow:0 4px 0 #3F3D8E !important;font-weight:900 !important}
+.cn-btn-pular{background:transparent !important;color:#4E4A9E !important;border:2px solid #C9C3E8 !important;box-shadow:none !important}
+.cn-buraco{position:fixed;z-index:1;border-radius:18px;border:3px solid #fff;box-shadow:0 0 0 200vmax rgba(18,15,55,.74),0 0 18px 4px rgba(255,255,255,.55);pointer-events:none;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease;animation:cnPulso 1.6s ease-in-out infinite}
+@keyframes cnPulso{50%{box-shadow:0 0 0 200vmax rgba(18,15,55,.74),0 0 26px 8px rgba(255,255,255,.75)}}
+.cn-fundo.tour::before{content:"";position:fixed;inset:0}
+.cn-balao{position:fixed;z-index:2;padding:12px 14px 12px;border-radius:18px;background:#FBF1DE;border:3px solid #fff;box-shadow:0 6px 0 #C9A87A,0 14px 30px rgba(10,8,40,.45);color:#2E2B6E;opacity:0;transform:translateY(6px);transition:left .3s ease,top .3s ease}
+.cn-balao.entra{opacity:1;transform:none;transition:opacity .2s ease,transform .25s ease,left .3s ease,top .3s ease}
+.cn-balao::before{content:"";position:absolute;top:-10px;left:calc(var(--seta,50%) - 9px);width:16px;height:16px;background:#FBF1DE;border-left:3px solid #fff;border-top:3px solid #fff;transform:rotate(45deg)}
+.cn-balao.cima::before{top:auto;bottom:-10px;transform:rotate(225deg)}
+.cn-b-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cn-b-conta{font:900 11px "Barlow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6A66BE}
+.cn-b-pular{border:0;background:none;color:#6A66BE;font:800 13px "Barlow",sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.cn-b-tit{display:block;font:900 18px/1.2 "Barlow",sans-serif;color:#2E2B6E}
+.cn-balao p{margin:4px 0 10px;font-size:14.5px;line-height:1.4;color:#3E3A70}
+.cn-b-bts{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cn-b-volta{border:2px solid #C9C3E8;background:#fff;color:#4E4A9E;font:800 14px "Barlow",sans-serif;padding:8px 12px;border-radius:12px;cursor:pointer}
+.cn-b-prox{border:2.5px solid #fff;background:linear-gradient(180deg,#7072C2,#4644A0);color:#fff;text-shadow:0 1px 0 rgba(33,30,70,.55);font:900 15px "Barlow",sans-serif;padding:9px 16px;border-radius:13px;box-shadow:0 4px 0 #3F3D8E;cursor:pointer}
+.cn-b-prox:active{transform:translateY(2px);box-shadow:0 2px 0 #3F3D8E}
+@media (prefers-reduced-motion: reduce){.cn-buraco,.cn-conf{animation:none}}
+
 /* PALETA DA CAPA (teste): anil #534FA1 -> azul-aço #5772AB -> #6091B6 -> verde-água #6DC8BD */
 html{background:#534FA1 !important}
 body,body[data-tela]{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#534FA1 0%,#5560A8 30%,#5878AE 55%,#6297B7 78%,#6DC8BD 100%) !important;background-attachment:fixed !important}
@@ -6735,6 +6772,7 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 /* faixa RARA / LENDÁRIA nas figurinhas pequenas */
 .fig{container-type:inline-size}
 .fig-faixa{position:absolute;z-index:4;top:13.5%;right:-4%;padding:.32em .75em .3em .9em;font:900 clamp(6.5px,7.4cqw,12px)/1 "Barlow",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:.5em 0 0 .5em;box-shadow:0 .25em 0 rgba(0,0,0,.3);pointer-events:none}
+.fig{isolation:isolate}
 .fig-faixa::after{content:"";position:absolute;right:0;bottom:-.45em;border:.23em solid;border-color:currentColor transparent transparent currentColor;filter:brightness(.5)}
 .fig.r-rara .fig-faixa{background:linear-gradient(180deg,#FFE27A,#F5A91A);color:#4A2E00}
 .fig.r-lendaria .fig-faixa{background:linear-gradient(90deg,#ff7ad9,#ffd36e,#8dffb1,#6fd6ff,#b093ff,#ff7ad9);background-size:200% 100%;color:#2E1A4A;animation:figFaixa 2.5s linear infinite}
@@ -20391,6 +20429,7 @@ function dinheiroDoAlbum(){ try{ return albumPagas().length * ALBUM_DIN_PAGINA; 
    COMO FUNCIONA: passo a passo no tema de jogo (mais passos, arte colorida, deslizar para os lados)
    ============================================================ */
 function mostrarTutorial(aoFim){
+  if(typeof cnMarcar === "function") try{ cnMarcar(); }catch(e){}          // quem vê o "Como funciona" não precisa do tour "de cara nova"
   const av = p => { try{ return avatarSVG(p); }catch(e){ return ""; } };
   const eu = (() => { try{ return meuAvatar(); }catch(e){ return ""; } })();
   const tile = (l, t, c) => `<span class="tu2-tile ${c}"><b>${l}</b>${t}</span>`;
@@ -20801,6 +20840,112 @@ function crDesenharPainel(manter){
 /* selo azul de sala verificada (a sala que vale dinheiro), ao lado do nome da sala em todo o jogo */
 function salaVerificada(s){ return !!(s && s.dinheiro === true && !s.global && (typeof SALA_GLOBAL_ID === "undefined" || s.id !== SALA_GLOBAL_ID)); }
 function seloSala(s){ return salaVerificada(s) ? `<svg class="selo-sala" viewBox="0 0 24 24" role="img" aria-label="Sala verificada"><title>Sala verificada</title><path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.54 16.6 6.93 13l1.41-1.42 2.2 2.2 5.12-5.12 1.41 1.41z"/></svg>` : ""; }
+
+/* ============================================================
+   "O JOGO ESTÁ DE CARA NOVA": aviso único + tour pelos botões da tela inicial
+   Aparece uma vez por jogador (fica marcado no aparelho e na conta: perfil.caraNova).
+   Quem é novo e vê o "Como funciona" no cadastro já fica marcado e não recebe o tour.
+   ============================================================ */
+const CN_VERSAO = 1;
+const CN_PASSOS = [
+  { q: ".v4-av",               t: "Seu perfil",      d: "Toque no seu personagem para ver o seu perfil, as estatísticas e as conquistas." },
+  { q: ".v4-nivel",            t: "Seu nível",       d: "A estrela mostra o seu nível. A barrinha enche conforme você joga." },
+  { q: ".v4-sino",             t: "Notificações",    d: "O sino avisa quando alguém reage às suas postagens no mural. Quando chega novidade, ele balança." },
+  { q: ".v3-moedas",           t: "Moedas",          d: "Suas moedas. Você ganha nos quizzes, nas missões e no baú, e gasta na Loja." },
+  { q: ".v4-din",              t: "Dinheiro",        d: "O dinheirinho vem dos prêmios das salas verificadas, das páginas completas do álbum e do baú." },
+  { q: ".v4-cfg",              t: "Configurações",   d: "Som, notificações, a sua conta e o “Como funciona” ficam aqui." },
+  { q: ".v2-semana-fora",      t: "Sua semana",      d: "Os 7 dias da lição. Cada quiz feito marca um dia." },
+  { q: ".hm-hoje",             t: "Lição de hoje",   d: "Toque em Fazer o quiz para dar mais um passo na corrida, ou em Estudar para ler a lição do dia." },
+  { q: ".v3-copa",             t: "Copa Rolo",       d: "Uma competição nova que está chegando. Fique de olho!" },
+  { q: "#bauCard",             t: "Baú diário",      d: "Um presente a cada 24h: moedas, dinheiro, figurinhas ou uma ajuda." },
+  { q: ".v3-sq",               t: "Super quiz",      d: "Um quiz especial. O relógio mostra quanto falta para ele abrir." },
+  { q: ".v3-des",              t: "Desafios",        d: "Desafie alguém da sua sala. O número mostra os desafios esperando por você." },
+  { q: ".v2-tiles .t-missoes", t: "Missões",         d: "Metas para cumprir e ganhar prêmios, seguindo a trilha das missões." },
+  { q: ".v2-tiles .t-loja",    t: "Loja",            d: "Itens para comprar e o Personalizar. Agora dá para criar o seu próprio personagem no Ateliê!" },
+  { q: ".v2-tiles .t-jogos",   t: "Jogos",           d: "Jogos bíblicos para treinar e se divertir." },
+  { q: ".v2-tiles .t-salas",   t: "Salas",           d: "As salas da sua turma: entre, crie ou troque. Sala com o selo azul é verificada e vale dinheiro." },
+  { q: ".v2-carr",             t: "Seu andamento",   d: "Deslize para o lado para ver o seu progresso nas missões, na corrida e mais." },
+  { q: '#nav button[data-tab="ranking"]', t: "Ranking", d: "O ranking e a corrida da sua sala." },
+  { q: '#nav button[data-tab="estudar"]', t: "Lição",   d: "Os livros e as lições da semana, para ler e fazer suas anotações." },
+  { q: '#nav button[data-tab="album"]',   t: "Álbum",   d: "Suas figurinhas, os pacotes e a Central de trocas." },
+  { q: '#nav button[data-tab="mural"]',   t: "Mural",   d: "Reflexões e conquistas da turma. Reaja e publique também!" }
+];
+const cnChave = () => KEY + ":caraNova" + CN_VERSAO;
+function cnVisto(){ let ls = null; try{ ls = localStorage.getItem(cnChave()); }catch(e){} return !!ls || (typeof perfil === "object" && perfil && (perfil.caraNova || 0) >= CN_VERSAO); }
+function cnMarcar(){
+  try{ localStorage.setItem(cnChave(), "1"); }catch(e){}
+  try{ if(perfil && (perfil.caraNova || 0) < CN_VERSAO){ perfil.caraNova = CN_VERSAO; if(typeof usuario === "object" && usuario && usuario.uid) DB.salvarUsuario(usuario.uid, { caraNova: CN_VERSAO }).catch(() => {}); } }catch(e){}
+}
+/* espera a tela inicial ficar pronta e sem janelas abertas */
+(function cnVigia(){
+  let n = 0;
+  const t = setInterval(() => {
+    n++; if(n > 400){ clearInterval(t); return; }
+    try{
+      if(typeof perfil !== "object" || !perfil || !perfil.nome || typeof usuario !== "object" || !usuario) return;
+      if(cnVisto()){ clearInterval(t); return; }
+      if(typeof tabAtual !== "undefined" && tabAtual !== "inicio") return;
+      if(!document.querySelector(".v3-palco") || document.querySelector(".modal-bg,.tu2,#cnTour,.carga:not(.fora)")) return;
+      clearInterval(t); setTimeout(cnBoasVindas, 600);
+    }catch(e){}
+  }, 1500);
+})();
+function cnBoasVindas(){
+  if(cnVisto() || document.getElementById("cnTour")) return;
+  const eu = (() => { try{ return meuAvatar(); }catch(e){ return ""; } })();
+  const o = document.createElement("div"); o.id = "cnTour"; o.className = "cn-fundo";
+  o.innerHTML = `<div class="cn-novo" role="dialog" aria-modal="true" aria-labelledby="cnTit">
+    <div class="cn-novo-arte" aria-hidden="true"><i class="cn-conf a"></i><i class="cn-conf b"></i><i class="cn-conf c"></i><i class="cn-conf d"></i><span class="cn-novo-av">${eu}</span></div>
+    <span class="cn-novo-tag">Novidade</span>
+    <h2 id="cnTit">O jogo está de cara nova!</h2>
+    <p>Mudamos as cores, as telas e o lugar de alguns botões. Quer que a gente mostre onde fica cada coisa?</p>
+    <div class="cn-novo-bts"><button type="button" class="btn cn-btn-ir" id="cnIr">Mostrar o que mudou</button><button type="button" class="btn cn-btn-pular" id="cnPular">Pular</button></div>
+  </div>`;
+  document.body.appendChild(o);
+  if(typeof tocar === "function") try{ tocar("missao"); }catch(e){}
+  o.querySelector("#cnPular").onclick = () => { cnMarcar(); o.remove(); };
+  o.querySelector("#cnIr").onclick = () => { if(typeof tocar === "function") try{ tocar("toque"); }catch(e){} cnTour(o); };
+}
+function cnTour(o){
+  const passos = CN_PASSOS.filter(p => { const e = document.querySelector(p.q); return e && e.getClientRects().length; });
+  if(!passos.length){ cnMarcar(); o.remove(); return; }
+  o.className = "cn-fundo tour"; o.innerHTML = `<div class="cn-buraco" id="cnBuraco"></div><div class="cn-balao" id="cnBalao" role="dialog" aria-live="polite"></div>`;
+  let k = 0;
+  const fim = msg => { cnMarcar(); window.removeEventListener("resize", posiciona); window.removeEventListener("scroll", posiciona); o.remove(); window.scrollTo({ top: 0, behavior: "smooth" }); if(msg && typeof aviso === "function") aviso(msg); };
+  const posiciona = () => {
+    const p = passos[k], alvo = document.querySelector(p.q), bu = o.querySelector("#cnBuraco"), ba = o.querySelector("#cnBalao");
+    if(!alvo || !bu || !ba) return;
+    const r = alvo.getBoundingClientRect(), pad = 6, vw = innerWidth, vh = innerHeight;
+    bu.style.left = (r.left - pad) + "px"; bu.style.top = (r.top - pad) + "px"; bu.style.width = (r.width + pad * 2) + "px"; bu.style.height = (r.height + pad * 2) + "px";
+    const bw = Math.min(320, vw - 24), bh = ba.offsetHeight || 150, embaixo = vh - r.bottom > bh + 24 || r.top < bh + 24;
+    let x = r.left + r.width / 2 - bw / 2; x = Math.max(12, Math.min(vw - bw - 12, x));
+    ba.style.width = bw + "px"; ba.style.left = x + "px";
+    ba.style.top = embaixo ? Math.min(vh - bh - 10, r.bottom + pad + 14) + "px" : Math.max(10, r.top - pad - 14 - bh) + "px";
+    ba.classList.toggle("cima", !embaixo);
+    ba.style.setProperty("--seta", Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - x)) + "px");
+  };
+  const mostra = () => {
+    const p = passos[k], alvo = document.querySelector(p.q), ba = o.querySelector("#cnBalao"), ultimo = k === passos.length - 1;
+    ba.innerHTML = `<div class="cn-b-topo"><span class="cn-b-conta">${k + 1} de ${passos.length}</span><button type="button" class="cn-b-pular" id="cnBPular">Pular</button></div>
+      <b class="cn-b-tit">${p.t}</b><p>${p.d}</p>
+      <div class="cn-b-bts">${k ? `<button type="button" class="cn-b-volta" id="cnBVolta" aria-label="Voltar">‹ Voltar</button>` : "<span></span>"}<button type="button" class="cn-b-prox" id="cnBProx">${ultimo ? "Concluir" : "Próximo ›"}</button></div>`;
+    ba.querySelector("#cnBPular").onclick = () => fim();
+    ba.querySelector("#cnBProx").onclick = () => { if(typeof tocar === "function") try{ tocar("toque"); }catch(e){} if(ultimo){ fim("Pronto! Agora é só jogar. Bom estudo!"); return; } k++; vai(); };
+    const v = ba.querySelector("#cnBVolta"); if(v) v.onclick = () => { if(typeof tocar === "function") try{ tocar("toque"); }catch(e){} k--; vai(); };
+    ba.classList.remove("entra"); void ba.offsetWidth; ba.classList.add("entra");
+    posiciona(); ba.querySelector("#cnBProx").focus({ preventScroll: true });
+  };
+  const vai = () => {
+    const alvo = document.querySelector(passos[k].q);
+    if(alvo){ const r = alvo.getBoundingClientRect(), fixo = getComputedStyle(alvo.closest("#nav,.v4-hud") || alvo).position === "fixed";
+      if(!fixo && (r.top < 110 || r.bottom > innerHeight - 110)) alvo.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    o.querySelector("#cnBalao").classList.remove("entra");
+    setTimeout(mostra, 380);
+  };
+  window.addEventListener("resize", posiciona);
+  o.addEventListener("scroll", posiciona, true); window.addEventListener("scroll", posiciona, { passive: true });
+  vai();
+}
 
 </script>
 <script id="redesign-js">
