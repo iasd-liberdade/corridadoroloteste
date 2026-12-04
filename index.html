@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.024028">
+<meta name="versao" content="20261204.030217">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -20848,27 +20848,20 @@ function seloSala(s){ return salaVerificada(s) ? `<svg class="selo-sala" viewBox
    ============================================================ */
 const CN_VERSAO = 1;
 const CN_PASSOS = [
-  { q: ".v4-av",               t: "Seu perfil",      d: "Toque no seu personagem para ver o seu perfil, as estatísticas e as conquistas." },
-  { q: ".v4-nivel",            t: "Seu nível",       d: "A estrela mostra o seu nível. A barrinha enche conforme você joga." },
-  { q: ".v4-sino",             t: "Notificações",    d: "O sino avisa quando alguém reage às suas postagens no mural. Quando chega novidade, ele balança." },
-  { q: ".v3-moedas",           t: "Moedas",          d: "Suas moedas. Você ganha nos quizzes, nas missões e no baú, e gasta na Loja." },
-  { q: ".v4-din",              t: "Dinheiro",        d: "O dinheirinho vem dos prêmios das salas verificadas, das páginas completas do álbum e do baú." },
-  { q: ".v4-cfg",              t: "Configurações",   d: "Som, notificações, a sua conta e o “Como funciona” ficam aqui." },
-  { q: ".v2-semana-fora",      t: "Sua semana",      d: "Os 7 dias da lição. Cada quiz feito marca um dia." },
-  { q: ".hm-hoje",             t: "Lição de hoje",   d: "Toque em Fazer o quiz para dar mais um passo na corrida, ou em Estudar para ler a lição do dia." },
-  { q: ".v3-copa",             t: "Copa Rolo",       d: "Uma competição nova que está chegando. Fique de olho!" },
-  { q: "#bauCard",             t: "Baú diário",      d: "Um presente a cada 24h: moedas, dinheiro, figurinhas ou uma ajuda." },
-  { q: ".v3-sq",               t: "Super quiz",      d: "Um quiz especial. O relógio mostra quanto falta para ele abrir." },
-  { q: ".v3-des",              t: "Desafios",        d: "Desafie alguém da sua sala. O número mostra os desafios esperando por você." },
-  { q: ".v2-tiles .t-missoes", t: "Missões",         d: "Metas para cumprir e ganhar prêmios, seguindo a trilha das missões." },
-  { q: ".v2-tiles .t-loja",    t: "Loja",            d: "Itens para comprar e o Personalizar. Agora dá para criar o seu próprio personagem no Ateliê!" },
-  { q: ".v2-tiles .t-jogos",   t: "Jogos",           d: "Jogos bíblicos para treinar e se divertir." },
-  { q: ".v2-tiles .t-salas",   t: "Salas",           d: "As salas da sua turma: entre, crie ou troque. Sala com o selo azul é verificada e vale dinheiro." },
-  { q: ".v2-carr",             t: "Seu andamento",   d: "Deslize para o lado para ver o seu progresso nas missões, na corrida e mais." },
-  { q: '#nav button[data-tab="ranking"]', t: "Ranking", d: "O ranking e a corrida da sua sala." },
-  { q: '#nav button[data-tab="estudar"]', t: "Lição",   d: "Os livros e as lições da semana, para ler e fazer suas anotações." },
-  { q: '#nav button[data-tab="album"]',   t: "Álbum",   d: "Suas figurinhas, os pacotes e a Central de trocas." },
-  { q: '#nav button[data-tab="mural"]',   t: "Mural",   d: "Reflexões e conquistas da turma. Reaja e publique também!" }
+  { q: [".v4-av", ".v4-id", ".v4-sino", ".v3-moedas", ".v4-din"], t: "Seu perfil",
+    d: "Toque no seu personagem para ver o perfil, as estatísticas e as conquistas. A estrela é o seu nível, o sino avisa as novidades do mural e ao lado ficam as suas moedas e o seu dinheiro." },
+  { q: [".v4-cfg"], t: "Configurações",
+    d: "Na engrenagem ficam o som, as notificações, a sua conta e o “Como funciona”." },
+  { q: [".v3-rail"], t: "Atalhos do lado esquerdo",
+    d: "A Copa Rolo (chegando em breve), o baú com um presente a cada 24h, o super quiz e os desafios contra alguém da sua sala." },
+  { q: [".v2-semana-fora", ".hm-hoje"], t: "Sua semana e o quiz do dia",
+    d: "Os 7 dias da lição: cada quiz feito marca um dia. Logo abaixo, a lição de hoje: faça o quiz para dar mais um passo na corrida ou toque em Estudar para ler." },
+  { q: [".v2-tiles"], t: "Missões, Loja, Jogos e Salas",
+    d: "Missões para ganhar prêmios, a Loja (agora com o Ateliê para criar o seu personagem), jogos bíblicos e as salas da sua turma." },
+  { q: [".v2-titulo", ".v2-carr"], t: "Seu andamento",
+    d: "Deslize para o lado para ver o seu progresso nas missões, na corrida da sala e mais." },
+  { q: ["#nav"], t: "Menu",
+    d: "Início, Ranking (o ranking e a corrida da sala), Lição (os livros e as lições da semana), Álbum (figurinhas e trocas) e Mural (reflexões e conquistas da turma)." }
 ];
 const cnChave = () => KEY + ":caraNova" + CN_VERSAO;
 function cnVisto(){ let ls = null; try{ ls = localStorage.getItem(cnChave()); }catch(e){} return !!ls || (typeof perfil === "object" && perfil && (perfil.caraNova || 0) >= CN_VERSAO); }
@@ -20906,16 +20899,20 @@ function cnBoasVindas(){
   o.querySelector("#cnPular").onclick = () => { cnMarcar(); o.remove(); };
   o.querySelector("#cnIr").onclick = () => { if(typeof tocar === "function") try{ tocar("toque"); }catch(e){} cnTour(o); };
 }
+const cnEls = p => p.q.map(s => document.querySelector(s)).filter(e => e && e.getClientRects().length);
+function cnRet(p){ const es = cnEls(p); if(!es.length) return null; const rs = es.map(e => e.getBoundingClientRect());
+  const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top)), r = Math.max(...rs.map(r => r.right)), b = Math.max(...rs.map(r => r.bottom));
+  return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t }; }
 function cnTour(o){
-  const passos = CN_PASSOS.filter(p => { const e = document.querySelector(p.q); return e && e.getClientRects().length; });
+  const passos = CN_PASSOS.filter(p => cnEls(p).length);
   if(!passos.length){ cnMarcar(); o.remove(); return; }
   o.className = "cn-fundo tour"; o.innerHTML = `<div class="cn-buraco" id="cnBuraco"></div><div class="cn-balao" id="cnBalao" role="dialog" aria-live="polite"></div>`;
   let k = 0;
   const fim = msg => { cnMarcar(); window.removeEventListener("resize", posiciona); window.removeEventListener("scroll", posiciona); o.remove(); window.scrollTo({ top: 0, behavior: "smooth" }); if(msg && typeof aviso === "function") aviso(msg); };
   const posiciona = () => {
-    const p = passos[k], alvo = document.querySelector(p.q), bu = o.querySelector("#cnBuraco"), ba = o.querySelector("#cnBalao");
-    if(!alvo || !bu || !ba) return;
-    const r = alvo.getBoundingClientRect(), pad = 6, vw = innerWidth, vh = innerHeight;
+    const p = passos[k], r = cnRet(p), bu = o.querySelector("#cnBuraco"), ba = o.querySelector("#cnBalao");
+    if(!r || !bu || !ba) return;
+    const pad = 6, vw = innerWidth, vh = innerHeight;
     bu.style.left = (r.left - pad) + "px"; bu.style.top = (r.top - pad) + "px"; bu.style.width = (r.width + pad * 2) + "px"; bu.style.height = (r.height + pad * 2) + "px";
     const bw = Math.min(320, vw - 24), bh = ba.offsetHeight || 150, embaixo = vh - r.bottom > bh + 24 || r.top < bh + 24;
     let x = r.left + r.width / 2 - bw / 2; x = Math.max(12, Math.min(vw - bw - 12, x));
@@ -20925,7 +20922,7 @@ function cnTour(o){
     ba.style.setProperty("--seta", Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - x)) + "px");
   };
   const mostra = () => {
-    const p = passos[k], alvo = document.querySelector(p.q), ba = o.querySelector("#cnBalao"), ultimo = k === passos.length - 1;
+    const p = passos[k], ba = o.querySelector("#cnBalao"), ultimo = k === passos.length - 1;
     ba.innerHTML = `<div class="cn-b-topo"><span class="cn-b-conta">${k + 1} de ${passos.length}</span><button type="button" class="cn-b-pular" id="cnBPular">Pular</button></div>
       <b class="cn-b-tit">${p.t}</b><p>${p.d}</p>
       <div class="cn-b-bts">${k ? `<button type="button" class="cn-b-volta" id="cnBVolta" aria-label="Voltar">‹ Voltar</button>` : "<span></span>"}<button type="button" class="cn-b-prox" id="cnBProx">${ultimo ? "Concluir" : "Próximo ›"}</button></div>`;
@@ -20936,9 +20933,9 @@ function cnTour(o){
     posiciona(); ba.querySelector("#cnBProx").focus({ preventScroll: true });
   };
   const vai = () => {
-    const alvo = document.querySelector(passos[k].q);
-    if(alvo){ const r = alvo.getBoundingClientRect(), fixo = getComputedStyle(alvo.closest("#nav,.v4-hud") || alvo).position === "fixed";
-      if(!fixo && (r.top < 110 || r.bottom > innerHeight - 110)) alvo.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    const p = passos[k], es = cnEls(p), r = cnRet(p);
+    const fixo = es.some(e => { for(let x = e; x && x !== document.body; x = x.parentElement){ if(getComputedStyle(x).position === "fixed") return true; } return false; });
+    if(r && !fixo){ const meio = (r.top + r.bottom) / 2, alvoY = r.height > innerHeight * .55 ? r.top - 120 : meio - innerHeight * .38; if(Math.abs(alvoY) > 20) window.scrollBy({ top: alvoY, behavior: "smooth" }); }
     o.querySelector("#cnBalao").classList.remove("entra");
     setTimeout(mostra, 380);
   };
