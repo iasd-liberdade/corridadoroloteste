@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261203.143601">
+<meta name="versao" content="20261204.002706">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6697,6 +6697,29 @@ body[data-tela="ranking"] .tabs button[aria-selected="true"],.rk3-seg button[ari
 .bau-dica b,.bau-dica span,.bau-dica p{color:#2E2B6E !important}
 .bau-dica em,.bau-dica em span{color:#1E1A4F !important}
 .bau-dica small{color:#4A4470 !important}
+
+/* sala que vale dinheiro: selo azul de verificada ao lado do nome (no lugar da bolinha verde) */
+.rk3-ver{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;vertical-align:-3px;margin-left:5px;width:20px;height:20px;cursor:pointer;position:relative;z-index:3;flex:none}
+.rk3-ver-ic{width:20px;height:20px;display:block;filter:drop-shadow(0 1px 0 rgba(20,15,70,.35))}
+.rk3-ver:focus-visible{outline:2.5px solid #fff;outline-offset:2px;border-radius:50%}
+.rk3-pill-tx b{display:flex !important;align-items:center;max-width:100%;min-width:0;overflow:visible !important;text-overflow:clip !important}
+.rk3-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk3-din-b>b{display:flex;align-items:center;gap:6px;color:#0B5FB0 !important}
+.rk3-ver-ic.sm{width:18px;height:18px}
+/* Mural: caixa de nova postagem no anil dos cartões (sem verde) */
+.fd-nova{background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#6A66BE,#4E4A9E) !important;border:3px solid #fff !important;box-shadow:0 5px 0 #2E2B6E,0 10px 18px rgba(20,15,70,.3) !important}
+.fd-conq{background:linear-gradient(180deg,#FFE066,#F5B21A) !important;border:2.5px solid #fff !important;box-shadow:0 3px 0 #B87400 !important}
+.mais2{background:linear-gradient(180deg,#FFE066,#F5B21A) !important;color:#3A2600 !important;border:1.5px solid #fff !important;box-shadow:0 2px 0 #B87400 !important}
+
+/* faixa RARA / LENDÁRIA nas figurinhas pequenas */
+.fig{container-type:inline-size}
+.fig-faixa{position:absolute;z-index:4;top:13.5%;right:-4%;padding:.32em .75em .3em .9em;font:900 clamp(6.5px,7.4cqw,12px)/1 "Barlow",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:.5em 0 0 .5em;box-shadow:0 .25em 0 rgba(0,0,0,.3);pointer-events:none}
+.fig-faixa::after{content:"";position:absolute;right:0;bottom:-.45em;border:.23em solid;border-color:currentColor transparent transparent currentColor;filter:brightness(.5)}
+.fig.r-rara .fig-faixa{background:linear-gradient(180deg,#FFE27A,#F5A91A);color:#4A2E00}
+.fig.r-lendaria .fig-faixa{background:linear-gradient(90deg,#ff7ad9,#ffd36e,#8dffb1,#6fd6ff,#b093ff,#ff7ad9);background-size:200% 100%;color:#2E1A4A;animation:figFaixa 2.5s linear infinite}
+@keyframes figFaixa{from{background-position:100% 0}to{background-position:-100% 0}}
+.fig.cheia .fig-faixa{display:none}
+@media (prefers-reduced-motion: reduce){.fig.r-lendaria .fig-faixa{animation:none}}
 
 </style>
 </head>
@@ -17865,7 +17888,7 @@ function htmlFigurinha(c, n, opts){
       <span class="ct-topo"><span class="ct-num"><small>Nº</small><b>${String(c.n).padStart(3, "0")}</b><em>/${String(ALBUM_CARTAS.length).padStart(3, "0")}</em></span><span class="ct-rar">${"<i></i>".repeat(gemas)}<span>${ALBUM_ROT[c.rar]}</span></span></span>
       <span class="ct-pn">${painel}</span>
     </span></span>
-    ${tem && n > 1 && !opts.semConta ? `<em class="fig-x">×${n}</em>` : ""}${tem && c.rar !== "comum" && !cheia ? `<span class="fig-brilho" aria-hidden="true"></span>` : ""}</${tag}>`;
+    ${tem && n > 1 && !opts.semConta ? `<em class="fig-x">×${n}</em>` : ""}${c.rar !== "comum" && !cheia ? `<span class="fig-faixa" aria-hidden="true">${c.rar === "rara" ? "Rara" : "Lendária"}</span>` : ""}${tem && c.rar !== "comum" && !cheia ? `<span class="fig-brilho" aria-hidden="true"></span>` : ""}</${tag}>`;
 }
 /* navegador antigo, sem as unidades de container: a medida --u é calculada aqui */
 const FIG_CQ = typeof CSS !== "undefined" && !!CSS.supports && CSS.supports("container-type", "inline-size");
@@ -19939,7 +19962,7 @@ const RK_ICONES = {
   coroa: '<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="#FFD45E" stroke="#B07A12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="2.5" r="2.5" fill="#FFE38A"/></svg>'
 };
 function rkSalaBtn(sala, varias, id, semDin){
-  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b>${esc(sala.nome)}</b></span>${semDin ? "" : rkDinBtn(sala)}`;
+  const tx = `<span class="rk3-pill-ic">${RK_ICONES.salas}</span><span class="rk3-pill-tx"><small>Sala</small><b><span class="rk3-nm">${esc(sala.nome)}</span>${semDin ? "" : rkDinBtn(sala)}</b></span>`;
   if(!varias) return `<div class="rk3-pill so">${tx}</div>`;
   const op = s => `<option value="${esc(s.id)}" ${s.id === sala.id ? "selected" : ""}>${esc(s.nome)}</option>`;
   /* lista de salas no próprio filtro (como o de lições): troca de sala sem sair da tela */
@@ -19948,12 +19971,12 @@ function rkSalaBtn(sala, varias, id, semDin){
 }
 function ligarSalaSel(id){ const el = $(id); if(el) el.onchange = () => { definirSala(el.value); if(typeof tocar === "function") tocar("toque"); window.scrollTo(0, 0); telaRanking(); }; }
 /* sala que vale dinheiro: só um "!" que abre um balão com os prêmios */
-function rkDinBtn(sala){ return sala && sala.dinheiro === true && !sala.global && sala.id !== SALA_GLOBAL_ID ? `<button type="button" class="rk3-din" id="rkDin" aria-label="Sala que vale dinheiro: ver os prêmios">!</button>` : ""; }
+function rkDinBtn(sala){ return sala && sala.dinheiro === true && !sala.global && sala.id !== SALA_GLOBAL_ID ? `<button type="button" class="rk3-ver" id="rkDin" aria-label="Sala verificada, que vale dinheiro: ver os prêmios" title="Sala verificada"><svg class="rk3-ver-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.54 16.6 6.93 13l1.41-1.42 2.2 2.2 5.12-5.12 1.41 1.41z"/></svg></button>` : ""; }
 function ligarDin(){
   const b = $("rkDin"); if(!b) return;
   b.onclick = e => { e.preventDefault(); e.stopPropagation(); const v = $("rkDinB"); if(v){ v.remove(); return; } if(typeof tocar === "function") tocar("toque");
     const d = document.createElement("div"); d.id = "rkDinB"; d.className = "rk3-din-b"; d.setAttribute("role", "status");
-    d.innerHTML = `<b>💵 Sala monetizada</b><span>Os 3 primeiros da lição ganham dinheiro:</span><ul>${[["p1","1º",10],["p2","2º",7],["p3","3º",5]].map(([c, p, v]) => `<li><i class="${c}">${p}</i><span><b class="dinheiro" aria-hidden="true"></b>${v}</span></li>`).join("")}</ul><small>Precisa de pelo menos ${typeof DIN_MIN_JOGADORES !== "undefined" ? DIN_MIN_JOGADORES : 4} jogadores. Empate: todos ganham.</small>`;
+    d.innerHTML = `<b><svg class="rk3-ver-ic sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0095F6" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.54 16.6 6.93 13l1.41-1.42 2.2 2.2 5.12-5.12 1.41 1.41z"/></svg> Sala verificada</b><span>Os 3 primeiros da lição ganham dinheiro:</span><ul>${[["p1","1º",10],["p2","2º",7],["p3","3º",5]].map(([c, p, v]) => `<li><i class="${c}">${p}</i><span><b class="dinheiro" aria-hidden="true"></b>${v}</span></li>`).join("")}</ul><small>Precisa de pelo menos ${typeof DIN_MIN_JOGADORES !== "undefined" ? DIN_MIN_JOGADORES : 4} jogadores. Empate: todos ganham.</small>`;
     b.closest('.rk3-topo').appendChild(d);
     const fora = e => { if(!d.contains(e.target) && e.target !== b){ d.remove(); document.removeEventListener("pointerdown", fora, true); } };
     setTimeout(() => document.addEventListener("pointerdown", fora, true), 50); };
