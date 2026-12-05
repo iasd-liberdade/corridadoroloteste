@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261205.183101">
+<meta name="versao" content="20261205.223852">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7040,6 +7040,13 @@ html body .adm2 .switch[aria-checked="true"]{background:linear-gradient(180deg,#
 /* versões: filtro escolhido em branco */
 html body .adm2 .vr-resumo button[aria-pressed="true"]:not(#zz1){background:#fff !important;color:#3D3B84 !important;border-color:#fff !important}
 html body .adm2 .vr-resumo button[aria-pressed="true"] b{color:#3D3B84 !important}
+/* super quiz liberado: caixa no Usuários › ⋯ */
+.sq-lib-u{padding:12px 0;border-top:1px solid var(--panel-line)}
+.sq-lib-u .txt strong{display:block}.sq-lib-u .txt span{display:block;font-size:13px;opacity:.85;margin-bottom:8px}
+.sq-lib-u .inline,.sq-lib-p .inline{display:flex;gap:8px;align-items:center}
+.sq-lib-u input[type=datetime-local]{min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(61,59,132,.3);font:700 14px "Barlow",sans-serif}
+/* chaves liga/desliga em todo o jogo: azul quando ligadas (sem verde) */
+html body .switch[aria-checked="true"]:not(#zz1){background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important}
 
 </style>
 </head>
@@ -10209,7 +10216,7 @@ async function admAvisos(){
     ligarEscolhaModelo(c.querySelector(".av-form"), { tit, tex });
     const pubSel = $("avPub"), info = $("avFaltaInfo");
     const naoPode = p => { if(p === "quiz" || p === "mural" || p === "repetidas"){ const q = quizDoDia(); return q && q.q ? "" : "Hoje não tem quiz: este aviso não teria para quem ir."; }
-      if(p === "super") return janelaSuper().aberto ? "" : `O super quiz não está aberto agora (abre sexta às ${SQ_HORA}h e fecha sábado às ${SQ_HORA}h).`; return ""; };
+      if(p === "super") return janelaSuperFixa().aberto ? "" : `O super quiz não está aberto agora (abre sexta às ${SQ_HORA}h e fecha sábado às ${SQ_HORA}h).`; return ""; };
     const verFalta = () => {
       const p = pubSel.value; info.hidden = p === "todos"; if(p === "todos") return;
       const np = naoPode(p); if(np){ info.textContent = np; return; }
@@ -10438,7 +10445,7 @@ async function faltandoHoje(publico){
     const postou = u => u.reflexaoDia === hoje();          // só reflexão conta (resultado, conquista etc. não)
     return { total: ativos.length, falta: ativos.filter(u => fizeram.has(u.id) && !postou(u)).length };
   }
-  if(publico === "super"){ const j = janelaSuper(); fez = new Set(ativos.filter(u => u.superQuiz && u.superQuiz.id === j.id && u.superQuiz.fim).map(u => u.id)); }
+  if(publico === "super"){ const j = janelaSuperFixa(); fez = new Set(ativos.filter(u => u.superQuiz && u.superQuiz.id === j.id && u.superQuiz.fim).map(u => u.id)); }
   else fez = new Set((await DB.resultadosDoDia(hoje())).map(r => r.uid));
   return { total: ativos.length, falta: ativos.filter(u => !fez.has(u.id)).length };
 }
@@ -10592,7 +10599,7 @@ async function mandarAgendadoAgora(a, botao){
   if(a.modo === "variar" && !pm){ aviso("Essa categoria não tem modelos."); return; }
   const titulo = pm ? pm.titulo : a.titulo, texto = pm ? pm.texto : a.texto;
   if(a.publico === "quiz" || a.publico === "mural" || a.publico === "repetidas"){ const qh = quizDoDia(); if(!(qh && qh.q)){ aviso("Hoje não tem quiz: esse aviso não teria para quem ir."); return; } }
-  if(a.publico === "super" && !janelaSuper().aberto){ aviso(`O super quiz não está aberto agora (abre sexta às ${SQ_HORA}h).`); return; }
+  if(a.publico === "super" && !janelaSuperFixa().aberto){ aviso(`O super quiz não está aberto agora (abre sexta às ${SQ_HORA}h).`); return; }
   if(!(await confirmar("Mandar agora", `Mandar “${comTema(titulo)}” agora, ${PUBLICO_CURTO[a.publico] || "para todos"}? Não dá para desfazer. O agendamento continua igual.`, "Mandar", "btn-main"))) return;
   ocupado(botao, true);
   try{
@@ -11383,6 +11390,8 @@ function modalUsuario(u, depois){
   modal(u.nome || "Usuário", `<p class="muted small" style="margin:0 0 6px">${esc(u.email||"")}</p>
     <div class="linha-sw"><div class="txt"><strong>Aprovado</strong><span>Pode entrar e jogar</span></div><button class="switch" role="switch" aria-checked="${!!u.aprovado}" data-c="aprovado" ${eu?"disabled":""}></button></div>
     <div class="linha-sw"><div class="txt"><strong>Liberar semanas anteriores</strong><span>Pode fazer lições de semanas passadas</span></div><button class="switch" role="switch" aria-checked="${!!u.liberarAnterior}" data-c="liberarAnterior"></button></div>
+    <div class="sq-lib-u"><div class="txt"><strong>Super quiz liberado</strong><span id="uSqTx">${+(u.sqLiberadoAte || 0) > Date.now() ? `Até ${sqDataHora(+u.sqLiberadoAte)}. ` : ""}Se perdeu, faz o da última sexta (uma vez só) até a hora marcada.</span></div>
+      <div class="inline"><input type="datetime-local" id="uSqAte" value="${sqInputVal(+(u.sqLiberadoAte || 0) > Date.now() ? +u.sqLiberadoAte : sqPadrao())}" style="flex:1"><button class="btn btn-main btn-sm" id="uSqOk">Liberar</button>${+(u.sqLiberadoAte || 0) > Date.now() ? `<button class="btn btn-ghost btn-sm" id="uSqFim">Encerrar</button>` : ""}</div></div>
     <div class="linha-sw"><div class="txt"><strong>Conta de teste</strong><span>Na versão de teste: todas as figurinhas, a loja inteira, moedas e dinheiro sem fim. Vale para qualquer nível, até master.</span></div><button class="switch" role="switch" aria-checked="${!!u.teste}" data-c="teste"></button></div>
     <div class="field" style="margin-top:14px"><label for="uNome">Nome</label><div class="inline"><input type="text" id="uNome" maxlength="30" value="${esc(u.nome||"")}" style="flex:1"><button class="btn btn-main btn-sm" id="uNomeOk">Salvar</button></div></div>
     <div class="papel-box"><div class="field" style="margin:0"><label for="uPapel">Nível de acesso</label><select id="uPapel" ${eu?"disabled":""}>
@@ -11396,6 +11405,12 @@ function modalUsuario(u, depois){
     ${eu ? "" : `<div class="btn-row"><button class="btn btn-danger" id="uExcluir">Excluir usuário</button></div><p class="note">Excluir remove o perfil e tira a pessoa do ranking. ${FB_OK ? "O login (e-mail/senha) continua existindo no Firebase Authentication; para apagar de vez, remova também lá." : ""}</p>`}`,
   (m, fechar)=>{
     m.querySelectorAll(".switch").forEach(sw=> sw.onclick = async ()=>{ const campo = sw.dataset.c, v = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", String(v)); try{ await DB.salvarUsuario(u.id, {[campo]:v}); u[campo] = v; if(u.id === usuario.uid && perfil) perfil[campo] = v; aviso(campo === "teste" ? (v ? "Agora é conta de teste" : "Deixou de ser conta de teste") : "Salvo"); }catch(e){ sw.setAttribute("aria-checked", String(!v)); m.querySelector("#uErro").textContent = erroMsg(e); } });
+    const sqU = async v => { try{ await DB.salvarUsuario(u.id, { sqLiberadoAte: v }); u.sqLiberadoAte = v; if(u.id === usuario.uid && perfil) perfil.sqLiberadoAte = v;
+        const tx = m.querySelector("#uSqTx"); if(tx) tx.textContent = (v ? `Até ${sqDataHora(v)}. ` : "") + "Se perdeu, faz o da última sexta (uma vez só) até a hora marcada.";
+        const f = m.querySelector("#uSqFim"); if(f && !v) f.remove();
+        aviso(v ? `Super quiz liberado para ${u.nome || "a pessoa"} até ${sqDataHora(v)}` : "Liberação encerrada"); }catch(e){ m.querySelector("#uErro").textContent = erroMsg(e); } };
+    m.querySelector("#uSqOk").onclick = () => { const v = new Date(m.querySelector("#uSqAte").value).getTime(); if(!v || v <= Date.now()){ m.querySelector("#uErro").textContent = "Escolha uma data e hora no futuro."; return; } sqU(v); };
+    const sqUF = m.querySelector("#uSqFim"); if(sqUF) sqUF.onclick = () => sqU(0);
     m.querySelector("#uNomeOk").onclick = async ()=>{ const v = m.querySelector("#uNome").value.trim(); if(!v) return; try{ await DB.salvarUsuario(u.id, {nome:v}); u.nome = v; aviso("Nome salvo"); }catch(e){ m.querySelector("#uErro").textContent = erroMsg(e); } };
     // Nível de acesso: usuário, administrador de sala (com as salas atribuídas) ou master
     const sel = m.querySelector("#uPapel"), box = m.querySelector("#uSalasBox"), dica = m.querySelector("#uPapelDica");
@@ -12574,7 +12589,7 @@ function proximasSaidas(ags){
 async function admPainel(){
   const c = $("admC");
   c.innerHTML = `<section class="panel larga pn-esqueleto" aria-busy="true"><span></span><span></span><span></span></section>`;
-  const h = hoje(), q = typeof quizDoDia === "function" ? quizDoDia() : null, j = typeof janelaSuper === "function" ? janelaSuper() : null;
+  const h = hoje(), q = typeof quizDoDia === "function" ? quizDoDia() : null, j = typeof janelaSuperFixa === "function" ? janelaSuperFixa() : null;
   let us = [], rs = [], ps = [], salas = [], ags = {}, vPub = "";
   try{
     [us, rs, ps, salas, ags, vPub] = await Promise.all([listarUsuariosAdm(), DB.resultadosDoDia(h).catch(() => []), DB.listarPrivados().catch(() => []),
@@ -12603,7 +12618,8 @@ async function admPainel(){
   const temQuiz = !!(q && q.q);
   const kpi = (ir, ic, num, rot, sub, tom) => `<${ir ? `button type="button" data-ir="${ir}"` : "div"} class="pn-kpi ${tom || ""}"><span class="pn-ic" aria-hidden="true">${ic}</span><b>${num}</b><span class="pn-rot">${rot}</span><small>${sub}</small></${ir ? "button" : "div"}>`;
   const barra = p => `<i class="pn-barra" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></i>`;
-  const superTx = !j ? "" : j.aberto ? `Aberto · fecha sáb ${SQ_HORA}h` : `Abre sexta às ${SQ_HORA}h`;
+  const sqGeral = +(CONFIG.sqLiberadoAte || 0) > Date.now() ? +CONFIG.sqLiberadoAte : 0;
+  const superTx = !j ? "" : j.aberto ? `Aberto · fecha sáb ${SQ_HORA}h` : sqGeral ? `Liberado para todos até ${sqDataHora(sqGeral)}` : `Abre sexta às ${SQ_HORA}h`;
   /* precisa da sua atenção */
   const at = [];
   if(pend.length) at.push(["⏳", `<b>${pend.length}</b> ${pend.length === 1 ? "conta esperando" : "contas esperando"} aprovação`, "aprovar", "Aprovar"]);
@@ -12653,6 +12669,10 @@ async function admPainel(){
       ${prox.length ? `<ul class="lista pn-agenda">${prox.map(s => `<li><span class="pn-quando"><small>${quandoCurto(s)}</small><b>${s.a.hora}h</b></span><div class="info"><strong>${esc(tituloAg(s.a))}</strong><span>${esc((typeof PUBLICO_CURTO !== "undefined" && PUBLICO_CURTO[s.a.publico]) || "para todos")}${s.a.modo === "variar" ? " · variando" : ""}</span></div></li>`).join("")}</ul>`
         : `<div class="pn-tudo"><span aria-hidden="true">🗓️</span><b>Nenhum aviso agendado.</b><small>Agende o lembrete do quiz e o do super quiz em Avisos.</small></div>`}
     </section>
+    ${ehMaster() ? `<section class="panel sq-lib-p"><h3 class="h3">Super quiz · liberar</h3>
+      <p class="muted small">${sqGeral ? `<b>Liberado para todos até ${sqDataHora(sqGeral)}.</b> ` : ""}Quem perdeu o super quiz faz o da última sexta (${sqUltimaSexta().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}), uma vez só, até a hora marcada. Quem já fez não faz de novo. Para liberar só para uma pessoa, use Usuários › ⋯.</p>
+      <div class="field" style="margin:8px 0 0"><label for="sqGeralAte">Liberado até</label><div class="inline"><input type="datetime-local" id="sqGeralAte" value="${sqInputVal(sqGeral || sqPadrao())}" style="flex:1"><button class="btn btn-main btn-sm" id="sqGeralOk">${sqGeral ? "Mudar" : "Liberar para todos"}</button></div></div>
+      ${sqGeral ? `<div class="btn-row uma" style="margin-top:8px"><button class="btn btn-ghost btn-sm" id="sqGeralFim">Encerrar a liberação</button></div>` : ""}</section>` : ""}
     <section class="panel pn-atalhos-p"><h3 class="h3">Atalhos</h3>
       <div class="pn-atalhos">${[["jogadores", "🎮", "Ver jogadores"], ["trocas", "🔁", "Trocas"], ["avisos:enviar", "📣", "Mandar aviso"], ["licao", "📥", "Importar lição"], ["perguntas", "📝", "Perguntas"], ["cadastrar", "➕", "Novo usuário"]]
         .map(([ir, ic, t]) => `<button type="button" data-ir="${ir}"><span aria-hidden="true">${ic}</span>${t}</button>`).join("")}</div>
@@ -12660,6 +12680,10 @@ async function admPainel(){
   if(typeof ajustarGradeAdmin === "function") ajustarGradeAdmin(c);
   c.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => irAdm(b.dataset.ir));
   c.querySelectorAll("[data-lembrar], #pnLembrar").forEach(b => b.onclick = lembrarQuemNaoFez);
+  const sqG = $("sqGeralOk"), sqF = $("sqGeralFim");
+  const sqSalvar = async (v, b) => { ocupado(b, true); try{ await DB.salvarConfig({ sqLiberadoAte: v }); CONFIG.sqLiberadoAte = v; aviso(v ? `Super quiz liberado para todos até ${sqDataHora(v)}` : "Liberação do super quiz encerrada"); telaAdmin(); }catch(e){ ocupado(b, false); aviso(erroMsg(e)); } };
+  if(sqG) sqG.onclick = () => { const v = new Date($("sqGeralAte").value).getTime(); if(!v || v <= Date.now()){ aviso("Escolha uma data e hora no futuro."); return; } sqSalvar(v, sqG); };
+  if(sqF) sqF.onclick = () => sqSalvar(0, sqF);
   c.querySelectorAll("[data-jgv]").forEach(b => b.onclick = () => { if(typeof jgSel === "undefined") return; jgSel = b.dataset.jgv; jgAba = "resumo"; irAdm("jogadores"); });
 }
 
@@ -12858,7 +12882,7 @@ function fichaResumo(u, k, priv){
   const linha = (ic, rot, val) => `<li><span class="jg-li-ic" aria-hidden="true">${ic}</span><span class="jg-li-rot">${rot}</span><b>${val || '<span class="jg-nada">nenhum</span>'}</b></li>`;
   const aps = Object.values(priv.aparelhos || {}).sort((a, x) => (x.em || 0) - (a.em || 0));
   const salas = (JG.mem[u.id] || []).filter(m => m.status === "ativo" && m.salaId !== SALA_GLOBAL_ID).map(m => JG.salaMap[m.salaId]).filter(Boolean);
-  const j = typeof janelaSuper === "function" ? janelaSuper() : null, sq = u.superQuiz && j && u.superQuiz.id === j.id ? u.superQuiz : null;
+  const j = typeof janelaSuperFixa === "function" ? janelaSuperFixa() : null, sq = u.superQuiz && j && u.superQuiz.id === j.id ? u.superQuiz : null;
   const duelos = u.duelos || {}, dGanhos = Object.values(duelos).filter(v => +v > 0).length, dPerdidos = Object.values(duelos).filter(v => +v < 0).length;
   return `<div class="jg-cols">
     <section class="panel"><h3 class="h3">Visual de agora</h3>
@@ -17717,7 +17741,7 @@ document.addEventListener("click", e => {
 const SQ_PERGUNTAS = 20, SQ_HORA = 18, SQ_POR_CASA = 2;          // a cada 2 acertos, 1 casa
 const casasDoSuper = acertos => Math.floor((acertos || 0) / SQ_POR_CASA);
 /* janela desta semana (se aberta) ou da próxima: { aberto, id (data ISO da sexta), ini, fim } */
-function janelaSuper(agora){
+function janelaSuperFixa(agora){
   agora = agora || new Date();
   const dia = agora.getDay(), h = agora.getHours(); let sexta = null;
   if(dia === 5 && h >= SQ_HORA) sexta = new Date(agora);
@@ -17728,6 +17752,20 @@ function janelaSuper(agora){
   const fim = new Date(ini); fim.setDate(fim.getDate() + 1);
   return { aberto: ini <= agora && agora < fim, id: dataISO(ini), ini, fim };
 }
+/* liberação do super quiz pelo master: para todos (CONFIG.sqLiberadoAte) ou para uma pessoa (perfil.sqLiberadoAte).
+   Enquanto valer, quem perdeu faz o super quiz da ÚLTIMA sexta (o mesmo de todo mundo, uma vez só), até a hora marcada. */
+function sqLiberadoAte(p){ p = p === undefined ? perfil : p; const a = Math.max(+((typeof CONFIG === "object" && CONFIG && CONFIG.sqLiberadoAte) || 0), +((p && p.sqLiberadoAte) || 0)); return a > Date.now() ? a : 0; }
+function janelaSuper(agora){
+  const j = janelaSuperFixa(agora); if(j.aberto) return j;
+  const ate = sqLiberadoAte(); if(!ate) return j;
+  const ini = new Date(j.ini); ini.setDate(ini.getDate() - 7);
+  if(ini > (agora || new Date())) return j;
+  return { aberto: true, id: dataISO(ini), ini, fim: new Date(ate), liberado: true };
+}
+const sqDataHora = ms => { const d = new Date(ms); return d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+const sqInputVal = ms => { const d = new Date(ms), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
+const sqPadrao = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(23, 59, 0, 0); return d.getTime(); };
+const sqUltimaSexta = () => { const j = janelaSuperFixa(); const ini = new Date(j.ini); if(!j.aberto) ini.setDate(ini.getDate() - 7); return ini; };
 /* a lição da semana que termina naquela sexta */
 function licaoDoSuper(id){ return LICOES.find(L => L.dias[6] && L.dias[6].data === id) || LICOES.find(L => L.dias.some(d => d.data === id)) || null; }
 function perguntasDoSuper(L){
@@ -17769,7 +17807,7 @@ function modalRegrasSuper(){
   const j = janelaSuper(), L = licaoDoSuper(j.id), sq = meuSuper(j.id), dia = d => d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const estado = !j.aberto ? `<div class="sq-estado"><small>Abre em</small><b id="sqRegRel" data-ate="${j.ini.getTime()}">${tempoAte(j.ini - Date.now())}</b><span>${esc(dia(j.ini))}, às ${SQ_HORA}h${L ? ` · ${esc(L.numero)}: ${esc(L.titulo)}` : ""}</span></div>`
     : sq && sq.fim ? `<div class="sq-estado feito"><small>Esta semana</small><b>+${casasDoSuper(sq.acertos)} ${casasDoSuper(sq.acertos) === 1 ? "casa" : "casas"}</b><span>Você acertou ${sq.acertos} de ${sq.n}. O próximo abre ${esc(dia(new Date(j.ini.getTime() + 7 * 864e5)))}, às ${SQ_HORA}h.</span></div>`
-    : `<div class="sq-estado aberto"><small>Aberto · fecha em</small><b id="sqRegRel" data-ate="${j.fim.getTime()}">${tempoAte(j.fim - Date.now())}</b><span>${L ? `${esc(L.numero)}: ${esc(L.titulo)}` : "Sem lição cadastrada nesta semana"}${sq ? ` · você está na pergunta ${sq.q + 1} de ${sq.n}` : ""}</span></div>`;
+    : `<div class="sq-estado aberto"><small>${j.liberado ? "Liberado pelo administrador · fecha em" : "Aberto · fecha em"}</small><b id="sqRegRel" data-ate="${j.fim.getTime()}">${tempoAte(j.fim - Date.now())}</b><span>${L ? `${esc(L.numero)}: ${esc(L.titulo)}` : "Sem lição cadastrada nesta semana"}${sq ? ` · você está na pergunta ${sq.q + 1} de ${sq.n}` : ""}</span></div>`;
   const pode = j.aberto && L && !(sq && sq.fim);
   modal("Super quiz das missões", `<div class="sq-info">${estado}
       <div class="sq-regras">
