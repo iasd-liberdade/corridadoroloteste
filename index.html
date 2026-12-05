@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261205.174228">
+<meta name="versao" content="20261205.183101">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7013,6 +7013,33 @@ html body .topbar #chipConta .em{width:auto !important;height:auto !important;di
 html body .topbar #chipConta .em .avatar{width:38px !important;height:48px !important;margin:0 0 -2px !important;display:block}
 html body .topbar #chipConta.mold:not(#zz1){border:0 !important}
 html body .topbar #chipConta.mold::before{padding:3px}
+/* ====== ADMIN: cores revistas (anil + branco no selecionado + azul Missões nos botões principais, sem verde) ====== */
+html body .adm2{--ok:#5EDCFF;--d:#1FA3EC}
+/* faixa "Admin · master" no topo: anil com borda branca, sem laranja */
+html body .adm2 .adm-marca:not(#zz1){background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 55%),linear-gradient(160deg,#4F4BA6,#3D3B84) !important;border:2px solid #fff !important;box-shadow:0 4px 0 rgba(20,16,70,.55) !important}
+html body .adm2 .adm-marca-tx b{text-shadow:0 2px 0 rgba(20,16,70,.5) !important}
+html body .adm2 .adm-marca-tx small{color:#DCD9FA !important}
+/* ícone do título de cada página: quadrado branco */
+html body .adm2 .adm-pag .adm-pag-ic:not(#zz1){background:#fff !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(20,16,70,.45) !important}
+/* cartões de número (painel, trocas, jogadores): todos anil, só o ícone colorido */
+html body .adm2 .pn-kpis .pn-kpi:not(#zz1){background:radial-gradient(90% 70% at 100% 0%,rgba(255,255,255,.1),transparent 55%),linear-gradient(180deg,#5653AE,#4A4799) !important;border:2px solid rgba(255,255,255,.85) !important;box-shadow:0 4px 0 rgba(20,16,70,.45) !important}
+html body .adm2 .pn-kpi b,html body .adm2 .pn-kpi b em,html body .adm2 .pn-kpi .pn-rot{text-shadow:none !important}
+html body .adm2 .pn-kpi small{color:#DCD9FA !important;text-shadow:none !important}
+html body .adm2 .pn-barra{background:rgba(255,255,255,.18) !important}
+html body .adm2 .pn-barra i{background:linear-gradient(90deg,#5EDCFF,#1FA3EC) !important}
+/* destaque do painel (Olá, quiz de hoje): anil, anel azul */
+html body .adm2 .adm-c .pn-hero:not(#zz1){background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(150deg,#5A56B4,#3D3B84) !important;box-shadow:0 4px 0 rgba(20,16,70,.5) !important}
+html body .adm2 .pn-anel::before{background:conic-gradient(#5EDCFF calc(var(--p) * 1%),rgba(255,255,255,.18) 0) !important}
+/* abas dos avisos (Enviar, Agendados, Modelos): anil; a escolhida branca */
+html body .adm2 .av-abas button:not(#zz1){background:rgba(20,18,60,.32) !important;color:#fff !important;border:1.5px solid rgba(255,255,255,.55) !important;box-shadow:none !important}
+html body .adm2 .av-abas button[aria-selected="true"]:not(#zz1){background:#fff !important;color:#3D3B84 !important;border-color:#fff !important}
+/* botão "escolher arquivo": branco com texto anil */
+html body .adm2 .adm-c input[type=file]::file-selector-button{background:#fff !important;color:#3D3B84 !important;border:1.5px solid #fff !important;box-shadow:0 3px 0 rgba(20,16,70,.4) !important}
+/* chaves liga/desliga: azul quando ligada */
+html body .adm2 .switch[aria-checked="true"]{background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important}
+/* versões: filtro escolhido em branco */
+html body .adm2 .vr-resumo button[aria-pressed="true"]:not(#zz1){background:#fff !important;color:#3D3B84 !important;border-color:#fff !important}
+html body .adm2 .vr-resumo button[aria-pressed="true"] b{color:#3D3B84 !important}
 
 </style>
 </head>
