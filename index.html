@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261205.013156">
+<meta name="versao" content="20261205.174228">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6988,6 +6988,31 @@ html body .jg-tab table:has(.jg-carimbo) :is(th,td){padding:7px 7px !important}
 .jg-carimbo{white-space:nowrap}
 .jg-carimbo small{display:block;font-size:10.5px;font-weight:700;opacity:.8}
 .jg-carimbo small.jg-atr{color:#FFB4AB;opacity:1}
+/* ranking: os raios do sol ficam por trás de tudo (sala, compartilhar e Dia/Semana/Trimestre por cima) */
+html body .rk3>.rk3-topo,html body .rk3>.rk3-per{position:relative;z-index:2}
+/* dinheiro nas janelas bege: valores em verde escuro, legíveis */
+html body .modal .din-nota:not(#zz1){background:#fff !important;border:2px solid #fff !important;box-shadow:0 3px 0 rgba(30,26,90,.18) !important;color:#17803D !important}
+html body .modal .din-nota b{color:#17803D !important;text-shadow:none !important}
+html body .modal .din-lista li:not(#zz1){background:#fff !important;border:1px solid rgba(138,90,43,.18) !important}
+html body .modal .din-lista li b{color:#2E2B6E !important}
+html body .modal .din-lista li small{color:#5B5890 !important}
+html body .modal .din-lista em{color:#17803D !important;text-shadow:none !important}
+html body .modal .din-lista em.menos{color:#B02340 !important}
+html body .modal .din-saldo b{color:#17803D !important}
+html body .modal .din-dica b{color:#17803D !important}
+/* selos "aprovado / atualizado / publicada / pública": branco com texto anil, sem verde */
+html body .badge.ok:not(#zz1){background:#fff !important;color:#3D3B84 !important;border:1.5px solid #fff !important;box-shadow:none !important;text-shadow:none !important}
+html body .modal.gm-auto .badge.ok:not(#zz1){background:#3D3B84 !important;color:#fff !important;border-color:#3D3B84 !important}
+/* filtros (chips) selecionados em branco */
+html body .chip-f:is([aria-pressed="true"],.on):not(#zz1){background:#fff !important;color:#3D3B84 !important;border-color:#fff !important}
+html body .modal.gm-auto .modal-c .chip-f:is([aria-pressed="true"],.on):not(#zz1){background:#3D3B84 !important;color:#fff !important;border-color:#3D3B84 !important}
+/* topo das telas: avatar dentro da mesma moldura da tela inicial */
+html body .topbar #chipConta:not(#zz1){width:42px !important;height:50px !important;padding:0 !important;border-radius:12px !important;overflow:hidden !important;display:grid !important;place-items:end center !important;
+  background:linear-gradient(180deg,#f4f8ff,#cfdcf5) !important;border:1.5px solid #fff !important;box-shadow:0 3px 0 #0b1f63,0 4px 10px rgba(0,0,0,.3) !important}
+html body .topbar #chipConta .em{width:auto !important;height:auto !important;display:block !important;line-height:0 !important}
+html body .topbar #chipConta .em .avatar{width:38px !important;height:48px !important;margin:0 0 -2px !important;display:block}
+html body .topbar #chipConta.mold:not(#zz1){border:0 !important}
+html body .topbar #chipConta.mold::before{padding:3px}
 
 </style>
 </head>
