@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261204.202959">
+<meta name="versao" content="20261205.013156">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -6979,6 +6979,15 @@ html body .reacao-menu button.on:not(#zz1){background:rgba(94,220,255,.12) !impo
 html body .reacao-menu .ri-box,html body .reacao-menu .ri-box svg.ri{width:19px;height:19px}
 /* corrida: cartão grande das pistas lilás claro (opção D) */
 html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1){background:radial-gradient(90% 40% at 100% 0%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,#7A77D8,#6C69C8) !important}
+/* admin: títulos das seções (selo) em branco */
+html body .adm2 .adm-c .h3:not(#zz1){background:#fff !important;color:#3D3B84 !important;border:1.5px solid #fff !important;box-shadow:0 3px 0 rgba(30,26,90,.35) !important}
+html body .adm2 .adm-c .h3:not(#zz1) .jg-qd{color:#5B5890 !important}
+/* admin › quizzes: tabela cabe no celular, com o carimbo de quando foi feito */
+html body .jg-tab table:has(.jg-carimbo){min-width:0 !important}
+html body .jg-tab table:has(.jg-carimbo) :is(th,td){padding:7px 7px !important}
+.jg-carimbo{white-space:nowrap}
+.jg-carimbo small{display:block;font-size:10.5px;font-weight:700;opacity:.8}
+.jg-carimbo small.jg-atr{color:#FFB4AB;opacity:1}
 
 </style>
 </head>
@@ -12895,7 +12904,7 @@ function fichaQuizzes(u, k){
   const rs = (JG.res[u.id] || []).slice().sort((a, b) => String(b.data).localeCompare(String(a.data)) || (b.quando || 0) - (a.quando || 0));
   const nomeL = id => { const L = (LICOES || []).find(x => x.id === id); return L ? L.numero : id; };
   return `<section class="panel larga"><h3 class="h3">Quizzes <small class="jg-qd">${rs.length} feitos · ${fmt(k.pts)} pontos · ${rs.filter(r => r.noPrazo).length} no dia certo</small></h3>
-    ${rs.length ? `<div class="jg-tab"><table><thead><tr><th>Dia</th><th>Lição</th><th>Acertos</th><th>Pontos</th><th>Quando</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(dataCurta(r.data))}</td><td>${esc(nomeL(r.licaoId))}</td><td>${r.acertos || 0}/${r.total || 0}${r.total && r.acertos === r.total ? " 🏅" : ""}</td><td><b>${fmt(r.pts || 0)}</b></td><td>${r.noPrazo ? "no dia" : '<span class="jg-atr">atrasado</span>'}${r.auditado ? " · auditado" : ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="vazio">Ainda não fez nenhum quiz.</p>`}
+    ${rs.length ? `<div class="jg-tab"><table><thead><tr><th>Quiz</th><th>Feito em</th><th>Lição</th><th>Acertos</th><th>Pontos</th></tr></thead><tbody>${rs.map(r => { const q = r.quando ? new Date(r.quando) : null, z = n => String(n).padStart(2, "0"); const carimbo = q ? `${z(q.getDate())}/${z(q.getMonth() + 1)} · ${z(q.getHours())}:${z(q.getMinutes())}` : "—"; return `<tr><td>${esc(dataCurta(r.data))}</td><td class="jg-carimbo">${carimbo}${r.noPrazo ? "" : '<small class="jg-atr">atrasado</small>'}${r.auditado ? '<small>auditado</small>' : ""}</td><td>${esc(String(nomeL(r.licaoId)).replace(/^Lição\s*/i, ""))}</td><td>${r.acertos || 0}/${r.total || 0}${r.total && r.acertos === r.total ? " 🏅" : ""}</td><td><b>${fmt(r.pts || 0)}</b></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="vazio">Ainda não fez nenhum quiz.</p>`}
   </section>`;
 }
 
