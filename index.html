@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261205.223852">
+<meta name="versao" content="20261205.232843">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7047,6 +7047,17 @@ html body .adm2 .vr-resumo button[aria-pressed="true"] b{color:#3D3B84 !importan
 .sq-lib-u input[type=datetime-local]{min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(61,59,132,.3);font:700 14px "Barlow",sans-serif}
 /* chaves liga/desliga em todo o jogo: azul quando ligadas (sem verde) */
 html body .switch[aria-checked="true"]:not(#zz1){background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important}
+/* painel: resumo do super quiz */
+.pn-sq-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.pn-sq-n>div{background:rgba(20,18,60,.28);border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:8px 6px;text-align:center}
+.pn-sq-n b{display:block;font:900 22px/1 "Barlow",sans-serif;color:#fff}
+.pn-sq-n small{display:block;font-size:11.5px;font-weight:700;color:#DCD9FA;margin-top:3px}
+.pn-sq-rot{margin:12px 0 4px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#C9F3FF}
+.pn-sq-nao{margin-top:12px}
+.pn-sq-nao summary{cursor:pointer;font-weight:900;color:#fff;padding:9px 12px;border-radius:12px;background:rgba(20,18,60,.28);border:1.5px solid rgba(255,255,255,.45);list-style:none}
+.pn-sq-nao summary::-webkit-details-marker{display:none}
+.pn-sq-nao summary::after{content:" ▾";opacity:.8}
+.pn-sq-nao[open] summary::after{content:" ▴"}
 
 </style>
 </head>
@@ -12665,6 +12676,19 @@ async function admPainel(){
           <div class="info"><strong>${esc(r.nome || "Jogador")}</strong><span>${r.acertos || 0} de ${r.total || 0} certas${r.noPrazo === false ? " · atrasado" : ""}</span></div><span class="pts">${fmt(r.pts || 0)}</span></li>`).join("")}</ol>`
         : `<div class="pn-tudo"><span aria-hidden="true">🏁</span><b>Ninguém jogou hoje ainda.</b><small>${temQuiz && CONFIG.vapid ? "Que tal mandar um lembrete?" : "O ranking aparece quando alguém fizer o quiz."}</small></div>`}
     </section>
+    ${(() => { const sx = sqUltimaSexta(), sid = dataISO(sx), dd = sx.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+      const meu = u => u.superQuiz && u.superQuiz.id === sid ? u.superQuiz : null;
+      const fez = ativos.filter(u => meu(u) && meu(u).fim).sort((a, b) => meu(b).acertos - meu(a).acertos || (meu(a).quando || 0) - (meu(b).quando || 0));
+      const parou = ativos.filter(u => meu(u) && !meu(u).fim), nao = ativos.filter(u => !meu(u)).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+      const av = u => u.profeta ? avatarSVG(personagemDe(u.profeta, u.nivel || 0), null, u.nivel || 0) : "🙂";
+      const li = (u, tx, dir) => `<li class="pn-rank-li" data-jgv="${esc(u.id)}" role="button" tabindex="0" title="Ver a ficha"><div class="em">${av(u)}</div><div class="info"><strong>${esc(u.nome || "Jogador")}</strong><span>${tx}</span></div>${dir ? `<span class="pts">${dir}</span>` : ""}</li>`;
+      const hr = q => q ? new Date(q).toLocaleString("pt-BR", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
+      return `<section class="panel pn-sq-p"><div class="adm-cab"><h3 class="h3">Super quiz · sexta ${dd} <span class="jg-qd">${fez.length} de ${ativos.length} fizeram</span></h3></div>
+      <div class="pn-sq-n"><div><b>${fez.length}</b><small>fizeram</small></div><div><b>${parou.length}</b><small>pararam no meio</small></div><div><b>${nao.length}</b><small>não fizeram</small></div></div>
+      ${fez.length ? `<p class="pn-sq-rot">Fizeram</p><ol class="lista pn-rank">${fez.map(u => { const s = meu(u), c = casasDoSuper(s.acertos); return li(u, `${s.acertos} de ${s.n} acertos · ${hr(s.quando)}`, `+${c} ${c === 1 ? "casa" : "casas"}`); }).join("")}</ol>` : `<p class="vazio">Ninguém terminou o super quiz desta sexta ainda.</p>`}
+      ${parou.length ? `<p class="pn-sq-rot">Pararam no meio</p><ol class="lista pn-rank">${parou.map(u => { const s = meu(u); return li(u, `parou na pergunta ${Math.min(s.q + 1, s.n)} de ${s.n} · ${s.acertos} acertos`, ""); }).join("")}</ol>` : ""}
+      ${nao.length ? `<details class="pn-sq-nao"><summary>Não fizeram (${nao.length})</summary><ol class="lista pn-rank">${nao.map(u => li(u, +(u.sqLiberadoAte || 0) > Date.now() ? `liberado até ${sqDataHora(+u.sqLiberadoAte)}` : "ainda não fez", "")).join("")}</ol></details>` : ""}
+    </section>`; })()}
     <section class="panel pn-agenda-p"><div class="adm-cab"><h3 class="h3">Próximos avisos</h3><button type="button" class="btn btn-ghost btn-sm" data-ir="avisos:agendados">Agendar</button></div>
       ${prox.length ? `<ul class="lista pn-agenda">${prox.map(s => `<li><span class="pn-quando"><small>${quandoCurto(s)}</small><b>${s.a.hora}h</b></span><div class="info"><strong>${esc(tituloAg(s.a))}</strong><span>${esc((typeof PUBLICO_CURTO !== "undefined" && PUBLICO_CURTO[s.a.publico]) || "para todos")}${s.a.modo === "variar" ? " · variando" : ""}</span></div></li>`).join("")}</ul>`
         : `<div class="pn-tudo"><span aria-hidden="true">🗓️</span><b>Nenhum aviso agendado.</b><small>Agende o lembrete do quiz e o do super quiz em Avisos.</small></div>`}
@@ -12882,7 +12906,7 @@ function fichaResumo(u, k, priv){
   const linha = (ic, rot, val) => `<li><span class="jg-li-ic" aria-hidden="true">${ic}</span><span class="jg-li-rot">${rot}</span><b>${val || '<span class="jg-nada">nenhum</span>'}</b></li>`;
   const aps = Object.values(priv.aparelhos || {}).sort((a, x) => (x.em || 0) - (a.em || 0));
   const salas = (JG.mem[u.id] || []).filter(m => m.status === "ativo" && m.salaId !== SALA_GLOBAL_ID).map(m => JG.salaMap[m.salaId]).filter(Boolean);
-  const j = typeof janelaSuperFixa === "function" ? janelaSuperFixa() : null, sq = u.superQuiz && j && u.superQuiz.id === j.id ? u.superQuiz : null;
+  const sqId = typeof sqUltimaSexta === "function" ? dataISO(sqUltimaSexta()) : "", sq = u.superQuiz && sqId && u.superQuiz.id === sqId ? u.superQuiz : null;
   const duelos = u.duelos || {}, dGanhos = Object.values(duelos).filter(v => +v > 0).length, dPerdidos = Object.values(duelos).filter(v => +v < 0).length;
   return `<div class="jg-cols">
     <section class="panel"><h3 class="h3">Visual de agora</h3>
@@ -12893,7 +12917,7 @@ function fichaResumo(u, k, priv){
       <div class="jg-ajudas">${Object.keys(AJUDAS).map(t => `<div class="jg-aj"><span aria-hidden="true">${AJUDAS[t].ic}</span><b>${k.ajudas[t]}</b><small>${esc(AJUDAS[t].nome)}</small><em>ganhou ${k.ajudasG[t]} · usou ${k.ajudasU[t] || 0}</em></div>`).join("")}</div>
       <p class="muted small">As ajudas são prêmios das missões. ${nv >= NIVEL_PULAR ? "" : `"Pular" só vale a partir do nível ${NIVEL_PULAR}.`}</p>
       <h3 class="h3 jg-h3b">Desafios e super quiz</h3>
-      <ul class="jg-lista">${linha("⚔️", "Desafios ganhos", String(dGanhos))}${linha("🏳️", "Desafios perdidos", String(dPerdidos))}${linha("🪙", "Moedas presas em desafios", String(k.emJogo))}${linha("🏁", "Super quiz desta semana", sq ? (sq.fim ? `feito: ${sq.acertos} acertos` : `parou na ${sq.q + 1}ª de ${sq.n}`) : (j && j.aberto ? "ainda não fez" : "fechado agora"))}</ul>
+      <ul class="jg-lista">${linha("⚔️", "Desafios ganhos", String(dGanhos))}${linha("🏳️", "Desafios perdidos", String(dPerdidos))}${linha("🪙", "Moedas presas em desafios", String(k.emJogo))}${linha("🏁", "Super quiz da última sexta", sq ? (sq.fim ? `feito: ${sq.acertos} acertos` : `parou na ${sq.q + 1}ª de ${sq.n}`) : (j && j.aberto ? "ainda não fez" : "fechado agora"))}</ul>
     </section>
     <section class="panel"><h3 class="h3">Conquistas</h3>
       ${GRUPOS_CQ.map(g => { const l = k.cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length; return `<div class="jg-cq"><div class="jg-cq-cab"><b>${g.ic} ${g.nome}</b><small>${n}/${l.length}${n === l.length ? ` · ✓ +${g.premio} moedas` : ""}</small></div><div class="jg-cq-l">${l.map(c => `<span class="${c.on ? "on" : ""}" title="${esc(c.t)}: ${esc(c.d)}">${c.ic}</span>`).join("")}</div></div>`; }).join("")}
