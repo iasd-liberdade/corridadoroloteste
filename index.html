@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261206.140832">
+<meta name="versao" content="20261206.160752">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -21473,7 +21473,6 @@ async function sqVerPerguntas(x){
       ${tem ? `<span class="${ok ? "sqv-certa" : "sqv-sua"}">Respondeu: ${esc(op(p, r))}${ok ? " ✓" : ""}</span>${ok ? "" : `<span class="sqv-certa">Correta: ${esc(op(p, p.c))}</span>`}` : `<span class="sqv-certa">Correta: ${esc(op(p, p.c))}</span>`}${p.ref ? `<small>${esc(p.ref)}</small>` : ""}</div></li>`; }).join("");
   modal(`Super quiz · sexta ${sqDataCurta(x.id)}`, `<div class="sqv">
       <p class="sqv-cab"><b>${esc(L.numero)}: ${esc(L.titulo)}</b><span>${x.acertos || 0} de ${x.fim ? x.n : (x.q || 0)} acertos${x.fim ? ` · +${casasDoSuper(x.acertos || 0)} casas` : " · em andamento"}</span></p>
-      ${resp ? "" : `<p class="note">Este super quiz foi feito antes de o jogo guardar as respostas, então aqui aparecem só as perguntas e as respostas corretas. A partir de agora, cada resposta fica salva.</p>`}
       <ol class="sqv-lista">${linhas || `<li class="vazio">Nenhuma pergunta respondida.</li>`}</ol>
       <div class="btn-row uma"><button type="button" class="btn btn-ghost" id="sqvVoltar">Voltar</button></div></div>`, (m, fechar) => {
     m.querySelector("#sqvVoltar").onclick = () => { fechar(); modalRegrasSuper("hist"); };
