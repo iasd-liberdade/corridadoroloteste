@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261206.002916">
+<meta name="versao" content="20261206.140832">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7088,6 +7088,17 @@ html body .modal .sq-estado small:not(#zz1),html body .modal .sq-estado span:not
 html body .modal .sq-estado.aberto b{color:#5EDCFF !important}
 html body .modal .sqh-abas button:not(#zz1){color:#3D3B84 !important;background:transparent !important;border:0 !important;box-shadow:none !important}
 html body .modal .sqh-abas button[aria-selected="true"]:not(#zz1){background:#3D3B84 !important;color:#fff !important;box-shadow:0 2px 0 rgba(20,16,70,.35) !important}
+/* início: "Estudar" em destaque (azul, à esquerda) e "Fazer o quiz" à direita, no anil */
+html body .v2 .v3-palco .hm-acoes:has(#inJogar) #inEstudar:not(#zz1){order:-2 !important;background:linear-gradient(180deg,#5EDCFF,#1FA3EC) !important;color:#0B2A5A !important;border:1.5px solid #fff !important;box-shadow:0 4px 0 #1366B8,0 8px 14px rgba(20,15,70,.25) !important;min-height:40px !important;font-size:15px !important;font-weight:900 !important}
+html body .v2 .v3-palco .hm-acoes:has(#inEstudar) #inJogar:not(#zz1){order:0 !important;background:linear-gradient(180deg,#6364BC,#4847A6) !important;color:#fff !important;border:0 !important;box-shadow:0 4px 0 #39367D !important;min-height:40px !important;font-size:15px !important}
+html body .v2 .v3-palco .hm-acoes:has(#inEstudar) #inJogar svg{fill:#fff !important;color:#fff !important}
+html body .v2 .v3-palco .hm-acoes:has(#inEstudar) #inJogar::after{display:none !important}
+/* figurinha: "Proposta enviada" legível no bege */
+html body .modal .qt-ja:not(#zz1){color:#3D3B84 !important;background:#fff !important;border:1.5px solid rgba(61,59,132,.25) !important;border-radius:999px !important;padding:6px 12px !important;font-weight:900 !important;text-shadow:none !important;opacity:1 !important;white-space:nowrap}
+html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar) > .btn:not(#zz1){flex:1 1 0 !important;min-width:0 !important;padding-left:8px !important;padding-right:8px !important;white-space:nowrap !important;font-size:14.5px !important}
+html body .v2 .v3-palco .hm-acoes:has(#inEstudar) #inJogar::before{border-left-width:10px !important;border-top-width:6px !important;border-bottom-width:6px !important;margin-right:7px !important}
+html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar):not(#zz1){grid-template-columns:1fr 1fr !important;display:grid !important}
+html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar) > .btn:not(#zz1){grid-column:auto !important;font-size:14px !important;justify-content:center !important}
 
 </style>
 </head>
