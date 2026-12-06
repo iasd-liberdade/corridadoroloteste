@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261206.160752">
+<meta name="versao" content="20261206.163230">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7099,6 +7099,10 @@ html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar) > .btn:not(#zz1)
 html body .v2 .v3-palco .hm-acoes:has(#inEstudar) #inJogar::before{border-left-width:10px !important;border-top-width:6px !important;border-bottom-width:6px !important;margin-right:7px !important}
 html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar):not(#zz1){grid-template-columns:1fr 1fr !important;display:grid !important}
 html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar) > .btn:not(#zz1){grid-column:auto !important;font-size:14px !important;justify-content:center !important}
+/* perfil do jogador: Editar + Editar personagem lado a lado */
+.gm-pf-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.gm-pf-bts .gm-edit{margin-top:0 !important}
+html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B84 !important;border:1.5px solid rgba(61,59,132,.3) !important;box-shadow:0 4px 0 rgba(61,59,132,.35) !important}
 
 </style>
 </head>
@@ -20581,10 +20585,12 @@ function modalPerfilJogador(aba){
     html: `<div class="gm-pf"><div class="gm-pf-av${classeMoldura(minhaMoldura())}">${meuAvatar()}</div>
         <div class="gm-pf-tx"><b class="gm-pf-nome">${esc(perfil.nome || "Jogador")}</b><small>${esc(nomeNivel(nv))} · ${esc(nomeDoPersonagem(meuBoneco(), nv) || "")}</small>
           <div class="gm-pf-nv"><span>Nível:</span><span class="gm-estrela"><b>${nv}</b></span><span class="gm-barra"><i style="width:${Math.max(6, noNivel * 20)}%"></i><em>${casas >= 1 ? `${noNivel} de 5 casas` : "faça a 1ª missão"}</em></span></div>
-          <button type="button" class="gm-btn laranja gm-edit" id="gmEdit">Editar</button></div></div>
+          <div class="gm-pf-bts"><button type="button" class="gm-btn laranja gm-edit" id="gmEdit">Editar</button><button type="button" class="gm-btn gm-edit gm-edit-pers" id="gmEditPers">Editar personagem</button></div></div></div>
       <h4 class="gm-tit">Estatísticas</h4>
       <div class="gm-tabela">${est.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
-    ligar(p, fechar){ p.querySelector("#gmEdit").onclick = () => modalEditarPerfil(() => { fechar(); modalPerfilJogador(); }); }
+    ligar(p, fechar){ p.querySelector("#gmEdit").onclick = () => modalEditarPerfil(() => { fechar(); modalPerfilJogador(); });
+      p.querySelector("#gmEditPers").onclick = () => { if(typeof tocar === "function") tocar("toque"); fechar(); document.querySelectorAll(".modal-bg").forEach(x => x.remove());
+        nav("loja"); lojaAba = "pers"; pzAba = "p"; lojaCat = ""; telaPersonalizar(); }; }
   };
   const grupos = gmHtmlConquistas(cqs, true);
   const cqAba = { k: "cq", t: "Conquistas", n: feitas || "", html: grupos, ligar(p){ ligarShareCq(p); } };
