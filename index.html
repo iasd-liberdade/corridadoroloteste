@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261206.000801">
+<meta name="versao" content="20261206.002916">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -21416,7 +21416,8 @@ function sqLicaoDe(x){ return (x.licaoId && LICOES.find(L => L.id === x.licaoId)
 function modalRegrasSuper(abaIni){
   const j = janelaSuper(), L = licaoDoSuper(j.id), sq = meuSuper(j.id), dia = d => d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const estado = !j.aberto ? `<div class="sq-estado"><small>Abre em</small><b id="sqRegRel" data-ate="${j.ini.getTime()}">${tempoAte(j.ini - Date.now())}</b><span>${esc(dia(j.ini))}, às ${SQ_HORA}h${L ? ` · ${esc(L.numero)}: ${esc(L.titulo)}` : ""}</span></div>`
-    : sq && sq.fim ? `<div class="sq-estado feito"><small>Esta semana</small><b>+${casasDoSuper(sq.acertos)} ${casasDoSuper(sq.acertos) === 1 ? "casa" : "casas"}</b><span>Você acertou ${sq.acertos} de ${sq.n}. O próximo abre ${esc(dia(new Date(janelaSuperFixa().ini.getTime() + (janelaSuperFixa().aberto ? 7 * 864e5 : 0))))}, às ${SQ_HORA}h.</span></div>`
+    : sq && sq.fim ? (() => { const jf = janelaSuperFixa(), prox = new Date(jf.ini.getTime() + (jf.aberto ? 7 * 864e5 : 0)), Lp = licaoDoSuper(dataISO(prox));
+        return `<div class="sq-estado"><small>Próximo abre em</small><b id="sqRegRel" data-ate="${prox.getTime()}">${tempoAte(prox - Date.now())}</b><span>${esc(dia(prox))}, às ${SQ_HORA}h${Lp ? ` · ${esc(Lp.numero)}: ${esc(Lp.titulo)}` : ""}</span></div>`; })()
     : `<div class="sq-estado aberto"><small>${j.liberado ? "Liberado pelo administrador · fecha em" : "Aberto · fecha em"}</small><b id="sqRegRel" data-ate="${j.fim.getTime()}">${tempoAte(j.fim - Date.now())}</b><span>${L ? `${esc(L.numero)}: ${esc(L.titulo)}` : "Sem lição cadastrada nesta semana"}${sq ? ` · você está na pergunta ${sq.q + 1} de ${sq.n}` : ""}</span></div>`;
   const pode = j.aberto && L && !(sq && sq.fim);
   const hist = sqHistLista();
@@ -21458,10 +21459,10 @@ async function sqVerPerguntas(x){
   const op = (p, k) => p.vf ? (k ? "Falso" : "Verdadeiro") : `${LETRAS[k]}: ${p.o[k]}`;
   const linhas = pergs.map((p, i) => { const r = resp ? resp[i] : undefined, tem = r !== undefined && r !== null, ok = tem && r === p.c;
     return `<li class="sqv-it ${tem ? (ok ? "ok" : "erro") : ""}"><div class="sqv-n">${tem ? (ok ? "✓" : "✕") : i + 1}</div><div class="sqv-tx"><b>${i + 1}. ${esc(p.p)}</b>
-      ${tem && !ok ? `<span class="sqv-sua">Sua resposta: ${esc(op(p, r))}</span>` : ""}<span class="sqv-certa">Certa: ${esc(op(p, p.c))}</span>${p.ref ? `<small>${esc(p.ref)}</small>` : ""}</div></li>`; }).join("");
+      ${tem ? `<span class="${ok ? "sqv-certa" : "sqv-sua"}">Respondeu: ${esc(op(p, r))}${ok ? " ✓" : ""}</span>${ok ? "" : `<span class="sqv-certa">Correta: ${esc(op(p, p.c))}</span>`}` : `<span class="sqv-certa">Correta: ${esc(op(p, p.c))}</span>`}${p.ref ? `<small>${esc(p.ref)}</small>` : ""}</div></li>`; }).join("");
   modal(`Super quiz · sexta ${sqDataCurta(x.id)}`, `<div class="sqv">
       <p class="sqv-cab"><b>${esc(L.numero)}: ${esc(L.titulo)}</b><span>${x.acertos || 0} de ${x.fim ? x.n : (x.q || 0)} acertos${x.fim ? ` · +${casasDoSuper(x.acertos || 0)} casas` : " · em andamento"}</span></p>
-      ${resp ? "" : `<p class="note">As suas respostas começaram a ficar guardadas a partir desta versão. Aqui estão as perguntas e as respostas certas.</p>`}
+      ${resp ? "" : `<p class="note">Este super quiz foi feito antes de o jogo guardar as respostas, então aqui aparecem só as perguntas e as respostas corretas. A partir de agora, cada resposta fica salva.</p>`}
       <ol class="sqv-lista">${linhas || `<li class="vazio">Nenhuma pergunta respondida.</li>`}</ol>
       <div class="btn-row uma"><button type="button" class="btn btn-ghost" id="sqvVoltar">Voltar</button></div></div>`, (m, fechar) => {
     m.querySelector("#sqvVoltar").onclick = () => { fechar(); modalRegrasSuper("hist"); };
