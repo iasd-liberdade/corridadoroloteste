@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261207.170322">
+<meta name="versao" content="20261207.193156">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -18223,7 +18223,7 @@ const FIG_FOTOS_OBJ = new Set(("folha flor nuvem arca pomba_ramo estrelas tenda 
   "tunica arca_alianca fornalha tumulo barco escudo espada sandalias ancora calice coroa_vida").split(" "));
 const figTemFoto = c => c.t === "p" ? FIG_FOTOS.has(c.k) : FIG_FOTOS_OBJ.has(c.k);
 /* imagens refeitas depois de publicadas: o endereço muda (?v=) para o navegador buscar de novo em vez de usar a guardada */
-const FIG_VERSAO = { "o:coracao": 2, "o:escudo": 2, "p:abraao": 3, "p:amos": 3, "p:davi": 3, "p:debora": 3, "p:elias": 3, "p:eliseu": 3, "p:enoque": 3, "p:farao": 3, "p:gideao": 3, "p:habacuque": 3, "p:hulda": 3, "p:isaias": 3, "p:jeremias": 3, "p:jo": 3, "p:jose": 3, "p:josue": 3, "p:miqueias": 3, "p:miria": 3, "p:moises": 3, "p:nata": 3, "p:noe": 3, "p:raabe": 3, "p:rute": 3, "p:salomao": 4, "p:samuel": 3, "p:sansao": 3, "p:sara": 3, "p:zaqueu": 3, "o:arca": 2, "o:pomba_ramo": 2, "o:estrelas": 2, "o:tabuas": 2, "o:cajado": 3, "o:candelabro": 2, "o:trombeta": 2, "o:livro": 2, "o:lamparina": 2, "o:coracao": 2, "o:nuvem": 2, "o:tenda": 2 };
+const FIG_VERSAO = { "o:coracao": 2, "o:escudo": 2, "p:abraao": 3, "p:amos": 3, "p:davi": 3, "p:debora": 3, "p:elias": 3, "p:eliseu": 3, "p:enoque": 3, "p:farao": 3, "p:gideao": 3, "p:habacuque": 3, "p:hulda": 3, "p:isaias": 3, "p:jeremias": 3, "p:jo": 3, "p:jose": 3, "p:josue": 3, "p:miqueias": 3, "p:miria": 3, "p:moises": 3, "p:nata": 3, "p:noe": 3, "p:raabe": 3, "p:rute": 3, "p:salomao": 4, "p:samuel": 3, "p:sansao": 3, "p:sara": 3, "p:zaqueu": 3, "o:arca": 2, "o:pomba_ramo": 2, "o:estrelas": 2, "o:tabuas": 2, "o:cajado": 3, "o:candelabro": 2, "o:trombeta": 2, "o:livro": 2, "o:lamparina": 2, "o:coracao": 2, "o:nuvem": 2, "o:tenda": 2 }; Object.assign(FIG_VERSAO, { "o:harpa": 5, "o:cajado": 5, "o:coluna": 5, "o:livro": 5, "o:carta": 5, "o:cetro": 5, "o:candelabro": 5, "o:jarro": 5, "o:tamborim": 5, "o:arca": 5, "o:estrela": 5, "o:flor": 5, "o:trigo": 5, "o:tumulo": 5, "o:chama": 5, "o:trombeta": 5, "o:palmeira": 5, "o:calice": 5, "o:ancora": 5 });
 /* 3 (26/11/2026): 28 personagens com imagem nova, marcados um a um em FIG_VERSAO */
 const FIG_VERSAO_P = 2;          /* personagens: 2 = pés e barra da túnica refeitos, olhos sem a marca branca (20/11/2026) */
 const figArquivo = c => (c.t === "p" ? "" : "o_") + c.k + ".webp" + (FIG_VERSAO[c.id] ? "?v=" + FIG_VERSAO[c.id] : c.t === "p" ? "?v=" + FIG_VERSAO_P : "");
