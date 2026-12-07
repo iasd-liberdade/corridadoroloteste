@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261207.221740">
+<meta name="versao" content="20261207.222537">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -18306,7 +18306,7 @@ const FIG_ICONE = {
 };
 /* figurinha do Apocalipse: a carta pronta em imagem (pequena na grade, grande no destaque) */
 function htmlFigApo(c, n, opts){
-  const tem = n > 0, tag = opts.botao === false ? "div" : "button", cheia = /(^| )grande( |$)/.test(opts.cls || ""), arq = "a_" + c.k + ".webp?v=" + APO_V;
+  const tem = n > 0, tag = opts.botao === false ? "div" : "button", cheia = /(^| )grande( |$)/.test(opts.cls || ""), arq = (tem ? "a_" : "as_") + c.k + ".webp?v=" + APO_V;          // sem a figurinha: a mesma carta com o desenho só em sombra
   return `<${tag} ${tag === "button" ? 'type="button"' : ""} class="fig ${cheia ? "cheia" : "leve"} r-${c.rar} ${tem ? "tem" : "falta"} fig-ap ${opts.cls || ""}" data-fig="${c.id}" ${opts.attr || ""} aria-label="${esc(c.nome)}, ${ALBUM_ROT[c.rar].toLowerCase()}${tem ? "" : ", falta"}">
     <span class="ct ct-ap"><img src="${FIG_DIR}${cheia ? "g" : "m"}/${arq}" alt="" decoding="async" draggable="false"></span>
     ${tem && n > 1 && !opts.semConta ? `<em class="fig-x">×${n}</em>` : ""}${c.rar !== "comum" && !cheia ? `<span class="fig-faixa" aria-hidden="true">${c.rar === "rara" ? "Rara" : "Lendária"}</span>` : ""}${tem && c.rar !== "comum" && !cheia ? `<span class="fig-brilho" aria-hidden="true"></span>` : ""}</${tag}>`;
