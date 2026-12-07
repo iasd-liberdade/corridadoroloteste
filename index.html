@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261206.163230">
+<meta name="versao" content="20261207.154939">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7103,6 +7103,9 @@ html body .v2 .v3-palco .hm-acoes:has(#inJogar):has(#inEstudar) > .btn:not(#zz1)
 .gm-pf-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .gm-pf-bts .gm-edit{margin-top:0 !important}
 html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B84 !important;border:1.5px solid rgba(61,59,132,.3) !important;box-shadow:0 4px 0 rgba(61,59,132,.35) !important}
+/* figurinha grande: nome em duas linhas, o painel cresce para cima */
+.fig.cheia .ct-nome.l2{white-space:normal;line-height:.9}
+.fig.cheia .ct-pn:has(.ct-nome.l2){height:auto !important;min-height:calc(164*var(--u));padding-bottom:calc(36*var(--u))}
 
 </style>
 </head>
@@ -18280,6 +18283,18 @@ function figParticulas(c){
   return o.join("");
 }
 /* tamanho da letra do nome para caber na largura (medidas no quadro de 500 x 700) */
+const _figCv = (() => { try{ return document.createElement("canvas").getContext("2d"); }catch(e){ return null; } })();
+function figLarg(t, fs){ if(!_figCv) return t.length * fs * 0.5; _figCv.font = `400 ${fs}px "Bebas Neue","Arial Narrow",sans-serif`; return _figCv.measureText(String(t).toUpperCase()).width + 1.6 * String(t).length; }
+try{ if(document.fonts && !document.fonts.check('40px "Bebas Neue"')) document.fonts.load('40px "Bebas Neue"'); }catch(e){}
+/* nome da carta grande: uma linha se couber grande; senão, duas linhas equilibradas */
+function figNomeCheia(nome){
+  const W = 360, cabe = (t, max) => { let fs = max; while(fs > 24 && figLarg(t, fs) > W) fs--; return fs; };
+  const um = cabe(nome, 60), p = nome.split(" ");
+  if(um >= 46 || p.length < 2) return [esc(nome), um, 1];
+  let m = null;
+  for(let i = 1; i < p.length; i++){ const a = p.slice(0, i).join(" "), b = p.slice(i).join(" "), t = Math.max(figLarg(a, 50), figLarg(b, 50)); if(!m || t < m[0]) m = [t, a, b]; }
+  return [esc(m[1]) + "<br>" + esc(m[2]), Math.min(cabe(m[1], 54), cabe(m[2], 54)), 2];
+}
 const figFonte = (letras, larg, max) => Math.max(24, Math.min(max, Math.floor((larg / Math.max(1, letras) - 1.6) / 0.37)));
 function figNomeLeve(nome){
   const p = nome.split(" ");
@@ -18296,7 +18311,7 @@ function htmlFigurinha(c, n, opts){
   const pg = ALBUM_PAGINAS[c.pg], ex = figExtra(c), foto = figTemFoto(c), gemas = c.rar === "comum" ? 1 : c.rar === "rara" ? 2 : 3;
   const bon = foto ? `<img class="ct-bon ${c.t === "p" ? "ct-foto" : "ct-foto ct-fobj"}" src="${FIG_DIR}p/${figArquivo(c)}"${cheia && tem ? ` data-g="${FIG_DIR}g/${figArquivo(c)}"` : ""} data-id="${c.id}"${c.t === "o" ? ' data-cls="ct-bon ct-spr obj"' : ""} alt="" decoding="async" onerror="figSemFoto(this)">`
                    : `<span class="ct-bon ct-spr${c.t === "o" ? " obj" : ""}" data-figimg="${c.id}"></span>`;
-  const nm = cheia ? [esc(c.nome), figFonte(c.nome.length, 356, 60)] : figNomeLeve(c.nome), nome = `<b class="ct-nome" style="--fs:${nm[1]}">${nm[0]}</b>`;
+  const nm = cheia ? figNomeCheia(c.nome) : figNomeLeve(c.nome), nome = `<b class="ct-nome${nm[2] === 2 ? " l2" : ""}" style="--fs:${nm[1]}">${nm[0]}</b>`;
   const painel = !cheia ? nome : `<span class="ct-l1"><span class="ct-tit">${nome}<i class="ct-sub">${esc(ex[0])}</i></span><span class="ct-med"><svg viewBox="0 0 24 24" aria-hidden="true">${FIG_ICONE[pg.id]}</svg></span></span>
         <span class="ct-fio"><i></i></span>
         <span class="ct-chips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.400 8.100 8.100 2.400-8.100 2.400L12 22.500l-2.400-8.100L1.500 12l8.100-2.400z"/></svg>${esc(ex[1])}</span>${c.ref ? `<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4.800c3.300-1.200 6.400-1 9.500 1 3.100-2 6.200-2.200 9.500-1v13.700c-3.300-1.200-6.400-1-9.500 1-3.100-2-6.200-2.200-9.500-1z"/><path d="M12 6.200v13" stroke="#0009" stroke-width="1.400"/></svg>${esc(c.ref)}</span>` : ""}</span>
