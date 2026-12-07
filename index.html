@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261207.224735">
+<meta name="versao" content="20261207.225321">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -18079,12 +18079,13 @@ const ALBUM_PAGINAS = [
   { id: "exilio", nome: "Exílio e Retorno", ref: "Ezequiel a Neemias", cor: "#1C9FD0", p: ["hulda", "habacuque", "ezequiel", "daniel", "ester", "esdras", "neemias", "zacarias", "joel", "jonas"], o: ["livro", "torre", "roda", "leao", "gafanhoto", "peixe", "lamparina", "fornalha"] },
   { id: "jesus", nome: "Jesus e os Evangelhos", ref: "Mateus a João", cor: "#E8505D", p: ["isabel", "ana", "joao", "maria", "josenazare", "messias", "pedro", "madalena", "zaqueu"], o: ["onda", "manjedoura", "estrela", "martelo", "pao", "rede", "pomba", "ovelha_chao", "tumulo"] },
   { id: "igreja", nome: "Igreja e Missão", ref: "Atos ao Apocalipse", cor: "#2BA486", p: ["filha", "lidia", "timoteo", "barnabe", "paulo", "joaoap", "ellen"], o: ["carta", "asas", "pena", "coracao", "barco", "escudo", "espada", "sandalias", "ancora", "calice", "coroa_vida"] },
-  { id: "ap1", nome: "A Visão em Patmos", ref: "Apocalipse 1 a 3", cor: "#2E7E99", p: [], o: [], a: ["joao", "filho_homem", "candelabros", "estrelas", "chaves", "espada", "arvore", "pedra", "estrela_manha", "porta"], porPag: 5 },
-  { id: "ap2", nome: "O Trono e o Rolo", ref: "Apocalipse 4 e 5", cor: "#B8892E", p: [], o: [], a: ["trono", "ancioes", "ser_leao", "ser_novilho", "ser_homem", "ser_aguia", "mar_vidro", "rolo", "cordeiro", "leao_juda"], porPag: 5 },
-  { id: "ap3", nome: "Os Sete Selos", ref: "Apocalipse 6 a 8", cor: "#A8303C", p: [], o: [], a: ["cavalo_branco", "cavalo_vermelho", "cavalo_preto", "cavalo_amarelo", "altar", "sol_lua", "anjo_ventos", "selo", "multidao", "anjo_incenso"], porPag: 5 },
-  { id: "ap4", nome: "As Sete Trombetas", ref: "Apocalipse 8 a 11", cor: "#B5652A", p: [], o: [], a: ["trombetas", "saraiva", "montanha", "absinto", "gafanhoto", "abadom", "cavalo_leao", "anjo_forte", "testemunha", "arca"], porPag: 5 },
-  { id: "ap5", nome: "O Grande Conflito", ref: "Apocalipse 12 a 14", cor: "#7B3FA0", p: [], o: [], a: ["mulher_sol", "dragao", "miguel", "besta_mar", "besta_terra", "666", "anjo1", "anjo2", "anjo3", "foice"], porPag: 5 },
-  { id: "ap6", nome: "A Vitória", ref: "Apocalipse 15 a 22", cor: "#C9A23A", p: [], o: [], a: ["tacas", "ras", "babilonia", "moinho", "cavaleiro_fiel", "anjo_chave", "livro_vida", "nova_jerusalem", "rio", "arvore_frutos"], porPag: 5 }
+  { id: "ap1", nome: "A Visão em Patmos", ref: "Apocalipse 1 e 2", cor: "#2E7E99", p: [], o: [], a: ["joao", "filho_homem", "candelabros", "estrelas", "chaves", "espada", "arvore", "pedra", "estrela_manha"] },
+  { id: "ap2", nome: "O Trono e o Rolo", ref: "Apocalipse 3 a 5", cor: "#B8892E", p: [], o: [], a: ["porta", "trono", "ancioes", "ser_leao", "ser_novilho", "ser_homem", "ser_aguia", "mar_vidro", "rolo"] },
+  { id: "ap3", nome: "Os Sete Selos", ref: "Apocalipse 5 a 7", cor: "#A8303C", p: [], o: [], a: ["cordeiro", "leao_juda", "cavalo_branco", "cavalo_vermelho", "cavalo_preto", "cavalo_amarelo", "altar", "sol_lua", "anjo_ventos"] },
+  { id: "ap4", nome: "As Sete Trombetas", ref: "Apocalipse 7 a 9", cor: "#B5652A", p: [], o: [], a: ["selo", "multidao", "anjo_incenso", "trombetas", "saraiva", "montanha", "absinto", "gafanhoto", "abadom"] },
+  { id: "ap5", nome: "O Grande Conflito", ref: "Apocalipse 9 a 13", cor: "#7B3FA0", p: [], o: [], a: ["cavalo_leao", "anjo_forte", "testemunha", "arca", "mulher_sol", "dragao", "miguel", "besta_mar", "besta_terra"] },
+  { id: "ap6", nome: "Os Anjos e as Taças", ref: "Apocalipse 13 a 18", cor: "#8E2B4F", p: [], o: [], a: ["666", "anjo1", "anjo2", "anjo3", "foice", "tacas", "ras", "babilonia", "moinho"] },
+  { id: "ap7", nome: "A Vitória", ref: "Apocalipse 19 a 22", cor: "#C9A23A", p: [], o: [], a: ["cavaleiro_fiel", "anjo_chave", "livro_vida", "nova_jerusalem", "rio", "arvore_frutos"] }
 ];
 /* RARIDADES: 8 lendárias, 15 raras e o resto comuns (85). No máximo uma lendária por página, para nenhuma página ficar muito mais difícil que as outras. */
 const ALBUM_LENDARIAS = new Set(["p:messias", "o:tumulo", "p:abraao", "o:arca", "p:moises", "p:davi", "p:daniel", "p:paulo"]);
@@ -18321,8 +18322,8 @@ function htmlVagaApo(c){
       <img class="vg-som obj" src="${FIG_DIR}p/${figArquivo(c)}" alt="" loading="lazy" decoding="async">
       <span class="vg-nome" style="--fs:${nm[1]}">${nm[0]}</span></span></button>`;
 }
-Object.assign(FIG_ICONE, {"ap1": "<path d=\"M11 2h2v5h-2z\"/><path d=\"M5 7h14v2.200H5z\"/><path d=\"M6 9.200h2.400v6H6zM15.600 9.200H18v6h-2.400zM10.800 9.200h2.400v8h-2.400z\"/><path d=\"M6.500 18h11v3h-11z\"/>", "ap2": "<path d=\"M2.800 17.500h18.400L22.800 7.600l-5.700 4.100L12 4.500 6.900 11.700 1.200 7.600z\"/><rect x=\"2.800\" y=\"19.200\" width=\"18.400\" height=\"2.300\" rx=\".8\"/>", "ap3": "<circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500l1.600 3.500 3.800.4-2.900 2.500.9 3.700L12 14.700l-3.400 1.900.9-3.700-2.900-2.500 3.800-.4z\" fill=\"#0007\"/>", "ap4": "<path d=\"M2 9.500h3.500l9.500-6v17l-9.500-6H2z\"/><path d=\"M17.500 8.500q2.500 3.500 0 7\" fill=\"none\" stroke=\"#0007\" stroke-width=\"2\" stroke-linecap=\"round\"/>", "ap5": "<path d=\"M12.600 1.800c.7 3.900 5.400 6 5.400 11.300a6 6 0 0 1-12 0c0-2.400 1.100-4.200 2.400-5.400 0 2.300.9 3.600 2.200 3.700-.3-3.400-.5-6.200 2-9.600z\"/>", "ap6": "<path d=\"M12 1.800l2.700 6.900 7.300.4-5.700 4.700 1.900 7.200L12 17l-6.200 4 1.900-7.200L2 9.100l7.300-.4z\"/>"});
-Object.assign(FIG_CENA, {"ap1": ["", ""], "ap2": ["", ""], "ap3": ["", ""], "ap4": ["", ""], "ap5": ["", ""], "ap6": ["", ""]});
+Object.assign(FIG_ICONE, {"ap1": "<path d=\"M11 2h2v5h-2z\"/><path d=\"M5 7h14v2.200H5z\"/><path d=\"M6 9.200h2.400v6H6zM15.600 9.200H18v6h-2.400zM10.800 9.200h2.400v8h-2.400z\"/><path d=\"M6.500 18h11v3h-11z\"/>", "ap2": "<path d=\"M2.800 17.500h18.400L22.800 7.600l-5.700 4.100L12 4.500 6.900 11.700 1.200 7.600z\"/><rect x=\"2.800\" y=\"19.200\" width=\"18.400\" height=\"2.300\" rx=\".8\"/>", "ap3": "<circle cx=\"12\" cy=\"12\" r=\"9.500\"/><path d=\"M12 6.500l1.600 3.500 3.800.4-2.900 2.500.9 3.700L12 14.700l-3.400 1.900.9-3.700-2.900-2.500 3.800-.4z\" fill=\"#0007\"/>", "ap4": "<path d=\"M2 9.500h3.500l9.500-6v17l-9.500-6H2z\"/><path d=\"M17.500 8.500q2.500 3.500 0 7\" fill=\"none\" stroke=\"#0007\" stroke-width=\"2\" stroke-linecap=\"round\"/>", "ap5": "<path d=\"M12.600 1.800c.7 3.900 5.400 6 5.400 11.300a6 6 0 0 1-12 0c0-2.400 1.100-4.200 2.400-5.400 0 2.300.9 3.600 2.200 3.700-.3-3.400-.5-6.200 2-9.600z\"/>", "ap6": "<path d=\"M3 6h18a9 9 0 0 1-18 0z\"/><path d=\"M10 15h4v4h3v2.500H7V19h3z\"/>", "ap7": "<path d=\"M12 1.800l2.700 6.900 7.300.4-5.700 4.700 1.900 7.200L12 17l-6.200 4 1.900-7.200L2 9.100l7.300-.4z\"/>"});
+Object.assign(FIG_CENA, {"ap1": ["", ""], "ap2": ["", ""], "ap3": ["", ""], "ap4": ["", ""], "ap5": ["", ""], "ap6": ["", ""], "ap7": ["", ""]});
 /* brilhos e estrelinhas da carta grande, sempre nos mesmos lugares para a mesma figurinha */
 function figParticulas(c){
   const r = albumRng("fig" + c.n), o = [], qtd = c.rar === "comum" ? 20 : c.rar === "rara" ? 30 : 42, est = c.rar === "comum" ? 3 : c.rar === "rara" ? 8 : 14;
@@ -18759,7 +18760,7 @@ async function modalTrocar(op){
 const ALBUNS = [
   { id: "at", nome: "Antigo Testamento", sub: "Da criação ao retorno do exílio", pgs: ["eden", "exodo", "reis", "exilio"], cor: "#2F56B8", cor2: "#0C1648", capa: ["davi", "moises", "ester"], premio: 80 },
   { id: "nt", nome: "Novo Testamento", sub: "De Belém à igreja que espera", pgs: ["jesus", "igreja"], cor: "#C2405A", cor2: "#460C22", capa: ["maria", "messias", "pedro"], premio: ALBUM_MOEDAS_ALBUM },
-  { id: "ap", nome: "Apocalipse", sub: "A revelação de Jesus Cristo", pgs: ["ap1", "ap2", "ap3", "ap4", "ap5", "ap6"], cor: "#6E1019", cor2: "#0E0204", capa: ["cavalo_amarelo", "filho_homem", "besta_mar"], capaApo: true, premio: ALBUM_MOEDAS_ALBUM }
+  { id: "ap", nome: "Apocalipse", sub: "A revelação de Jesus Cristo", pgs: ["ap1", "ap2", "ap3", "ap4", "ap5", "ap6", "ap7"], cor: "#6E1019", cor2: "#0E0204", capa: ["cavalo_amarelo", "filho_homem", "besta_mar"], capaApo: true, premio: ALBUM_MOEDAS_ALBUM }
 ];
 ALBUNS.forEach(a => { a.paginas = [].concat(...a.pgs.map(id => ((ALBUM_PAGINAS.find(p => p.id === id) || {}).folhas || []).map(fo => fo.i))); a.cartas = [].concat(...a.paginas.map(i => ALBUM_FOLHAS[i].cartas)); });
 const albumDe = i => ALBUNS.find(a => a.paginas.includes(i)) || ALBUNS[0];
