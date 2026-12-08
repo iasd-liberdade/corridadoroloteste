@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.132436">
+<meta name="versao" content="20261208.133422">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7210,6 +7210,12 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dpm-revela.on{color:#2B2580 !important}
 .dpm-rol{position:relative}
 .dp-cutuca{width:100%;min-height:44px}
+.dpe-tx{margin:0 0 10px;font-size:14px;color:#3B3670}
+.dpe-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dpe-it{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#fff;border:1.5px solid #E2D3F5;cursor:pointer;color:#2B2580;font:inherit}
+.dpe-it:hover,.dpe-it:focus-visible{border-color:#2B2580}
+.dpe-it b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpe-av{width:52px;height:62px;display:grid;place-items:center}.dpe-av .avatar{width:48px;height:58px}
 .dp-master{display:grid;gap:6px;justify-items:center;text-align:center}
 .dp-master small{font-size:12px;color:var(--muted)}
 .dpc{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -7810,6 +7816,9 @@ function dbFirebase(){
     /* cutucadas da dupla: id = dia_de_para (só pode criar, uma por dia) */
     async cutucar(c){ await col("cutucadas").doc(c.id).set(c); },
     async cutucadasPara(uid, dia){ return lista(col("cutucadas").where("para","==",uid).where("dia","==",dia)); },
+    /* escolha de dupla (quem ficou sem dupla): id = sala_dia_uid (uma por dia por pessoa) */
+    async escolherDupla(id, e){ await col("duplasEscolha").doc(id).set(e); },
+    async escolhasDeDupla(salaId, dia){ return lista(col("duplasEscolha").where("salaId","==",salaId).where("dia","==",dia)); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
     async progressoDaLicao(uid, licaoId){ return lista(col("progresso").where("uid","==",uid).where("licaoId","==",licaoId)); },
@@ -7973,6 +7982,8 @@ function dbLocal(){
     async apagarComentario(postId, id){ const d = ler(); if(d.coms && d.coms[postId]) delete d.coms[postId][id]; const p = (d.mural || {})[postId]; if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); gravar(d); },
     async cutucar(c){ const d = ler(); d.cut = d.cut || {}; if(d.cut[c.id]) throw { code: "permission-denied" }; d.cut[c.id] = c; gravar(d); },
     async cutucadasPara(uid, dia){ const d = ler(); return Object.values(d.cut || {}).filter(c => c.para === uid && c.dia === dia); },
+    async escolherDupla(id, e){ const d = ler(); d.dpEsc = d.dpEsc || {}; if(d.dpEsc[id]) throw { code: "permission-denied" }; d.dpEsc[id] = e; gravar(d); },
+    async escolhasDeDupla(salaId, dia){ const d = ler(); return Object.values(d.dpEsc || {}).filter(e => e.salaId === salaId && e.dia === dia); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
     async anotacoesDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId==="nota-"+licaoId); },
@@ -20753,6 +20764,18 @@ async function duplaRefazDe(s, dia, forcar){
   if(forcar || !c || Date.now() - c.em > 60000){ try{ const f = await DB.getSala(s.id); _dpRefaz[s.id] = { em: Date.now(), v: (f && f.duplaRefaz) || {} }; }catch(e){ _dpRefaz[s.id] = { em: Date.now(), v: (c && c.v) || s.duplaRefaz || {} }; } }
   return +(_dpRefaz[s.id].v[dia] || 0);
 }
+const _dpEsc = {};
+async function duplaEscolhasDe(s, dia, forcar){
+  const k = s.id + "|" + dia, c = _dpEsc[k];
+  if(!forcar && c && Date.now() - c.em < 30000) return c.v;
+  let v = c ? c.v : []; try{ v = await DB.escolhasDeDupla(s.id, dia); }catch(e){}
+  _dpEsc[k] = { em: Date.now(), v }; return v;
+}
+async function duplaEscolher(s, dia, par){
+  const e = { de: usuario.uid, par, dia, salaId: s.id, salaNome: s.nome || "", nome: (perfil && perfil.nome) || "", quando: Date.now() };
+  await DB.escolherDupla(s.id + "_" + dia + "_" + usuario.uid, e);
+  const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
+}
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
@@ -20769,7 +20792,12 @@ async function duplasDaSala(s, dia){
   let solo = null;
   if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
-  return { pares, solo, novos: fora, fora, lista, nonce };
+  /* quem ficou sem dupla (o ímpar e quem não entrou no sorteio) pode escolher outra pessoa que também está sem dupla */
+  const livres = new Set([solo, ...fora].filter(Boolean)), escolhidas = [];
+  const esc = (await duplaEscolhasDe(s, dia)).sort((a, b) => (a.quando || 0) - (b.quando || 0));
+  esc.forEach(e => { if(livres.has(e.de) && livres.has(e.par) && e.de !== e.par){ pares.push([e.de, e.par]); escolhidas.push(e.de + "|" + e.par); livres.delete(e.de); livres.delete(e.par); } });
+  const foraLivre = fora.filter(id => livres.has(id)), soloLivre = solo && livres.has(solo) ? solo : null;
+  return { pares, solo: soloLivre, novos: foraLivre, fora: foraLivre, livres: [...livres], escolhidas, lista, nonce };
 }
 async function duplasRanking(s, dia){
   const d = await duplasDaSala(s, dia), L = duplaLicaoDoDia(dia); if(!d) return null;
@@ -20851,10 +20879,10 @@ async function rkDuplasCorpo(sala, lic){
       <p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${esc(primeiro(par))} já fez o quiz de hoje.` : `${esc(primeiro(par))} ainda não fez o quiz de hoje.`} ${fezHoje(eu) ? "" : "Falta você também!"}</p>
       ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Você já cutucou ${esc(primeiro(par))} hoje</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar ${esc(primeiro(par))}</button>`}
       ${v ? `<p class="dp-vale">Se o dia terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
-  } else if(R.solo === eu){
-    h += `<section class="panel dp-minha dp-sem"><p>Hoje o sorteio deixou você <b>sem dupla</b>. Amanhã tem sorteio novo. O seu ranking individual continua valendo normalmente.</p></section>`;
-  } else if(R.novos.includes(eu)){
-    h += `<section class="panel dp-minha dp-sem"><p>Hoje você não está nas duplas. Faça o quiz da lição e fique de olho no sorteio de amanhã!</p></section>`;
+  } else if(R.livres.includes(eu)){
+    const outros = R.livres.filter(id => id !== eu);
+    h += `<section class="panel dp-minha dp-sem"><p>${R.solo === eu ? "Hoje o sorteio deixou você <b>sem dupla</b>." : "Hoje você ainda não tem dupla."} ${outros.length ? "Você pode escolher a sua dupla entre quem também está sem dupla:" : "No momento ninguém mais está sem dupla. Amanhã tem sorteio novo!"}</p>
+      ${outros.length ? `<button type="button" class="btn btn-main dp-cutuca" id="dpEscolher">🤝 Escolher minha dupla</button>` : ""}</section>`;
   }
   if(!R.lst.length) h += `<section class="panel"><p class="vazio">A sala ainda não tem jogadores suficientes para formar duplas.</p></section>`;
   else {
@@ -20867,8 +20895,25 @@ async function rkDuplasCorpo(sala, lic){
   if(ehMaster()) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
   $("rkCorpo").innerHTML = h;
   { const bc = $("dpCutucar"); if(bc) bc.onclick = () => duplaCutucar(sala, bc.dataset.par, P(bc.dataset.par).nome, bc); }
+  { const be = $("dpEscolher"); if(be) be.onclick = () => { tocar("toque");
+      const outros = R.livres.filter(id => id !== eu);
+      modal("Escolher dupla", `<p class="dpe-tx">Quem também está sem dupla hoje:</p><div class="dpe-lista">${outros.map(id => { const j = P(id);
+          return `<button type="button" class="dpe-it" data-esc="${esc(id)}"><span class="dpe-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span><b>${esc(j.nome)}</b></button>`; }).join("")}</div>`,
+        (m, fechar) => m.querySelectorAll("[data-esc]").forEach(b => b.onclick = async () => {
+          const id = b.dataset.esc, nome = P(id).nome;
+          if(!(await confirmar("Escolher dupla", `Formar dupla com ${nome} hoje? Não dá para trocar depois.`, "Formar dupla", "btn-main"))) return;
+          m.querySelectorAll("[data-esc]").forEach(x => x.disabled = true);
+          try{
+            const atual = await duplasDaSala(sala, dia).catch(() => null);
+            await duplaEscolhasDe(sala, dia, true); const de = await duplasDaSala(sala, dia);
+            if(!de || !de.livres.includes(id) || !de.livres.includes(eu)){ fechar(); aviso(`${String(nome).split(" ")[0]} já formou dupla com outra pessoa. Escolha outra!`); rkDuplasCorpo(sala, lic); return; }
+            await duplaEscolher(sala, dia, id); fechar(); tocar("subiu"); try{ confetes(); }catch(e){}
+            aviso(`Agora você e ${String(nome).split(" ")[0]} são dupla hoje!`); rkDuplasCorpo(sala, lic);
+          }catch(e){ m.querySelectorAll("[data-esc]").forEach(x => x.disabled = false); aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para escolher: ou você já escolheu hoje, ou a escolha ainda não foi liberada no servidor." : erroMsg(e)); }
+        }));
+    }; }
   { const br = $("dpRefazer"); if(br) br.onclick = async () => {
-      if(!(await confirmar("Refazer o sorteio", `Sortear de novo as duplas de hoje da sala ${esc(sala.nome)}? Os pontos de hoje passam a contar para as duplas novas.`, "Sortear de novo", "btn-main"))) return;
+      if(!(await confirmar("Refazer o sorteio", `Sortear de novo as duplas de hoje da sala ${sala.nome}? Os pontos de hoje passam a contar para as duplas novas.`, "Sortear de novo", "btn-main"))) return;
       br.disabled = true;
       try{ const n = (await duplaRefazDe(sala, dia, true)) + 1; await DB.salvarSala(sala.id, { duplaRefaz: { [dia]: n } }); _dpRefaz[sala.id] = { em: Date.now(), v: Object.assign({}, (_dpRefaz[sala.id] || {}).v, { [dia]: n }) };
         tocar("subiu"); aviso("Sorteio refeito! Quem abrir o app vai ver a dupla nova."); rkDuplasCorpo(sala, lic); }
@@ -20916,16 +20961,16 @@ function duplaAvisoDoDia(){
       const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length){ _duplaAvisoTentando = false; return; }
       const itens = [];
       for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
-        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid) itens.push({ s, d, solo: true }); }
-      const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0)).join(",");
-      if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce))){ _duplaAvisoTentando = false; return; }
+        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1)) itens.push({ s, d, solo: true }); }
+      const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0) + (it.par ? ":" + it.par : "")).join(",");
+      if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce && !it.d.escolhidas.length))){ _duplaAvisoTentando = false; return; }
       if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
       lsSet(chave, assinatura); _duplaAvisoTentando = false;
       const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
       const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
       const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
       const blocos = itens.map((it, k) => it.solo
-        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b>. Amanhã tem sorteio novo.</p></div>`
+        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b>. ${it.d.livres.length > 1 ? "Toque em <b>Ver as duplas</b> para escolher a sua dupla entre quem também está sem dupla." : "Amanhã tem sorteio novo."}</p></div>`
         : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small>
            <div class="dpm-reel" data-reel="${k}" aria-hidden="true"><div class="dpm-faixa"></div><span class="dpm-mira"></span></div>
            <p class="dpm-revela" data-rev="${k}" aria-live="polite">Sorteando a sua dupla…</p>
