@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.133422">
+<meta name="versao" content="20261208.150340">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14379,6 +14379,15 @@ MAPAS.forEach(mp => mp.terr.forEach((tr, ti) => tr.casas.forEach((evento, ci) =>
   if(PREMIOS_FIXOS[g]) premio = PREMIOS_FIXOS[g];
   MISSOES.push({ t: evento, d, meta, premio: premio || null, n: g, casa: g - mp.ini, mapa: mp.i, terr: ti });
 })));
+/* Missões equilibradas: nenhuma leva mais de uns 3 dias (no máximo 2 quizzes no prazo, no máximo 10.000 pontos).
+   Só muda daqui para a frente: as missões já cumpridas continuam cumpridas. */
+const MISSAO_TETO = { seq: 2, prazo: 2, pontos: 10000, acertos: 12, quizzes: 3, gabaritos: 2, quizPts: 4500 };
+MISSOES.forEach((m, i) => {
+  let [k, a] = m.meta, k2 = k, a2 = a;
+  if(k === "semanas"){ k2 = i % 2 ? "seq" : "prazo"; a2 = 2; }
+  else if(MISSAO_TETO[k] != null) a2 = Math.min(a, MISSAO_TETO[k]);
+  if(k2 !== k || a2 !== a){ m.meta = [k2, a2]; m.d = textoMeta(k2, a2); }
+});
 
 
 /* Regra antiga (metas somadas desde o primeiro quiz). Só serve para, uma única vez, manter o que cada jogador já tinha
