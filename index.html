@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.004737">
+<meta name="versao" content="20261208.005129">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -7163,6 +7163,18 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dp-pts em{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#fff;color:#2B2580}
 .dp-nota{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 .dp-av{cursor:pointer}
+.dpm{display:grid;gap:12px;text-align:center}
+.dpm-bloco{display:grid;gap:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(43,37,128,.15)}
+.dpm-sala{font-weight:800;color:#2B2580;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px}
+.dpm-par{display:flex;align-items:center;justify-content:center;gap:12px}
+.dpm-p{display:grid;justify-items:center;gap:4px;min-width:0;flex:1}
+.dpm-p b{font-size:15px;color:#2B2580;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpm-av{width:64px;height:72px;display:grid;place-items:center}
+.dpm-av .avatar{width:56px;height:68px}
+.dpm-mais{font-size:28px;font-weight:900;color:#2B2580}
+.dpm-solo,.dpm-tx{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
+.dpm-obs{color:#6A6690;font-size:12px}
+.dpm .btn-row{display:flex;gap:8px}.dpm .btn-row .btn{flex:1}
 </style>
 </head>
 <body class="sem-menu">
@@ -8491,7 +8503,8 @@ function nav(tab){
   if(typeof carregarNotificacoes === "function") carregarNotificacoes();        // confere reações novas (no máximo a cada 90 s)
   if(typeof conferirDesafios === "function" && Date.now() - desafiosEm > 3 * MIN) conferirDesafios().catch(()=>{});      // e desafios (no máximo a cada 3 min)
   if(typeof conferirTrocas === "function") conferirTrocas();
-  if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas dos dias que já acabaram (no máximo a cada 10 min)                    // e propostas de troca de figurinha (no máximo a cada 3 min)
+  if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas dos dias que já acabaram (no máximo a cada 10 min)
+  if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
   ({ inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
@@ -20649,6 +20662,43 @@ async function duplaConferirPremio(){
     }
     if(mudou) mjSalvar();
   }catch(e){ console.warn("duplas", e); }
+}
+/* ao entrar (uma vez por dia): mostra qual é a dupla de hoje, em cada sala */
+let _duplaAvisoTentando = false;
+function duplaAvisoDoDia(){
+  if(_duplaAvisoTentando || !usuario || !perfil) return;
+  const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid; if(lsGet(chave, "") === hj) return;
+  _duplaAvisoTentando = true;
+  const tentar = async n => {
+    const ocupado = tabAtual !== "inicio" || document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav, .mg-caixa, #mjTela");
+    if(ocupado){ if(n < 90) setTimeout(() => tentar(n + 1), 1000); else _duplaAvisoTentando = false; return; }
+    try{
+      const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length){ _duplaAvisoTentando = false; return; }
+      const itens = [];
+      for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
+        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid) itens.push({ s, d, solo: true }); }
+      if(!itens.length || hoje() !== hj || lsGet(chave, "") === hj){ _duplaAvisoTentando = false; return; }
+      if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
+      lsSet(chave, hj); _duplaAvisoTentando = false;
+      const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
+      const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
+      const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
+      const blocos = itens.map(it => it.solo
+        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). Amanhã tem sorteio novo.</p></div>`
+        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><div class="dpm-par"><div class="dpm-p">${av(eu)}<b>Você</b></div><span class="dpm-mais" aria-hidden="true">+</span><div class="dpm-p">${av(pessoa(it.d, it.par))}<b>${esc(pessoa(it.d, it.par).nome)}</b></div></div>
+           ${it.d.pares.length < DUPLA_MIN ? `<small class="dpm-obs">Nesta sala o prêmio das duplas vale a partir de ${DUPLA_MIN} duplas.</small>` : ""}</div>`).join("");
+      const temPar = itens.some(it => !it.solo);
+      modal("Sua dupla de hoje", `<div class="dpm">${blocos}
+        ${temPar ? `<p class="dpm-tx">Façam o quiz de hoje: os pontos dos dois se somam. Amanhã, cada um da <b>1ª dupla</b> da sala ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas (2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]}).</p>` : ""}
+        <div class="btn-row"><button type="button" class="btn btn-ghost" id="dpmVer">Ver as duplas</button><button type="button" class="btn btn-main" id="dpmOk">Bora!</button></div></div>`,
+        (m, fechar) => {
+          m.querySelector("#dpmOk").onclick = () => { tocar("toque"); fechar(); };
+          m.querySelector("#dpmVer").onclick = () => { tocar("toque"); fechar(); const s = (itens.find(it => !it.solo) || itens[0]).s;
+            try{ definirSala(s.id); }catch(e){} rkVista = "ranking"; lsSet(KEY + ":rkVista", "ranking"); rkPeriodo = "duplas"; lsSet(KEY + ":rkPeriodo", "duplas"); corridaVista = "pista"; nav("ranking"); };
+        });
+    }catch(e){ _duplaAvisoTentando = false; console.warn("aviso das duplas", e); }
+  };
+  setTimeout(() => tentar(0), 1200);
 }
 async function telaRankingPontos(){
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), lic = cfg.atual || cfg.lics[cfg.lics.length - 1];
