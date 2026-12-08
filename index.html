@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.004320">
+<meta name="versao" content="20261208.004737">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
@@ -8491,7 +8491,7 @@ function nav(tab){
   if(typeof carregarNotificacoes === "function") carregarNotificacoes();        // confere reações novas (no máximo a cada 90 s)
   if(typeof conferirDesafios === "function" && Date.now() - desafiosEm > 3 * MIN) conferirDesafios().catch(()=>{});      // e desafios (no máximo a cada 3 min)
   if(typeof conferirTrocas === "function") conferirTrocas();
-  if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas da lição que acabou (no máximo a cada 10 min)                    // e propostas de troca de figurinha (no máximo a cada 3 min)
+  if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas dos dias que já acabaram (no máximo a cada 10 min)                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
   ({ inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
@@ -20553,33 +20553,35 @@ async function telaRanking(){
   return telaRankingPontos();
 }
 /* ============================================================
-   DUPLAS DA SEMANA
-   - Em cada sala (a global não tem), as duplas são sorteadas no começo de cada lição (sábado, 0h).
-   - Entram no sorteio os membros ativos que já estavam na sala antes da lição começar; quem entra depois
-     espera o sorteio do sábado seguinte. Número ímpar: um fica sem dupla naquela semana.
-   - O sorteio é fixo (a mesma semente "dupla|sala|lição" para todos os aparelhos): não grava nada no Firebase.
-   - Pontos da dupla = soma dos pontos do quiz dos dois naquela lição (os mesmos do ranking da Semana).
-   - Prêmio quando a lição acaba: 1ª dupla 50, 2ª 30, 3ª 20 moedas para CADA um (empate: todos ganham).
-     Só em sala com pelo menos DUPLA_MIN duplas e só dupla com pontos. Um prêmio por lição por jogador
-     (quem está em várias salas fica com a melhor colocação). Vale a partir da lição de DUPLA_DESDE.
-   - O prêmio fica em perfil.minis.ganho["dupla|<lição>"] (entra no total de moedas como os prêmios dos jogos).
+   DUPLAS DO DIA
+   - Em cada sala (a global não tem), as duplas são sorteadas todo dia, à meia-noite.
+   - Entram no sorteio os membros ativos que já estavam na sala antes do dia começar; quem entra depois
+     espera o sorteio do dia seguinte. Número ímpar: um fica sem dupla naquele dia.
+   - O sorteio é fixo (a mesma semente "dupla|sala|dia" para todos os aparelhos): não grava nada no Firebase.
+   - Pontos da dupla = soma dos pontos do quiz dos dois naquele dia (os mesmos do ranking do Dia).
+   - Prêmio no dia seguinte: 1ª dupla 50, 2ª 30, 3ª 20 moedas para CADA um (empate: todos ganham).
+     Só em sala com pelo menos DUPLA_MIN duplas e só dupla com pontos. Um prêmio por dia por jogador
+     (quem está em várias salas fica com a melhor colocação). Vale a partir de DUPLA_DESDE; confere até 7 dias para trás.
+   - O prêmio fica em perfil.minis.ganho["dupla|AAAA-MM-DD"] (entra no total de moedas como os prêmios dos jogos).
    ============================================================ */
-const DUPLA_PREMIOS = [50, 30, 20], DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-05";
-function duplaInicioMs(L){ return new Date(L.dias[0].data + "T00:00:00").getTime(); }
-async function duplasDaSala(s, L){
-  if(!s || s.global || s.vazia || !L || !L.dias) return null;
+const DUPLA_PREMIOS = [50, 30, 20], DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-07";
+const duplaLicaoDoDia = dia => LICOES.find(l => l.dias && l.dias.some(d => d.data === dia)) || null;
+function duplaDiaMais(dia, n){ const d = new Date(dia + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function duplaDiaTexto(dia){ return dia === hoje() ? "hoje" : dia.slice(8, 10) + "/" + dia.slice(5, 7); }
+async function duplasDaSala(s, dia){
+  if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
-  const ini = duplaInicioMs(L), lista = c.lista || [];
+  const ini = new Date(dia + "T00:00:00").getTime(), lista = c.lista || [];
   const ids = lista.filter(m => (m.quando || 0) < ini).map(m => m.uid).sort();
   const novos = lista.filter(m => (m.quando || 0) >= ini).map(m => m.uid);
-  const rnd = albumRng("dupla|" + s.id + "|" + L.id);
+  const rnd = albumRng("dupla|" + s.id + "|" + dia);
   for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
   return { pares, solo: ids.length % 2 ? ids[ids.length - 1] : null, novos, lista };
 }
-async function duplasRanking(s, L){
-  const d = await duplasDaSala(s, L); if(!d) return null;
-  const res = (await resultadosDaSala(s, { licaoId: L.id })).filter(r => r.licaoId === L.id);
+async function duplasRanking(s, dia){
+  const d = await duplasDaSala(s, dia), L = duplaLicaoDoDia(dia); if(!d) return null;
+  const res = L ? (await resultadosDaSala(s, { licaoId: L.id })).filter(r => r.licaoId === L.id && r.data === dia) : [];
   const t = {}; res.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); });
   const lst = d.pares.map(([a, b]) => ({ a, b, pa: t[a] || 0, pb: t[b] || 0, p: (t[a] || 0) + (t[b] || 0) })).sort((x, y) => y.p - x.p);
   let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
@@ -20590,8 +20592,7 @@ const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <=
 async function rkDuplasCorpo(sala, lic){
   const vivo = () => $("rkCorpo") && rkPeriodo === "duplas" && tabAtual === "ranking" && salaAtual().id === sala.id;
   if(!sala || sala.global || sala.vazia){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">As duplas são sorteadas dentro de cada sala da turma. A sala global não tem duplas: escolha a sua sala acima.</p></section>`; return; }
-  const L = LICOES.find(x => x.id === (lic && lic.id)) || LICOES[indiceLicaoAtual()];
-  const R = await duplasRanking(sala, L); if(!vivo()) return;
+  const dia = hoje(), R = await duplasRanking(sala, dia); if(!vivo()) return;
   if(!R){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">Não foi possível montar as duplas agora.</p></section>`; return; }
   const pessoas = pessoasDaSala(sala, R.res), eu = usuario.uid, hj = hoje();
   const P = id => { const p = pessoas[id] || {}, m = R.lista.find(x => x.uid === id) || {}; return { uid: id, nome: p.nome && p.nome !== "?" ? p.nome : (m.nome || "Jogador"), profeta: p.profeta || m.profeta || "", nivel: p.nivel || m.nivel || 0 }; };
@@ -20600,49 +20601,53 @@ async function rkDuplasCorpo(sala, lic){
   const fezHoje = id => R.res.some(r => r.uid === id && r.data === hj);
   const medalha = pos => pos <= 3 ? ["🥇", "🥈", "🥉"][pos - 1] : pos + "º";
   const minha = R.lst.find(x => x.a === eu || x.b === eu);
-  let h = `<section class="panel dp-info"><b>Duplas da ${esc(L.numero || "lição")}</b><p>Sorteadas no sábado, dentro da sala. Os pontos do quiz dos dois se somam. No fim da lição, cada um da dupla ganha: <b>1º +${DUPLA_PREMIOS[0]}</b>, <b>2º +${DUPLA_PREMIOS[1]}</b> e <b>3º +${DUPLA_PREMIOS[2]}</b> moedas.</p></section>`;
+  let h = `<section class="panel dp-info"><b>Duplas de hoje</b><p>Todo dia tem sorteio novo, dentro da sala. Os pontos do quiz de hoje dos dois se somam. Amanhã, cada um da dupla ganha: <b>1º +${DUPLA_PREMIOS[0]}</b>, <b>2º +${DUPLA_PREMIOS[1]}</b> e <b>3º +${DUPLA_PREMIOS[2]}</b> moedas.</p></section>`;
   if(minha){
     const par = minha.a === eu ? minha.b : minha.a, pe = minha.a === eu ? minha.pa : minha.pb, pp = minha.a === eu ? minha.pb : minha.pa, v = duplaPremioDe(R, minha);
-    h += `<section class="panel dp-minha"><div class="dp-minha-cab"><span>Sua dupla</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
+    h += `<section class="panel dp-minha"><div class="dp-minha-cab"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
       <div class="dp-minha-par"><div class="dp-pess">${av(eu)}<b>Você</b><small>${fmt(pe)} pts</small></div><span class="dp-mais" aria-hidden="true">+</span><div class="dp-pess">${av(par)}<b>${esc(P(par).nome)}</b><small>${fmt(pp)} pts</small></div></div>
       <div class="dp-total"><span>Total da dupla</span><b>${fmt(minha.p)}</b></div>
       <p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${esc(primeiro(par))} já fez o quiz de hoje.` : `${esc(primeiro(par))} ainda não fez o quiz de hoje.`} ${fezHoje(eu) ? "" : "Falta você também!"}</p>
-      ${v ? `<p class="dp-vale">Se terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
+      ${v ? `<p class="dp-vale">Se o dia terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
   } else if(R.solo === eu){
-    h += `<section class="panel dp-minha dp-sem"><p>Nesta semana o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). No sábado tem sorteio novo. O seu ranking individual continua valendo normalmente.</p></section>`;
+    h += `<section class="panel dp-minha dp-sem"><p>Hoje o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). Amanhã tem sorteio novo. O seu ranking individual continua valendo normalmente.</p></section>`;
   } else if(R.novos.includes(eu)){
-    h += `<section class="panel dp-minha dp-sem"><p>Você entrou na sala depois do sorteio desta semana. <b>No sábado você entra no sorteio das duplas.</b></p></section>`;
+    h += `<section class="panel dp-minha dp-sem"><p>Você entrou na sala depois do sorteio de hoje. <b>Amanhã você já entra no sorteio das duplas.</b></p></section>`;
   }
   if(!R.lst.length) h += `<section class="panel"><p class="vazio">A sala ainda não tem jogadores suficientes para formar duplas.</p></section>`;
   else {
     h += `<section class="panel dp-lista-p"><ol class="dp-lista">${R.lst.map(x => { const v = duplaPremioDe(R, x), meu = x.a === eu || x.b === eu;
       return `<li class="${meu ? "eu" : ""} ${x.p > 0 && x.pos <= 3 ? "p" + x.pos : ""}"><span class="dp-pos">${x.p > 0 ? medalha(x.pos) : "–"}</span><span class="dp-avs">${av(x.a)}${av(x.b)}</span>
         <span class="dp-nomes"><b>${x.b === eu ? `Você e ${esc(primeiro(x.a))}` : `${esc(primeiro(x.a))} e ${esc(primeiro(x.b))}`}</b><small>${x.b === eu ? `${fmt(x.pb)} + ${fmt(x.pa)}` : `${fmt(x.pa)} + ${fmt(x.pb)}`}</small></span><span class="dp-pts"><b>${fmt(x.p)}</b>${v ? `<em>+${v}</em>` : ""}</span></li>`; }).join("")}</ol>
-      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla nesta semana: ${esc(P(R.solo).nome)}.</p>` : ""}
+      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla hoje: ${esc(P(R.solo).nome)}.</p>` : ""}
       ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
   }
   $("rkCorpo").innerHTML = h;
   /* tocar no boneco abre o perfil (o clique em [data-perfil] já é tratado para a página inteira) */
 }
-/* prêmio das duplas da lição que acabou (conferido pelo próprio jogador, uma vez por lição) */
+/* prêmio das duplas dos dias que já acabaram (conferido pelo próprio jogador, uma vez por dia; olha até 7 dias para trás) */
 let _duplaConfEm = 0;
 async function duplaConferirPremio(){
   try{
     if(!usuario || !perfil || Date.now() - _duplaConfEm < 10 * 60000) return;
-    const i = indiceLicaoAtual(), ant = LICOES[i - 1]; if(!ant || !ant.dias || ant.dias[0].data < DUPLA_DESDE || hoje() <= ant.dias[6].data) return;
-    const m = mjDados(), chave = "dupla|" + ant.id; if(m.ganho[chave] != null) return;
+    const m = mjDados(), hj = hoje(), dias = [];
+    for(let k = 7; k >= 1; k--){ const d = duplaDiaMais(hj, -k); if(d >= DUPLA_DESDE && m.ganho["dupla|" + d] == null && duplaLicaoDoDia(d)) dias.push(d); }
+    if(!dias.length) return;
     const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length) return;
     _duplaConfEm = Date.now();
-    let melhor = 0, onde = null, pos = 0, falhou = false;
-    for(const s of salas){
-      const R = await duplasRanking(s, ant).catch(() => null); if(!R){ falhou = true; continue; }
-      const x = R.lst.find(x => x.a === usuario.uid || x.b === usuario.uid); if(!x) continue;
-      const v = duplaPremioDe(R, x); if(v > melhor){ melhor = v; onde = s; pos = x.pos; }
+    let mudou = false;
+    for(const dia of dias){
+      let melhor = 0, onde = null, pos = 0, falhou = false;
+      for(const s of salas){
+        const R = await duplasRanking(s, dia).catch(() => null); if(!R){ falhou = true; continue; }
+        const x = R.lst.find(x => x.a === usuario.uid || x.b === usuario.uid); if(!x) continue;
+        const v = duplaPremioDe(R, x); if(v > melhor){ melhor = v; onde = s; pos = x.pos; }
+      }
+      if((falhou && !melhor) || m.ganho["dupla|" + dia] != null) continue;          // tenta de novo mais tarde
+      m.ganho["dupla|" + dia] = melhor; mudou = true;          // 0 = conferido, sem prêmio
+      if(melhor) ganhouMoedas(melhor, `${pos}º lugar nas duplas de ${duplaDiaTexto(dia)} (sala ${onde.nome})`);
     }
-    if(falhou && !melhor) return;          // tenta de novo mais tarde
-    if(m.ganho[chave] != null) return;
-    m.ganho[chave] = melhor; mjSalvar();          // 0 = conferido, sem prêmio
-    if(melhor) ganhouMoedas(melhor, `${pos}º lugar nas duplas da sala ${onde.nome}`);
+    if(mudou) mjSalvar();
   }catch(e){ console.warn("duplas", e); }
 }
 async function telaRankingPontos(){
