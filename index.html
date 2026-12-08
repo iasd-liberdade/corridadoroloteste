@@ -2,8 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.005129">
+<meta name="versao" content="20261208.043225">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
+   Vale para telas de toque com o lado menor a partir de 600 px (iPad, tablets Android). Computador não muda. */
+(function(){
+  const vp = document.querySelector('meta[name="viewport"]'); if(!vp) return;
+  const original = vp.getAttribute("content");
+  const ajustar = () => {
+    const toque = window.matchMedia && matchMedia("(pointer: coarse)").matches, sw = screen.width, sh = screen.height, menor = Math.min(sw, sh);
+    if(!toque || menor < 600){ if(vp.getAttribute("content") !== original) vp.setAttribute("content", original); document.documentElement.classList.remove("tablet"); return; }
+    const retrato = (window.orientation != null ? Math.abs(window.orientation) !== 90 : sh >= sw), largura = retrato ? Math.min(sw, sh) : Math.max(sw, sh);
+    const w = Math.round(retrato ? Math.max(430, Math.min(560, largura / 1.7)) : Math.max(480, Math.min(590, largura / 2)));
+    vp.setAttribute("content", `width=${w}, user-scalable=no, viewport-fit=cover`);
+    document.documentElement.classList.add("tablet");
+  };
+  ajustar();
+  window.addEventListener("orientationchange", () => setTimeout(ajustar, 60));
+  window.addEventListener("resize", () => { clearTimeout(ajustar._t); ajustar._t = setTimeout(ajustar, 150); });
+})();
+</script>
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7175,6 +7194,50 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dpm-solo,.dpm-tx{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
 .dpm-obs{color:#6A6690;font-size:12px}
 .dpm .btn-row{display:flex;gap:8px}.dpm .btn-row .btn{flex:1}
+.dpm-rol{position:relative}
+.dpm-q{display:grid;place-items:center;font:900 34px/1 Barlow,sans-serif;color:#2B2580;border-radius:50%;background:#EEEAFB;width:58px;height:58px;margin:7px 3px}
+.dpm-rol.tic .dpm-av{animation:dpm-tic .12s ease-out}
+@keyframes dpm-tic{0%{transform:translateY(-6px) scale(.92);opacity:.6}100%{transform:none;opacity:1}}
+.dpm-brilho{position:absolute;left:50%;top:38px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,64,.55) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.dpm-rol.parou .dpm-brilho{animation:dpm-raios 2.4s ease-out forwards}
+.dpm-rol.parou .dpm-av{position:relative;animation:dpm-pop .55s cubic-bezier(.2,1.6,.4,1)}
+.dpm-rol.parou b{color:#2B2580}
+@keyframes dpm-raios{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:1}100%{opacity:.0;transform:scale(1.25) rotate(90deg)}}
+@keyframes dpm-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.dpm-revela{margin:0;min-height:22px;font-size:16px;color:#2B2580;opacity:0;transform:scale(.8)}
+.dpm-revela.on{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.rk3-per{position:relative}
+html body .rk3-per .rk3-info,.rk3-info{margin-left:auto !important;flex:none !important;width:34px;height:34px;padding:0 !important;align-self:center;border-radius:50% !important;min-width:34px !important;max-width:34px !important;height:34px !important;border:1.5px solid rgba(255,255,255,.8) !important;background:transparent !important;color:#fff !important;font:italic 900 17px/1 Georgia,serif !important;box-shadow:none !important;margin-right:6px !important}
+.dpr{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;text-align:left}
+.dpr li{display:flex;gap:10px;align-items:flex-start}
+.dpr li span{flex:none;width:30px;font-size:20px;text-align:center}
+.dpr li p{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
+</style>
+<style>
+/* mapa: os outros jogadores da sala */
+.tr-outros{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tr-outro{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 20px + var(--dy,0px)));pointer-events:auto;cursor:pointer;display:grid;justify-items:center;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.tr-outro .avatar{width:38px;height:50px;display:block}
+.tr-outro small{margin-top:-2px;padding:1px 6px;border-radius:99px;background:rgba(20,17,60,.75);color:#fff;font:800 10px/1.3 Barlow,sans-serif;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+.tr-outro.pq .avatar,.tr-profeta.pq .avatar{width:26px;height:34px}
+.tr-profeta{transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 20px + var(--dy,0px)))}
+.tr-profeta.pq{z-index:4}
+/* mural: comentários das reflexões */
+html body .post-reacoes .reacao.com.on:not(#zz1):not(#zz2){background:#fff !important;color:#2B2580 !important;border-color:#fff !important}
+.com-area{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:8px}
+.com-vazio{margin:0;font-size:13px;opacity:.8}
+.com{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start}
+.com-av{width:30px;height:38px;display:grid;place-items:center;cursor:pointer}
+.com-av .avatar{width:28px;height:36px}
+.com-bx{min-width:0;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.com-cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.com-cab b{font-size:13px}.com-cab small{font-size:11px;opacity:.7}
+.com-bx p{margin:2px 0 0;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.com-x{border:0;background:transparent;color:inherit;opacity:.6;font-size:13px;padding:6px;cursor:pointer}
+.com-form{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
+html body .com-form textarea{font-family:inherit !important;resize:none;min-height:44px !important;max-height:140px;padding:10px 12px !important;border-radius:14px !important;font-size:15px !important;line-height:1.35 !important}
+.com-form .com-env{padding:9px 14px !important;min-height:40px;font-size:14px !important}
 </style>
 </head>
 <body class="sem-menu">
@@ -7707,6 +7770,10 @@ function dbFirebase(){
     /* uma reação por pessoa: põe a nova (ou nenhuma, tipo = null) e tira das outras, numa gravação só */
     async trocarReacao(id, tipo, uid){ const FV = firebase.firestore.FieldValue, up = {}; REACOES.forEach(([t]) => { up["reacoes." + t] = t === tipo ? FV.arrayUnion(uid) : FV.arrayRemove(uid); }); await col("mural").doc(id).update(up); },
     async excluirPost(id){ await col("mural").doc(id).delete(); },
+    /* comentários das reflexões: mural/{post}/comentarios/{id}; o post guarda só a contagem (ncom) */
+    async comentarios(postId){ return lista(col("mural").doc(postId).collection("comentarios")); },
+    async comentar(postId, dados){ const r = await col("mural").doc(postId).collection("comentarios").add(dados); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(1) }); }catch(e){} return r.id; },
+    async apagarComentario(postId, id){ await col("mural").doc(postId).collection("comentarios").doc(id).delete(); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(-1) }); }catch(e){} },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
     async progressoDaLicao(uid, licaoId){ return lista(col("progresso").where("uid","==",uid).where("licaoId","==",licaoId)); },
@@ -7865,6 +7932,9 @@ function dbLocal(){
     async trocarReacao(id, tipo, uid){ const d = ler(), p = (d.mural||{})[id]; if(!p) throw err("not-found","Publicação não encontrada."); p.reacoes = p.reacoes || {};
       REACOES.forEach(([t]) => { const l = (p.reacoes[t] || []).filter(x => x !== uid); if(t === tipo) l.push(uid); if(l.length || p.reacoes[t]) p.reacoes[t] = l; }); gravar(d); },
     async excluirPost(id){ const d = ler(); if(d.mural) delete d.mural[id]; gravar(d); },
+    async comentarios(postId){ const d = ler(), c = (d.coms || {})[postId] || {}; return Object.keys(c).map(k => Object.assign({ id: k }, c[k])); },
+    async comentar(postId, dados){ const d = ler(); d.coms = d.coms || {}; const c = d.coms[postId] = d.coms[postId] || {}, id = "c" + Date.now().toString(36); c[id] = dados; const p = (d.mural || {})[postId]; if(p) p.ncom = (p.ncom || 0) + 1; gravar(d); return id; },
+    async apagarComentario(postId, id){ const d = ler(); if(d.coms && d.coms[postId]) delete d.coms[postId][id]; const p = (d.mural || {})[postId]; if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); gravar(d); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
     async anotacoesDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId==="nota-"+licaoId); },
@@ -15061,6 +15131,33 @@ function desenharMapa(G, feitas){
   return { svg, placas, zAtual, rotulos };
 }
 
+/* Mapa das missões: os outros jogadores da sala também aparecem, cada um na casa em que está.
+   Casa com mais de um personagem (contando você): todos ficam menores, lado a lado. Tocar abre o perfil. */
+async function mapaOutros(M, N, pts, portao, alvoEu){
+  const el = $("trilha"); if(!el || !usuario) return;
+  let s = salaAtual(); if(!s || s.global || s.vazia) s = (SALAS || []).find(x => !x.global && !x.vazia); if(!s) return;
+  let ids = [];
+  try{ await membrosAtivos(s); ids = ((membrosCache[s.id] || {}).lista || []).filter(m => !m.status || m.status === "ativo").map(m => m.uid).filter(id => id && id !== usuario.uid); }catch(e){ return; }
+  const us = (await Promise.all([...new Set(ids)].slice(0, 80).map(id => DB.getUsuario(id).then(u => u && Object.assign({ uid: id }, u)).catch(() => null)))).filter(Boolean);
+  if(!document.body.contains(el) || !$("trProfeta")) return;
+  const grupos = {};
+  us.forEach(u => { const n = Math.min(MISSOES.length, Math.max(0, +u.missoes || 0)); if(n < M.ini) return; const k = n >= M.ini + N ? N + 1 : n - M.ini; (grupos[k] = grupos[k] || []).push(u); });
+  (grupos[alvoEu] = grupos[alvoEu] || []).unshift(null);          // null = você
+  const pos = k => k > N ? { x: portao.x, y: portao.y } : pts[k];
+  let h = "";
+  Object.keys(grupos).forEach(kk => {
+    const k = +kk, g = grupos[k], c = g.length, p = pos(k); if(!p) return;
+    const pq = c > 1, porLinha = Math.min(c, 5), passo = 24;
+    g.forEach((u, i) => {
+      const lin = Math.floor(i / porLinha), col = i % porLinha, naLinha = Math.min(porLinha, c - lin * porLinha);
+      const dx = pq ? (col - (naLinha - 1) / 2) * passo : 0, dy = pq ? -lin * 30 : 0;
+      if(u === null){ const b = $("trProfeta"); if(b){ b.classList.toggle("pq", pq); b.style.setProperty("--dx", dx + "px"); b.style.setProperty("--dy", dy + "px"); } return; }
+      const nv = +u.nivel || nivelDe(+u.missoes || 0), nome = u.nome || "Jogador";
+      h += `<span class="tr-outro ${pq ? "pq" : ""}" role="button" tabindex="0" style="left:${p.x.toFixed(1)}px;top:${p.y}px;--dx:${dx}px;--dy:${dy}px" data-perfil="${esc(u.uid)}" data-nome="${esc(nome)}" data-boneco="${esc(u.profeta || "")}" data-nivel="${nv}" title="${esc(nome)}" aria-label="${esc(nome)}: ver perfil">${avatarSVG(personagemDe(u.profeta, nv), null, nv)}${pq ? "" : `<small>${esc(String(nome).split(" ")[0])}</small>`}</span>`;
+    });
+  });
+  const cam = document.createElement("div"); cam.className = "tr-outros"; cam.innerHTML = h; el.appendChild(cam);
+}
 /* ---------- As telas ---------- */
 let missoesVista = "atual", mapaAberto = -1;          // "mapas": a lista de mapas (pelo menu); senão, o mapa aberto
 function mapaEmAndamento(){ return mapaDaCasa(Math.min(TOTAL_CASAS, missoesFeitas() + 1)); }
@@ -15167,6 +15264,7 @@ function telaMapa(mi, vindoDe){
     setTimeout(passo, 500);
   }
   el.querySelectorAll("[data-ms]").forEach(b => b.onclick = () => modalMissao(+b.dataset.ms));
+  mapaOutros(M, N, pts, portao, alvo).catch(e => console.warn("mapa: outros jogadores", e));          // e os outros jogadores da sala
 }
 
 /* ============================================================
@@ -15410,14 +15508,24 @@ async function telaMural(focoId){
     const corpo = $("muCorpo"); if(!corpo || salaAtual().id !== sala.id) return;
     if(!posts.length){ corpo.innerHTML = `<section class="panel"><p class="vazio">O mural desta sala ainda está vazio. Seja o primeiro: compartilhe uma reflexão sobre a lição!</p></section>`; return; }
     let aberto = null;                                           // publicação com o seletor de reações aberto
+    let comAberto = null; const comCache = {}, COM_MAX = 300;          // reflexão com os comentários abertos; comentários já lidos
+    const podeApagarCom = (p, c) => c.uid === eu || p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala);
+    const htmlComentarios = p => { const l = comCache[p.id];
+      return `<div class="com-area">${l === undefined ? `<p class="com-vazio">Carregando os comentários…</p>` : l === null ? `<p class="com-vazio">Não foi possível carregar os comentários.</p>` : !l.length ? `<p class="com-vazio">Ninguém comentou ainda. Seja o primeiro!</p>`
+        : l.map(c => { const nv = c.uid === eu ? meuNivel() : (+c.nivel || 0); return `<div class="com"><span class="com-av" role="button" tabindex="0" data-perfil="${esc(c.uid)}" data-nome="${esc(c.nome || "")}" data-boneco="${esc(c.profeta || "")}" data-nivel="${nv}">${avatarSVG(personagemDe(c.profeta, nv), null, nv)}</span>
+            <div class="com-bx"><div class="com-cab"><b>${esc(c.nome || "?")}${c.uid === eu ? " (você)" : ""}</b><small>${haQuanto(c.quando || 0)}</small></div><p>${esc(c.texto || "")}</p></div>
+            ${podeApagarCom(p, c) ? `<button type="button" class="com-x" data-com-apagar="${esc(c.id)}" aria-label="Apagar comentário">✕</button>` : ""}</div>`; }).join("")}
+        <form class="com-form" data-com-form><span class="com-av">${meuAvatar()}</span><textarea rows="1" maxlength="${COM_MAX}" placeholder="Comentar…" aria-label="Escreva um comentário"></textarea><button type="submit" class="btn btn-main com-env" aria-label="Enviar comentário">Enviar</button></form></div>`; };
+    const carregarComentarios = async p => { try{ comCache[p.id] = (await DB.comentarios(p.id)).sort((a, b) => (a.quando || 0) - (b.quando || 0)); }catch(e){ comCache[p.id] = null; } if(comAberto === p.id && document.body.contains(corpo)) desenhar(); };
     const desenhar = () => {
       corpo.innerHTML = `<div class="mural">${posts.map(p => { const rc = p.reacoes || {};
         return `<article class="post ${p.uid === eu ? "meu" : ""} ${p.id === focoId ? "foco" : ""}" data-post="${esc(p.id)}">
           <div class="post-top"><div class="em">${p.tipo === "ranking" ? logoIcone() : avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : p.tipo === "ranking" ? " · publicado pelo jogo" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
           ${p.tipo === "ranking" && typeof htmlCorpoRanking === "function" ? htmlCorpoRanking(p) : p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
             : `<div class="post-corpo">${p.tipo === "personagem" && acharProfeta(p.ref) ? `<div class="ic pers">${avatarSVG(p.ref)}</div>` : `<div class="ic">${esc(p.ic || "✨")}</div>`}<div><b>${esc(p.titulo)}</b>${p.texto ? `<span>${esc(p.texto)}</span>` : ""}</div></div>`}
-          <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button></div>
+          <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button>${p.tipo === "reflexao" ? `<button type="button" class="reacao com ${comAberto === p.id ? "on" : ""}" data-com-abrir aria-expanded="${comAberto === p.id}" aria-label="Comentários${p.ncom ? ": " + p.ncom : ""}"><span>💬</span>${p.ncom ? `<b>${p.ncom}</b>` : "Comentar"}</button>` : ""}</div>
           ${aberto === p.id ? `<div class="reacao-menu" role="group" aria-label="Escolha uma reação">${REACOES.map(([k, ic, nome]) => `<button type="button" class="${(rc[k] || []).includes(eu) ? "on" : ""}" data-reagir="${k}" aria-pressed="${(rc[k] || []).includes(eu)}"><span>${ic}</span><em>${nome}</em></button>`).join("")}</div>` : ""}
+          ${p.tipo === "reflexao" && comAberto === p.id ? htmlComentarios(p) : ""}
         </article>`; }).join("")}</div>`;
       corpo.querySelectorAll("[data-reagir]").forEach(b => b.onclick = async () => {
         const id = b.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id), k = b.dataset.reagir;
@@ -15434,6 +15542,24 @@ async function telaMural(focoId){
       });
       corpo.querySelectorAll("[data-lic]").forEach(b => b.onclick = () => abrirDiaDaReflexao(b.dataset.lic, b.dataset.data));
       corpo.querySelectorAll("[data-reagir-abrir]").forEach(b => b.onclick = () => { const id = b.closest("[data-post]").dataset.post; aberto = aberto === id ? null : id; desenhar(); });
+      /* comentários (só reflexões) */
+      corpo.querySelectorAll("[data-com-abrir]").forEach(b => b.onclick = () => { const id = b.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id); tocar("toque");
+        comAberto = comAberto === id ? null : id; desenhar(); if(comAberto && p){ carregarComentarios(p); const tx = corpo.querySelector("[data-com-form] textarea"); if(tx && !(p.ncom > 0)) tx.focus(); } });
+      corpo.querySelectorAll("[data-com-form]").forEach(f => {
+        const tx = f.querySelector("textarea"), ajusta = () => { tx.style.height = "auto"; tx.style.height = Math.min(140, tx.scrollHeight) + "px"; }; tx.oninput = ajusta;
+        f.onsubmit = async ev => { ev.preventDefault(); const texto = tx.value.trim().slice(0, COM_MAX); if(!texto) return tx.focus();
+          const id = f.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id); if(!p || p.tipo !== "reflexao") return;
+          const btn = f.querySelector("button"); btn.disabled = true; tx.disabled = true;
+          const c = { uid: eu, nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), texto, quando: Date.now(), salaId: p.salaId || sala.id };
+          try{ const cid = await DB.comentar(id, c); (comCache[id] = comCache[id] || []).push(Object.assign({ id: cid }, c)); p.ncom = (p.ncom || 0) + 1; tocar("certo"); desenhar(); }
+          catch(e){ btn.disabled = false; tx.disabled = false; aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Os comentários ainda não estão liberados no servidor. Avise o administrador." : erroMsg(e)); }
+        };
+      });
+      corpo.querySelectorAll("[data-com-apagar]").forEach(b => b.onclick = async () => {
+        const id = b.closest("[data-post]").dataset.post, cid = b.dataset.comApagar, p = posts.find(x => x.id === id);
+        if(!(await confirmar("Apagar comentário", "Apagar este comentário?", "Apagar", "btn-warn"))) return;
+        try{ await DB.apagarComentario(id, cid); comCache[id] = (comCache[id] || []).filter(c => c.id !== cid); if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); desenhar(); }catch(e){ aviso(erroMsg(e)); }
+      });
       corpo.querySelectorAll("[data-apagar]").forEach(b => b.onclick = async () => {
         if(!(await confirmar("Apagar publicação", "Apagar esta publicação do mural?", "Apagar", "btn-warn"))) return;
         try{ await DB.excluirPost(b.dataset.apagar); posts.splice(posts.findIndex(x => x.id === b.dataset.apagar), 1); if(posts.length) desenhar(); else telaMural(); }catch(e){ aviso(erroMsg(e)); }
@@ -20600,10 +20726,22 @@ async function duplasRanking(s, dia){
   let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
   return Object.assign(d, { lst, t, res });
 }
+function duplaModalRegras(){
+  modal("Como funcionam as duplas", `<ul class="dpr">
+    <li><span>🎲</span><p>Todo dia, à meia-noite, o jogo <b>sorteia as duplas</b> de cada sala.</p></li>
+    <li><span>🤝</span><p>Os <b>pontos do quiz do dia</b> dos dois se somam.</p></li>
+    <li><span>🏆</span><p>No dia seguinte, cada um da <b>1ª dupla</b> ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas, da 2ª <b>+${DUPLA_PREMIOS[1]}</b> e da 3ª <b>+${DUPLA_PREMIOS[2]}</b>. Empatou, todos ganham.</p></li>
+    <li><span>👥</span><p>O prêmio vale em salas com pelo menos <b>${DUPLA_MIN} duplas</b> (${DUPLA_MIN * 2} jogadores). Quem está em várias salas ganha um prêmio por dia, o da melhor colocação.</p></li>
+    <li><span>🕛</span><p>Entram no sorteio os jogadores que já estavam na sala antes do dia começar. Quem entrou hoje participa a partir de amanhã.</p></li>
+    <li><span>1️⃣</span><p>Se a sala tiver número ímpar de jogadores, um fica sem dupla naquele dia.</p></li>
+    <li><span>🌎</span><p>A sala global não tem duplas.</p></li></ul>
+    <div class="btn-row uma"><button type="button" class="btn btn-main" id="dprOk">Entendi</button></div>`, (m, fechar) => { m.querySelector("#dprOk").onclick = fechar; });
+}
 const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <= 3 ? DUPLA_PREMIOS[x.pos - 1] : 0;
 /* a tela "Duplas" do Ranking */
 async function rkDuplasCorpo(sala, lic){
   const vivo = () => $("rkCorpo") && rkPeriodo === "duplas" && tabAtual === "ranking" && salaAtual().id === sala.id;
+  { const bi = $("rkDpInfo"); if(bi) bi.onclick = () => { tocar("toque"); duplaModalRegras(); }; }
   if(!sala || sala.global || sala.vazia){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">As duplas são sorteadas dentro de cada sala da turma. A sala global não tem duplas: escolha a sua sala acima.</p></section>`; return; }
   const dia = hoje(), R = await duplasRanking(sala, dia); if(!vivo()) return;
   if(!R){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">Não foi possível montar as duplas agora.</p></section>`; return; }
@@ -20614,7 +20752,7 @@ async function rkDuplasCorpo(sala, lic){
   const fezHoje = id => R.res.some(r => r.uid === id && r.data === hj);
   const medalha = pos => pos <= 3 ? ["🥇", "🥈", "🥉"][pos - 1] : pos + "º";
   const minha = R.lst.find(x => x.a === eu || x.b === eu);
-  let h = `<section class="panel dp-info"><b>Duplas de hoje</b><p>Todo dia tem sorteio novo, dentro da sala. Os pontos do quiz de hoje dos dois se somam. Amanhã, cada um da dupla ganha: <b>1º +${DUPLA_PREMIOS[0]}</b>, <b>2º +${DUPLA_PREMIOS[1]}</b> e <b>3º +${DUPLA_PREMIOS[2]}</b> moedas.</p></section>`;
+  let h = "";
   if(minha){
     const par = minha.a === eu ? minha.b : minha.a, pe = minha.a === eu ? minha.pa : minha.pb, pp = minha.a === eu ? minha.pb : minha.pa, v = duplaPremioDe(R, minha);
     h += `<section class="panel dp-minha"><div class="dp-minha-cab"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
@@ -20683,18 +20821,39 @@ function duplaAvisoDoDia(){
       const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
       const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
       const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
-      const blocos = itens.map(it => it.solo
+      const blocos = itens.map((it, k) => it.solo
         ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). Amanhã tem sorteio novo.</p></div>`
-        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><div class="dpm-par"><div class="dpm-p">${av(eu)}<b>Você</b></div><span class="dpm-mais" aria-hidden="true">+</span><div class="dpm-p">${av(pessoa(it.d, it.par))}<b>${esc(pessoa(it.d, it.par).nome)}</b></div></div>
+        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><div class="dpm-par"><div class="dpm-p">${av(eu)}<b>Você</b></div><span class="dpm-mais" aria-hidden="true">+</span><div class="dpm-p dpm-rol" data-rol="${k}"><span class="dpm-brilho" aria-hidden="true"></span><span class="dpm-av dpm-q">?</span><b>Sorteando…</b></div></div>
+           <p class="dpm-revela" data-rev="${k}" aria-live="polite"></p>
            ${it.d.pares.length < DUPLA_MIN ? `<small class="dpm-obs">Nesta sala o prêmio das duplas vale a partir de ${DUPLA_MIN} duplas.</small>` : ""}</div>`).join("");
       const temPar = itens.some(it => !it.solo);
-      modal("Sua dupla de hoje", `<div class="dpm">${blocos}
+      modal("Sorteio das duplas", `<div class="dpm">${blocos}
         ${temPar ? `<p class="dpm-tx">Façam o quiz de hoje: os pontos dos dois se somam. Amanhã, cada um da <b>1ª dupla</b> da sala ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas (2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]}).</p>` : ""}
         <div class="btn-row"><button type="button" class="btn btn-ghost" id="dpmVer">Ver as duplas</button><button type="button" class="btn btn-main" id="dpmOk">Bora!</button></div></div>`,
         (m, fechar) => {
+          let vivo = true; const _f = fechar; fechar = () => { vivo = false; _f(); };
           m.querySelector("#dpmOk").onclick = () => { tocar("toque"); fechar(); };
           m.querySelector("#dpmVer").onclick = () => { tocar("toque"); fechar(); const s = (itens.find(it => !it.solo) || itens[0]).s;
             try{ definirSala(s.id); }catch(e){} rkVista = "ranking"; lsSet(KEY + ":rkVista", "ranking"); rkPeriodo = "duplas"; lsSet(KEY + ":rkPeriodo", "duplas"); corridaVista = "pista"; nav("ranking"); };
+          /* a roleta: os personagens da sala vão passando, cada vez mais devagar, até parar na dupla */
+          const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          let soltouConfete = false;
+          itens.forEach((it, k) => { if(it.solo) return;
+            const caixa = m.querySelector(`[data-rol="${k}"]`), rev = m.querySelector(`[data-rev="${k}"]`); if(!caixa) return;
+            const alvo = pessoa(it.d, it.par);
+            let cand = it.d.lista.filter(x => x.uid !== usuario.uid && x.uid !== it.par).map(x => pessoa(it.d, x.uid));
+            if(!cand.length) cand = [alvo];
+            const mostra = j => { caixa.querySelector(".dpm-av").outerHTML = av(j); caixa.querySelector("b").textContent = j.nome; };
+            const revela = () => { if(!vivo) return; mostra(alvo); caixa.classList.add("parou"); rev.innerHTML = `Sua dupla de hoje é <b>${esc(alvo.nome)}</b>!`; rev.classList.add("on");
+              tocar("subiu"); if(!soltouConfete && typeof confetes === "function"){ soltouConfete = true; try{ confetes(); }catch(e){} } };
+            if(calmo) return setTimeout(revela, 300);
+            let t = 0, passo = 0, atraso = 55 + k * 10; const total = 20 + k * 3;
+            const gira = () => { if(!vivo) return; passo++;
+              if(passo >= total) return revela();
+              mostra(cand[(passo + k) % cand.length]); caixa.classList.remove("tic"); void caixa.offsetWidth; caixa.classList.add("tic"); tocar("tique");
+              atraso = atraso * 1.1; setTimeout(gira, atraso); };
+            setTimeout(gira, 450);
+          });
         });
     }catch(e){ _duplaAvisoTentando = false; console.warn("aviso das duplas", e); }
   };
@@ -20706,7 +20865,7 @@ async function telaRankingPontos(){
   const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre", duplas: "Duplas" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
     <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}<button type="button" class="rk3-share" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}<span>Compartilhar</span></button></div>
-    <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}</div>
+    <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}${rkPeriodo === "duplas" ? `<button type="button" class="rk3-info" id="rkDpInfo" aria-label="Como funcionam as duplas" title="Como funcionam as duplas">i</button>` : ""}</div>
     <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
