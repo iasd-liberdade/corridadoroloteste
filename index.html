@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.043225">
+<meta name="versao" content="20261208.132436">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7194,7 +7194,31 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dpm-solo,.dpm-tx{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
 .dpm-obs{color:#6A6690;font-size:12px}
 .dpm .btn-row{display:flex;gap:8px}.dpm .btn-row .btn{flex:1}
+.dpm-reel{position:relative;height:118px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#2E2A78,#423DA0);box-shadow:inset 0 3px 10px rgba(0,0,0,.35);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.dpm-faixa{position:absolute;left:0;top:0;bottom:0;display:flex;will-change:transform}
+.dpm-it{flex:none;width:84px;display:grid;justify-items:center;align-content:center;gap:2px;transition:opacity .4s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.dpm-it .dpm-av{width:60px;height:72px;margin:0}
+.dpm-it .dpm-av .avatar{width:52px;height:66px}
+.dpm-it b{font-size:12px;color:#fff;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpm-mira{position:absolute;left:50%;top:6px;bottom:6px;width:84px;margin-left:-42px;border-radius:14px;border:2px solid #FFD75E;box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45);pointer-events:none}
+.dpm-reel.parou .dpm-it:not(.alvo){opacity:.3}
+.dpm-reel.parou .dpm-it.alvo{transform:scale(1.14)}
+.dpm-reel.parou .dpm-mira{animation:dpm-mira 1s ease-out 2}
+@keyframes dpm-mira{0%{box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45)}50%{box-shadow:0 0 0 10px rgba(255,215,94,.15),0 0 34px rgba(255,215,94,.9)}100%{box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45)}}
+.dpm-revela{color:#6A6690 !important}
+.dpm-revela.on{color:#2B2580 !important}
 .dpm-rol{position:relative}
+.dp-cutuca{width:100%;min-height:44px}
+.dp-master{display:grid;gap:6px;justify-items:center;text-align:center}
+.dp-master small{font-size:12px;color:var(--muted)}
+.dpc{display:grid;gap:10px;justify-items:center;text-align:center}
+.dpc p{margin:0;font-size:15px;line-height:1.45;color:#3B3670}
+.dpc-av{position:relative;width:90px;height:104px;display:grid;place-items:center}
+.dpc-av .avatar{width:78px;height:96px}
+.dpc-dedo{position:absolute;left:-30px;top:40px;font-size:34px;animation:dpc-cut .6s ease-in-out 4}
+@keyframes dpc-cut{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+.dpc .btn-row{display:flex;gap:8px;width:100%}.dpc .btn-row .btn{flex:1}
 .dpm-q{display:grid;place-items:center;font:900 34px/1 Barlow,sans-serif;color:#2B2580;border-radius:50%;background:#EEEAFB;width:58px;height:58px;margin:7px 3px}
 .dpm-rol.tic .dpm-av{animation:dpm-tic .12s ease-out}
 @keyframes dpm-tic{0%{transform:translateY(-6px) scale(.92);opacity:.6}100%{transform:none;opacity:1}}
@@ -7205,8 +7229,8 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dpm-rol.parou b{color:#2B2580}
 @keyframes dpm-raios{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:1}100%{opacity:.0;transform:scale(1.25) rotate(90deg)}}
 @keyframes dpm-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
-.dpm-revela{margin:0;min-height:22px;font-size:16px;color:#2B2580;opacity:0;transform:scale(.8)}
-.dpm-revela.on{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.dpm-revela{margin:0;min-height:22px;font-size:15px}
+.dpm-revela.on{font-size:17px;animation:dpm-pop .5s cubic-bezier(.2,1.6,.4,1)}
 .rk3-per{position:relative}
 html body .rk3-per .rk3-info,.rk3-info{margin-left:auto !important;flex:none !important;width:34px;height:34px;padding:0 !important;align-self:center;border-radius:50% !important;min-width:34px !important;max-width:34px !important;height:34px !important;border:1.5px solid rgba(255,255,255,.8) !important;background:transparent !important;color:#fff !important;font:italic 900 17px/1 Georgia,serif !important;box-shadow:none !important;margin-right:6px !important}
 .dpr{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;text-align:left}
@@ -7215,6 +7239,15 @@ html body .rk3-per .rk3-info,.rk3-info{margin-left:auto !important;flex:none !im
 .dpr li p{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
 </style>
 <style>
+/* topo fixo abaixo da barra de status do iPhone (não some ao rolar) */
+.topbar{top:env(safe-area-inset-top,0px) !important}
+.topbar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:#6C6EC0;pointer-events:none}
+.tr-topo{top:calc(env(safe-area-inset-top,0px) + var(--topo-h,64px) - 2px) !important}
+.v4-hud{top:env(safe-area-inset-top,0px) !important}
+/* janelas: o título e o X nunca passam para baixo da barra de status */
+.modal-bg.gm-bg{padding-top:calc(34px + env(safe-area-inset-top,0px)) !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important}
+.modal.gm{max-height:calc(100dvh - 60px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important}
+.modal:not(.gm){max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px)) !important}
 /* mapa: os outros jogadores da sala */
 .tr-outros{position:absolute;inset:0;pointer-events:none;z-index:2}
 .tr-outro{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 20px + var(--dy,0px)));pointer-events:auto;cursor:pointer;display:grid;justify-items:center;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
@@ -7774,6 +7807,9 @@ function dbFirebase(){
     async comentarios(postId){ return lista(col("mural").doc(postId).collection("comentarios")); },
     async comentar(postId, dados){ const r = await col("mural").doc(postId).collection("comentarios").add(dados); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(1) }); }catch(e){} return r.id; },
     async apagarComentario(postId, id){ await col("mural").doc(postId).collection("comentarios").doc(id).delete(); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(-1) }); }catch(e){} },
+    /* cutucadas da dupla: id = dia_de_para (só pode criar, uma por dia) */
+    async cutucar(c){ await col("cutucadas").doc(c.id).set(c); },
+    async cutucadasPara(uid, dia){ return lista(col("cutucadas").where("para","==",uid).where("dia","==",dia)); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
     async progressoDaLicao(uid, licaoId){ return lista(col("progresso").where("uid","==",uid).where("licaoId","==",licaoId)); },
@@ -7935,6 +7971,8 @@ function dbLocal(){
     async comentarios(postId){ const d = ler(), c = (d.coms || {})[postId] || {}; return Object.keys(c).map(k => Object.assign({ id: k }, c[k])); },
     async comentar(postId, dados){ const d = ler(); d.coms = d.coms || {}; const c = d.coms[postId] = d.coms[postId] || {}, id = "c" + Date.now().toString(36); c[id] = dados; const p = (d.mural || {})[postId]; if(p) p.ncom = (p.ncom || 0) + 1; gravar(d); return id; },
     async apagarComentario(postId, id){ const d = ler(); if(d.coms && d.coms[postId]) delete d.coms[postId][id]; const p = (d.mural || {})[postId]; if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); gravar(d); },
+    async cutucar(c){ const d = ler(); d.cut = d.cut || {}; if(d.cut[c.id]) throw { code: "permission-denied" }; d.cut[c.id] = c; gravar(d); },
+    async cutucadasPara(uid, dia){ const d = ler(); return Object.values(d.cut || {}).filter(c => c.para === uid && c.dia === dia); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
     async anotacoesDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId==="nota-"+licaoId); },
@@ -8574,7 +8612,8 @@ function nav(tab){
   if(typeof conferirDesafios === "function" && Date.now() - desafiosEm > 3 * MIN) conferirDesafios().catch(()=>{});      // e desafios (no máximo a cada 3 min)
   if(typeof conferirTrocas === "function") conferirTrocas();
   if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas dos dias que já acabaram (no máximo a cada 10 min)
-  if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje                    // e propostas de troca de figurinha (no máximo a cada 3 min)
+  if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje
+  if(typeof duplaConferirCutucadas === "function") duplaConferirCutucadas();          // e se a dupla me cutucou                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
   ({ inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
@@ -20707,16 +20746,30 @@ const DUPLA_PREMIOS = [50, 30, 20], DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-07";
 const duplaLicaoDoDia = dia => LICOES.find(l => l.dias && l.dias.some(d => d.data === dia)) || null;
 function duplaDiaMais(dia, n){ const d = new Date(dia + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function duplaDiaTexto(dia){ return dia === hoje() ? "hoje" : dia.slice(8, 10) + "/" + dia.slice(5, 7); }
+/* "refazer o sorteio" do master: a sala guarda duplaRefaz = { "AAAA-MM-DD": n } e o n entra na semente */
+const _dpRefaz = {};
+async function duplaRefazDe(s, dia, forcar){
+  const c = _dpRefaz[s.id];
+  if(forcar || !c || Date.now() - c.em > 60000){ try{ const f = await DB.getSala(s.id); _dpRefaz[s.id] = { em: Date.now(), v: (f && f.duplaRefaz) || {} }; }catch(e){ _dpRefaz[s.id] = { em: Date.now(), v: (c && c.v) || s.duplaRefaz || {} }; } }
+  return +(_dpRefaz[s.id].v[dia] || 0);
+}
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
-  const ini = new Date(dia + "T00:00:00").getTime(), lista = c.lista || [];
-  const ids = lista.filter(m => (m.quando || 0) < ini).map(m => m.uid).sort();
-  const novos = lista.filter(m => (m.quando || 0) >= ini).map(m => m.uid);
-  const rnd = albumRng("dupla|" + s.id + "|" + dia);
+  const lista = (c.lista || []).filter(m => !m.status || m.status === "ativo");
+  /* quem entra no sorteio: fez o quiz pelo menos uma vez na lição anterior ou na atual (só até ontem, para o sorteio não mudar durante o dia) */
+  const L = duplaLicaoDoDia(dia), iL = L ? LICOES.indexOf(L) : -1, lics = iL < 0 ? [] : [LICOES[iL - 1], L].filter(Boolean);
+  const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId));
+  const vezes = {}; res.forEach(r => { vezes[r.uid] = (vezes[r.uid] || 0) + 1; });
+  const nonce = await duplaRefazDe(s, dia);
+  const ids = [...new Set(lista.map(m => m.uid))].filter(id => vezes[id] > 0).sort();
+  const fora = lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const rnd = albumRng("dupla|" + s.id + "|" + dia + (nonce ? "|" + nonce : ""));
   for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
+  let solo = null;
+  if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
-  return { pares, solo: ids.length % 2 ? ids[ids.length - 1] : null, novos, lista };
+  return { pares, solo, novos: fora, fora, lista, nonce };
 }
 async function duplasRanking(s, dia){
   const d = await duplasDaSala(s, dia), L = duplaLicaoDoDia(dia); if(!d) return null;
@@ -20724,7 +20777,7 @@ async function duplasRanking(s, dia){
   const t = {}; res.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); });
   const lst = d.pares.map(([a, b]) => ({ a, b, pa: t[a] || 0, pb: t[b] || 0, p: (t[a] || 0) + (t[b] || 0) })).sort((x, y) => y.p - x.p);
   let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
-  return Object.assign(d, { lst, t, res });
+  return Object.assign(d, { lst, t, res });          // (d.nonce: quantas vezes o master refez o sorteio do dia)
 }
 function duplaModalRegras(){
   modal("Como funcionam as duplas", `<ul class="dpr">
@@ -20732,10 +20785,47 @@ function duplaModalRegras(){
     <li><span>🤝</span><p>Os <b>pontos do quiz do dia</b> dos dois se somam.</p></li>
     <li><span>🏆</span><p>No dia seguinte, cada um da <b>1ª dupla</b> ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas, da 2ª <b>+${DUPLA_PREMIOS[1]}</b> e da 3ª <b>+${DUPLA_PREMIOS[2]}</b>. Empatou, todos ganham.</p></li>
     <li><span>👥</span><p>O prêmio vale em salas com pelo menos <b>${DUPLA_MIN} duplas</b> (${DUPLA_MIN * 2} jogadores). Quem está em várias salas ganha um prêmio por dia, o da melhor colocação.</p></li>
-    <li><span>🕛</span><p>Entram no sorteio os jogadores que já estavam na sala antes do dia começar. Quem entrou hoje participa a partir de amanhã.</p></li>
-    <li><span>1️⃣</span><p>Se a sala tiver número ímpar de jogadores, um fica sem dupla naquele dia.</p></li>
+    <li><span>1️⃣</span><p>Se o número de jogadores do sorteio for ímpar, um fica sem dupla naquele dia.</p></li>
     <li><span>🌎</span><p>A sala global não tem duplas.</p></li></ul>
     <div class="btn-row uma"><button type="button" class="btn btn-main" id="dprOk">Entendi</button></div>`, (m, fechar) => { m.querySelector("#dprOk").onclick = fechar; });
+}
+/* CUTUCAR a dupla: grava cutucadas/{dia_de_para} (uma por dia por dupla); quem foi cutucado vê um aviso ao abrir o app */
+const duplaJaCutuquei = par => (lsGet(KEY + ":cutuquei:" + (usuario && usuario.uid), {}) || {})[hoje() + "|" + par] === 1;
+async function duplaCutucar(sala, par, nomePar, btn){
+  const hj = hoje(), id = hj + "_" + usuario.uid + "_" + par;
+  if(btn) btn.disabled = true; tocar("toque");
+  try{
+    await DB.cutucar({ id, de: usuario.uid, para: par, dia: hj, salaId: sala.id, salaNome: sala.nome || "", nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), quando: Date.now() });
+    const k = KEY + ":cutuquei:" + usuario.uid, m = lsGet(k, {}) || {}; m[hj + "|" + par] = 1; Object.keys(m).forEach(x => { if(x.slice(0, 10) < duplaDiaMais(hj, -3)) delete m[x]; }); lsSet(k, m);
+    if(btn){ btn.className = "btn btn-ghost dp-cutuca"; btn.textContent = `👉 Você já cutucou ${String(nomePar).split(" ")[0]} hoje`; }
+    aviso(`Você cutucou ${String(nomePar).split(" ")[0]}! Quando abrir o app, vai aparecer um aviso.`);
+  }catch(e){
+    if(btn) btn.disabled = false;
+    aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para cutucar: ou você já cutucou hoje, ou o cutucão ainda não foi liberado no servidor." : erroMsg(e));
+  }
+}
+let _dpCutEm = 0, _dpCutTentando = false;
+async function duplaConferirCutucadas(){
+  if(!usuario || !perfil || _dpCutTentando || Date.now() - _dpCutEm < 3 * 60000) return;
+  _dpCutEm = Date.now();
+  const hj = hoje(), visto = lsGet(KEY + ":cutVisto:" + usuario.uid, {}) || {};
+  let l = []; try{ l = (await DB.cutucadasPara(usuario.uid, hj)).filter(c => !visto[c.id]); }catch(e){ return; }
+  if(!l.length) return;
+  const marcar = () => { const v = lsGet(KEY + ":cutVisto:" + usuario.uid, {}) || {}; l.forEach(c => v[c.id] = 1); Object.keys(v).forEach(x => { if(x.slice(0, 10) < duplaDiaMais(hj, -3)) delete v[x]; }); lsSet(KEY + ":cutVisto:" + usuario.uid, v); };
+  if(Object.keys(RES).some(k => k.endsWith("|" + hj))){ marcar(); return; }          // já fez o quiz de hoje: nem precisa avisar
+  _dpCutTentando = true;
+  const tentar = n => {
+    if(document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav, .mg-caixa, #mjTela") || tabAtual === "quiz"){ if(n < 120) setTimeout(() => tentar(n + 1), 1000); else _dpCutTentando = false; return; }
+    _dpCutTentando = false; marcar();
+    const c = l[l.length - 1], nm = String(c.nome || "Sua dupla").split(" ")[0], nv = +c.nivel || 0;
+    tocar("subiu");
+    modal("Cutucada!", `<div class="dpc"><div class="dpc-av">${avatarSVG(personagemDe(c.profeta, nv), null, nv)}<span class="dpc-dedo" aria-hidden="true">👉</span></div>
+      <p><b>${esc(nm)}</b> te cutucou! ${l.length > 1 ? `(${l.length} vezes) ` : ""}Vocês são dupla hoje${c.salaNome ? ` na sala <b>${esc(c.salaNome)}</b>` : ""}.</p>
+      <p>Faça o quiz de hoje para somar pontos na dupla!</p>
+      <div class="btn-row"><button type="button" class="btn btn-ghost" id="dpcDepois">Depois</button><button type="button" class="btn btn-main" id="dpcQuiz">Fazer o quiz</button></div></div>`,
+      (m, fechar) => { m.querySelector("#dpcDepois").onclick = fechar; m.querySelector("#dpcQuiz").onclick = () => { fechar(); estudoVista = "livros"; nav("estudar"); }; });
+  };
+  setTimeout(() => tentar(0), 800);
 }
 const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <= 3 ? DUPLA_PREMIOS[x.pos - 1] : 0;
 /* a tela "Duplas" do Ranking */
@@ -20759,11 +20849,12 @@ async function rkDuplasCorpo(sala, lic){
       <div class="dp-minha-par"><div class="dp-pess">${av(eu)}<b>Você</b><small>${fmt(pe)} pts</small></div><span class="dp-mais" aria-hidden="true">+</span><div class="dp-pess">${av(par)}<b>${esc(P(par).nome)}</b><small>${fmt(pp)} pts</small></div></div>
       <div class="dp-total"><span>Total da dupla</span><b>${fmt(minha.p)}</b></div>
       <p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${esc(primeiro(par))} já fez o quiz de hoje.` : `${esc(primeiro(par))} ainda não fez o quiz de hoje.`} ${fezHoje(eu) ? "" : "Falta você também!"}</p>
+      ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Você já cutucou ${esc(primeiro(par))} hoje</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar ${esc(primeiro(par))}</button>`}
       ${v ? `<p class="dp-vale">Se o dia terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
   } else if(R.solo === eu){
-    h += `<section class="panel dp-minha dp-sem"><p>Hoje o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). Amanhã tem sorteio novo. O seu ranking individual continua valendo normalmente.</p></section>`;
+    h += `<section class="panel dp-minha dp-sem"><p>Hoje o sorteio deixou você <b>sem dupla</b>. Amanhã tem sorteio novo. O seu ranking individual continua valendo normalmente.</p></section>`;
   } else if(R.novos.includes(eu)){
-    h += `<section class="panel dp-minha dp-sem"><p>Você entrou na sala depois do sorteio de hoje. <b>Amanhã você já entra no sorteio das duplas.</b></p></section>`;
+    h += `<section class="panel dp-minha dp-sem"><p>Hoje você não está nas duplas. Faça o quiz da lição e fique de olho no sorteio de amanhã!</p></section>`;
   }
   if(!R.lst.length) h += `<section class="panel"><p class="vazio">A sala ainda não tem jogadores suficientes para formar duplas.</p></section>`;
   else {
@@ -20773,7 +20864,16 @@ async function rkDuplasCorpo(sala, lic){
       ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla hoje: ${esc(P(R.solo).nome)}.</p>` : ""}
       ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
   }
+  if(ehMaster()) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
   $("rkCorpo").innerHTML = h;
+  { const bc = $("dpCutucar"); if(bc) bc.onclick = () => duplaCutucar(sala, bc.dataset.par, P(bc.dataset.par).nome, bc); }
+  { const br = $("dpRefazer"); if(br) br.onclick = async () => {
+      if(!(await confirmar("Refazer o sorteio", `Sortear de novo as duplas de hoje da sala ${esc(sala.nome)}? Os pontos de hoje passam a contar para as duplas novas.`, "Sortear de novo", "btn-main"))) return;
+      br.disabled = true;
+      try{ const n = (await duplaRefazDe(sala, dia, true)) + 1; await DB.salvarSala(sala.id, { duplaRefaz: { [dia]: n } }); _dpRefaz[sala.id] = { em: Date.now(), v: Object.assign({}, (_dpRefaz[sala.id] || {}).v, { [dia]: n }) };
+        tocar("subiu"); aviso("Sorteio refeito! Quem abrir o app vai ver a dupla nova."); rkDuplasCorpo(sala, lic); }
+      catch(e){ br.disabled = false; aviso(erroMsg(e)); }
+    }; }
   /* tocar no boneco abre o perfil (o clique em [data-perfil] já é tratado para a página inteira) */
 }
 /* prêmio das duplas dos dias que já acabaram (conferido pelo próprio jogador, uma vez por dia; olha até 7 dias para trás) */
@@ -20805,7 +20905,9 @@ async function duplaConferirPremio(){
 let _duplaAvisoTentando = false;
 function duplaAvisoDoDia(){
   if(_duplaAvisoTentando || !usuario || !perfil) return;
-  const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid; if(lsGet(chave, "") === hj) return;
+  const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid;
+  if(String(lsGet(chave, "")).split("|")[0] === hj && Date.now() - (duplaAvisoDoDia.em || 0) < 5 * 60000) return;          // já viu hoje: só confere de novo (se o master refez o sorteio) a cada 5 min
+  duplaAvisoDoDia.em = Date.now();
   _duplaAvisoTentando = true;
   const tentar = async n => {
     const ocupado = tabAtual !== "inicio" || document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav, .mg-caixa, #mjTela");
@@ -20815,16 +20917,18 @@ function duplaAvisoDoDia(){
       const itens = [];
       for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
         const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid) itens.push({ s, d, solo: true }); }
-      if(!itens.length || hoje() !== hj || lsGet(chave, "") === hj){ _duplaAvisoTentando = false; return; }
+      const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0)).join(",");
+      if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce))){ _duplaAvisoTentando = false; return; }
       if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
-      lsSet(chave, hj); _duplaAvisoTentando = false;
+      lsSet(chave, assinatura); _duplaAvisoTentando = false;
       const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
       const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
       const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
       const blocos = itens.map((it, k) => it.solo
-        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b> (a sala ficou com número ímpar). Amanhã tem sorteio novo.</p></div>`
-        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><div class="dpm-par"><div class="dpm-p">${av(eu)}<b>Você</b></div><span class="dpm-mais" aria-hidden="true">+</span><div class="dpm-p dpm-rol" data-rol="${k}"><span class="dpm-brilho" aria-hidden="true"></span><span class="dpm-av dpm-q">?</span><b>Sorteando…</b></div></div>
-           <p class="dpm-revela" data-rev="${k}" aria-live="polite"></p>
+        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b>. Amanhã tem sorteio novo.</p></div>`
+        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small>
+           <div class="dpm-reel" data-reel="${k}" aria-hidden="true"><div class="dpm-faixa"></div><span class="dpm-mira"></span></div>
+           <p class="dpm-revela" data-rev="${k}" aria-live="polite">Sorteando a sua dupla…</p>
            ${it.d.pares.length < DUPLA_MIN ? `<small class="dpm-obs">Nesta sala o prêmio das duplas vale a partir de ${DUPLA_MIN} duplas.</small>` : ""}</div>`).join("");
       const temPar = itens.some(it => !it.solo);
       modal("Sorteio das duplas", `<div class="dpm">${blocos}
@@ -20835,24 +20939,30 @@ function duplaAvisoDoDia(){
           m.querySelector("#dpmOk").onclick = () => { tocar("toque"); fechar(); };
           m.querySelector("#dpmVer").onclick = () => { tocar("toque"); fechar(); const s = (itens.find(it => !it.solo) || itens[0]).s;
             try{ definirSala(s.id); }catch(e){} rkVista = "ranking"; lsSet(KEY + ":rkVista", "ranking"); rkPeriodo = "duplas"; lsSet(KEY + ":rkPeriodo", "duplas"); corridaVista = "pista"; nav("ranking"); };
-          /* a roleta: os personagens da sala vão passando, cada vez mais devagar, até parar na dupla */
+          /* a roleta: uma esteira com os personagens da sala passa rápido, vai desacelerando e para na dupla */
           const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
           let soltouConfete = false;
           itens.forEach((it, k) => { if(it.solo) return;
-            const caixa = m.querySelector(`[data-rol="${k}"]`), rev = m.querySelector(`[data-rev="${k}"]`); if(!caixa) return;
-            const alvo = pessoa(it.d, it.par);
-            let cand = it.d.lista.filter(x => x.uid !== usuario.uid && x.uid !== it.par).map(x => pessoa(it.d, x.uid));
-            if(!cand.length) cand = [alvo];
-            const mostra = j => { caixa.querySelector(".dpm-av").outerHTML = av(j); caixa.querySelector("b").textContent = j.nome; };
-            const revela = () => { if(!vivo) return; mostra(alvo); caixa.classList.add("parou"); rev.innerHTML = `Sua dupla de hoje é <b>${esc(alvo.nome)}</b>!`; rev.classList.add("on");
+            const reel = m.querySelector(`[data-reel="${k}"]`), rev = m.querySelector(`[data-rev="${k}"]`); if(!reel) return;
+            const faixa = reel.querySelector(".dpm-faixa"), alvo = pessoa(it.d, it.par);
+            let cand = it.d.lista.filter(x => x.uid !== usuario.uid && x.uid !== it.par).map(x => pessoa(it.d, x.uid)); if(!cand.length) cand = [alvo];
+            const rnd = albumRng("roleta|" + it.s.id + "|" + hj + "|" + k);
+            const FIM = 34, seq = []; for(let n = 0; n < FIM + 3; n++){ seq.push(n === FIM ? alvo : cand[Math.floor(rnd() * cand.length)]); }
+            faixa.innerHTML = seq.map((j, n) => `<div class="dpm-it${n === FIM ? " alvo" : ""}"><span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span><b>${esc(String(j.nome).split(" ")[0])}</b></div>`).join("");
+            const W = 84, centro = () => reel.clientWidth / 2 - W / 2, fim = () => -(FIM * W) + centro();
+            const revela = () => { if(!vivo) return; reel.classList.add("parou"); rev.innerHTML = `Sua dupla de hoje é <b>${esc(alvo.nome)}</b>!`; rev.classList.add("on");
               tocar("subiu"); if(!soltouConfete && typeof confetes === "function"){ soltouConfete = true; try{ confetes(); }catch(e){} } };
-            if(calmo) return setTimeout(revela, 300);
-            let t = 0, passo = 0, atraso = 55 + k * 10; const total = 20 + k * 3;
-            const gira = () => { if(!vivo) return; passo++;
-              if(passo >= total) return revela();
-              mostra(cand[(passo + k) % cand.length]); caixa.classList.remove("tic"); void caixa.offsetWidth; caixa.classList.add("tic"); tocar("tique");
-              atraso = atraso * 1.1; setTimeout(gira, atraso); };
-            setTimeout(gira, 450);
+            if(calmo){ faixa.style.transform = `translateX(${fim()}px)`; return setTimeout(revela, 300); }
+            faixa.style.transform = `translateX(${centro() - 3 * W}px)`;
+            const DUR = 4300 + k * 500, t0 = performance.now() + 350, x0 = centro() - 3 * W, x1 = fim();
+            const ease = t => 1 - Math.pow(1 - t, 4);          // rápido no começo, bem devagar no fim
+            let ultimo = 0;
+            const anda = agora => { if(!vivo) return;
+              const t = Math.max(0, Math.min(1, (agora - t0) / DUR)), x = x0 + (x1 - x0) * ease(t);
+              faixa.style.transform = `translateX(${x.toFixed(1)}px)`;
+              const passou = Math.floor((x0 - x) / W + .5); if(passou !== ultimo){ ultimo = passou; tocar("tique"); }
+              if(t < 1) requestAnimationFrame(anda); else setTimeout(revela, 180); };
+            requestAnimationFrame(anda);
           });
         });
     }catch(e){ _duplaAvisoTentando = false; console.warn("aviso das duplas", e); }
@@ -22167,6 +22277,11 @@ async function sqVerPerguntas(x){
   window.addEventListener('load', tudo);
 })();
 
+</script>
+<script>
+/* altura real do topo (para o cabeçalho fixo do mapa ficar logo abaixo dele) */
+(function(){ const med = () => { const t = document.querySelector(".topbar"); if(t && t.offsetHeight) document.documentElement.style.setProperty("--topo-h", t.offsetHeight + "px"); };
+  window.addEventListener("resize", med); new MutationObserver(() => requestAnimationFrame(med)).observe(document.body, { childList: true, subtree: false }); setInterval(med, 2000); med(); })();
 </script>
 </body>
 </html>
