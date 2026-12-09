@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.024817">
+<meta name="versao" content="20261209.025829">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7281,7 +7281,7 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 <style>
 /* leitor de versículos: escolha da versão */
 .bb-ver{display:flex;gap:4px;padding:3px;margin:0 0 10px;border-radius:99px;background:#EEEAFB;border:1px solid rgba(43,37,128,.15)}
-.bb-ver button{flex:1;border:0;padding:7px 10px;border-radius:99px;background:transparent;color:#4A4690;font:800 13px Barlow,sans-serif;cursor:pointer}
+.bb-ver button{flex:1;border:0;padding:7px 6px;line-height:1.15;border-radius:99px;background:transparent;color:#4A4690;font:800 13px Barlow,sans-serif;cursor:pointer}
 .bb-ver button[aria-selected="true"]{background:#fff;color:#2B2580;box-shadow:0 1px 3px rgba(43,37,128,.2)}
 .bb-pe small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
@@ -19465,9 +19465,10 @@ const bbNomeRef = r => `${BB_LIVROS[r.livro][0]} ${r.cap}${r.versos.length ? ":"
 
 /* ---------- o texto da Bíblia (Almeida), em 9 arquivos na pasta biblia/ (baixa só o pedaço que precisa) ---------- */
 const BB_GRUPO = [1,1,1,2,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9];
-/* versões: a Almeida (domínio público) e a Biblica® Open Nova Bíblia Viva (licença CC BY-SA 4.0: mostrar o crédito, texto sem alterações) */
+/* versões: a Almeida (domínio público), a Bíblia Livre (CC BY 4.0 Brasil: mostrar o crédito) e a Biblica® Open Nova Bíblia Viva (CC BY-SA 4.0: mostrar o crédito, texto sem alterações) */
 const BB_VERSOES = {
   alm:  { nome: "Almeida", dir: "biblia/", cred: "Bíblia Sagrada, tradução de João Ferreira de Almeida" },
+  blivre: { nome: "Bíblia Livre", dir: "biblia/blivre/", cred: "Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018 · Licença CC BY 4.0 Brasil", link: "https://creativecommons.org/licenses/by/4.0/deed.pt-br" },
   onbv: { nome: "Nova Bíblia Viva", dir: "biblia/onbv/", cred: "Biblica® Open Nova Bíblia Viva™ · Copyright © 2007, 2010 Biblica, Inc. · Licença CC BY-SA 4.0", link: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" }
 };
 const bbVersao = () => { const v = lsGet(KEY + ":bbVer", "alm"); return BB_VERSOES[v] ? v : "alm"; };

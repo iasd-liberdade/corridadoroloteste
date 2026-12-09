@@ -1,0 +1,7 @@
+Bíblia Livre (BLIVRE)
+Copyright © Diego Santos, Mario Sérgio e Marco Teles - fevereiro de 2018.
+Licença Creative Commons Atribuição 4.0 Brasil (CC BY 4.0 BR): https://creativecommons.org/licenses/by/4.0/br/
+Reprodução permitida desde que devidamente mencionados fonte e autores.
+
+Fonte: arquivo VPL publicado pelo eBible.org (porbr2018).
+Alteração feita para o jogo Corrida do Rolo: o texto foi apenas convertido para arquivos JSON (um por grupo de livros), sem mudanças nos versículos.
