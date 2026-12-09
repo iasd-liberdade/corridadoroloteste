@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.214703">
+<meta name="versao" content="20261209.234136">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22723,6 +22723,15 @@ async function sqVerPerguntas(x){
 .cpa .cpa-g td.vazio{color:#9A97C4 !important}
 .cpa .cpa-passos b{color:#2B2580 !important}.cpa .cpa-passos small{color:#56528F !important;opacity:1 !important}
 .cpa .cpa-nota,.cpa .cpa-topo p,.cpa .cpa-dica{opacity:1}
+/* premiação */
+.cpa-premios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cpa-pr{border:1px solid #DDE0F2;border-radius:14px;padding:10px 4px;text-align:center;background:#F7F8FE;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cpa-pr.ouro{background:linear-gradient(180deg,#FFF6D8,#FFFDF5);border-color:#F2BE2E}
+.cpa-pr.prata{background:linear-gradient(180deg,#F0F2F8,#fff);border-color:#C3C8DA}
+.cpa-pr-ic{font-size:26px;line-height:1}
+.cpa .cpa-pr b{font-size:12px;font-weight:800;color:#2B2580 !important}
+.cpa .cpa-pr strong{font:900 26px/1 "Lilita One","Barlow",sans-serif;color:#2B2580 !important}
+.cpa .cpa-pr small{font-size:11px;font-weight:700;color:#56528F !important}
 /* chaveamento */
 .cpa-chave-w{max-width:calc(100% + 28px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 6px}
 .cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
@@ -22781,12 +22790,17 @@ async function telaCopa(){
     : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
     : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
   const topo = `<section class="cpa-card cpa-topo"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2>
-    <p>32 jogadores · 8 grupos · só um campeão</p>
+    <p>Aberta a todos os jogadores do jogo, de qualquer sala · <b>inscrição gratuita</b></p>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : "Inscrições abertas"}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
     <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-nota">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
   const como = `<section class="cpa-card"><h3>Como funciona</h3><div class="cpa-passos">
     <div><b>8</b><small>grupos de 4</small></div><div><b>16</b><small>oitavas de final</small></div><div><b>8</b><small>quartas de final</small></div><div><b>4</b><small>semifinal</small></div><div><b>2</b><small>final</small></div></div>
     <p class="cpa-nota">Os <b>2 primeiros</b> de cada grupo passam para as oitavas. Daí em diante é mata-mata: quem vence segue, quem perde sai, até a grande final.</p></section>`;
+  const premios = `<section class="cpa-card"><h3>Premiação</h3><div class="cpa-premios">
+    <div class="cpa-pr ouro"><span class="cpa-pr-ic">🥇</span><b>Campeão</b><strong>50</strong><small>dinheiro</small></div>
+    <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>20</strong><small>dinheiro</small></div>
+    <div class="cpa-pr semi"><span class="cpa-pr-ic">🏅</span><b>Semifinalistas</b><strong>5</strong><small>dinheiro cada</small></div></div>
+    <p class="cpa-nota">São 32 vagas para todos que jogam a Corrida do Rolo. Quem se inscrever primeiro garante a vaga.</p></section>`;
   const tabelaGrupo = g => { const uids = grupos ? (grupos[g] || []) : [];
     const linhas = [0, 1, 2, 3].map(i => { const uid = uids[i];
       return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">a sortear</td>`}<td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`; }).join("");
@@ -22822,7 +22836,7 @@ async function telaCopa(){
     </div>
     <p class="cpa-nota">No sorteio, os jogadores de nível mais alto ficam um em cada grupo (cabeças de chave), como na Copa.</p>
     <ul class="cpa-ins">${ins.map((x, i) => `<li class="${i >= COPA_VAGAS ? "cpa-espera" : ""}"><em>${i + 1}</em>${av(x)}<span class="n">${esc(x.nome || "Jogador")}</span><em>nível ${x.nivel || 0}${i >= COPA_VAGAS ? " · espera" : ""}</em><button type="button" data-cpatira="${esc(x.uid)}" aria-label="Tirar ${esc(x.nome || "")} da Copa">✕</button></li>`).join("") || `<li>Ninguém inscrito ainda.</li>`}</ul></section>` : "";
-  app.innerHTML = `<div class="wrap"><div class="cpa tela-entra">${topo}${como}${gruposHtml}${chave}${adm}</div></div>`;
+  app.innerHTML = `<div class="wrap"><div class="cpa tela-entra">${topo}${como}${premios}${gruposHtml}${chave}${adm}</div></div>`;
   const recarregar = () => { if(tabAtual === "copa") telaCopa(); };
   const b1 = $("cpaEntrar"); if(b1) b1.onclick = async () => { ocupado(b1, true);
     try{ await DB.copaInscrever(COPA_ED, { ed: COPA_ED, uid: usuario.uid, nome: perfil.nome || "", profeta: meuBoneco(), nivel: Math.max(1, meuNivel()), quando: Date.now() }); tocar("ajuda"); aviso("Inscrição feita! Boa sorte na Copa Rolo."); }
