@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.155845">
+<meta name="versao" content="20261209.190113">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8760,6 +8760,7 @@ async function carregarTudo(passo){
   // cópia local (caso o servidor esteja fora do ar no meio de um quiz)
   const localProg = lsGet(KEY + ":prog:" + usuario.uid, {}); Object.keys(localProg).forEach(k => { if(!PROG[k] || (localProg[k].q || 0) > (PROG[k].q || 0)) PROG[k] = localProg[k]; });
   LICAO = LICOES[indiceLicaoAtual()];
+  setTimeout(() => { try{ const t = typeof albumLiberado === "function" && albumLiberado() ? carregarTrocas(true) : Promise.resolve(); Promise.resolve(t).catch(() => {}).then(() => { try{ sincronizarPerfilPublico(true); }catch(e){} }); }catch(e){} }, 2500);
 }
 configInicial().then(c => { if(c && c.icone !== undefined) aplicarIcone(c.icone || ""); }).catch(()=>{});
 /* O e-mail sai do perfil (que todos os jogadores leem) e vai para privado/{uid}, que só a própria pessoa e o master leem */
@@ -10148,6 +10149,10 @@ let CONTA_EXCLUINDO = false;
   const embrulhar = (nome, uidDe) => { const f = DB[nome]; if(typeof f !== "function") return; DB[nome] = function(...a){ return minha(uidDe(a)) ? Promise.resolve() : f.apply(this, a); }; };
   embrulhar("salvarUsuario", a => a[0]); embrulhar("salvarPrivado", a => a[0]); embrulhar("salvarPerfilPublico", a => a[0]);
   embrulhar("salvarMembro", a => a[0] && a[0].uid); embrulhar("salvarResultado", a => a[0] && a[0].uid); embrulhar("salvarProgresso", a => a[0] && a[0].uid);
+})();
+(() => {
+  ["criarTroca", "cancelarTroca", "responderTroca"].forEach(n => { const f = DB[n]; if(typeof f !== "function") return;
+    DB[n] = async function(...a){ const r = await f.apply(this, a); setTimeout(() => { try{ sincronizarPerfilPublico(); }catch(e){} }, 400); return r; }; });
 })();
 
 /* Salas que impedem a exclusão: as que eu crio ou administro, com mais gente dentro e mais ninguém para cuidar */
@@ -17067,11 +17072,11 @@ function meuResumoPublico(){
     conquistas: conquistas().filter(c => c.on).map(c => c.id), album: typeof albumPublico === "function" ? albumPublico() : "", albumEra: typeof ALBUM_ERA !== "undefined" ? ALBUM_ERA : "" };
 }
 /* grava o resumo só quando algo mudou (uma escrita por quiz, mais ou menos) */
-function sincronizarPerfilPublico(){
+function sincronizarPerfilPublico(forcar){
   if(!usuario || !perfil || !perfil.profeta) return;
   try{
     const r = meuResumoPublico(), assin = JSON.stringify(r), k = KEY + ":perfilPub:" + usuario.uid;
-    if(lsGet(k, "") === assin) return;
+    if(forcar !== true && lsGet(k, "") === assin) return;
     DB.salvarPerfilPublico(usuario.uid, Object.assign(r, { quando: Date.now() })).then(() => lsSet(k, assin)).catch(e => console.warn("perfil público", e));
   }catch(e){ console.warn("perfil público", e); }
 }
@@ -18613,7 +18618,12 @@ function albumCompleto(){ try{ return ALBUNS.every(a => albumFeitos().includes(a
 function temAlbumCompleto(){ try{ return albumFeitos().length > 0; }catch(e){ return false; } }
 function moedasDeAlbum(){ return albumPagas().length * ALBUM_MOEDAS_PAGINA + ALBUNS.reduce((t, a) => t + (albumFeitos().includes(a.id) ? a.premio : 0), 0); }
 /* o que os outros veem para propor trocas: uma letra por figurinha (quantas eu tenho, até 9) */
-function albumPublico(){ const inv = albumInventario(); return ALBUM_CARTAS.map(c => Math.max(0, Math.min(9, inv[c.id] || 0))).join(""); }
+function albumPublico(){ return albumPublicoDe(albumInventario()); }
+function albumPublicoDe(inv){
+  const res = {};
+  try{ if(typeof trocasMinhasAbertas === "function") trocasMinhasAbertas().forEach(t => trLista(t.dou).forEach(id => { res[id] = (res[id] || 0) + 1; })); }catch(e){}
+  return ALBUM_CARTAS.map(c => { const n = inv[c.id] || 0; return Math.max(0, Math.min(9, n > 0 ? Math.max(1, n - (res[c.id] || 0)) : 0)); }).join("");
+}
 /* páginas recém-completadas: paga as moedas (uma vez por página) e o prêmio do álbum inteiro */
 function conferirPaginasDoAlbum(){
   const inv = albumInventario(), pagas = albumPagas().slice(), novo = {}; let n = 0;
@@ -19093,7 +19103,9 @@ async function modalTrocar(op){
       el.innerHTML = `<p class="tr-intro">Quem da sala <b>${esc(sala.nome)}${seloSala(sala)}</b> tem repetidas para trocar:</p><div class="tr-lista">${ord.map(x => { const r = repDe(x.uid), nv = novasDe(x.uid); return `<button type="button" class="tr-membro ${nv ? "tem-nova" : ""}" data-uid="${esc(x.uid)}"><span class="tr-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="tr-mb-tx"><b>${esc(x.nome || "?")}</b><span class="tr-mb-info"><span class="tr-mb-rep">${r} ${r === 1 ? "repetida" : "repetidas"}</span>${nv ? `<span class="tr-mb-nova">${nv} que você não tem</span>` : `<span class="tr-mb-sem">nenhuma nova para você</span>`}</span></span><i aria-hidden="true">›</i></button>`; }).join("")}</div>`;
       el.querySelectorAll("[data-uid]").forEach(b => b.onclick = () => passo2(comRep.find(x => x.uid === b.dataset.uid)));
     };
+    const resumoNovo = async uid => { try{ delete _perfis[uid]; const pub = await perfilPublico(uid); if(pub && pub.albumEra === ALBUM_ERA && typeof pub.album === "string") albuns[uid] = pub.album; }catch(e){} return albuns[uid] || ""; };
     const passo2 = async outro => {
+      await resumoNovo(outro.uid); if(!el.isConnected) return;
       const txt = albuns[outro.uid] || "", dele = {}; ALBUM_CARTAS.forEach((c, i) => { dele[c.id] = +txt[i] || 0; });
       const inv = albumInventario(), livres = repetidasLivres(inv);
       const pedir = ALBUM_CARTAS.filter(c => dele[c.id] > 1).sort((a, b) => ((inv[a.id] || 0) > 0) - ((inv[b.id] || 0) > 0) || a.n - b.n);
@@ -19139,6 +19151,8 @@ async function modalTrocar(op){
       bt.onclick = async () => {
         if(!quero.length || !dou.length) return;
         ocupado(bt, true);
+        const agora = await resumoNovo(outro.uid), saiu = quero.filter(id => !(+agora[ALBUM_CARTAS.findIndex(c => c.id === id)] > 1));
+        if(saiu.length){ ocupado(bt, false); erro.textContent = `${outro.nome || "Essa pessoa"} não tem mais ${saiu.length === 1 ? "esta figurinha repetida" : "estas figurinhas repetidas"}: ${saiu.map(id => ALBUM_IDX[id].nome).join(", ")}. Volte e escolha de novo.`; return; }
         try{ const d = { de: usuario.uid, deNome: perfil.nome || "", para: outro.uid, paraNome: outro.nome || "", dou: dou.slice(), quero: quero.slice(), status: "pendente", salaId: sala.id, criado: Date.now() };
           d.id = await DB.criarTroca(d); TROCAS.unshift(d); tocar("ajuda"); fechar(); aviso(`Proposta enviada para ${outro.nome || "seu amigo"}.`); if(tabAtual === "album") telaAlbum(); }
         catch(e){ ocupado(bt, false); if(/permission|insufficient/i.test(String(e && (e.code || e.message)))){ trocasOk = false; erro.textContent = "As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore."; } else erro.textContent = erroMsg(e); }
@@ -19340,7 +19354,7 @@ async function quemTemRepetida(id, box, fechar){
   profetaLiberado = p => tudo() || _liberado(p);
   /* o álbum mostra todas as figurinhas; as trocas e o perfil público continuam com as de verdade */
   albumInventario = () => { const inv = _inv(); if(tudo()) ALBUM_CARTAS.forEach(c => { if(!((inv[c.id] || 0) > 0)) inv[c.id] = 1; }); return inv; };
-  albumPublico = () => { const inv = _inv(); return ALBUM_CARTAS.map(c => Math.max(0, Math.min(9, inv[c.id] || 0))).join(""); };
+  albumPublico = () => albumPublicoDe(_inv());
   repetidasLivres = (fn => inv => fn(tudo() ? _inv() : inv))(repetidasLivres);
   conferirPaginasDoAlbum = () => { if(!tudo()) _paginas(); };
   comprarPacote = (...a) => { if(tudo()){ aviso("A conta de teste já tem todas as figurinhas."); return; } return _pacote(...a); };
