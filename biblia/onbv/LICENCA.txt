@@ -1,0 +1,13 @@
+Biblica® Open Nova Bíblia Viva™
+Copyright © 2007, 2010 by Biblica, Inc.
+"Biblica" é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
+
+Esta obra está disponível sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Fonte: arquivos USFM publicados pelo eBible.org (https://ebible.org/details.php?id=poronbv).
+
+Alterações feitas para o jogo Corrida do Rolo: o texto dos versículos não foi alterado; ele foi apenas convertido
+do formato USFM para arquivos JSON (um por grupo de livros), e os títulos de seção, os títulos dos Salmos e as
+notas de rodapé não são exibidos. Estes arquivos (biblia/onbv/*.json) continuam sob a mesma licença CC BY-SA 4.0.
+A Biblica, Inc. não endossa necessariamente este uso.

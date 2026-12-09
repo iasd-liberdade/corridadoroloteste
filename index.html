@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.150340">
+<meta name="versao" content="20261209.024817">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7277,6 +7277,13 @@ html body .post-reacoes .reacao.com.on:not(#zz1):not(#zz2){background:#fff !impo
 .com-form{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
 html body .com-form textarea{font-family:inherit !important;resize:none;min-height:44px !important;max-height:140px;padding:10px 12px !important;border-radius:14px !important;font-size:15px !important;line-height:1.35 !important}
 .com-form .com-env{padding:9px 14px !important;min-height:40px;font-size:14px !important}
+</style>
+<style>
+/* leitor de versículos: escolha da versão */
+.bb-ver{display:flex;gap:4px;padding:3px;margin:0 0 10px;border-radius:99px;background:#EEEAFB;border:1px solid rgba(43,37,128,.15)}
+.bb-ver button{flex:1;border:0;padding:7px 10px;border-radius:99px;background:transparent;color:#4A4690;font:800 13px Barlow,sans-serif;cursor:pointer}
+.bb-ver button[aria-selected="true"]{background:#fff;color:#2B2580;box-shadow:0 1px 3px rgba(43,37,128,.2)}
+.bb-pe small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body class="sem-menu">
@@ -19458,11 +19465,17 @@ const bbNomeRef = r => `${BB_LIVROS[r.livro][0]} ${r.cap}${r.versos.length ? ":"
 
 /* ---------- o texto da Bíblia (Almeida), em 9 arquivos na pasta biblia/ (baixa só o pedaço que precisa) ---------- */
 const BB_GRUPO = [1,1,1,2,2,2,2,2,3,3,3,3,4,4,4,4,4,4,5,5,5,5,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9];
+/* versões: a Almeida (domínio público) e a Biblica® Open Nova Bíblia Viva (licença CC BY-SA 4.0: mostrar o crédito, texto sem alterações) */
+const BB_VERSOES = {
+  alm:  { nome: "Almeida", dir: "biblia/", cred: "Bíblia Sagrada, tradução de João Ferreira de Almeida" },
+  onbv: { nome: "Nova Bíblia Viva", dir: "biblia/onbv/", cred: "Biblica® Open Nova Bíblia Viva™ · Copyright © 2007, 2010 Biblica, Inc. · Licença CC BY-SA 4.0", link: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" }
+};
+const bbVersao = () => { const v = lsGet(KEY + ":bbVer", "alm"); return BB_VERSOES[v] ? v : "alm"; };
 const _bbArq = {};
-function bbLivro(i){
-  const g = BB_GRUPO[i];
-  if(!_bbArq[g]) _bbArq[g] = fetch("biblia/b" + g + ".json").then(r => { if(!r.ok) throw new Error("http " + r.status); return r.json(); }).catch(e => { delete _bbArq[g]; throw e; });
-  return _bbArq[g].then(d => d[String(i)]);
+function bbLivro(i, ver){
+  ver = BB_VERSOES[ver] ? ver : bbVersao(); const g = BB_GRUPO[i], k = ver + "|" + g;
+  if(!_bbArq[k]) _bbArq[k] = fetch(BB_VERSOES[ver].dir + "b" + g + ".json").then(r => { if(!r.ok) throw new Error("http " + r.status); return r.json(); }).catch(e => { delete _bbArq[k]; throw e; });
+  return _bbArq[k].then(d => d[String(i)]);
 }
 /* referências das páginas da lição: as que o Admin guardou ao importar (p.refs) ou a tabela do PDF do trimestre */
 function bbRefsDaPagina(p){
@@ -19494,18 +19507,26 @@ async function bbAbrirVerso(refTxt){
   modal("📖 " + titulo, `<div class="bb-verso" id="bbVerso"><p class="bb-carrega">Abrindo a Bíblia…</p></div>`, async (m, fechar) => {
     m.classList.add("bb-modal");
     const el = m.querySelector("#bbVerso");
+    let ver = bbVersao(), tudoAgora = false;
+    const carregar = async () => {
     try{
-      const livro = await bbLivro(r.livro), cap = livro && livro[r.cap - 1]; if(!cap) throw new Error("capítulo");
+      el.innerHTML = `<p class="bb-carrega">Abrindo a Bíblia…</p>`;
+      const livro = await bbLivro(r.livro, ver), cap = livro && livro[r.cap - 1]; if(!cap) throw new Error("capítulo");
       const marca = new Set(); r.versos.forEach(([a, b]) => { for(let v = a; v <= Math.min(b, cap.length); v++) marca.add(v); });
       const so = marca.size ? [...marca].sort((a, b) => a - b) : cap.map((_, i) => i + 1);
       const linha = v => `<p class="${marca.has(v) ? "on" : ""}" data-v="${v}"><sup>${v}</sup>${esc(cap[v - 1] || "")}</p>`;
-      const pinta = tudo => { el.innerHTML = `<div class="bb-txt">${(tudo ? cap.map((_, i) => i + 1) : so).map(linha).join("")}</div>
-        <div class="bb-pe"><small>Bíblia Sagrada, tradução de João Ferreira de Almeida</small>${marca.size ? `<button type="button" class="bb-cap" id="bbCap">${tudo ? "Mostrar só o versículo" : `Ler ${BB_LIVROS[r.livro][0]} ${r.cap} inteiro`}</button>` : ""}</div>`;
-        const b = el.querySelector("#bbCap"); if(b) b.onclick = () => { pinta(!tudo); if(!tudo){ const o = el.querySelector("p.on"); if(o) o.scrollIntoView({ block: "center" }); } }; };
-      pinta(false);
+      const V = BB_VERSOES[ver];
+      const pinta = tudo => { tudoAgora = tudo; el.innerHTML = `<div class="bb-ver" role="tablist" aria-label="Versão da Bíblia">${Object.keys(BB_VERSOES).map(k => `<button type="button" role="tab" data-bbver="${k}" aria-selected="${k === ver}">${BB_VERSOES[k].nome}</button>`).join("")}</div>
+        <div class="bb-txt">${(tudo ? cap.map((_, i) => i + 1) : so).map(linha).join("")}</div>
+        <div class="bb-pe"><small>${V.link ? `<a href="${V.link}" target="_blank" rel="noopener">${esc(V.cred)}</a>` : esc(V.cred)}</small>${marca.size ? `<button type="button" class="bb-cap" id="bbCap">${tudo ? "Mostrar só o versículo" : `Ler ${BB_LIVROS[r.livro][0]} ${r.cap} inteiro`}</button>` : ""}</div>`;
+        const b = el.querySelector("#bbCap"); if(b) b.onclick = () => { pinta(!tudo); if(!tudo){ const o = el.querySelector("p.on"); if(o) o.scrollIntoView({ block: "center" }); } };
+        el.querySelectorAll("[data-bbver]").forEach(x => x.onclick = () => { if(x.dataset.bbver === ver) return; tocar("toque"); ver = x.dataset.bbver; lsSet(KEY + ":bbVer", ver); carregar(); }); };
+      pinta(tudoAgora);
     }catch(e){
       el.innerHTML = `<p class="bb-erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`;
     }
+    };
+    await carregar();
   });
 }
 document.addEventListener("click", e => { const b = e.target.closest ? e.target.closest("[data-bb]") : null; if(!b) return; e.preventDefault(); e.stopPropagation(); bbAbrirVerso(b.dataset.bb); }, true);
