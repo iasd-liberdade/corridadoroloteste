@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.145149">
+<meta name="versao" content="20261209.155121">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7362,6 +7362,12 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .qd-ver{white-space:nowrap}
 .jg-tab tr[data-jgquiz]{cursor:pointer}
 .jg-tab tr[data-jgquiz]:hover td{background:rgba(255,255,255,.06)}
+</style>
+<style>
+.cp-apo .cp-arte{top:calc(162*var(--u));clip-path:inset(calc(-200*var(--u)) calc(2*var(--u)) calc(-20*var(--u)) calc(2*var(--u)))}
+.cp-apo .cp-arte img.a,.cp-apo .cp-arte img.c{width:calc(170*var(--u));height:calc(216*var(--u))}
+.cp-apo .cp-arte img.a{left:calc(-40*var(--u))} .cp-apo .cp-arte img.c{right:calc(-44*var(--u))}
+.cp-apo .cp-arte img.b{width:calc(190*var(--u));height:calc(240*var(--u));margin-left:calc(-95*var(--u))}
 </style>
 </head>
 <body class="sem-menu">
@@ -19148,7 +19154,7 @@ async function modalTrocar(op){
 const ALBUNS = [
   { id: "at", nome: "Antigo Testamento", sub: "Da criação ao retorno do exílio", pgs: ["eden", "exodo", "reis", "exilio"], cor: "#2F56B8", cor2: "#0C1648", capa: ["davi", "moises", "ester"], premio: 80 },
   { id: "nt", nome: "Novo Testamento", sub: "De Belém à igreja que espera", pgs: ["jesus", "igreja"], cor: "#C2405A", cor2: "#460C22", capa: ["maria", "messias", "pedro"], premio: ALBUM_MOEDAS_ALBUM },
-  { id: "ap", nome: "Apocalipse", sub: "A revelação de Jesus Cristo", pgs: ["ap1", "ap2", "ap3", "ap4", "ap5", "ap6", "ap7"], cor: "#6E1019", cor2: "#0E0204", capa: ["cavalo_amarelo", "filho_homem", "besta_mar"], capaApo: true, premio: ALBUM_MOEDAS_ALBUM }
+  { id: "ap", nome: "Apocalipse", sub: "A revelação de Jesus Cristo", pgs: ["ap1", "ap2", "ap3", "ap4", "ap5", "ap6", "ap7"], cor: "#6E1019", cor2: "#0E0204", capa: ["anjo2", "anjo1", "anjo3"], capaApo: true, premio: ALBUM_MOEDAS_ALBUM }
 ];
 ALBUNS.forEach(a => { a.paginas = [].concat(...a.pgs.map(id => ((ALBUM_PAGINAS.find(p => p.id === id) || {}).folhas || []).map(fo => fo.i))); a.cartas = [].concat(...a.paginas.map(i => ALBUM_FOLHAS[i].cartas)); });
 const albumDe = i => ALBUNS.find(a => a.paginas.includes(i)) || ALBUNS[0];
