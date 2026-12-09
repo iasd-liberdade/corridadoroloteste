@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.103427">
+<meta name="versao" content="20261209.105546">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7311,6 +7311,10 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .mdp-p em{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#fff;color:#2B2580;white-space:nowrap}
 </style>
 <style>
+.rk3-dias{margin-top:8px}
+.rk3-dias button{min-height:34px !important;height:34px;padding:0 4px !important;display:grid !important;place-items:center !important}
+.rk3-dias button span{line-height:1}
+.rk3-dias button:disabled{opacity:.4;cursor:default}
 .rk3-corpo-w{position:relative}
 .rk3-share-ic{all:unset;box-sizing:border-box;position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
 .rk3-share-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -20772,6 +20776,7 @@ async function abrirBau(){
 }
 
 /* ===================== Ranking | Corrida ===================== */
+let rkDia = null;          /* o dia escolhido no Ranking (Dia e Duplas) */
 let rkVista = lsGet(KEY + ":rkVista", "ranking"), rkPeriodo = lsGet(KEY + ":rkPeriodo", "semana");
 const RK_ICONES = {
   salas: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -20953,9 +20958,9 @@ async function rkDuplasCorpo(sala, lic){
   const vivo = () => $("rkCorpo") && rkPeriodo === "duplas" && tabAtual === "ranking" && salaAtual().id === sala.id;
   { const bi = $("rkDpInfo"); if(bi) bi.onclick = () => { tocar("toque"); duplaModalRegras(); }; }
   if(!sala || sala.global || sala.vazia){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">As duplas são sorteadas dentro de cada sala da turma. A sala global não tem duplas: escolha a sua sala acima.</p></section>`; return; }
-  const dia = hoje(), R = await duplasRanking(sala, dia); if(!vivo()) return;
+  const dia = (typeof rkDia === "string" && rkDia <= hoje()) ? rkDia : hoje(), ehHoje = dia === hoje(), R = await duplasRanking(sala, dia); if(!vivo()) return;
   if(!R){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">Não foi possível montar as duplas agora.</p></section>`; return; }
-  const pessoas = pessoasDaSala(sala, R.res), eu = usuario.uid, hj = hoje();
+  const pessoas = pessoasDaSala(sala, R.res), eu = usuario.uid, hj = dia;
   const P = id => { const p = pessoas[id] || {}, m = R.lista.find(x => x.uid === id) || {}; return { uid: id, nome: p.nome && p.nome !== "?" ? p.nome : (m.nome || "Jogador"), profeta: p.profeta || m.profeta || "", nivel: p.nivel || m.nivel || 0 }; };
   const primeiro = id => id === eu ? "Você" : String(P(id).nome).split(" ")[0];
   const av = id => { const j = P(id); return `<span class="dp-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome)}" data-boneco="${esc(j.profeta)}" data-nivel="${j.nivel}" aria-label="Ver o perfil de ${esc(j.nome)}">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`; };
@@ -20966,10 +20971,12 @@ async function rkDuplasCorpo(sala, lic){
   if(minha){
     const par = minha.a === eu ? minha.b : minha.a, pe = minha.a === eu ? minha.pa : minha.pb, pp = minha.a === eu ? minha.pb : minha.pa, v = duplaPremioDe(R, minha);
     const nm = id => esc(String(P(id).nome).split(" ")[0]);
-    h += `<section class="panel dp-minha dp-cmp"><div class="dp-c-l1"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
+    h += `<section class="panel dp-minha dp-cmp"><div class="dp-c-l1"><span>${ehHoje ? "Sua dupla de hoje" : "Sua dupla nesse dia"}</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
       <div class="dp-c-row"><span class="dp-c-p">${av(eu)}<span><b>Você</b><small>${fmt(pe)} pts</small></span></span><span class="dp-mais" aria-hidden="true">+</span><span class="dp-c-p">${av(par)}<span><b>${nm(par)}</b><small>${fmt(pp)} pts</small></span></span><span class="dp-c-tot"><small>Total</small><b>${fmt(minha.p)}</b></span></div>
-      <div class="dp-c-l3"><p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${nm(par)} já fez o quiz de hoje.` : `${nm(par)} ainda não fez o quiz.`}${fezHoje(eu) ? "" : " Falta você!"}${v ? ` · vale <b>+${v}</b> cada` : ""}</p>
-      ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Cutucado</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar</button>`}</div></section>`;
+      <div class="dp-c-l3"><p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${!ehHoje ? (v ? `🏆 Vocês ganharam <b>+${v}</b> cada.` : fezHoje(par) && fezHoje(eu) ? "Os dois fizeram o quiz nesse dia." : "") : fezHoje(par) ? `✓ ${nm(par)} já fez o quiz de hoje.` : `${nm(par)} ainda não fez o quiz.`}${ehHoje && !fezHoje(eu) ? " Falta você!" : ""}${ehHoje && v ? ` · vale <b>+${v}</b> cada` : ""}</p>
+      ${fezHoje(par) || !ehHoje ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Cutucado</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar</button>`}</div></section>`;
+  } else if(R.livres.includes(eu) && !ehHoje){
+    h += `<section class="panel dp-minha dp-sem"><p>Nesse dia você ficou sem dupla.</p></section>`;
   } else if(R.livres.includes(eu)){
     const outros = R.livres.filter(id => id !== eu);
     h += `<section class="panel dp-minha dp-sem"><p>${R.solo === eu ? "Hoje o sorteio deixou você <b>sem dupla</b>." : "Hoje você ainda não tem dupla."} ${outros.length ? "Você pode escolher a sua dupla entre quem também está sem dupla:" : "No momento ninguém mais está sem dupla. Amanhã tem sorteio novo!"}</p>
@@ -20980,10 +20987,10 @@ async function rkDuplasCorpo(sala, lic){
     h += `<section class="panel dp-lista-p"><ol class="dp-lista">${R.lst.map(x => { const v = duplaPremioDe(R, x), meu = x.a === eu || x.b === eu;
       return `<li class="${meu ? "eu" : ""} ${x.p > 0 && x.pos <= 3 ? "p" + x.pos : ""}"><span class="dp-pos">${x.p > 0 ? medalha(x.pos) : "–"}</span><span class="dp-avs">${av(x.a)}${av(x.b)}</span>
         <span class="dp-nomes"><b>${x.b === eu ? `Você e ${esc(primeiro(x.a))}` : `${esc(primeiro(x.a))} e ${esc(primeiro(x.b))}`}</b><small>${x.b === eu ? `${fmt(x.pb)} + ${fmt(x.pa)}` : `${fmt(x.pa)} + ${fmt(x.pb)}`}</small></span><span class="dp-pts"><b>${fmt(x.p)}</b>${v ? `<em>+${v}</em>` : ""}</span></li>`; }).join("")}</ol>
-      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla hoje: ${esc(P(R.solo).nome)}.</p>` : ""}
+      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla ${ehHoje ? "hoje" : "nesse dia"}: ${esc(P(R.solo).nome)}.</p>` : ""}
       ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
   }
-  if(ehMaster()) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
+  if(ehMaster() && ehHoje) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
   $("rkCorpo").innerHTML = h;
   { const bc = $("dpCutucar"); if(bc) bc.onclick = () => duplaCutucar(sala, bc.dataset.par, P(bc.dataset.par).nome, bc); }
   { const be = $("dpEscolher"); if(be) be.onclick = () => { tocar("toque");
@@ -21109,7 +21116,10 @@ async function telaRankingPontos(){
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg();
   if(!corridaLicao || !cfg.lics.find(l => l.id === corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[cfg.lics.length - 1] || {}).id;
   const lic = cfg.lics.find(l => l.id === corridaLicao) || cfg.atual || cfg.lics[cfg.lics.length - 1], licAtual = !!(cfg.atual && lic && lic.id === cfg.atual.id);
-  if(!licAtual && (rkPeriodo === "dia" || rkPeriodo === "duplas")) rkPeriodo = "semana";          // Dia e Duplas são sempre de hoje
+  /* Dia e Duplas: o dia escolhido na faixa de dias da lição (padrão: hoje; numa lição passada, o último dia) */
+  const diasLic = ((LICOES.find(l => lic && l.id === lic.id) || lic || {}).dias) || [], hjR = hoje();
+  if(!rkDia || !diasLic.some(d => d.data === rkDia) || rkDia > hjR){ const ok = diasLic.filter(d => d.data <= hjR); rkDia = diasLic.some(d => d.data === hjR) ? hjR : ok.length ? ok[ok.length - 1].data : hjR; }
+  const faixaDias = (rkPeriodo === "dia" || rkPeriodo === "duplas") && diasLic.length ? `<div class="tabs dias rk3-dias" role="tablist" aria-label="Dia">${diasLic.map(d => `<button type="button" role="tab" data-rkdia="${d.data}" aria-selected="${d.data === rkDia}" ${d.data > hjR ? "disabled" : ""} title="${esc(d.nome)} ${dataCurta(d.data)}"><span>${esc(String(d.curto || d.nome).slice(0, 3))}</span></button>`).join("")}</div>` : "";
   if(["dia", "semana", "tri", "duplas"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
   const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre", duplas: "Duplas" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
@@ -21117,10 +21127,11 @@ async function telaRankingPontos(){
       <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${rkPeriodo === "tri" ? "Período" : "Lição"}</small><b>${rkPeriodo === "tri" ? "Trimestre" : lic ? "Lição " + lic.n : "Lição"}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
         <select id="rkLic" aria-label="Escolher a lição do ranking">${cfg.lics.map(l => `<option value="${l.id}" ${lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}</select></label></div>
     <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}${rkPeriodo === "duplas" ? `<button type="button" class="rk3-info" id="rkDpInfo" aria-label="Como funcionam as duplas" title="Como funcionam as duplas">i</button>` : ""}</div>
-    <div class="rk3-corpo-w">${rkPeriodo === "duplas" ? "" : `<button type="button" class="rk3-share-ic" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}</button>`}<div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div></div>`;
+    ${faixaDias}<div class="rk3-corpo-w">${rkPeriodo === "duplas" ? "" : `<button type="button" class="rk3-share-ic" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}</button>`}<div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
   ligarSalaSel("rkSalas"); ligarDin();
+  app.querySelectorAll("[data-rkdia]").forEach(b => b.onclick = () => { if(b.disabled || rkDia === b.dataset.rkdia) return; rkDia = b.dataset.rkdia; if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
   { const sl = $("rkLic"); if(sl) sl.onchange = () => { corridaLicao = sl.value; corridaModo = "licao"; if(rkPeriodo === "tri") rkPeriodo = "semana"; if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); }; }
   try{
     if(rkPeriodo === "duplas"){ await rkDuplasCorpo(sala, lic); duplaConferirPremio(); return; }
@@ -21130,7 +21141,7 @@ async function telaRankingPontos(){
     if(membros) res = res.filter(r => membros.has(r.uid));
     if(rkPeriodo === "semana" && lic) res = res.filter(r => r.licaoId === lic.id);
     const hj = hoje();
-    if(rkPeriodo === "dia") res = res.filter(r => r.data === hj);
+    if(rkPeriodo === "dia") res = res.filter(r => r.data === rkDia);
     const pessoas = pessoasDaSala(sala, res);
     const soma = lista => { const t = {}; lista.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); }); return t; };
     const nomeDe = id => (pessoas[id] && pessoas[id].nome) || (res.find(r => r.uid === id) || {}).nome || "?";
@@ -21142,9 +21153,9 @@ async function telaRankingPontos(){
     const pessoa = id => { const p = pessoas[id] || {}; return { uid: id, nome: nomeDe(id), profeta: p.profeta || (res.find(r => r.uid === id) || {}).profeta || "", nivel: p.nivel || 0 }; };
     const av = j => `<span class="rk3-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome)}" data-boneco="${esc(j.profeta || "")}" data-nivel="${j.nivel || 0}" aria-label="Ver o perfil de ${esc(j.nome)}">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
     const pts = v => `<span class="rk3-pts"><i aria-hidden="true"></i>${fmt(v)}</span>`;
-    const quando = rkPeriodo === "dia" ? "hoje" : rkPeriodo === "semana" ? (lic ? "na lição " + lic.n : "nesta semana") : "no trimestre";
+    const quando = rkPeriodo === "dia" ? (rkDia === hj ? "hoje" : "no dia " + dataCurta(rkDia)) : rkPeriodo === "semana" ? (lic ? "na lição " + lic.n : "nesta semana") : "no trimestre";
     let h = "";
-    if(!ids.length) h = `<section class="panel"><p class="vazio">${rkPeriodo === "dia" ? "Ninguém da sala fez o quiz de hoje ainda. Seja o primeiro!" : "Ainda não há pontos " + quando + "."}</p></section>`;
+    if(!ids.length) h = `<section class="panel"><p class="vazio">${rkPeriodo === "dia" ? (rkDia === hj ? "Ninguém da sala fez o quiz de hoje ainda. Seja o primeiro!" : "Ninguém da sala fez o quiz desse dia.") : "Ainda não há pontos " + quando + "."}</p></section>`;
     else {
       const top = ids.slice(0, 3).map(pessoa);
       /* compartilhar: a mesma imagem do pódio do jogo, com os pontos do período */
