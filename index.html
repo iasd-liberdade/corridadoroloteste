@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.125816">
+<meta name="versao" content="20261209.145149">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -13341,12 +13341,12 @@ function quizDetalhe(r, nomeJog){
   const letra = (a, k) => { const o = orig(a); return k == null || k < 0 ? "" : o && o.vf ? (k ? "F" : "V") : LETRAS[k] || "?"; };
   const ajudasDe = a => (a.pulou ? ["pular"] : a.sc ? ["chance"] : []).concat(Array.isArray(a.aj) ? a.aj : []).map(x => QD_AJ[x] || x);
   const pontos = a => a.pulou || a.sc ? 0 : a.g;
-  const titulo = (dia ? dia.nome : "Quiz") + " · " + dataCurta(r.data);
+  const titulo = ((dia && dia.nome) || "Quiz") + " · " + dataCurta(r.data);
   const tabela = () => `<div class="qd">
       <p class="qd-sub"><b>${esc(nomeJog)}</b> · ${esc(L ? L.numero : r.licaoId)} · ${r.acertos || 0}/${r.total || 0} acertos${r.noPrazo ? "" : " · <span class=\"qd-atr\">atrasado (vale metade)</span>"}</p>
       ${linhas.length ? `<div class="qd-tab"><table><thead><tr><th>Pergunta</th><th>Gabarito</th><th>Resposta</th><th>Ajuda</th><th>Pontos</th></tr></thead><tbody>
         ${linhas.map((a, i) => { const resp = a.pulou ? "" : a.k === -1 ? '<span class="qd-err" title="Tempo esgotado">⏱</span>' : `<span class="${a.ok || a.r ? "" : "qd-err"}">${letra(a, a.k)}</span>`;
-          return `<tr tabindex="0" role="button" data-qdi="${i}" aria-label="Ver a pergunta ${i + 1}"><td>Pergunta ${i + 1}${a.r ? ' <small class="qd-ref">reflexão</small>' : ""}</td><td>${a.r ? "—" : letra(a, a.c)}</td><td>${resp}</td><td>${esc(ajudasDe(a).join(" + "))}</td><td>${pontos(a) == null ? "—" : fmt(pontos(a))}</td></tr>`; }).join("")}
+          return `<tr tabindex="0" role="button" data-qdi="${i}" aria-label="Ver a pergunta ${i + 1}"><td>${a.r ? "Reflexão" : "Pergunta " + (i + 1)}</td><td>${a.r ? "—" : letra(a, a.c)}</td><td>${resp}</td><td>${esc(ajudasDe(a).join(" + "))}</td><td>${pontos(a) == null ? "—" : fmt(pontos(a))}</td></tr>`; }).join("")}
         </tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td>${fmt(r.pts || 0)}</td></tr></tfoot></table></div>
         <p class="qd-nota">Toque numa pergunta para ver as alternativas.${temPts ? "" : " Este quiz foi feito antes de o jogo guardar os pontos de cada pergunta e as ajudas Meio a meio e Pontos em dobro: aparece só o total."}</p>`
       : `<p class="vazio">Este quiz foi feito antes de o jogo guardar o detalhe por pergunta.</p>`}</div>`;
