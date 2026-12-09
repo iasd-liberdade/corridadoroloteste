@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.234136">
+<meta name="versao" content="20261209.235128">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -12783,6 +12783,8 @@ function auditarConta(u, ctx){
       const dia = k.slice(4, 14); porDia[dia] = (porDia[dia] || 0) + 1;
       if(porDia[dia] > ALBUM_PACOTES_DIA) txt = `Pacote de figurinhas de ${dataCurta(dia)}: mais de ${ALBUM_PACOTES_DIA} no mesmo dia`;
       else if(v < ALBUM_PRECO_PACOTE) txt = `Pacote de figurinhas de ${dataCurta(dia)}: pagou ${v}, o preço é ${ALBUM_PRECO_PACOTE}`;
+    } else if(k.indexOf("copa:") === 0){
+      if(v < 10) txt = `Inscrição na Copa Rolo: pagou ${v}, o preço é 10`;
     } else {
       const it = itemDaLoja(k);
       if(!it) txt = `"${k}": item que não existe na loja`;
@@ -22680,39 +22682,41 @@ async function sqVerPerguntas(x){
 </script>
 <style>
 /* ---------- Copa Rolo ---------- */
-.cpa{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;color:#2B2580;padding-bottom:20px}
+.cpa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#2B2580;padding-bottom:14px;margin:0 -10px}
 .cpa>*{min-width:0}
-.cpa-card{background:#fff;border:1px solid #C9CDE8;border-radius:18px;padding:14px;box-shadow:0 4px 0 rgba(43,37,128,.25)}
-.cpa-topo{background:radial-gradient(120% 90% at 50% 0%,#FFF4D6,#FBF1DE 60%);text-align:center;padding:18px 14px 16px}
-.cpa-taca{width:74px;height:74px;margin:0 auto 4px;filter:drop-shadow(0 4px 6px rgba(120,80,0,.3))}
+.cpa-card{background:#fff;border:1px solid #C9CDE8;border-radius:16px;padding:11px 10px;box-shadow:0 4px 0 rgba(43,37,128,.25)}
+.cpa-topo{background:radial-gradient(120% 90% at 50% 0%,#FFF4D6,#FBF1DE 60%);text-align:center;padding:12px 10px}
+.cpa-taca{width:52px;height:52px;margin:0 auto 2px;filter:drop-shadow(0 4px 6px rgba(120,80,0,.3))}
 .cpa-taca svg{width:100%;height:100%}
-.cpa-topo h2{margin:0;font:900 30px/1 "Lilita One","Barlow",sans-serif;letter-spacing:.02em;color:#2B2580}
+.cpa-topo h2{margin:0;font:900 26px/1 "Lilita One","Barlow",sans-serif;letter-spacing:.02em;color:#2B2580}
 .cpa-topo p{margin:6px 0 0;font-size:14px;color:#4A458F}
-.cpa-vagas{margin:12px auto 4px;max-width:320px}
+.cpa-vagas{margin:8px auto 2px;max-width:340px}
 .cpa-vagas-l{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
 .cpa-barra{height:10px;border-radius:99px;background:#E4E6F4;border:1px solid #C9CDE8;overflow:hidden;margin-top:4px}
 .cpa-barra i{display:block;height:100%;background:linear-gradient(90deg,#3F86E6,#2B2580);border-radius:99px}
-.cpa-acoes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cpa-acoes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .cpa-ok{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#fff;color:#2B2580;border:1px solid #2B2580;font-weight:800;font-size:14px}
 .cpa h3{margin:0 0 8px;font:800 18px/1.1 "Barlow",sans-serif;color:#2B2580}
 .cpa-passos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
-.cpa-passos div{background:#F1F3FB;border:1px solid #DDE0F2;border-radius:12px;padding:8px 2px}
+.cpa-passos div{background:#F1F3FB;border:1px solid #DDE0F2;border-radius:10px;padding:5px 2px}
 .cpa-passos b{display:block;font-size:17px;font-weight:900}
 .cpa-passos small{display:block;font-size:10.5px;line-height:1.15;font-weight:700;color:#56528F}
 .cpa-nota{font-size:12.5px;color:#56528F;margin:8px 0 0}
-.cpa-grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cpa-grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (min-width:700px){.cpa-grupos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cpa-g{border:1px solid #C9CDE8;border-radius:14px;overflow:hidden;background:#fff}
-.cpa-g-h{display:flex;align-items:center;gap:8px;background:#2B2580;color:#fff;padding:6px 10px;font-weight:800;font-size:14px}
-.cpa-g-h b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;color:#2B2580;font-size:15px}
-.cpa-g table{width:100%;border-collapse:collapse;font-size:13px}
+.cpa-g-h{display:flex;align-items:center;gap:6px;background:#2B2580;color:#fff;padding:4px 7px;font-weight:800;font-size:12.5px}
+.cpa-g-h b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#fff;color:#2B2580;font-size:15px}
+.cpa-g table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
 .cpa-g th{font-size:10.5px;font-weight:800;color:#6B67A8;text-align:center;padding:4px 3px;background:#F1F3FB}
 .cpa-g th:nth-child(2){text-align:left}
-.cpa-g td{padding:5px 3px;text-align:center;border-top:1px solid #ECEEF7;color:#2B2580;font-variant-numeric:tabular-nums}
-.cpa-g td.n{text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-.cpa-g td.pos{width:22px;font-weight:800}
+.cpa-g td{padding:3px 2px;text-align:center;border-top:1px solid #ECEEF7;color:#2B2580;font-variant-numeric:tabular-nums}
+.cpa-g td.n{text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpa-g td.pos{font-weight:800}
+.cpa-g col.c-pos{width:18px}.cpa-g col.c-num{width:20px}
 .cpa-g tr.cls td.pos{color:#fff;background:#3F86E6}
 .cpa-g td.vazio{color:#9A97C4;font-style:italic;font-weight:600}
-.cpa-av{display:inline-block;width:22px;height:22px;vertical-align:middle;margin-right:5px;border-radius:6px;overflow:hidden;background:#EEF0FA}
+.cpa-av{display:inline-block;width:18px;height:18px;vertical-align:middle;margin-right:5px;border-radius:6px;overflow:hidden;background:#EEF0FA}
 .cpa-av svg{width:100%;height:100%}
 .cpa-leg{display:flex;align-items:center;gap:6px;font-size:12px;color:#56528F;margin-top:8px}
 .cpa-leg i{width:12px;height:12px;border-radius:3px;background:#3F86E6;display:inline-block}
@@ -22725,20 +22729,20 @@ async function sqVerPerguntas(x){
 .cpa .cpa-nota,.cpa .cpa-topo p,.cpa .cpa-dica{opacity:1}
 /* premiação */
 .cpa-premios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cpa-pr{border:1px solid #DDE0F2;border-radius:14px;padding:10px 4px;text-align:center;background:#F7F8FE;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cpa-pr{border:1px solid #DDE0F2;border-radius:12px;padding:6px 3px;text-align:center;background:#F7F8FE;display:flex;flex-direction:column;align-items:center;gap:2px}
 .cpa-pr.ouro{background:linear-gradient(180deg,#FFF6D8,#FFFDF5);border-color:#F2BE2E}
 .cpa-pr.prata{background:linear-gradient(180deg,#F0F2F8,#fff);border-color:#C3C8DA}
-.cpa-pr-ic{font-size:26px;line-height:1}
+.cpa-pr-ic{font-size:20px;line-height:1}
 .cpa .cpa-pr b{font-size:12px;font-weight:800;color:#2B2580 !important}
-.cpa .cpa-pr strong{font:900 26px/1 "Lilita One","Barlow",sans-serif;color:#2B2580 !important}
+.cpa .cpa-pr strong{display:inline-flex;align-items:center;gap:3px;font:900 22px/1 "Lilita One","Barlow",sans-serif;color:#2B2580 !important}
 .cpa .cpa-pr small{font-size:11px;font-weight:700;color:#56528F !important}
 /* chaveamento */
-.cpa-chave-w{max-width:calc(100% + 28px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 6px}
+.cpa-chave-w{max-width:calc(100% + 20px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px 4px}
 .cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
 .cpa-fase-t{grid-row:1;text-align:center;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6B67A8;padding-bottom:6px}
-.cpa-col{grid-row:2;display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-height:440px}
+.cpa-col{grid-row:2;display:flex;flex-direction:column;justify-content:space-around;gap:5px;min-height:330px}
 .cpa-j{position:relative;background:#fff;border:1px solid #C9CDE8;border-radius:10px;overflow:hidden;font-size:12px}
-.cpa-j>div{display:flex;align-items:center;gap:6px;padding:5px 7px;min-height:26px}
+.cpa-j>div{display:flex;align-items:center;gap:5px;padding:3px 6px;min-height:22px}
 .cpa-j>div+div{border-top:1px solid #ECEEF7}
 .cpa-j .tag{flex:none;min-width:24px;text-align:center;font-size:10px;font-weight:900;color:#fff;background:#2B2580;border-radius:5px;padding:1px 3px}
 .cpa-j .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#2B2580 !important;font-size:11.5px}
@@ -22765,10 +22769,17 @@ async function sqVerPerguntas(x){
 </style>
 <script>
 /* ============================================================ COPA ROLO ============================================================ */
-const COPA_ED = "copa1", COPA_VAGAS = 32, COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32, COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /* oitavas como na Copa do Mundo: lado esquerdo e lado direito da chave */
 const COPA_OITAVAS = [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"], ["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]];
 let _copaCfg = null;
+/* paga (true) ou devolve (false) a inscrição: fica nas compras como "copa:<edição>" */
+async function copaPagar(pagar){
+  const k = "copa:" + COPA_ED, compras = Object.assign({}, perfil.compras || {});
+  if(pagar){ if(compras[k] != null) return true; if(moedas() < COPA_PRECO){ aviso("Moedas insuficientes para a inscrição."); return false; } compras[k] = COPA_PRECO; }
+  else { if(compras[k] == null) return true; delete compras[k]; }
+  try{ await DB.salvarUsuario(usuario.uid, { compras }); perfil.compras = compras; atualizarCasca(); return true; }catch(e){ aviso("Não deu para " + (pagar ? "pagar" : "devolver") + " as moedas: " + erroMsg(e)); return false; }
+}
 async function copaAberta(){ try{ const c = await DB.copaGet(COPA_ED); _copaCfg = c; return !!(c && c.aberta); }catch(e){ return false; } }
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
 async function telaCopa(){
@@ -22782,6 +22793,7 @@ async function telaCopa(){
   const vagas = ins.slice(0, COPA_VAGAS), espera = ins.slice(COPA_VAGAS);
   const porUid = {}; ins.forEach(x => { porUid[x.uid] = x; });
   const eu = usuario && ins.find(x => x.uid === usuario.uid), meuLugar = eu ? ins.indexOf(eu) + 1 : 0;
+  if(!eu && !(cfg.grupos || cfg.fechada) && comprado("copa:" + COPA_ED)){ await copaPagar(false); aviso(`Você não está mais inscrito na Copa: as ${COPA_PRECO} moedas voltaram.`); }
   const grupos = cfg.grupos || null, fechada = !!(cfg.fechada || grupos), master = ehMaster();
   const av = x => { try{ return `<span class="cpa-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span>`; }catch(e){ return ""; } };
   const nome = uid => { const x = porUid[uid]; return x ? String(x.nome || "Jogador") : "Jogador"; };
@@ -22790,21 +22802,20 @@ async function telaCopa(){
     : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
     : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
   const topo = `<section class="cpa-card cpa-topo"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2>
-    <p>Aberta a todos os jogadores do jogo, de qualquer sala · <b>inscrição gratuita</b></p>
+    <p>Inscrição: ${MOEDA}<b>${COPA_PRECO} moedas</b></p>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : "Inscrições abertas"}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
     <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-nota">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
   const como = `<section class="cpa-card"><h3>Como funciona</h3><div class="cpa-passos">
     <div><b>8</b><small>grupos de 4</small></div><div><b>16</b><small>oitavas de final</small></div><div><b>8</b><small>quartas de final</small></div><div><b>4</b><small>semifinal</small></div><div><b>2</b><small>final</small></div></div>
     <p class="cpa-nota">Os <b>2 primeiros</b> de cada grupo passam para as oitavas. Daí em diante é mata-mata: quem vence segue, quem perde sai, até a grande final.</p></section>`;
   const premios = `<section class="cpa-card"><h3>Premiação</h3><div class="cpa-premios">
-    <div class="cpa-pr ouro"><span class="cpa-pr-ic">🥇</span><b>Campeão</b><strong>50</strong><small>dinheiro</small></div>
-    <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>20</strong><small>dinheiro</small></div>
-    <div class="cpa-pr semi"><span class="cpa-pr-ic">🏅</span><b>Semifinalistas</b><strong>5</strong><small>dinheiro cada</small></div></div>
-    <p class="cpa-nota">São 32 vagas para todos que jogam a Corrida do Rolo. Quem se inscrever primeiro garante a vaga.</p></section>`;
+    <div class="cpa-pr ouro"><span class="cpa-pr-ic">🥇</span><b>Campeão</b><strong>${DINHEIRO}50</strong><small>dinheiro</small></div>
+    <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>${DINHEIRO}20</strong><small>dinheiro</small></div>
+    <div class="cpa-pr semi"><span class="cpa-pr-ic">🏅</span><b>Semifinal</b><strong>${DINHEIRO}5</strong><small>para quem perde</small></div></div></section>`;
   const tabelaGrupo = g => { const uids = grupos ? (grupos[g] || []) : [];
     const linhas = [0, 1, 2, 3].map(i => { const uid = uids[i];
-      return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">a sortear</td>`}<td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`; }).join("");
-    return `<div class="cpa-g"><div class="cpa-g-h"><b>${g}</b>Grupo ${g}</div><table><thead><tr><th></th><th>Jogador</th><th title="Pontos">P</th><th title="Jogos">J</th><th title="Vitórias">V</th><th title="Empates">E</th><th title="Derrotas">D</th></tr></thead><tbody>${linhas}</tbody></table></div>`; };
+      return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">a sortear</td>`}<td>0</td><td>0</td></tr>`; }).join("");
+    return `<div class="cpa-g"><div class="cpa-g-h"><b>${g}</b>Grupo ${g}</div><table><colgroup><col class="c-pos"><col><col class="c-num"><col class="c-num"></colgroup><thead><tr><th></th><th>Jogador</th><th title="Pontos">P</th><th title="Jogos">J</th></tr></thead><tbody>${linhas}</tbody></table></div>`; };
   const gruposHtml = `<section class="cpa-card"><h3>Fase de grupos</h3>${grupos ? "" : `<p class="cpa-nota" style="margin:0 0 8px">Os grupos são sorteados quando as 32 vagas estiverem preenchidas.</p>`}
     <div class="cpa-grupos">${COPA_GRUPOS.map(tabelaGrupo).join("")}</div><div class="cpa-leg"><i></i> passam para as oitavas de final</div></section>`;
   /* chaveamento: esquerda (oitavas, quartas, semi) · final · direita (semi, quartas, oitavas) */
@@ -22815,7 +22826,7 @@ async function telaCopa(){
   const oit = COPA_OITAVAS.map(([a, b]) => jogo(vaga(a), vaga(b)));
   const qua = [["O1", "O2"], ["O3", "O4"], ["O5", "O6"], ["O7", "O8"]].map(([a, b]) => jogo(venc("Venc. " + a, a), venc("Venc. " + b, b)));
   const sem = [["Q1", "Q2"], ["Q3", "Q4"]].map(([a, b]) => jogo(venc("Venc. " + a, a), venc("Venc. " + b, b)));
-  const chave = `<section class="cpa-card"><h3>Chaveamento</h3><p class="cpa-nota" style="margin:0 0 10px">Arraste para o lado para ver a chave inteira.</p>
+  const chave = `<section class="cpa-card"><h3>Chaveamento</h3><p class="cpa-nota" style="margin:0 0 6px">Arraste para o lado para ver a chave inteira.</p>
     <div class="cpa-chave-w"><div class="cpa-chave">
       <div class="cpa-fase-t">Oitavas</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Final</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Oitavas</div>
       <div class="cpa-col e">${oit.slice(0, 4).map((h, i) => h.replace('<div class="cpa-j">', `<div class="cpa-j" title="O${i + 1}">`)).join("")}</div>
@@ -22826,7 +22837,7 @@ async function telaCopa(){
       <div class="cpa-col d">${qua.slice(2).join("")}</div>
       <div class="cpa-col d">${oit.slice(4).join("")}</div>
     </div></div>
-    <p class="cpa-dica">O1 a O8 são os jogos das oitavas, Q1 a Q4 as quartas e S1 e S2 as semifinais.</p></section>`;
+    </section>`;
   const adm = master ? `<section class="cpa-card cpa-adm"><h3>Master</h3>
     <p class="cpa-nota" style="margin:0">${cfg.aberta ? "A página está <b>aberta para todos</b>." : "Só você vê esta página. Os outros jogadores ainda veem <b>Em breve</b>."}</p>
     <div class="cpa-acoes" style="justify-content:flex-start">
@@ -22838,11 +22849,14 @@ async function telaCopa(){
     <ul class="cpa-ins">${ins.map((x, i) => `<li class="${i >= COPA_VAGAS ? "cpa-espera" : ""}"><em>${i + 1}</em>${av(x)}<span class="n">${esc(x.nome || "Jogador")}</span><em>nível ${x.nivel || 0}${i >= COPA_VAGAS ? " · espera" : ""}</em><button type="button" data-cpatira="${esc(x.uid)}" aria-label="Tirar ${esc(x.nome || "")} da Copa">✕</button></li>`).join("") || `<li>Ninguém inscrito ainda.</li>`}</ul></section>` : "";
   app.innerHTML = `<div class="wrap"><div class="cpa tela-entra">${topo}${como}${premios}${gruposHtml}${chave}${adm}</div></div>`;
   const recarregar = () => { if(tabAtual === "copa") telaCopa(); };
-  const b1 = $("cpaEntrar"); if(b1) b1.onclick = async () => { ocupado(b1, true);
+  const b1 = $("cpaEntrar"); if(b1) b1.onclick = async () => {
+    if(!(await modalCompra({ nome: "Inscrição na Copa Rolo", tipo: "Copa Rolo", arte: `<span class="cpa-taca" style="width:56px;height:56px;margin:0">${copaTaca()}</span>`, preco: COPA_PRECO, chips: [vagas.length < COPA_VAGAS ? `vaga ${vagas.length + 1} de ${COPA_VAGAS}` : "lista de espera", "devolvidas se sair antes do sorteio"] }))) return;
+    ocupado(b1, true);
+    const pago = await copaPagar(true); if(!pago){ ocupado(b1, false); return; }
     try{ await DB.copaInscrever(COPA_ED, { ed: COPA_ED, uid: usuario.uid, nome: perfil.nome || "", profeta: meuBoneco(), nivel: Math.max(1, meuNivel()), quando: Date.now() }); tocar("ajuda"); aviso("Inscrição feita! Boa sorte na Copa Rolo."); }
-    catch(e){ aviso(erroMsg(e)); } recarregar(); };
-  const b2 = $("cpaSair"); if(b2) b2.onclick = async () => { if(!(await confirmar("Cancelar inscrição", "Você sai da Copa Rolo e libera a sua vaga.", "Sair da Copa", "btn-danger"))) return;
-    try{ await DB.copaSair(COPA_ED, usuario.uid); aviso("Inscrição cancelada."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
+    catch(e){ await copaPagar(false); aviso(erroMsg(e)); } recarregar(); };
+  const b2 = $("cpaSair"); if(b2) b2.onclick = async () => { if(!(await confirmar("Cancelar inscrição", `Você sai da Copa Rolo, libera a sua vaga e recebe as ${COPA_PRECO} moedas de volta.`, "Sair da Copa", "btn-danger"))) return;
+    try{ await DB.copaSair(COPA_ED, usuario.uid); await copaPagar(false); aviso("Inscrição cancelada. As moedas voltaram."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
   if(master){
     $("cpaAbrir").onclick = async () => { try{ await DB.copaSalvar(COPA_ED, { aberta: !cfg.aberta }); aviso(cfg.aberta ? "A Copa voltou para Em breve." : "A Copa está aberta para todos."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
     $("cpaSortear").onclick = async () => {
