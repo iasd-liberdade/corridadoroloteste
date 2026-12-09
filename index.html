@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.114250">
+<meta name="versao" content="20261209.125816">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7321,6 +7321,48 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .rk3-share-ic:disabled{opacity:0;pointer-events:none}
 .rk3-share-ic:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
 </style>
+<style>
+/* detalhe do quiz (master) */
+.qd{color:#2B2580}
+.qd-sub{margin:0 0 10px;font-size:14px}
+.qd-atr{color:#C8323C;font-weight:700}
+.qd-tab{overflow-x:auto;border-radius:12px;border:1px solid #C9CDE8;background:#fff}
+.qd-tab table{width:100%;border-collapse:collapse;font-size:13px;color:#2B2580}
+.qd-tab th{background:#DCE4F5 !important;color:#2B2580 !important;padding:7px 5px;font-weight:800;text-align:center;white-space:nowrap;font-size:12px;letter-spacing:0;text-transform:none}
+.qd-tab th:first-child,.qd-tab td:first-child{text-align:left}
+.qd-tab td{padding:7px 5px;text-align:center;border-top:1px solid #ECEEF7;font-variant-numeric:tabular-nums;color:#2B2580 !important;background:#fff;opacity:1 !important}
+.qd-tab td:nth-child(4){font-size:11.5px;line-height:1.15}
+.qd-tab td:first-child,.qd-tab td:last-child{white-space:nowrap}
+.qd-tab tbody tr{cursor:pointer}
+.qd-tab tbody tr:hover td,.qd-tab tbody tr:focus-visible td{background:#F1F3FB}
+.qd-tab tbody tr:focus-visible{outline:2px solid #2B2580;outline-offset:-2px}
+.qd-tab tfoot td{background:#DCE4F5 !important;font-weight:800;border-top:1px solid #C9CDE8}
+.qd-tab .qd-err,.qd-err{color:#D7263D !important;font-weight:800}
+.qd-ref{font-size:11px;font-weight:700;color:#6B67A8}
+.qd-nota{font-size:12.5px;color:#56528F;margin:8px 0 0}
+.qd-num{margin:10px 0 4px;font-size:13px;color:#56528F}
+.qd-aj{font-weight:800;color:#2B2580}
+.qd-q{margin:0 0 10px;font-size:19px;line-height:1.25;font-weight:800;color:#2B2580 !important;font-family:inherit;letter-spacing:0}
+.qd-ops{display:grid;gap:7px}
+.qd-op{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid #D8DBEE;color:#2B2580}
+.qd-op.certa{border-color:#2B2580;box-shadow:inset 0 0 0 1px #2B2580}
+.qd-op.errou{border-color:#D7263D;box-shadow:inset 0 0 0 1px #D7263D;background:#FFF4F5}
+.qd-l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:#EEF0FA;color:#2B2580}
+.qd-op.certa .qd-l{background:#2B2580;color:#fff}
+.qd-op.errou .qd-l{background:#D7263D;color:#fff}
+.qd-t{flex:1;min-width:0;font-weight:600}
+.qd-tags{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.qd-tags em{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.t-certa{background:#2B2580;color:#fff}
+.t-dele{background:#fff;color:#2B2580;border:1px solid #2B2580}
+.qd-op.errou .t-dele{color:#D7263D;border-color:#D7263D}
+.qd-situ{margin:10px 0 0;font-weight:700;font-size:14px}
+.qd-situ.ruim{color:#D7263D}
+.qd-nav{display:flex;justify-content:space-between;margin-top:12px}
+.qd-ver{white-space:nowrap}
+.jg-tab tr[data-jgquiz]{cursor:pointer}
+.jg-tab tr[data-jgquiz]:hover td{background:rgba(255,255,255,.06)}
+</style>
 </head>
 <body class="sem-menu">
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -9512,10 +9554,12 @@ function usarSegundaChance(){
   telaPergunta();
 }
 /* Guarda o que foi respondido em cada pergunta (para o acompanhamento do admin). k = -1: tempo esgotado. */
-function registrarResposta(p, k){
+function registrarResposta(p, k, ganho, ajs){
   if(!jogo.resp) jogo.resp = [];
   if(jogo.resp.some(r => r.q === jogo.q)) return;
-  jogo.resp.push({ q: jogo.q, p: p.p, k, c: p.reflexao ? -1 : p.c, r: !!p.reflexao, ok: p.reflexao ? true : k === p.c, o: k >= 0 && p.o[k] != null ? String(p.o[k]) : "" });
+  const reg = { q: jogo.q, p: p.p, k, c: p.reflexao ? -1 : p.c, r: !!p.reflexao, ok: p.reflexao ? true : k === p.c, o: k >= 0 && p.o[k] != null ? String(p.o[k]) : "", g: Math.round(+ganho || 0) };
+  if(ajs && ajs.length) reg.aj = ajs;
+  jogo.resp.push(reg);
 }
 function responder(k){
   const tiles = $("tiles");
@@ -9525,6 +9569,7 @@ function responder(k){
   const p = jogo.dia.perguntas[jogo.q];
   const mult = jogo.prazo ? 1 : ATRASO;
   let ganho = 0, cls = "ok", titulo = "", texto = "";
+  const ajsResp = [];
   if(p.reflexao){
     ganho = Math.round(REFLEXAO * mult);
     titulo = "Valeu! +" + fmt(ganho);
@@ -9534,6 +9579,8 @@ function responder(k){
   } else {
     const resta = Math.max(0, TEMPO - (performance.now() - jogo.inicio)/1000);
     const certo = k === p.c;
+    if(jogo.meio && jogo.meio.q === jogo.q) ajsResp.push("meio");
+    if(certo && jogo.dobro) ajsResp.push("dobro");
     if(certo){
       ganho = Math.round((BASE + (MAX-BASE) * (resta/TEMPO)) * mult); jogo.acertos++;
       if(jogo.dobro){ ganho *= 2; jogo.dobro = false; jogo.usadas = Object.assign(jogo.usadas || {}, { dobro: true }); gastarAjuda("dobro"); titulo = "Certo! +" + fmt(ganho) + " (em dobro)"; }
@@ -9549,7 +9596,7 @@ function responder(k){
     });
   }
   jogo.pts += ganho;
-  registrarResposta(p, k);
+  registrarResposta(p, k, ganho, ajsResp);
   const ultima = jogo.q === jogo.dia.perguntas.length - 1;
   jogo.q++; jogo.mostrada = null; salvarProgresso(); jogo.q--;   // já fica salvo como respondida, mesmo que a pessoa saia antes de clicar em "Próxima"
   let prova = "";
@@ -13162,6 +13209,7 @@ function corpoFicha(u, k, priv, minhasTr){
   const f = { resumo: fichaResumo, moedas: fichaMoedas, album: fichaAlbum, colecao: fichaColecao, missoes: fichaMissoes, trocas: fichaTrocas, quizzes: fichaQuizzes }[jgAba] || fichaResumo;
   el.innerHTML = f(u, k, priv, minhasTr);
   el.querySelectorAll("[data-jgalb]").forEach(b => b.onclick = () => { jgAlbFiltro = b.dataset.jgalb; corpoFicha(u, k, priv, minhasTr); });
+  el.querySelectorAll("[data-jgquiz]").forEach(b => b.onclick = b.onkeydown = e => { if(e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; if(e.type === "keydown") e.preventDefault(); const [lid, dt] = b.dataset.jgquiz.split("|"), r = (JG.res[u.id] || []).find(x => x.licaoId === lid && x.data === dt); if(r) quizDetalhe(r, u.nome || "O jogador"); });
   el.querySelectorAll("[data-jgfig]").forEach(b => b.onclick = () => modalFigJogador(b.dataset.jgfig, k.inv[b.dataset.jgfig] || 0, u.nome || "O jogador"));
   el.querySelectorAll("[data-jgir]").forEach(b => b.onclick = () => { jgAba = b.dataset.jgir; document.querySelectorAll("#admC [data-jab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.jab === jgAba))); corpoFicha(u, k, priv, minhasTr); });
 }
@@ -13281,11 +13329,52 @@ function fichaTrocas(u, k, priv, minhasTr){
   return `<section class="panel larga"><h3 class="h3">Trocas de ${esc(u.nome || "")} <small class="jg-qd">${minhasTr.length} no total</small></h3>
     ${minhasTr.length ? `<ul class="tra-lista">${minhasTr.map(t => htmlTrocaAdm(t, u.id)).join("")}</ul>` : `<p class="vazio">Nenhuma troca ainda.</p>`}</section>`;
 }
+/* Detalhe de um quiz (só master/admin): cada linha é uma pergunta na ordem em que apareceu. A pergunta pulada e a
+   errada que foi trocada pela Segunda chance aparecem antes da que entrou no lugar. Tocar numa linha mostra a pergunta. */
+const QD_AJ = { meio: "Meio a meio", dobro: "Pontos em dobro", pular: "Pular", chance: "Segunda chance" };
+function quizDetalhe(r, nomeJog){
+  const L = (LICOES || []).find(x => x.id === r.licaoId), dia = L && L.dias.find(d => d.data === r.data);
+  const orig = a => dia ? (dia.perguntas || []).find(x => x.p === a.p) : null;
+  const ordem = a => a.pulou || a.sc ? Math.floor(a.q) - 0.1 : a.q;
+  const linhas = (Array.isArray(r.resp) ? r.resp.slice() : []).sort((a, b) => ordem(a) - ordem(b));
+  const temPts = linhas.some(a => a.g != null);
+  const letra = (a, k) => { const o = orig(a); return k == null || k < 0 ? "" : o && o.vf ? (k ? "F" : "V") : LETRAS[k] || "?"; };
+  const ajudasDe = a => (a.pulou ? ["pular"] : a.sc ? ["chance"] : []).concat(Array.isArray(a.aj) ? a.aj : []).map(x => QD_AJ[x] || x);
+  const pontos = a => a.pulou || a.sc ? 0 : a.g;
+  const titulo = (dia ? dia.nome : "Quiz") + " · " + dataCurta(r.data);
+  const tabela = () => `<div class="qd">
+      <p class="qd-sub"><b>${esc(nomeJog)}</b> · ${esc(L ? L.numero : r.licaoId)} · ${r.acertos || 0}/${r.total || 0} acertos${r.noPrazo ? "" : " · <span class=\"qd-atr\">atrasado (vale metade)</span>"}</p>
+      ${linhas.length ? `<div class="qd-tab"><table><thead><tr><th>Pergunta</th><th>Gabarito</th><th>Resposta</th><th>Ajuda</th><th>Pontos</th></tr></thead><tbody>
+        ${linhas.map((a, i) => { const resp = a.pulou ? "" : a.k === -1 ? '<span class="qd-err" title="Tempo esgotado">⏱</span>' : `<span class="${a.ok || a.r ? "" : "qd-err"}">${letra(a, a.k)}</span>`;
+          return `<tr tabindex="0" role="button" data-qdi="${i}" aria-label="Ver a pergunta ${i + 1}"><td>Pergunta ${i + 1}${a.r ? ' <small class="qd-ref">reflexão</small>' : ""}</td><td>${a.r ? "—" : letra(a, a.c)}</td><td>${resp}</td><td>${esc(ajudasDe(a).join(" + "))}</td><td>${pontos(a) == null ? "—" : fmt(pontos(a))}</td></tr>`; }).join("")}
+        </tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td>${fmt(r.pts || 0)}</td></tr></tfoot></table></div>
+        <p class="qd-nota">Toque numa pergunta para ver as alternativas.${temPts ? "" : " Este quiz foi feito antes de o jogo guardar os pontos de cada pergunta e as ajudas Meio a meio e Pontos em dobro: aparece só o total."}</p>`
+      : `<p class="vazio">Este quiz foi feito antes de o jogo guardar o detalhe por pergunta.</p>`}</div>`;
+  const pergunta = i => {
+    const a = linhas[i], o = orig(a), ops = o ? (o.vf ? ["Verdadeiro", "Falso"] : o.o || []) : [];
+    const aj = ajudasDe(a);
+    const situ = a.pulou ? "Pulou esta pergunta (não conta como erro)." : a.k === -1 ? "Tempo esgotado: não respondeu." : a.r ? "Reflexão: qualquer resposta vale ponto." : a.ok ? "Acertou." : a.sc ? "Errou e usou a Segunda chance: entrou outra pergunta no lugar." : "Errou.";
+    const lista = ops.length ? ops.map((t, k) => { const certa = !a.r && k === a.c, dele = k === a.k;
+        return `<div class="qd-op ${certa ? "certa" : ""} ${dele && !certa && !a.r ? "errou" : ""} ${dele ? "dele" : ""}"><span class="qd-l">${o.vf ? (k ? "F" : "V") : LETRAS[k]}</span><span class="qd-t">${esc(t)}</span>
+          <span class="qd-tags">${certa ? '<em class="t-certa">✓ Correta</em>' : ""}${dele ? `<em class="t-dele">${certa || a.r ? "Escolha do jogador" : "✕ Escolha do jogador"}</em>` : ""}</span></div>`; }).join("")
+      : `<p class="qd-nota">As alternativas desta pergunta não estão carregadas (a lição pode ter saído do trimestre).${a.o ? ` Resposta do jogador: <b>${esc(a.o)}</b>.` : ""}</p>`;
+    return `<div class="qd"><button type="button" class="btn btn-ghost btn-sm" id="qdVolta">‹ Voltar à tabela</button>
+      <p class="qd-num">Pergunta ${i + 1} de ${linhas.length}${aj.length ? ` · <span class="qd-aj">${esc(aj.join(" + "))}</span>` : ""}${pontos(a) == null ? "" : ` · <b>${fmt(pontos(a))} pts</b>`}</p>
+      <h4 class="qd-q">${esc(a.p)}</h4><div class="qd-ops">${lista}</div><p class="qd-situ ${a.ok || a.r ? "" : "ruim"}">${situ}</p>
+      <div class="qd-nav">${i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-qdir="${i - 1}">‹ Anterior</button>` : "<span></span>"}${i < linhas.length - 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-qdir="${i + 1}">Próxima ›</button>` : ""}</div></div>`;
+  };
+  modal(titulo, `<div id="qdCorpo">${tabela()}</div>`, m => {
+    const c = m.querySelector("#qdCorpo");
+    const verTabela = () => { c.innerHTML = tabela(); c.querySelectorAll("[data-qdi]").forEach(tr => { const ir = () => verPergunta(+tr.dataset.qdi); tr.onclick = ir; tr.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); ir(); } }; }); };
+    const verPergunta = i => { c.innerHTML = pergunta(i); c.querySelector("#qdVolta").onclick = verTabela; c.querySelectorAll("[data-qdir]").forEach(b => b.onclick = () => verPergunta(+b.dataset.qdir)); c.scrollIntoView({ block: "nearest" }); };
+    verTabela();
+  });
+}
 function fichaQuizzes(u, k){
   const rs = (JG.res[u.id] || []).slice().sort((a, b) => String(b.data).localeCompare(String(a.data)) || (b.quando || 0) - (a.quando || 0));
   const nomeL = id => { const L = (LICOES || []).find(x => x.id === id); return L ? L.numero : id; };
   return `<section class="panel larga"><h3 class="h3">Quizzes <small class="jg-qd">${rs.length} feitos · ${fmt(k.pts)} pontos · ${rs.filter(r => r.noPrazo).length} no dia certo</small></h3>
-    ${rs.length ? `<div class="jg-tab"><table><thead><tr><th>Quiz</th><th>Feito em</th><th>Lição</th><th>Acertos</th><th>Pontos</th></tr></thead><tbody>${rs.map(r => { const q = r.quando ? new Date(r.quando) : null, z = n => String(n).padStart(2, "0"); const carimbo = q ? `${z(q.getDate())}/${z(q.getMonth() + 1)} · ${z(q.getHours())}:${z(q.getMinutes())}` : "—"; return `<tr><td>${esc(dataCurta(r.data))}</td><td class="jg-carimbo">${carimbo}${r.noPrazo ? "" : '<small class="jg-atr">atrasado</small>'}${r.auditado ? '<small>auditado</small>' : ""}</td><td>${esc(String(nomeL(r.licaoId)).replace(/^Lição\s*/i, ""))}</td><td>${r.acertos || 0}/${r.total || 0}${r.total && r.acertos === r.total ? " 🏅" : ""}</td><td><b>${fmt(r.pts || 0)}</b></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="vazio">Ainda não fez nenhum quiz.</p>`}
+    ${rs.length ? `<div class="jg-tab"><table><thead><tr><th>Quiz</th><th>Feito em</th><th>Lição</th><th>Acertos</th><th>Pontos</th><th></th></tr></thead><tbody>${rs.map(r => { const q = r.quando ? new Date(r.quando) : null, z = n => String(n).padStart(2, "0"); const carimbo = q ? `${z(q.getDate())}/${z(q.getMonth() + 1)} · ${z(q.getHours())}:${z(q.getMinutes())}` : "—"; return `<tr tabindex="0" data-jgquiz="${esc(r.licaoId + "|" + r.data)}" aria-label="Ver detalhes do quiz de ${esc(dataCurta(r.data))}"><td>${esc(dataCurta(r.data))}</td><td class="jg-carimbo">${carimbo}${r.noPrazo ? "" : '<small class="jg-atr">atrasado</small>'}${r.auditado ? '<small>auditado</small>' : ""}</td><td>${esc(String(nomeL(r.licaoId)).replace(/^Lição\s*/i, ""))}</td><td>${r.acertos || 0}/${r.total || 0}${r.total && r.acertos === r.total ? " 🏅" : ""}</td><td><b>${fmt(r.pts || 0)}</b></td><td><span class="btn btn-ghost btn-sm qd-ver">Detalhes ›</span></td></tr>`; }).join("")}</tbody></table></div>` : `<p class="vazio">Ainda não fez nenhum quiz.</p>`}
   </section>`;
 }
 
