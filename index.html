@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.203240">
+<meta name="versao" content="20261209.203950">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20996,24 +20996,25 @@ async function duplaBase(s, dia, nonce, lista, pares, solo, fora){
   if(!b){
     try{ b = await DB.getDuplaBase(id); }catch(e){ b = null; }
     if(!b && dia === hoje() && usuario){
-      const novo = { salaId: s.id, dia, nonce: nonce || 0, pares: pares.map(p => p.join("|")), solo: solo || "", fora: fora.slice(), criado: Date.now(), por: usuario.uid };
+      const gente = {}; lista.forEach(m => { if(m.uid) gente[m.uid] = { nome: m.nome || "", profeta: m.profeta || "", nivel: m.nivel || 0 }; });
+      const novo = { salaId: s.id, dia, nonce: nonce || 0, pares: pares.map(p => p.join("|")), solo: solo || "", fora: fora.slice(), gente, criado: Date.now(), por: usuario.uid };
       try{ await DB.criarDuplaBase(id, novo); b = novo; }catch(e){ try{ b = await DB.getDuplaBase(id); }catch(e2){ b = null; } }
     }
     if(b) _dpBase[id] = b;
   }
   if(!b) return null;
-  const ativos = new Set(lista.map(m => m.uid)), visto = new Set(), ps = [], soltos = [];
-  (b.pares || []).forEach(t => { const [x, y] = String(t).split("|"); visto.add(x); visto.add(y); const ax = ativos.has(x), ay = ativos.has(y);
-    if(ax && ay) ps.push([x, y]); else if(ax) soltos.push(x); else if(ay) soltos.push(y); });
+  /* as duplas do dia ficam como foram sorteadas, mesmo se alguém sair da sala hoje (a partir de amanhã quem saiu não entra mais no sorteio) */
+  const ativos = new Set(lista.map(m => m.uid)), visto = new Set(), ps = [];
+  (b.pares || []).forEach(t => { const [x, y] = String(t).split("|"); visto.add(x); visto.add(y); if(x && y) ps.push([x, y]); });
   if(b.solo) visto.add(b.solo);
-  const so = b.solo && ativos.has(b.solo) ? b.solo : null;
   const fo = (b.fora || []).filter(x => { visto.add(x); return ativos.has(x); });
-  return { pares: ps, solo: so, fora: fo.concat(soltos, [...ativos].filter(x => !visto.has(x))) };
+  const saiu = [...visto].filter(x => x && !ativos.has(x)).map(x => Object.assign({ uid: x, status: "ativo", saiu: true }, (b.gente || {})[x] || {}));
+  return { pares: ps, solo: b.solo && ativos.has(b.solo) ? b.solo : null, fora: fo.concat([...ativos].filter(x => !visto.has(x))), saiu };
 }
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
-  const lista = (c.lista || []).filter(m => !m.status || m.status === "ativo");
+  let lista = (c.lista || []).filter(m => !m.status || m.status === "ativo");
   /* quem entra no sorteio: fez o quiz pelo menos uma vez na lição anterior ou na atual (só até ontem, para o sorteio não mudar durante o dia) */
   const L = duplaLicaoDoDia(dia), iL = L ? LICOES.indexOf(L) : -1, lics = iL < 0 ? [] : [LICOES[iL - 1], L].filter(Boolean);
   const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId) && !(r.quando > duplaInicioDia(dia)));
@@ -21027,7 +21028,7 @@ async function duplasDaSala(s, dia){
   if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
   const base = await duplaBase(s, dia, nonce, lista, pares, solo, fora);
-  if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); }
+  if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); if(base.saiu.length) lista = lista.concat(base.saiu); }
   /* quem ficou sem dupla (o ímpar e quem não entrou no sorteio) pode escolher outra pessoa que também está sem dupla */
   const livres = new Set([solo, ...fora].filter(Boolean)), escolhidas = [];
   const esc = (await duplaEscolhasDe(s, dia)).sort((a, b) => (a.quando || 0) - (b.quando || 0));
@@ -21037,7 +21038,9 @@ async function duplasDaSala(s, dia){
 }
 async function duplasRanking(s, dia){
   const d = await duplasDaSala(s, dia), L = duplaLicaoDoDia(dia); if(!d) return null;
-  const res = L ? (await resultadosDaSala(s, { licaoId: L.id })).filter(r => r.licaoId === L.id && r.data === dia) : [];
+  let res = L ? (await resultadosDaSala(s, { licaoId: L.id })).filter(r => r.licaoId === L.id && r.data === dia) : [];
+  const saiuIds = new Set(d.lista.filter(m => m.saiu).map(m => m.uid));
+  if(L && saiuIds.size){ try{ res = res.concat((await resultadosGlobais({ licaoId: L.id })).filter(r => saiuIds.has(r.uid) && r.licaoId === L.id && r.data === dia)); }catch(e){} }
   const t = {}; res.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); });
   const lst = d.pares.map(([a, b]) => ({ a, b, pa: t[a] || 0, pb: t[b] || 0, p: (t[a] || 0) + (t[b] || 0) })).sort((x, y) => y.p - x.p);
   let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
