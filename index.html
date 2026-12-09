@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.213335">
+<meta name="versao" content="20261209.214703">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7912,6 +7912,11 @@ function dbFirebase(){
     /* escolha de dupla (quem ficou sem dupla): id = sala_dia_uid (uma por dia por pessoa) */
     async escolherDupla(id, e){ await col("duplasEscolha").doc(id).set(e); },
     async escolhasDeDupla(salaId, dia){ return lista(col("duplasEscolha").where("salaId","==",salaId).where("dia","==",dia)); },
+    async copaGet(ed){ const d = await col("copa").doc(ed).get(); return d.exists ? d.data() : null; },
+    async copaSalvar(ed, x){ await col("copa").doc(ed).set(x, { merge: true }); },
+    async copaInscritos(ed){ return lista(col("copaInscritos").where("ed","==",ed)); },
+    async copaInscrever(ed, x){ await col("copaInscritos").doc(ed + "_" + x.uid).set(x); },
+    async copaSair(ed, uid){ await col("copaInscritos").doc(ed + "_" + uid).delete(); },
     async getDuplaBase(id){ const d = await col("duplasBase").doc(id).get(); return d.exists ? d.data() : null; },
     async criarDuplaBase(id, x){ await col("duplasBase").doc(id).set(x); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
@@ -8079,6 +8084,11 @@ function dbLocal(){
     async cutucadasPara(uid, dia){ const d = ler(); return Object.values(d.cut || {}).filter(c => c.para === uid && c.dia === dia); },
     async escolherDupla(id, e){ const d = ler(); d.dpEsc = d.dpEsc || {}; if(d.dpEsc[id]) throw { code: "permission-denied" }; d.dpEsc[id] = e; gravar(d); },
     async escolhasDeDupla(salaId, dia){ const d = ler(); return Object.values(d.dpEsc || {}).filter(e => e.salaId === salaId && e.dia === dia); },
+    async copaGet(ed){ const d = ler(); return (d.copa || {})[ed] || null; },
+    async copaSalvar(ed, x){ const d = ler(); d.copa = d.copa || {}; d.copa[ed] = Object.assign(d.copa[ed] || {}, x); gravar(d); },
+    async copaInscritos(ed){ const d = ler(); return Object.values(d.copaIns || {}).filter(x => x.ed === ed); },
+    async copaInscrever(ed, x){ const d = ler(); d.copaIns = d.copaIns || {}; d.copaIns[ed + "_" + x.uid] = x; gravar(d); },
+    async copaSair(ed, uid){ const d = ler(); if(d.copaIns) delete d.copaIns[ed + "_" + uid]; gravar(d); },
     async getDuplaBase(id){ const d = ler(); return (d.dpBase || {})[id] || null; },
     async criarDuplaBase(id, x){ const d = ler(); d.dpBase = d.dpBase || {}; if(d.dpBase[id]) throw { code: "permission-denied" }; d.dpBase[id] = x; gravar(d); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
@@ -8723,7 +8733,7 @@ function nav(tab){
   if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje
   if(typeof duplaConferirCutucadas === "function") duplaConferirCutucadas();          // e se a dupla me cutucou                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
-  ({ inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
+  ({ copa: () => telaCopa(), inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = ()=>{ const t = b.dataset.tab; if(t === "estudar") estudoVista = "livros"; if(t === "ranking") corridaVista = "salas"; if(t === "loja"){ lojaCat = ""; lojaAba = "loja"; } if(t === "missoes") missoesVista = "mapas"; nav(t); });   // pelo menu, a Lição abre na estante de livros, e a Corrida na escolha da sala
 /* Tocar no personagem abre a Minha conta; tocar de novo fecha e volta para a tela (e a altura) em que a pessoa estava */
@@ -22459,7 +22469,11 @@ async function sqVerPerguntas(x){
     var topo2 = el('div', 'v3-topo2');
     var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">Em breve</span>');
     copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
-    copa.onclick = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
+    copa.onclick = function(){
+      var emBreve = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
+      if(typeof ehMaster === 'function' && ehMaster()){ window.nav('copa'); return; }
+      if(typeof copaAberta === 'function') copaAberta().then(function(ab){ if(ab) window.nav('copa'); else emBreve(); }).catch(emBreve); else emBreve();
+    };
     /* os 4 ícones (Copa, Baú, Super quiz, Desafios) numa coluna só à esquerda, com a mesma distância entre eles;
        à direita, a semana em cima e o cartão do quiz do dia embaixo */
     rail.insertBefore(copa, rail.firstChild);
@@ -22503,7 +22517,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos da Lição', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos da Lição', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
@@ -22663,6 +22677,175 @@ async function sqVerPerguntas(x){
   /* tocar no próprio ícone também conta como visto */
   document.addEventListener("click", function(e){ if(!atual) return; var a = document.querySelector(atual.sel); if(a && a.contains(e.target)) fechar(true); }, true);
 })();
+</script>
+<style>
+/* ---------- Copa Rolo ---------- */
+.cpa{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;color:#2B2580;padding-bottom:20px}
+.cpa>*{min-width:0}
+.cpa-card{background:#fff;border:1px solid #C9CDE8;border-radius:18px;padding:14px;box-shadow:0 4px 0 rgba(43,37,128,.25)}
+.cpa-topo{background:radial-gradient(120% 90% at 50% 0%,#FFF4D6,#FBF1DE 60%);text-align:center;padding:18px 14px 16px}
+.cpa-taca{width:74px;height:74px;margin:0 auto 4px;filter:drop-shadow(0 4px 6px rgba(120,80,0,.3))}
+.cpa-taca svg{width:100%;height:100%}
+.cpa-topo h2{margin:0;font:900 30px/1 "Lilita One","Barlow",sans-serif;letter-spacing:.02em;color:#2B2580}
+.cpa-topo p{margin:6px 0 0;font-size:14px;color:#4A458F}
+.cpa-vagas{margin:12px auto 4px;max-width:320px}
+.cpa-vagas-l{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
+.cpa-barra{height:10px;border-radius:99px;background:#E4E6F4;border:1px solid #C9CDE8;overflow:hidden;margin-top:4px}
+.cpa-barra i{display:block;height:100%;background:linear-gradient(90deg,#3F86E6,#2B2580);border-radius:99px}
+.cpa-acoes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cpa-ok{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:#fff;color:#2B2580;border:1px solid #2B2580;font-weight:800;font-size:14px}
+.cpa h3{margin:0 0 8px;font:800 18px/1.1 "Barlow",sans-serif;color:#2B2580}
+.cpa-passos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.cpa-passos div{background:#F1F3FB;border:1px solid #DDE0F2;border-radius:12px;padding:8px 2px}
+.cpa-passos b{display:block;font-size:17px;font-weight:900}
+.cpa-passos small{display:block;font-size:10.5px;line-height:1.15;font-weight:700;color:#56528F}
+.cpa-nota{font-size:12.5px;color:#56528F;margin:8px 0 0}
+.cpa-grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cpa-g{border:1px solid #C9CDE8;border-radius:14px;overflow:hidden;background:#fff}
+.cpa-g-h{display:flex;align-items:center;gap:8px;background:#2B2580;color:#fff;padding:6px 10px;font-weight:800;font-size:14px}
+.cpa-g-h b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;color:#2B2580;font-size:15px}
+.cpa-g table{width:100%;border-collapse:collapse;font-size:13px}
+.cpa-g th{font-size:10.5px;font-weight:800;color:#6B67A8;text-align:center;padding:4px 3px;background:#F1F3FB}
+.cpa-g th:nth-child(2){text-align:left}
+.cpa-g td{padding:5px 3px;text-align:center;border-top:1px solid #ECEEF7;color:#2B2580;font-variant-numeric:tabular-nums}
+.cpa-g td.n{text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.cpa-g td.pos{width:22px;font-weight:800}
+.cpa-g tr.cls td.pos{color:#fff;background:#3F86E6}
+.cpa-g td.vazio{color:#9A97C4;font-style:italic;font-weight:600}
+.cpa-av{display:inline-block;width:22px;height:22px;vertical-align:middle;margin-right:5px;border-radius:6px;overflow:hidden;background:#EEF0FA}
+.cpa-av svg{width:100%;height:100%}
+.cpa-leg{display:flex;align-items:center;gap:6px;font-size:12px;color:#56528F;margin-top:8px}
+.cpa-leg i{width:12px;height:12px;border-radius:3px;background:#3F86E6;display:inline-block}
+/* as tabelas e textos do jogo têm cores próprias: aqui ficam sempre anil no branco */
+.cpa .cpa-g th{background:#F1F3FB !important;color:#6B67A8 !important;opacity:1 !important;text-transform:none;letter-spacing:0}
+.cpa .cpa-g td{color:#2B2580 !important;opacity:1 !important;background:#fff !important}
+.cpa .cpa-g tr.cls td.pos{color:#fff !important;background:#3F86E6 !important}
+.cpa .cpa-g td.vazio{color:#9A97C4 !important}
+.cpa .cpa-passos b{color:#2B2580 !important}.cpa .cpa-passos small{color:#56528F !important;opacity:1 !important}
+.cpa .cpa-nota,.cpa .cpa-topo p,.cpa .cpa-dica{opacity:1}
+/* chaveamento */
+.cpa-chave-w{max-width:calc(100% + 28px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 6px}
+.cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
+.cpa-fase-t{grid-row:1;text-align:center;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6B67A8;padding-bottom:6px}
+.cpa-col{grid-row:2;display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-height:440px}
+.cpa-j{position:relative;background:#fff;border:1px solid #C9CDE8;border-radius:10px;overflow:hidden;font-size:12px}
+.cpa-j>div{display:flex;align-items:center;gap:6px;padding:5px 7px;min-height:26px}
+.cpa-j>div+div{border-top:1px solid #ECEEF7}
+.cpa-j .tag{flex:none;min-width:24px;text-align:center;font-size:10px;font-weight:900;color:#fff;background:#2B2580;border-radius:5px;padding:1px 3px}
+.cpa-j .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#2B2580 !important;font-size:11.5px}
+.cpa-j .nm.vz{color:#8F8BC0 !important;font-weight:600;font-style:italic}
+.cpa-j .pl{flex:none;width:20px;text-align:center;font-weight:900;color:#6B67A8}
+.cpa-col.e .cpa-j::after,.cpa-col.d .cpa-j::before{content:"";position:absolute;top:50%;width:14px;border-top:2px solid #C9CDE8}
+.cpa-col.e .cpa-j{overflow:visible}.cpa-col.d .cpa-j{overflow:visible}
+.cpa-col.e .cpa-j::after{right:-15px}.cpa-col.d .cpa-j::before{left:-15px}
+.cpa-final{justify-content:center;align-items:stretch;gap:10px}
+.cpa-final .cpa-taca{width:64px;height:64px}
+.cpa-final .cpa-j{border:2px solid #F2BE2E;box-shadow:0 0 0 3px rgba(242,190,46,.25)}
+.cpa-final-t{text-align:center;font:900 16px/1 "Lilita One","Barlow",sans-serif;color:#2B2580}
+.cpa-campeao{text-align:center;font-size:12px;font-weight:800;color:#8A6500}
+.cpa-dica{font-size:12px;color:#56528F;margin:6px 0 0;text-align:center}
+/* master */
+.cpa-adm{border:1px dashed #2B2580;background:#F7F8FE}
+.cpa-ins{display:grid;gap:4px;max-height:260px;overflow:auto;margin:8px 0}
+.cpa-ins li{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 6px;border-radius:8px;background:#fff;border:1px solid #E1E3F3}
+.cpa-ins li span.n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.cpa-ins li em{font-style:normal;font-size:11px;color:#6B67A8}
+.cpa-ins li button{border:0;background:transparent;color:#C8323C;font-size:16px;cursor:pointer;padding:0 4px}
+.cpa-ins{list-style:none;padding:0}
+.cpa-espera{opacity:.65}
+</style>
+<script>
+/* ============================================================ COPA ROLO ============================================================ */
+const COPA_ED = "copa1", COPA_VAGAS = 32, COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+/* oitavas como na Copa do Mundo: lado esquerdo e lado direito da chave */
+const COPA_OITAVAS = [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"], ["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]];
+let _copaCfg = null;
+async function copaAberta(){ try{ const c = await DB.copaGet(COPA_ED); _copaCfg = c; return !!(c && c.aberta); }catch(e){ return false; } }
+function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
+async function telaCopa(){
+  tabAtual = "copa"; atualizarCasca(); pararTimer(); window.scrollTo(0, 0);
+  app.innerHTML = `<div class="wrap"><div class="cpa"><div class="cpa-card cpa-topo"><p>Carregando a Copa Rolo…</p></div></div></div>`;
+  let cfg = null, ins = [];
+  try{ [cfg, ins] = await Promise.all([DB.copaGet(COPA_ED), DB.copaInscritos(COPA_ED)]); }catch(e){ app.querySelector(".cpa-topo").innerHTML = `<p>Não deu para carregar a Copa: ${esc(erroMsg(e))}</p>`; return; }
+  if(tabAtual !== "copa") return;
+  cfg = cfg || {}; _copaCfg = cfg;
+  ins.sort((a, b) => (a.quando || 0) - (b.quando || 0));
+  const vagas = ins.slice(0, COPA_VAGAS), espera = ins.slice(COPA_VAGAS);
+  const porUid = {}; ins.forEach(x => { porUid[x.uid] = x; });
+  const eu = usuario && ins.find(x => x.uid === usuario.uid), meuLugar = eu ? ins.indexOf(eu) + 1 : 0;
+  const grupos = cfg.grupos || null, fechada = !!(cfg.fechada || grupos), master = ehMaster();
+  const av = x => { try{ return `<span class="cpa-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span>`; }catch(e){ return ""; } };
+  const nome = uid => { const x = porUid[uid]; return x ? String(x.nome || "Jogador") : "Jogador"; };
+  const pct = Math.min(100, Math.round(vagas.length / COPA_VAGAS * 100));
+  const acao = fechada ? `<span class="cpa-ok">${eu && meuLugar <= COPA_VAGAS ? "✓ Você está na Copa" : "Inscrições encerradas"}</span>`
+    : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
+    : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
+  const topo = `<section class="cpa-card cpa-topo"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2>
+    <p>32 jogadores · 8 grupos · só um campeão</p>
+    <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : "Inscrições abertas"}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
+    <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-nota">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
+  const como = `<section class="cpa-card"><h3>Como funciona</h3><div class="cpa-passos">
+    <div><b>8</b><small>grupos de 4</small></div><div><b>16</b><small>oitavas de final</small></div><div><b>8</b><small>quartas de final</small></div><div><b>4</b><small>semifinal</small></div><div><b>2</b><small>final</small></div></div>
+    <p class="cpa-nota">Os <b>2 primeiros</b> de cada grupo passam para as oitavas. Daí em diante é mata-mata: quem vence segue, quem perde sai, até a grande final.</p></section>`;
+  const tabelaGrupo = g => { const uids = grupos ? (grupos[g] || []) : [];
+    const linhas = [0, 1, 2, 3].map(i => { const uid = uids[i];
+      return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">a sortear</td>`}<td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`; }).join("");
+    return `<div class="cpa-g"><div class="cpa-g-h"><b>${g}</b>Grupo ${g}</div><table><thead><tr><th></th><th>Jogador</th><th title="Pontos">P</th><th title="Jogos">J</th><th title="Vitórias">V</th><th title="Empates">E</th><th title="Derrotas">D</th></tr></thead><tbody>${linhas}</tbody></table></div>`; };
+  const gruposHtml = `<section class="cpa-card"><h3>Fase de grupos</h3>${grupos ? "" : `<p class="cpa-nota" style="margin:0 0 8px">Os grupos são sorteados quando as 32 vagas estiverem preenchidas.</p>`}
+    <div class="cpa-grupos">${COPA_GRUPOS.map(tabelaGrupo).join("")}</div><div class="cpa-leg"><i></i> passam para as oitavas de final</div></section>`;
+  /* chaveamento: esquerda (oitavas, quartas, semi) · final · direita (semi, quartas, oitavas) */
+  const rot = c => `${c[0]}º do Grupo ${c[1]}`;
+  const jogo = (a, b) => `<div class="cpa-j"><div><span class="tag">${a.t}</span><span class="nm ${a.vz ? "vz" : ""}">${esc(a.n)}</span><span class="pl">–</span></div><div><span class="tag">${b.t}</span><span class="nm ${b.vz ? "vz" : ""}">${esc(b.n)}</span><span class="pl">–</span></div></div>`;
+  const vaga = c => ({ t: c, n: rot(c), vz: true });
+  const venc = (txt, t) => ({ t, n: txt, vz: true });
+  const oit = COPA_OITAVAS.map(([a, b]) => jogo(vaga(a), vaga(b)));
+  const qua = [["O1", "O2"], ["O3", "O4"], ["O5", "O6"], ["O7", "O8"]].map(([a, b]) => jogo(venc("Venc. " + a, a), venc("Venc. " + b, b)));
+  const sem = [["Q1", "Q2"], ["Q3", "Q4"]].map(([a, b]) => jogo(venc("Venc. " + a, a), venc("Venc. " + b, b)));
+  const chave = `<section class="cpa-card"><h3>Chaveamento</h3><p class="cpa-nota" style="margin:0 0 10px">Arraste para o lado para ver a chave inteira.</p>
+    <div class="cpa-chave-w"><div class="cpa-chave">
+      <div class="cpa-fase-t">Oitavas</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Final</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Oitavas</div>
+      <div class="cpa-col e">${oit.slice(0, 4).map((h, i) => h.replace('<div class="cpa-j">', `<div class="cpa-j" title="O${i + 1}">`)).join("")}</div>
+      <div class="cpa-col e">${qua.slice(0, 2).join("")}</div>
+      <div class="cpa-col e">${sem[0]}</div>
+      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div>${jogo(venc("Venc. S1", "S1"), venc("Venc. S2", "S2"))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div></div>
+      <div class="cpa-col d">${sem[1]}</div>
+      <div class="cpa-col d">${qua.slice(2).join("")}</div>
+      <div class="cpa-col d">${oit.slice(4).join("")}</div>
+    </div></div>
+    <p class="cpa-dica">O1 a O8 são os jogos das oitavas, Q1 a Q4 as quartas e S1 e S2 as semifinais.</p></section>`;
+  const adm = master ? `<section class="cpa-card cpa-adm"><h3>Master</h3>
+    <p class="cpa-nota" style="margin:0">${cfg.aberta ? "A página está <b>aberta para todos</b>." : "Só você vê esta página. Os outros jogadores ainda veem <b>Em breve</b>."}</p>
+    <div class="cpa-acoes" style="justify-content:flex-start">
+      <button type="button" class="btn btn-ghost btn-sm" id="cpaAbrir">${cfg.aberta ? "Voltar para Em breve" : "Abrir a Copa para todos"}</button>
+      <button type="button" class="btn btn-main btn-sm" id="cpaSortear" ${vagas.length < COPA_GRUPOS.length * 2 ? "disabled" : ""}>${grupos ? "Refazer sorteio dos grupos" : "Sortear os grupos"}</button>
+      ${grupos ? `<button type="button" class="btn btn-ghost btn-sm" id="cpaDesfazer">Desfazer sorteio</button>` : ""}
+    </div>
+    <p class="cpa-nota">No sorteio, os jogadores de nível mais alto ficam um em cada grupo (cabeças de chave), como na Copa.</p>
+    <ul class="cpa-ins">${ins.map((x, i) => `<li class="${i >= COPA_VAGAS ? "cpa-espera" : ""}"><em>${i + 1}</em>${av(x)}<span class="n">${esc(x.nome || "Jogador")}</span><em>nível ${x.nivel || 0}${i >= COPA_VAGAS ? " · espera" : ""}</em><button type="button" data-cpatira="${esc(x.uid)}" aria-label="Tirar ${esc(x.nome || "")} da Copa">✕</button></li>`).join("") || `<li>Ninguém inscrito ainda.</li>`}</ul></section>` : "";
+  app.innerHTML = `<div class="wrap"><div class="cpa tela-entra">${topo}${como}${gruposHtml}${chave}${adm}</div></div>`;
+  const recarregar = () => { if(tabAtual === "copa") telaCopa(); };
+  const b1 = $("cpaEntrar"); if(b1) b1.onclick = async () => { ocupado(b1, true);
+    try{ await DB.copaInscrever(COPA_ED, { ed: COPA_ED, uid: usuario.uid, nome: perfil.nome || "", profeta: meuBoneco(), nivel: Math.max(1, meuNivel()), quando: Date.now() }); tocar("ajuda"); aviso("Inscrição feita! Boa sorte na Copa Rolo."); }
+    catch(e){ aviso(erroMsg(e)); } recarregar(); };
+  const b2 = $("cpaSair"); if(b2) b2.onclick = async () => { if(!(await confirmar("Cancelar inscrição", "Você sai da Copa Rolo e libera a sua vaga.", "Sair da Copa", "btn-danger"))) return;
+    try{ await DB.copaSair(COPA_ED, usuario.uid); aviso("Inscrição cancelada."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
+  if(master){
+    $("cpaAbrir").onclick = async () => { try{ await DB.copaSalvar(COPA_ED, { aberta: !cfg.aberta }); aviso(cfg.aberta ? "A Copa voltou para Em breve." : "A Copa está aberta para todos."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
+    $("cpaSortear").onclick = async () => {
+      const lista = vagas.slice();
+      if(lista.length < COPA_VAGAS && !(await confirmar("Sortear os grupos", `Só ${lista.length} de ${COPA_VAGAS} vagas estão preenchidas. Sortear assim mesmo? Alguns grupos ficam incompletos.`, "Sortear", "btn-main"))) return;
+      if(grupos && !(await confirmar("Refazer o sorteio", "Os grupos atuais serão trocados por um sorteio novo.", "Refazer", "btn-main"))) return;
+      /* potes por nível: os 8 de nível mais alto no pote 1 (um em cada grupo), os 8 seguintes no pote 2 e assim por diante */
+      const ordem = lista.slice().sort((a, b) => (b.nivel || 0) - (a.nivel || 0) || Math.random() - .5), g = {}; COPA_GRUPOS.forEach(k => { g[k] = []; });
+      for(let p = 0; p * 8 < ordem.length; p++){ const pote = ordem.slice(p * 8, p * 8 + 8); for(let i = pote.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pote[i], pote[j]] = [pote[j], pote[i]]; } pote.forEach((x, i) => g[COPA_GRUPOS[i]].push(x.uid)); }
+      try{ await DB.copaSalvar(COPA_ED, { grupos: g, fechada: true, sorteadoEm: Date.now() }); tocar("ajuda"); aviso("Grupos sorteados!"); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
+    const bd = $("cpaDesfazer"); if(bd) bd.onclick = async () => { if(!(await confirmar("Desfazer o sorteio", "Os grupos somem e as inscrições abrem de novo.", "Desfazer", "btn-danger"))) return;
+      try{ await DB.copaSalvar(COPA_ED, { grupos: null, fechada: false }); aviso("Sorteio desfeito."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
+    app.querySelectorAll("[data-cpatira]").forEach(b => b.onclick = async () => { const x = porUid[b.dataset.cpatira];
+      if(!(await confirmar("Tirar da Copa", `${x ? x.nome : "Esse jogador"} sai da Copa Rolo.`, "Tirar", "btn-danger"))) return;
+      try{ await DB.copaSair(COPA_ED, b.dataset.cpatira); aviso("Jogador retirado."); }catch(e){ aviso(erroMsg(e)); } recarregar(); });
+  }
+}
 </script>
 </body>
 </html>
