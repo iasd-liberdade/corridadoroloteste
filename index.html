@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.155502">
+<meta name="versao" content="20261209.155845">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7364,7 +7364,8 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .jg-tab tr[data-jgquiz]:hover td{background:rgba(255,255,255,.06)}
 </style>
 <style>
-.cp-apo .cp-arte{top:calc(162*var(--u));clip-path:inset(calc(-200*var(--u)) 0 calc(-20*var(--u)) 0)}
+/* a caixa da arte sobe até o título e corta o que passa das laterais (overflow funciona em todos os navegadores, inclusive no iPhone) */
+.cp-apo .cp-arte{top:calc(60*var(--u));height:calc(260*var(--u));left:calc(41*var(--u));right:calc(13*var(--u));overflow:hidden;clip-path:none}
 .cp-apo .cp-mold{z-index:2}
 .cp-apo .cp-arte img.a,.cp-apo .cp-arte img.c{width:calc(170*var(--u));height:calc(216*var(--u))}
 .cp-apo .cp-arte img.a{left:calc(-40*var(--u))} .cp-apo .cp-arte img.c{right:calc(-44*var(--u))}
