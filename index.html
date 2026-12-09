@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.190113">
+<meta name="versao" content="20261209.202527">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20984,13 +20984,14 @@ async function duplaEscolher(s, dia, par){
   await DB.escolherDupla(s.id + "_" + dia + "_" + usuario.uid, e);
   const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
 }
+const duplaInicioDia = dia => Date.parse(dia + "T00:00:00-03:00");
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
   const lista = (c.lista || []).filter(m => !m.status || m.status === "ativo");
   /* quem entra no sorteio: fez o quiz pelo menos uma vez na lição anterior ou na atual (só até ontem, para o sorteio não mudar durante o dia) */
   const L = duplaLicaoDoDia(dia), iL = L ? LICOES.indexOf(L) : -1, lics = iL < 0 ? [] : [LICOES[iL - 1], L].filter(Boolean);
-  const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId));
+  const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId) && !(r.quando > duplaInicioDia(dia)));
   const vezes = {}; res.forEach(r => { vezes[r.uid] = (vezes[r.uid] || 0) + 1; });
   const nonce = await duplaRefazDe(s, dia);
   const ids = [...new Set(lista.map(m => m.uid))].filter(id => vezes[id] > 0).sort();
