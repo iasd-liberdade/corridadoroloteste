@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.031627">
+<meta name="versao" content="20261209.103427">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7210,6 +7210,19 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 .dpm-revela.on{color:#2B2580 !important}
 .dpm-rol{position:relative}
 .dp-cutuca{width:100%;min-height:44px}
+.dp-cmp{gap:6px !important;padding-top:12px !important;padding-bottom:12px !important}
+.dp-c-l1{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14px}
+.dp-c-l1 em{font-style:normal;font-size:12.5px;padding:2px 9px;border-radius:99px;background:#fff;color:#2B2580}
+.dp-c-row{display:flex;align-items:center;gap:6px}
+.dp-c-p{display:flex;align-items:center;gap:4px;min-width:0;flex:1}
+.dp-c-p .dp-av{width:34px;height:42px;flex:none;display:grid;place-items:center}.dp-c-p .dp-av .avatar{width:32px;height:40px}
+.dp-c-p > span:last-child{display:grid;min-width:0}.dp-c-p b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dp-c-p small{font-size:11.5px;color:var(--muted)}
+.dp-c-row .dp-mais{font-size:18px;flex:none}
+.dp-c-tot{flex:none;display:grid;justify-items:end;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.dp-c-tot small{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.dp-c-tot b{font-size:17px;line-height:1.1}
+.dp-c-l3{display:flex;align-items:center;gap:8px}
+.dp-c-l3 .dp-hoje{flex:1;font-size:12.5px;line-height:1.3}
+.dp-c-l3 .dp-cutuca{width:auto;min-height:34px;padding:6px 12px !important;font-size:13px !important;flex:none}
 .dpe-tx{margin:0 0 10px;font-size:14px;color:#3B3670}
 .dpe-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dpe-it{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#fff;border:1.5px solid #E2D3F5;cursor:pointer;color:#2B2580;font:inherit}
@@ -7296,6 +7309,13 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .mdp-n{min-width:0;display:grid}.mdp-n b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdp-n small{font-size:12px;opacity:.75}
 .mdp-p{display:grid;justify-items:end}.mdp-p b{font-size:15px}
 .mdp-p em{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#fff;color:#2B2580;white-space:nowrap}
+</style>
+<style>
+.rk3-corpo-w{position:relative}
+.rk3-share-ic{all:unset;box-sizing:border-box;position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.rk3-share-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rk3-share-ic:disabled{opacity:0;pointer-events:none}
+.rk3-share-ic:focus-visible{outline:3px solid #5EE0FF;outline-offset:2px}
 </style>
 </head>
 <body class="sem-menu">
@@ -20897,7 +20917,7 @@ async function duplaCutucar(sala, par, nomePar, btn){
   try{
     await DB.cutucar({ id, de: usuario.uid, para: par, dia: hj, salaId: sala.id, salaNome: sala.nome || "", nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), quando: Date.now() });
     const k = KEY + ":cutuquei:" + usuario.uid, m = lsGet(k, {}) || {}; m[hj + "|" + par] = 1; Object.keys(m).forEach(x => { if(x.slice(0, 10) < duplaDiaMais(hj, -3)) delete m[x]; }); lsSet(k, m);
-    if(btn){ btn.className = "btn btn-ghost dp-cutuca"; btn.textContent = `👉 Você já cutucou ${String(nomePar).split(" ")[0]} hoje`; }
+    if(btn){ btn.className = "btn btn-ghost dp-cutuca"; btn.textContent = "👉 Cutucado"; }
     aviso(`Você cutucou ${String(nomePar).split(" ")[0]}! Quando abrir o app, vai aparecer um aviso.`);
   }catch(e){
     if(btn) btn.disabled = false;
@@ -20945,12 +20965,11 @@ async function rkDuplasCorpo(sala, lic){
   let h = "";
   if(minha){
     const par = minha.a === eu ? minha.b : minha.a, pe = minha.a === eu ? minha.pa : minha.pb, pp = minha.a === eu ? minha.pb : minha.pa, v = duplaPremioDe(R, minha);
-    h += `<section class="panel dp-minha"><div class="dp-minha-cab"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
-      <div class="dp-minha-par"><div class="dp-pess">${av(eu)}<b>Você</b><small>${fmt(pe)} pts</small></div><span class="dp-mais" aria-hidden="true">+</span><div class="dp-pess">${av(par)}<b>${esc(P(par).nome)}</b><small>${fmt(pp)} pts</small></div></div>
-      <div class="dp-total"><span>Total da dupla</span><b>${fmt(minha.p)}</b></div>
-      <p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${esc(primeiro(par))} já fez o quiz de hoje.` : `${esc(primeiro(par))} ainda não fez o quiz de hoje.`} ${fezHoje(eu) ? "" : "Falta você também!"}</p>
-      ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Você já cutucou ${esc(primeiro(par))} hoje</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar ${esc(primeiro(par))}</button>`}
-      ${v ? `<p class="dp-vale">Se o dia terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
+    const nm = id => esc(String(P(id).nome).split(" ")[0]);
+    h += `<section class="panel dp-minha dp-cmp"><div class="dp-c-l1"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
+      <div class="dp-c-row"><span class="dp-c-p">${av(eu)}<span><b>Você</b><small>${fmt(pe)} pts</small></span></span><span class="dp-mais" aria-hidden="true">+</span><span class="dp-c-p">${av(par)}<span><b>${nm(par)}</b><small>${fmt(pp)} pts</small></span></span><span class="dp-c-tot"><small>Total</small><b>${fmt(minha.p)}</b></span></div>
+      <div class="dp-c-l3"><p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${nm(par)} já fez o quiz de hoje.` : `${nm(par)} ainda não fez o quiz.`}${fezHoje(eu) ? "" : " Falta você!"}${v ? ` · vale <b>+${v}</b> cada` : ""}</p>
+      ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Cutucado</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar</button>`}</div></section>`;
   } else if(R.livres.includes(eu)){
     const outros = R.livres.filter(id => id !== eu);
     h += `<section class="panel dp-minha dp-sem"><p>${R.solo === eu ? "Hoje o sorteio deixou você <b>sem dupla</b>." : "Hoje você ainda não tem dupla."} ${outros.length ? "Você pode escolher a sua dupla entre quem também está sem dupla:" : "No momento ninguém mais está sem dupla. Amanhã tem sorteio novo!"}</p>
@@ -21087,16 +21106,22 @@ function duplaAvisoDoDia(){
   setTimeout(() => tentar(0), 1200);
 }
 async function telaRankingPontos(){
-  const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), lic = cfg.atual || cfg.lics[cfg.lics.length - 1];
+  const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg();
+  if(!corridaLicao || !cfg.lics.find(l => l.id === corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[cfg.lics.length - 1] || {}).id;
+  const lic = cfg.lics.find(l => l.id === corridaLicao) || cfg.atual || cfg.lics[cfg.lics.length - 1], licAtual = !!(cfg.atual && lic && lic.id === cfg.atual.id);
+  if(!licAtual && (rkPeriodo === "dia" || rkPeriodo === "duplas")) rkPeriodo = "semana";          // Dia e Duplas são sempre de hoje
   if(["dia", "semana", "tri", "duplas"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
   const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre", duplas: "Duplas" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
-    <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}<button type="button" class="rk3-share" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}<span>Compartilhar</span></button></div>
+    <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}
+      <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${rkPeriodo === "tri" ? "Período" : "Lição"}</small><b>${rkPeriodo === "tri" ? "Trimestre" : lic ? "Lição " + lic.n : "Lição"}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
+        <select id="rkLic" aria-label="Escolher a lição do ranking">${cfg.lics.map(l => `<option value="${l.id}" ${lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}</select></label></div>
     <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}${rkPeriodo === "duplas" ? `<button type="button" class="rk3-info" id="rkDpInfo" aria-label="Como funcionam as duplas" title="Como funcionam as duplas">i</button>` : ""}</div>
-    <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
+    <div class="rk3-corpo-w">${rkPeriodo === "duplas" ? "" : `<button type="button" class="rk3-share-ic" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}</button>`}<div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
   ligarSalaSel("rkSalas"); ligarDin();
+  { const sl = $("rkLic"); if(sl) sl.onchange = () => { corridaLicao = sl.value; corridaModo = "licao"; if(rkPeriodo === "tri") rkPeriodo = "semana"; if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); }; }
   try{
     if(rkPeriodo === "duplas"){ await rkDuplasCorpo(sala, lic); duplaConferirPremio(); return; }
     const membros = await membrosAtivos(sala);
