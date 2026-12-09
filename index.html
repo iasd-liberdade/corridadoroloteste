@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.025829">
+<meta name="versao" content="20261209.031627">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7284,6 +7284,18 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .bb-ver button{flex:1;border:0;padding:7px 6px;line-height:1.15;border-radius:99px;background:transparent;color:#4A4690;font:800 13px Barlow,sans-serif;cursor:pointer}
 .bb-ver button[aria-selected="true"]{background:#fff;color:#2B2580;box-shadow:0 1px 3px rgba(43,37,128,.2)}
 .bb-pe small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+<style>
+/* mural: post das Duplas do dia */
+.mdp .mr-tag{background:linear-gradient(180deg,#FFE27A,#F2BE2E) !important;color:#3A2A10 !important}
+.mdp-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mdp-l li{display:grid;grid-template-columns:30px auto 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07)}
+.mdp-l li.eu{background:rgba(255,226,122,.16);box-shadow:inset 0 0 0 1px rgba(255,226,122,.5)}
+.mdp-pos{font-weight:900;text-align:center;font-size:17px}
+.mdp-avs{display:flex}.mdp-avs .mr-av{width:32px;height:38px;display:grid;place-items:center}.mdp-avs .mr-av + .mr-av{margin-left:-8px}.mdp-avs .avatar{width:28px;height:35px}
+.mdp-n{min-width:0;display:grid}.mdp-n b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdp-n small{font-size:12px;opacity:.75}
+.mdp-p{display:grid;justify-items:end}.mdp-p b{font-size:15px}
+.mdp-p em{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#fff;color:#2B2580;white-space:nowrap}
 </style>
 </head>
 <body class="sem-menu">
@@ -15586,8 +15598,8 @@ async function telaMural(focoId){
     const desenhar = () => {
       corpo.innerHTML = `<div class="mural">${posts.map(p => { const rc = p.reacoes || {};
         return `<article class="post ${p.uid === eu ? "meu" : ""} ${p.id === focoId ? "foco" : ""}" data-post="${esc(p.id)}">
-          <div class="post-top"><div class="em">${p.tipo === "ranking" ? logoIcone() : avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : p.tipo === "ranking" ? " · publicado pelo jogo" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
-          ${p.tipo === "ranking" && typeof htmlCorpoRanking === "function" ? htmlCorpoRanking(p) : p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
+          <div class="post-top"><div class="em">${p.tipo === "ranking" || p.tipo === "duplas" ? logoIcone() : avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : p.tipo === "ranking" ? " · publicado pelo jogo" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
+          ${p.tipo === "duplas" && typeof htmlCorpoDuplas === "function" ? htmlCorpoDuplas(p) : p.tipo === "ranking" && typeof htmlCorpoRanking === "function" ? htmlCorpoRanking(p) : p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
             : `<div class="post-corpo">${p.tipo === "personagem" && acharProfeta(p.ref) ? `<div class="ic pers">${avatarSVG(p.ref)}</div>` : `<div class="ic">${esc(p.ic || "✨")}</div>`}<div><b>${esc(p.titulo)}</b>${p.texto ? `<span>${esc(p.texto)}</span>` : ""}</div></div>`}
           <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button>${p.tipo === "reflexao" ? `<button type="button" class="reacao com ${comAberto === p.id ? "on" : ""}" data-com-abrir aria-expanded="${comAberto === p.id}" aria-label="Comentários${p.ncom ? ": " + p.ncom : ""}"><span>💬</span>${p.ncom ? `<b>${p.ncom}</b>` : "Comentar"}</button>` : ""}</div>
           ${aberto === p.id ? `<div class="reacao-menu" role="group" aria-label="Escolha uma reação">${REACOES.map(([k, ic, nome]) => `<button type="button" class="${(rc[k] || []).includes(eu) ? "on" : ""}" data-reagir="${k}" aria-pressed="${(rc[k] || []).includes(eu)}"><span>${ic}</span><em>${nome}</em></button>`).join("")}</div>` : ""}
@@ -15617,7 +15629,7 @@ async function telaMural(focoId){
           const id = f.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id); if(!p || p.tipo !== "reflexao") return;
           const btn = f.querySelector("button"); btn.disabled = true; tx.disabled = true;
           const c = { uid: eu, nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), texto, quando: Date.now(), salaId: p.salaId || sala.id };
-          try{ const cid = await DB.comentar(id, c); (comCache[id] = comCache[id] || []).push(Object.assign({ id: cid }, c)); p.ncom = (p.ncom || 0) + 1; tocar("certo"); desenhar(); }
+          try{ const cid = await DB.comentar(id, c); (comCache[id] = comCache[id] || []).push(Object.assign({ id: cid }, c)); p.ncom = (p.ncom || 0) + 1; tocar("certo"); desenhar(); comentarioPago(p); }
           catch(e){ btn.disabled = false; tx.disabled = false; aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Os comentários ainda não estão liberados no servidor. Avise o administrador." : erroMsg(e)); }
         };
       });
@@ -17088,6 +17100,16 @@ function modalComoGanhar(){
   const nr = reacoesDadas(), resto = nr % REACOES_POR_MOEDA;
   itens.push(linha("reacoes", "💬", "Reagir no mural", val("+1"),
     `A cada ${REACOES_POR_MOEDA} reações · ${resto} de ${REACOES_POR_MOEDA} para a próxima · ${nr} até hoje`, barra(100 * resto / REACOES_POR_MOEDA)));
+  /* comentários nas reflexões */
+  try{ const ch = comentariosPagosHoje();
+    itens.push(linha("comentar", "🗨️", "Comentar uma reflexão", val("+1"),
+      `No mural da sala, na reflexão de outra pessoa · até ${COM_MOEDAS_DIA} por dia · hoje: ${ch} de ${COM_MOEDAS_DIA}`, barra(100 * ch / COM_MOEDAS_DIA))); }catch(e){}
+  /* duplas do dia */
+  try{ itens.push(linha("duplas", "🤝", "Duplas do dia", val("+" + DUPLA_PREMIOS[0], "1º lugar"),
+      `Sorteio todo dia na sala · os pontos do quiz dos dois se somam · 1ª dupla +${DUPLA_PREMIOS[0]}, 2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]} para cada um (salas com ${DUPLA_MIN} duplas ou mais)`)); }catch(e){}
+  /* jogos bíblicos */
+  try{ itens.push(linha("jogos", "🎮", "Jogos bíblicos", val("+" + (MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde), "por jogo"),
+      `1ª partida do dia de cada jogo: +${MJ_PREMIO.fim} por jogar até o fim, +${MJ_PREMIO.meta} se passar da meta e +${MJ_PREMIO.recorde} se bater o recorde · 1º da semana na sala: +${MJ_PREMIO.topo}`)); }catch(e){}
   /* semana completa */
   const feitas = L && !fut ? noPrazo(L) : 0, sc = semanasCompletas();
   itens.push(linha("semana", "📅", "Semana completa no prazo", val("+" + MOEDAS_SEMANA),
@@ -17142,7 +17164,9 @@ function irParaGanhar(k){
   const L = LICOES[indiceLicaoAtual()], i = L && L.dias ? L.dias.findIndex(d => d.data === hoje()) : -1;
   const estudarHoje = () => { if(!L){ nav("inicio"); return; } estudoLicao = L; estudoDia = i >= 0 ? i : -1; estudoVista = "dias"; window.scrollTo(0, 0); nav("estudar"); };
   if(k === "reflexao"){ if(L && i >= 0 && typeof modalReflexao === "function") modalReflexao(L, i); else nav("mural"); return; }
-  if(k === "reacoes"){ window.scrollTo(0, 0); nav("mural"); return; }
+  if(k === "reacoes" || k === "comentar"){ window.scrollTo(0, 0); nav("mural"); return; }
+  if(k === "duplas"){ rkVista = "ranking"; lsSet(KEY + ":rkVista", "ranking"); rkPeriodo = "duplas"; lsSet(KEY + ":rkPeriodo", "duplas"); corridaVista = "pista"; window.scrollTo(0, 0); nav("ranking"); return; }
+  if(k === "jogos"){ window.scrollTo(0, 0); nav("jogos"); return; }
   if(k === "semana"){ estudarHoje(); return; }
   if(k === "missao"){ missoesVista = "atual"; mapaAberto = -1; window.scrollTo(0, 0); nav("missoes"); return; }
   if(k === "cedo"){ const d = L && i >= 0 ? L.dias[i] : null;
@@ -17543,6 +17567,7 @@ function modalDinheiro(){
       <div class="din-podio"><span class="p1"><b>1º</b>${DINHEIRO}10</span><span class="p2"><b>2º</b>${DINHEIRO}7</span><span class="p3"><b>3º</b>${DINHEIRO}5</span></div>
       <p class="muted small">Vale a posição na Corrida da lição (a sala precisa de pelo menos ${DIN_MIN_JOGADORES} jogadores). Empatou? Todos os empatados ganham. Cada pessoa ganha uma vez por lição: se ficar no pódio de duas salas, recebe o melhor prêmio.</p>
       <p>Cada <b>página completa do álbum</b> também vale ${DINHEIRO}<b>5</b> (além das 20 moedas).</p>
+      <p class="muted small">Dinheiro só sai do pódio da semana e das páginas do álbum. Duplas do dia, jogos bíblicos, missões, reflexões, comentários e reações dão <b>moedas</b>.</p>
       <h4>Prêmios recebidos</h4>
       ${l.length ? `<ul class="din-lista">${l.slice(0, 30).map(p => `<li><span class="din-pos p${Math.min(3, p.pos)}">${posTexto(p.pos)}</span><span><b>${esc(p.salaNome || "Sala")}</b><small>${esc(p.licaoNome || "")}${p.tipo === "tri" ? " · pódio do trimestre" : ""}</small></span><em>${p.valor ? DINHEIRO + "+" + p.valor : "🏆"}</em></li>`).join("")}</ul>` : `<p class="vazio">Ainda nenhum. Fique no pódio da sua sala nesta semana!</p>`}
       ${gastos.length ? `<h4>Gastou em</h4><ul class="din-lista">${gastos.map(id => { const it = itemDaLoja(id); return `<li><span class="din-pos">🛍️</span><span><b>${esc(it ? it.nome : id)}</b><small>${esc(LOJA_TIPO_NOME[id.split(":")[0]] || "Loja")}</small></span><em class="menos">${DINHEIRO}−${c[id]}</em></li>`; }).join("")}</ul>` : ""}
@@ -19719,6 +19744,22 @@ const mjJogo = id => MJ_JOGOS.find(j => j.id === id);
 function mjDados(){ if(!perfil) return { rec: {}, sem: {}, dia: {}, ganho: {} }; const m = perfil.minis || (perfil.minis = {}); ["rec", "sem", "dia", "ganho"].forEach(k => { m[k] = m[k] || {}; }); return m; }
 function moedasDeJogos(){ try{ const g = (perfil && perfil.minis && perfil.minis.ganho) || {}; return Object.keys(g).reduce((s, k) => s + (+g[k] || 0), 0); }catch(e){ return 0; } }
 moedasGanhasBase = (f => function(){ return f() + moedasDeJogos(); })(moedasGanhasBase);
+/* comentário numa reflexão do mural: +1 moeda (no máximo COM_MOEDAS_DIA por dia, uma vez por reflexão, e não vale na própria reflexão) */
+const COM_MOEDAS_DIA = 5;
+const moedasDeComentarios = () => +((perfil && perfil.comMoedas) || 0);
+moedasGanhasBase = (f => function(){ return f() + moedasDeComentarios(); })(moedasGanhasBase);
+const comentariosPagosHoje = () => { const c = (perfil && perfil.comPagos) || {}; return (c[hoje()] || []).length; };
+function comentarioPago(p){
+  try{
+    if(!perfil || !usuario || !p || p.uid === usuario.uid) return;
+    const hj = hoje(), c = Object.assign({}, perfil.comPagos || {}), l = (c[hj] || []).slice();
+    if(l.length >= COM_MOEDAS_DIA || l.includes(p.id)) return;
+    l.push(p.id); c[hj] = l; Object.keys(c).forEach(d => { if(d < duplaDiaMais(hj, -3)) delete c[d]; });
+    perfil.comPagos = c; perfil.comMoedas = moedasDeComentarios() + 1;
+    DB.salvarUsuario(usuario.uid, { comPagos: c, comMoedas: perfil.comMoedas }).catch(e => console.warn("moeda do comentário", e));
+    ganhouMoedas(1, "Comentário no mural");
+  }catch(e){ console.warn("moeda do comentário", e); }
+}
 const mjLicao = () => { try{ return LICOES[indiceLicaoAtual()] || null; }catch(e){ return null; } };
 function mjLiberado(){
   const L = mjLicao(); if(!L) return true;
@@ -21305,6 +21346,16 @@ modalConquistasDoPerfil = function(lista, eu, nome){
 };
 
 /* ---------- Mural: publicação do ranking feita pelo jogo (função rankingNoMural, todo dia às 0h) ---------- */
+/* post automático das Duplas do dia: as duplas que pontuaram, com o prêmio de cada uma */
+function htmlCorpoDuplas(p){
+  const top = Array.isArray(p.top) ? p.top : [], eu = usuario && usuario.uid;
+  const av = j => `<span class="mr-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome || "")}" data-boneco="${esc(j.profeta || "")}" data-nivel="${+j.nivel || 0}" aria-label="Ver o perfil de ${esc(j.nome || "")}">${avatarSVG(personagemDe(j.profeta, +j.nivel || 0), null, +j.nivel || 0)}</span>`;
+  const nome = j => j.uid === eu ? "Você" : esc(String(j.nome || "?").split(" ")[0]);
+  const med = pos => pos <= 3 ? ["🥇", "🥈", "🥉"][pos - 1] : pos + "º";
+  return `<div class="mr mdp"><div class="mr-cab"><span class="mr-tag">🤝 Duplas do dia</span><b>${esc(p.titulo || "")}</b><small>${esc(p.texto || "")}</small></div>
+    <ol class="mdp-l">${top.map(x => `<li class="${x.a.uid === eu || x.b.uid === eu ? "eu" : ""} ${x.pos <= 3 ? "p" + x.pos : ""}"><span class="mdp-pos">${med(x.pos)}</span><span class="mdp-avs">${av(x.a)}${av(x.b)}</span>
+      <span class="mdp-n"><b>${nome(x.a)} e ${nome(x.b)}</b><small>${fmt(x.pa)} + ${fmt(x.pb)}</small></span><span class="mdp-p"><b>${fmt(x.p)}</b>${x.premio ? `<em>+${x.premio} cada</em>` : ""}</span></li>`).join("")}</ol></div>`;
+}
 function htmlCorpoRanking(p){
   const top = Array.isArray(p.top) ? p.top : [], eu = usuario && usuario.uid;
   const per = { dia: ["Dia", "rk-dia"], semana: ["Semana", "rk-sem"], tri: ["Trimestre", "rk-tri"] }[p.periodo] || ["Ranking", "rk-dia"];
