@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.203950">
+<meta name="versao" content="20261209.213335">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22595,6 +22595,74 @@ async function sqVerPerguntas(x){
 /* altura real do topo (para o cabeçalho fixo do mapa ficar logo abaixo dele) */
 (function(){ const med = () => { const t = document.querySelector(".topbar"); if(t && t.offsetHeight) document.documentElement.style.setProperty("--topo-h", t.offsetHeight + "px"); };
   window.addEventListener("resize", med); new MutationObserver(() => requestAnimationFrame(med)).observe(document.body, { childList: true, subtree: false }); setInterval(med, 2000); med(); })();
+</script>
+<style>
+.bl-aviso{position:fixed;z-index:70;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(230px,calc(100vw - 110px));padding:10px 30px 10px 12px;border-radius:16px;
+  background:#FBF1DE;color:#2B2580;border:1.5px solid #2B2580;box-shadow:0 5px 0 #2B2580,0 10px 22px rgba(20,16,70,.35);
+  font:600 13px/1.25 "Barlow",system-ui,sans-serif;cursor:pointer;text-align:left;animation:blPula 1.6s ease-in-out infinite}
+.bl-aviso::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;margin-top:-8px;background:#FBF1DE;
+  border-left:1.5px solid #2B2580;border-bottom:1.5px solid #2B2580;transform:rotate(45deg);border-radius:0 0 0 4px}
+.bl-aviso .bl-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:#2B2580;color:#fff}
+.bl-aviso b{display:block;font-size:15px;font-weight:800;line-height:1.1;margin-bottom:2px;color:#2B2580}
+.bl-aviso .bl-x{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:transparent;color:#2B2580;font-size:15px;line-height:1;opacity:.6;cursor:pointer;padding:0}
+.bl-brilho{position:fixed;z-index:69;border-radius:18px;box-shadow:0 0 0 3px #FFD84D,0 0 18px 6px rgba(255,216,77,.75);pointer-events:none;animation:blBr 1.2s ease-in-out infinite}
+@keyframes blPula{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes blBr{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bl-aviso,.bl-brilho{animation:none}}
+</style>
+<script>
+/* Balão "está pronto": aparece quando a contagem do Baú ou do Super Quiz termina. Some ao tocar no ícone, no balão ou no ✕,
+   e não volta até a próxima contagem terminar (fica anotado no aparelho). Um de cada vez: primeiro o baú. */
+(function(){
+  var atual = null;
+  function chave(){ return KEY + ":balao:" + (typeof usuario !== "undefined" && usuario ? usuario.uid : ""); }
+  function vistos(){ try{ return lsGet(chave(), {}) || {}; }catch(e){ return {}; } }
+  function marcar(id){ var v = vistos(); v[id] = Date.now(); var ks = Object.keys(v); if(ks.length > 20) ks.sort(function(a, b){ return v[a] - v[b]; }).slice(0, ks.length - 20).forEach(function(k){ delete v[k]; }); try{ lsSet(chave(), v); }catch(e){} }
+  function candidatos(){
+    var r = [];
+    try{ if(typeof bauPronto === "function" && bauPronto() && document.querySelector(".v3-rail #bauCard"))
+      r.push({ id: "bau|" + bauProximo(), sel: ".v3-rail #bauCard", ic: "🎁", t: "Seu baú está pronto!", d: "Toque no baú para abrir e ganhar seu prêmio." }); }catch(e){}
+    try{ if(document.querySelector(".v3-rail .v3-sq.pronto")){ var j = janelaSuper();
+      r.push({ id: "sq|" + j.id, sel: ".v3-rail .v3-sq", ic: "⚡", t: "Super Quiz liberado!", d: "Toque no raio para jogar. Fica aberto até sábado, " + SQ_HORA + "h." }); } }catch(e){}
+    return r;
+  }
+  function fechar(marca){ if(!atual) return; if(marca) marcar(atual.id); atual.el.remove(); atual.glow.remove(); atual = null; }
+  function posicionar(){
+    if(!atual) return;
+    var a = document.querySelector(atual.sel), r = a && a.getBoundingClientRect();
+    var ok = r && r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    atual.el.style.visibility = atual.glow.style.visibility = ok ? "" : "hidden"; if(!ok) return;
+    var h = atual.el.offsetHeight;
+    atual.glow.style.left = (r.left - 3) + "px"; atual.glow.style.top = (r.top - 3) + "px"; atual.glow.style.width = (r.width + 6) + "px"; atual.glow.style.height = (r.height + 6) + "px";
+    atual.el.style.left = (r.right + 14) + "px"; atual.el.style.top = Math.max(6, r.top + r.height / 2 - h / 2) + "px";
+  }
+  function mostrar(c){
+    var el = document.createElement("div"); el.className = "bl-aviso"; el.setAttribute("role", "status");
+    el.innerHTML = '<span class="bl-ic" aria-hidden="true">' + c.ic + '</span><span><b>' + c.t + '</b>' + c.d + '</span><button type="button" class="bl-x" aria-label="Fechar aviso">✕</button>';
+    var g = document.createElement("div"); g.className = "bl-brilho";
+    document.body.appendChild(g); document.body.appendChild(el);
+    atual = { id: c.id, sel: c.sel, el: el, glow: g };
+    el.querySelector(".bl-x").onclick = function(e){ e.stopPropagation(); fechar(true); };
+    el.onclick = function(){ var a = document.querySelector(c.sel), b = a && (a.querySelector("button") || a); fechar(true); if(b) b.click(); };
+    posicionar();
+  }
+  function checar(){
+    try{
+      if(typeof usuario === "undefined" || !usuario || !document.body) return;
+      var esconder = document.body.dataset.tela !== "inicio" || document.querySelector(".modal-bg, .tutorial");
+      if(esconder){ if(atual){ atual.el.style.display = atual.glow.style.display = "none"; } return; }
+      var v = vistos(), cs = candidatos().filter(function(x){ return !v[x.id]; });
+      if(atual && !cs.some(function(x){ return x.id === atual.id; })) fechar(false);
+      if(!atual && cs.length) mostrar(cs[0]);
+      if(atual){ atual.el.style.display = atual.glow.style.display = ""; posicionar(); }
+    }catch(e){}
+  }
+  setInterval(checar, 1000);
+  document.addEventListener("scroll", posicionar, { passive: true, capture: true });
+  addEventListener("resize", posicionar);
+  /* tocar no próprio ícone também conta como visto */
+  document.addEventListener("click", function(e){ if(!atual) return; var a = document.querySelector(atual.sel); if(a && a.contains(e.target)) fechar(true); }, true);
+})();
 </script>
 </body>
 </html>
