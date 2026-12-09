@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.202527">
+<meta name="versao" content="20261209.203240">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7912,6 +7912,8 @@ function dbFirebase(){
     /* escolha de dupla (quem ficou sem dupla): id = sala_dia_uid (uma por dia por pessoa) */
     async escolherDupla(id, e){ await col("duplasEscolha").doc(id).set(e); },
     async escolhasDeDupla(salaId, dia){ return lista(col("duplasEscolha").where("salaId","==",salaId).where("dia","==",dia)); },
+    async getDuplaBase(id){ const d = await col("duplasBase").doc(id).get(); return d.exists ? d.data() : null; },
+    async criarDuplaBase(id, x){ await col("duplasBase").doc(id).set(x); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
     async progressoDaLicao(uid, licaoId){ return lista(col("progresso").where("uid","==",uid).where("licaoId","==",licaoId)); },
@@ -8077,6 +8079,8 @@ function dbLocal(){
     async cutucadasPara(uid, dia){ const d = ler(); return Object.values(d.cut || {}).filter(c => c.para === uid && c.dia === dia); },
     async escolherDupla(id, e){ const d = ler(); d.dpEsc = d.dpEsc || {}; if(d.dpEsc[id]) throw { code: "permission-denied" }; d.dpEsc[id] = e; gravar(d); },
     async escolhasDeDupla(salaId, dia){ const d = ler(); return Object.values(d.dpEsc || {}).filter(e => e.salaId === salaId && e.dia === dia); },
+    async getDuplaBase(id){ const d = ler(); return (d.dpBase || {})[id] || null; },
+    async criarDuplaBase(id, x){ const d = ler(); d.dpBase = d.dpBase || {}; if(d.dpBase[id]) throw { code: "permission-denied" }; d.dpBase[id] = x; gravar(d); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
     async anotacoesDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId==="nota-"+licaoId); },
@@ -20985,6 +20989,27 @@ async function duplaEscolher(s, dia, par){
   const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
 }
 const duplaInicioDia = dia => Date.parse(dia + "T00:00:00-03:00");
+const DUPLA_BASE_DESDE = "2026-12-10", _dpBase = {};
+async function duplaBase(s, dia, nonce, lista, pares, solo, fora){
+  if(dia < DUPLA_BASE_DESDE) return null;
+  const id = s.id + "_" + dia + "_" + (nonce || 0); let b = _dpBase[id];
+  if(!b){
+    try{ b = await DB.getDuplaBase(id); }catch(e){ b = null; }
+    if(!b && dia === hoje() && usuario){
+      const novo = { salaId: s.id, dia, nonce: nonce || 0, pares: pares.map(p => p.join("|")), solo: solo || "", fora: fora.slice(), criado: Date.now(), por: usuario.uid };
+      try{ await DB.criarDuplaBase(id, novo); b = novo; }catch(e){ try{ b = await DB.getDuplaBase(id); }catch(e2){ b = null; } }
+    }
+    if(b) _dpBase[id] = b;
+  }
+  if(!b) return null;
+  const ativos = new Set(lista.map(m => m.uid)), visto = new Set(), ps = [], soltos = [];
+  (b.pares || []).forEach(t => { const [x, y] = String(t).split("|"); visto.add(x); visto.add(y); const ax = ativos.has(x), ay = ativos.has(y);
+    if(ax && ay) ps.push([x, y]); else if(ax) soltos.push(x); else if(ay) soltos.push(y); });
+  if(b.solo) visto.add(b.solo);
+  const so = b.solo && ativos.has(b.solo) ? b.solo : null;
+  const fo = (b.fora || []).filter(x => { visto.add(x); return ativos.has(x); });
+  return { pares: ps, solo: so, fora: fo.concat(soltos, [...ativos].filter(x => !visto.has(x))) };
+}
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
@@ -21001,6 +21026,8 @@ async function duplasDaSala(s, dia){
   let solo = null;
   if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
+  const base = await duplaBase(s, dia, nonce, lista, pares, solo, fora);
+  if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); }
   /* quem ficou sem dupla (o ímpar e quem não entrou no sorteio) pode escolher outra pessoa que também está sem dupla */
   const livres = new Set([solo, ...fora].filter(Boolean)), escolhidas = [];
   const esc = (await duplaEscolhasDe(s, dia)).sort((a, b) => (a.quando || 0) - (b.quando || 0));
