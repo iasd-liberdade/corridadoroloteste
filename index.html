@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.113856">
+<meta name="versao" content="20261209.114250">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21025,7 +21025,12 @@ async function rkDuplasCorpo(sala, lic){
 let _duplaConfEm = 0;
 async function duplaConferirPremio(){
   try{
-    if(!usuario || !perfil || Date.now() - _duplaConfEm < 10 * 60000) return;
+    if(!usuario || !perfil) return;
+    /* prêmios de dias antes da estreia (08/12) não valem: zera (fica 0, para não ser pago de novo) */
+    { const m0 = mjDados(); let tirou = false;
+      Object.keys(m0.ganho || {}).forEach(k => { if(k.indexOf("dupla|") === 0 && k.slice(6) < DUPLA_DESDE && +m0.ganho[k] > 0){ m0.ganho[k] = 0; tirou = true; } });
+      if(tirou){ mjSalvar(); if(typeof atualizarCasca === "function") try{ atualizarCasca(); }catch(e){} } }
+    if(Date.now() - _duplaConfEm < 10 * 60000) return;
     const m = mjDados(), hj = hoje(), dias = [];
     for(let k = 7; k >= 1; k--){ const d = duplaDiaMais(hj, -k); if(d >= DUPLA_DESDE && m.ganho["dupla|" + d] == null && duplaLicaoDoDia(d)) dias.push(d); }
     if(!dias.length) return;
