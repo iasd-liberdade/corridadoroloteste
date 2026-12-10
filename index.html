@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.025726">
+<meta name="versao" content="20261210.030155">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22770,6 +22770,7 @@ async function sqVerPerguntas(x){
 .cpa-hero .cpa-barra{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
 .cpa-hero .cpa-barra i{background:linear-gradient(90deg,#FFE08A,#F2BE2E)}
 .cpa-hero .cpa-conta{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18)}
+.cpa-hero .cpa-conta.abre{background:rgba(255,224,138,.16);border-color:#F2BE2E}
 .cpa-hero .cpa-ok{background:#fff}
 .cpa-corpo{padding:8px}
 .cpa-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#2B2580;border-radius:12px;padding:4px;margin-bottom:10px}
@@ -22839,6 +22840,7 @@ async function sqVerPerguntas(x){
 <script>
 /* ============================================================ COPA ROLO ============================================================ */
 const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32,
+  COPA_INI_INSCR = Date.parse("2026-12-14T00:00:00-03:00"),            // inscrições abrem 14/12 à 00:00
   COPA_FIM_INSCR = Date.parse("2027-01-01T00:00:00-03:00"),            // inscrições até meia-noite de 31/12/2026
   COPA_SORTEIO = "01/01", COPA_PERIODO = "3 a 17 de janeiro de 2027", COPA_NOME = "Profetas", COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /* rodadas de cada grupo (posições do sorteio 1 a 4): todos se enfrentam uma vez */
@@ -22884,18 +22886,18 @@ async function telaCopa(){
   const porUid = {}; ins.forEach(x => { porUid[x.uid] = x; });
   const eu = usuario && ins.find(x => x.uid === usuario.uid), meuLugar = eu ? ins.indexOf(eu) + 1 : 0;
   if(!eu && !(cfg.grupos || cfg.fechada) && comprado("copa:" + COPA_ED)){ await copaPagar(false); aviso(`Você não está mais inscrito na Copa: as ${COPA_PRECO} moedas voltaram.`); }
-  const grupos = cfg.grupos || null, prazoAcabou = Date.now() >= COPA_FIM_INSCR, fechada = !!(cfg.fechada || grupos || prazoAcabou), master = ehMaster();
+  const grupos = cfg.grupos || null, antes = Date.now() < COPA_INI_INSCR, prazoAcabou = Date.now() >= COPA_FIM_INSCR, fechada = !!(cfg.fechada || grupos || prazoAcabou), master = ehMaster();
   const av = x => { try{ return `<span class="cpa-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span>`; }catch(e){ return ""; } };
   const nome = uid => { const x = porUid[uid]; return x ? String(x.nome || "Jogador") : "Jogador"; };
   const pct = Math.min(100, Math.round(vagas.length / COPA_VAGAS * 100));
-  const acao = fechada ? `<span class="cpa-ok">${eu && meuLugar <= COPA_VAGAS ? "✓ Você está na Copa" : "Inscrições encerradas"}</span>`
+  const acao = antes && !eu ? `<button type="button" class="btn btn-main" disabled>Inscrições abrem em 14/12</button>` : fechada ? `<span class="cpa-ok">${eu && meuLugar <= COPA_VAGAS ? "✓ Você está na Copa" : "Inscrições encerradas"}</span>`
     : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
     : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
   /* ---------- topo (estilo Copa) ---------- */
   const topo = `<section class="cpa-hero"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2><div class="cpa-ed">Edição ${COPA_NOME}</div><p class="cpa-hero-sub">${COPA_PERIODO}</p>
     <div class="cpa-pmini"><span>🥇<b>${DINHEIRO}50</b></span><span>🥈<b>${DINHEIRO}20</b></span><span>🥉<b>${DINHEIRO}5</b></span></div>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : `Inscrição: ${MOEDA}${COPA_PRECO} moedas`}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
-    ${fechada ? "" : `<div class="cpa-conta" id="cpaConta" aria-live="off"><small>As inscrições terminam em</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>meia-noite de 31/12 · sorteio dos grupos em ${COPA_SORTEIO}</small></div>`}
+    ${fechada ? "" : `<div class="cpa-conta ${antes ? "abre" : ""}" id="cpaConta" data-alvo="${antes ? COPA_INI_INSCR : COPA_FIM_INSCR}" aria-live="off"><small>${antes ? "As inscrições abrem em" : "As inscrições terminam em"}</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>${antes ? "14/12 à 00:00 · vão até a meia-noite de 31/12" : `meia-noite de 31/12 · sorteio dos grupos em ${COPA_SORTEIO}`}</small></div>`}
     <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-hero-n">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
   /* ---------- quem joga ---------- */
   const lado = (uid, rot, sub) => uid && porUid[uid]
@@ -22983,7 +22985,7 @@ async function telaCopa(){
   const recarregar = () => { if(tabAtual === "copa") telaCopa(); };
   const conta = $("cpaConta");
   if(conta){ const dois = n => String(n).padStart(2, "0"), u = k => conta.querySelector(`[data-u="${k}"]`);
-    const tic = () => { if(!conta.isConnected){ clearInterval(t); return; } let f = Math.max(0, COPA_FIM_INSCR - Date.now());
+    const tic = () => { if(!conta.isConnected){ clearInterval(t); return; } let f = Math.max(0, +conta.dataset.alvo - Date.now());
       if(!f){ clearInterval(t); recarregar(); return; }
       const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4); f -= m * 6e4;
       u("d").textContent = d; u("h").textContent = dois(h); u("m").textContent = dois(m); u("s").textContent = dois(Math.floor(f / 1e3)); };
