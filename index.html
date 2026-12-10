@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.021440">
+<meta name="versao" content="20261210.024812">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22682,7 +22682,7 @@ async function sqVerPerguntas(x){
 </script>
 <style>
 /* ---------- Copa Rolo ---------- */
-.cpa{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#2B2580;padding-bottom:14px;margin:0 -10px}
+.cpa{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;color:#2B2580;padding-bottom:14px;margin:0 -30px}
 .cpa>*{min-width:0}
 .cpa-card{background:#fff;border:1px solid #C9CDE8;border-radius:16px;padding:11px 10px;box-shadow:0 4px 0 rgba(43,37,128,.25)}
 .cpa-topo{background:radial-gradient(120% 90% at 50% 0%,#FFF4D6,#FBF1DE 60%);text-align:center;padding:12px 10px}
@@ -22759,6 +22759,7 @@ async function sqVerPerguntas(x){
   background:radial-gradient(90% 60% at 50% 0%,rgba(255,214,90,.35),transparent 65%),repeating-conic-gradient(from 0deg at 50% 18%,rgba(255,255,255,.05) 0 8deg,transparent 8deg 16deg),linear-gradient(180deg,#2B2580,#1B175A);
   box-shadow:0 5px 0 #120F40,0 12px 22px rgba(10,8,50,.35)}
 .cpa-hero .cpa-taca{width:58px;height:58px}
+.cpa-ed{display:inline-block;margin:6px 0 0;padding:3px 12px;border-radius:99px;background:linear-gradient(180deg,#FFE08A,#F2BE2E);color:#2B2580;font:900 12px/1.2 "Barlow",sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 2px 0 #8A5A00}
 .cpa .cpa-hero h2{margin:0;font:900 30px/1 "Lilita One","Barlow",sans-serif;letter-spacing:.04em;color:#FFE08A !important;text-shadow:0 3px 0 #8A5A00}
 .cpa .cpa-hero-sub{margin:4px 0 0;font-size:13px;font-weight:700;color:#D9DCF7 !important;letter-spacing:.03em}
 .cpa .cpa-hero-n{margin:6px 0 0;font-size:12px;color:#D9DCF7 !important}
@@ -22839,7 +22840,7 @@ async function sqVerPerguntas(x){
 /* ============================================================ COPA ROLO ============================================================ */
 const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32,
   COPA_FIM_INSCR = Date.parse("2027-01-01T00:00:00-03:00"),            // inscrições até meia-noite de 31/12/2026
-  COPA_SORTEIO = "01/01", COPA_PERIODO = "3 a 17 de janeiro de 2027", COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  COPA_SORTEIO = "01/01", COPA_PERIODO = "3 a 17 de janeiro de 2027", COPA_NOME = "Profetas", COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /* rodadas de cada grupo (posições do sorteio 1 a 4): todos se enfrentam uma vez */
 const COPA_RODADAS = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
 /* calendário: 6 jogos por dia nos grupos (3 rodadas de grupo por dia), sábado sem jogo, final no domingo 17/01 */
@@ -22855,9 +22856,9 @@ const COPA_CAL = [
   { data: "2027-01-12", curto: "Oitavas", fase: "Oitavas de final", mata: [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"]].map(([a, b]) => ({ f: "oitavas", r: "Oitavas", a: [a, a[0] + "º do " + a[1]], b: [b, b[0] + "º do " + b[1]] })) },
   { data: "2027-01-13", curto: "Oitavas", fase: "Oitavas de final", mata: [["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]].map(([a, b]) => ({ f: "oitavas", r: "Oitavas", a: [a, a[0] + "º do " + a[1]], b: [b, b[0] + "º do " + b[1]] })) },
   { data: "2027-01-14", curto: "Quartas", fase: "Quartas de final", mata: [[49, 50], [51, 52], [53, 54], [55, 56]].map(([a, b]) => ({ f: "quartas", r: "Quartas", a: [String(a), "Venc. jogo " + a], b: [String(b), "Venc. jogo " + b] })) },
-  { data: "2027-01-15", curto: "Semi", fase: "Semifinais", mata: [[57, 58], [59, 60]].map(([a, b]) => ({ f: "semi", r: "Semifinal", a: [String(a), "Venc. jogo " + a], b: [String(b), "Venc. jogo " + b] })) },
-  { data: "2027-01-17", curto: "Final", fase: "3º lugar e Grande Final", nota: "A disputa do 3º lugar vale o dia todo. A <b>Grande Final é ao vivo</b>, com 15 perguntas.",
-    mata: [{ f: "terceiro", r: "Disputa do 3º lugar", a: ["61", "Perd. jogo 61"], b: ["62", "Perd. jogo 62"] }, { f: "final", r: "Grande Final · ao vivo", a: ["61", "Venc. jogo 61"], b: ["62", "Venc. jogo 62"] }] }
+  { data: "2027-01-15", curto: "Semi", fase: "Semifinais", nota: "Nas semifinais, o jogo vale até as <b>16h</b>.", mata: [[57, 58], [59, 60]].map(([a, b]) => ({ f: "semi", r: "Semifinal", a: [String(a), "Venc. jogo " + a], b: [String(b), "Venc. jogo " + b] })) },
+  { data: "2027-01-17", curto: "Final", fase: "3º lugar e Grande Final", nota: "A <b>Grande Final é ao vivo, às 18h</b>, com 15 perguntas, e todos podem acompanhar. A disputa do 3º lugar é antes, durante o dia.",
+    mata: [{ f: "terceiro", r: "Disputa do 3º lugar", a: ["61", "Perd. jogo 61"], b: ["62", "Perd. jogo 62"] }, { f: "final", r: "Grande Final · 18h ao vivo", a: ["61", "Venc. jogo 61"], b: ["62", "Venc. jogo 62"] }] }
 ];
 /* oitavas como na Copa do Mundo: lado esquerdo e lado direito da chave */
 const COPA_OITAVAS = [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"], ["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]];
@@ -22891,7 +22892,7 @@ async function telaCopa(){
     : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
     : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
   /* ---------- topo (estilo Copa) ---------- */
-  const topo = `<section class="cpa-hero"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2><p class="cpa-hero-sub">${COPA_PERIODO}</p>
+  const topo = `<section class="cpa-hero"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2><div class="cpa-ed">Edição ${COPA_NOME}</div><p class="cpa-hero-sub">${COPA_PERIODO}</p>
     <div class="cpa-pmini"><span>🥇<b>${DINHEIRO}50</b></span><span>🥈<b>${DINHEIRO}20</b></span><span>🥉<b>${DINHEIRO}5</b></span></div>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : `Inscrição: ${MOEDA}${COPA_PRECO} moedas`}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
     ${fechada ? "" : `<div class="cpa-conta" id="cpaConta" aria-live="off"><small>As inscrições terminam em</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>meia-noite de 31/12 · sorteio dos grupos em ${COPA_SORTEIO}</small></div>`}
@@ -22942,7 +22943,7 @@ async function telaCopa(){
     <div class="cpa-chave-w"><div class="cpa-chave">
       ${ft("Oitavas", "12/01")}${ft("Quartas", "14/01")}${ft("Semifinal", "15/01")}${ft("Final", "17/01")}${ft("Semifinal", "15/01")}${ft("Quartas", "14/01")}${ft("Oitavas", "13/01")}
       <div class="cpa-col e">${oit.slice(0, 4).join("")}</div><div class="cpa-col e">${qua.slice(0, 2).join("")}</div><div class="cpa-col e">${sems[0]}</div>
-      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div><div class="cpa-final-s">ao vivo · 15 perguntas</div>${jogo(venc(61), venc(62))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div>
+      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div><div class="cpa-final-s">ao vivo às 18h · 15 perguntas</div>${jogo(venc(61), venc(62))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div>
         <div class="cpa-terc"><div class="cpa-terc-t">Disputa do 3º lugar <i>17/01</i></div>${jogo(venc(61, "Perd. jogo "), venc(62, "Perd. jogo "))}</div></div>
       <div class="cpa-col d">${sems[1]}</div><div class="cpa-col d">${qua.slice(2).join("")}</div><div class="cpa-col d">${oit.slice(4).join("")}</div>
     </div></div>`;
@@ -22952,13 +22953,14 @@ async function telaCopa(){
       <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>${DINHEIRO}20</strong><small>dinheiro</small></div>
       <div class="cpa-pr semi"><span class="cpa-pr-ic">🥉</span><b>3º lugar</b><strong>${DINHEIRO}5</strong><small>dinheiro</small></div></div>
     <ul class="cpa-regras">
-      <li><b>Como é o jogo:</b> os dois jogadores respondem as <b>mesmas 10 perguntas</b>, tiradas do quiz da lição. Ganha quem fizer mais pontos (acerto e rapidez). Sem ajudas.</li>
-      <li><b>Quando jogar:</b> no dia do jogo, a qualquer hora até 23:59. O placar do adversário só aparece quando os dois terminam.</li>
+      <li><b>Como é o jogo:</b> os dois jogadores respondem as <b>mesmas 10 perguntas</b>, tiradas das lições do 4º trimestre de 2026. Ganha quem fizer mais pontos (acerto e rapidez).</li>
+      <li><b>Ajudas da Copa:</b> em cada jogo você pode usar <b>uma de cada ajuda</b> (Meio a meio, Pontos em dobro, Segunda chance e Pular). São um benefício da Copa: não gastam as suas ajudas conquistadas e voltam a cada jogo.</li>
+      <li><b>Quando jogar:</b> no dia do jogo, a qualquer hora até 23:59 (nas semifinais, até as 16h). O placar do adversário só aparece quando os dois terminam.</li>
       <li><b>Fase de grupos:</b> vitória 3 pontos, empate 1, derrota 0. Os 2 primeiros de cada grupo vão para as oitavas.</li>
       <li><b>Desempate no grupo:</b> pontos, saldo, total de acertos, confronto direto e, por fim, sorteio.</li>
       <li><b>Mata-mata:</b> quem vence segue. Empate vai para os <b>pênaltis</b>: 5 perguntas extras e, se continuar, morte súbita.</li>
       <li><b>Não jogou:</b> perde o jogo (W.O.). Se nenhum dos dois jogar, os dois ficam com derrota no grupo; no mata-mata passa quem tem mais pontos na Copa.</li>
-      <li><b>Grande final:</b> ao vivo, no domingo 17/01, com <b>15 perguntas</b>. A disputa do 3º lugar é no mesmo dia, antes da final.</li>
+      <li><b>Grande final:</b> ao vivo, no domingo 17/01, <b>às 18h</b>, com <b>15 perguntas</b>. Todos os jogadores podem acompanhar. A disputa do 3º lugar é no mesmo dia, antes da final.</li>
     </ul>`;
   if(!["jogos", "grupos", "chave", "regras"].includes(_copaAba)) _copaAba = "jogos";
   const ABAS = { jogos: ["Jogos", abaJogos], grupos: ["Grupos", abaGrupos], chave: ["Chave", abaChave], regras: ["Regras e prêmios", abaRegras] };
