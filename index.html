@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.191725">
+<meta name="versao" content="20261210.193215">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22813,6 +22813,9 @@ async function sqVerPerguntas(x){
 .cpa-final-s{text-align:center;font-size:11px;font-weight:800;color:#8A6500;margin:-4px 0 2px}
 .cpa-regras{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .cpa-regras li{font-size:13px;line-height:1.35;background:#F7F8FE;border:1px solid #E1E3F3;border-radius:10px;padding:7px 9px;color:#2B2580}
+/* etiqueta do troféu (Início) */
+.v3-copa-lb.conta{font-variant-numeric:tabular-nums;background:#282455;border-color:#F2BE2E;color:#FFE08A}
+.v3-copa-lb.abre{background:linear-gradient(180deg,#FFE08A,#F2BE2E);border-color:#fff;color:#2B2580}
 /* chaveamento */
 .cpa-chave-w{max-width:calc(100% + 20px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px 4px}
 .cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
@@ -22880,6 +22883,15 @@ async function copaPagar(pagar){
   try{ await DB.salvarUsuario(usuario.uid, { compras }); perfil.compras = compras; atualizarCasca(); return true; }catch(e){ aviso("Não deu para " + (pagar ? "pagar" : "devolver") + " as moedas: " + erroMsg(e)); return false; }
 }
 async function copaAberta(){ try{ const c = await DB.copaGet(COPA_ED); _copaCfg = c; return !!(c && c.aberta); }catch(e){ return false; } }
+/* etiqueta do troféu no Início: contagem até abrir as inscrições, depois "Inscreva-se" até o fim do prazo */
+function copaEtiqueta(){
+  const agora = Date.now(), dois = n => String(n).padStart(2, "0");
+  if(agora < COPA_INI_INSCR){ let f = COPA_INI_INSCR - agora; const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4), s2 = Math.floor((f - m * 6e4) / 1e3);
+    return { t: d ? `${d}d ${dois(h)}h` : h ? `${dois(h)}h ${dois(m)}m` : `${dois(m)}:${dois(s2)}`, a: "Copa Rolo: inscrições abrem em 14/12", c: "conta" }; }
+  if(agora < COPA_FIM_INSCR) return { t: "Inscreva-se!", a: "Copa Rolo: inscrições abertas", c: "abre" };
+  return { t: "Em breve", a: "Copa Rolo", c: "" };
+}
+setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
 async function telaCopa(){
   tabAtual = "copa"; atualizarCasca(); pararTimer(); window.scrollTo(0, 0);
