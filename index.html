@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261209.235128">
+<meta name="versao" content="20261210.001323">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22736,6 +22736,24 @@ async function sqVerPerguntas(x){
 .cpa .cpa-pr b{font-size:12px;font-weight:800;color:#2B2580 !important}
 .cpa .cpa-pr strong{display:inline-flex;align-items:center;gap:3px;font:900 22px/1 "Lilita One","Barlow",sans-serif;color:#2B2580 !important}
 .cpa .cpa-pr small{font-size:11px;font-weight:700;color:#56528F !important}
+/* contagem e calendário */
+.cpa-conta{margin:8px auto 0;max-width:340px;background:#2B2580;color:#fff;border-radius:14px;padding:7px 8px 6px}
+.cpa .cpa-conta small{display:block;font-size:11px;font-weight:700;color:#D9DCF7 !important;opacity:1}
+.cpa-conta-n{display:flex;justify-content:center;gap:6px;margin:3px 0}
+.cpa-conta-n span{display:flex;flex-direction:column;align-items:center;min-width:48px;background:#fff;color:#2B2580;border-radius:9px;padding:3px 2px}
+.cpa .cpa-conta-n b{font:900 22px/1 "Lilita One","Barlow",sans-serif;color:#2B2580 !important;font-variant-numeric:tabular-nums}
+.cpa .cpa-conta-n i{font-style:normal;font-size:10px;font-weight:800;color:#56528F !important}
+.cpa-cal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
+.cpa-cal div{background:#F1F3FB;border:1px solid #DDE0F2;border-radius:10px;padding:5px 2px}
+.cpa-cal div.dest{background:#fff;border-color:#2B2580}
+.cpa .cpa-cal b{display:block;font-size:13px;font-weight:900;color:#2B2580 !important}
+.cpa .cpa-cal small{display:block;font-size:10px;line-height:1.15;font-weight:700;color:#56528F !important}
+.cpa .cpa-dt{font-size:12px;font-weight:700;color:#6B67A8 !important;opacity:1;margin-left:4px}
+.cpa-fase-t i{display:block;font-style:normal;font-size:10px;letter-spacing:0;color:#9A97C4}
+.cpa-terc{margin-top:8px;padding-top:8px;border-top:1px dashed #C9CDE8}
+.cpa-terc .cpa-j{border:1px solid #D9A066 !important;box-shadow:none !important}
+.cpa-terc-t{text-align:center;font-size:11px;font-weight:900;color:#8A5A2B;margin-bottom:4px}
+.cpa-terc-t i{font-style:normal;color:#9A97C4;font-weight:700}
 /* chaveamento */
 .cpa-chave-w{max-width:calc(100% + 20px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px 4px}
 .cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
@@ -22769,7 +22787,9 @@ async function sqVerPerguntas(x){
 </style>
 <script>
 /* ============================================================ COPA ROLO ============================================================ */
-const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32, COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32,
+  COPA_FIM_INSCR = Date.parse("2027-01-01T00:00:00-03:00"),            // inscrições até meia-noite de 31/12/2026
+  COPA_DATAS = { sorteio: "01/01", grupos: "02 a 04/01", oitavas: "05/01", quartas: "06/01", semi: "07/01", terceiro: "08/01", final: "09/01" }, COPA_GRUPOS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /* oitavas como na Copa do Mundo: lado esquerdo e lado direito da chave */
 const COPA_OITAVAS = [["1A", "2B"], ["1C", "2D"], ["1E", "2F"], ["1G", "2H"], ["1B", "2A"], ["1D", "2C"], ["1F", "2E"], ["1H", "2G"]];
 let _copaCfg = null;
@@ -22794,7 +22814,7 @@ async function telaCopa(){
   const porUid = {}; ins.forEach(x => { porUid[x.uid] = x; });
   const eu = usuario && ins.find(x => x.uid === usuario.uid), meuLugar = eu ? ins.indexOf(eu) + 1 : 0;
   if(!eu && !(cfg.grupos || cfg.fechada) && comprado("copa:" + COPA_ED)){ await copaPagar(false); aviso(`Você não está mais inscrito na Copa: as ${COPA_PRECO} moedas voltaram.`); }
-  const grupos = cfg.grupos || null, fechada = !!(cfg.fechada || grupos), master = ehMaster();
+  const grupos = cfg.grupos || null, prazoAcabou = Date.now() >= COPA_FIM_INSCR, fechada = !!(cfg.fechada || grupos || prazoAcabou), master = ehMaster();
   const av = x => { try{ return `<span class="cpa-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span>`; }catch(e){ return ""; } };
   const nome = uid => { const x = porUid[uid]; return x ? String(x.nome || "Jogador") : "Jogador"; };
   const pct = Math.min(100, Math.round(vagas.length / COPA_VAGAS * 100));
@@ -22804,19 +22824,23 @@ async function telaCopa(){
   const topo = `<section class="cpa-card cpa-topo"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2>
     <p>Inscrição: ${MOEDA}<b>${COPA_PRECO} moedas</b></p>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : "Inscrições abertas"}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
+    ${fechada ? "" : `<div class="cpa-conta" id="cpaConta" aria-live="off"><small>As inscrições terminam em</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>meia-noite de 31/12 · sorteio dos grupos em ${COPA_DATAS.sorteio}</small></div>`}
     <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-nota">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
-  const como = `<section class="cpa-card"><h3>Como funciona</h3><div class="cpa-passos">
-    <div><b>8</b><small>grupos de 4</small></div><div><b>16</b><small>oitavas de final</small></div><div><b>8</b><small>quartas de final</small></div><div><b>4</b><small>semifinal</small></div><div><b>2</b><small>final</small></div></div>
-    <p class="cpa-nota">Os <b>2 primeiros</b> de cada grupo passam para as oitavas. Daí em diante é mata-mata: quem vence segue, quem perde sai, até a grande final.</p></section>`;
+  const como = `<section class="cpa-card"><h3>Calendário</h3><div class="cpa-cal">
+    <div><b>31/12</b><small>fim das inscrições</small></div><div><b>${COPA_DATAS.sorteio}</b><small>sorteio dos grupos</small></div>
+    <div class="dest"><b>${COPA_DATAS.grupos}</b><small>fase de grupos</small></div><div><b>${COPA_DATAS.oitavas}</b><small>oitavas de final</small></div>
+    <div><b>${COPA_DATAS.quartas}</b><small>quartas de final</small></div><div><b>${COPA_DATAS.semi}</b><small>semifinais</small></div>
+    <div><b>${COPA_DATAS.terceiro}</b><small>disputa do 3º lugar</small></div><div class="dest"><b>${COPA_DATAS.final}</b><small>grande final</small></div></div>
+    <p class="cpa-nota">8 grupos de 4: os <b>2 primeiros</b> de cada grupo passam para as oitavas. Daí em diante é mata-mata: quem vence segue. Quem perde na semifinal disputa o 3º lugar.</p></section>`;
   const premios = `<section class="cpa-card"><h3>Premiação</h3><div class="cpa-premios">
     <div class="cpa-pr ouro"><span class="cpa-pr-ic">🥇</span><b>Campeão</b><strong>${DINHEIRO}50</strong><small>dinheiro</small></div>
     <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>${DINHEIRO}20</strong><small>dinheiro</small></div>
-    <div class="cpa-pr semi"><span class="cpa-pr-ic">🏅</span><b>Semifinal</b><strong>${DINHEIRO}5</strong><small>para quem perde</small></div></div></section>`;
+    <div class="cpa-pr semi"><span class="cpa-pr-ic">🥉</span><b>3º lugar</b><strong>${DINHEIRO}5</strong><small>dinheiro</small></div></div></section>`;
   const tabelaGrupo = g => { const uids = grupos ? (grupos[g] || []) : [];
     const linhas = [0, 1, 2, 3].map(i => { const uid = uids[i];
       return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">a sortear</td>`}<td>0</td><td>0</td></tr>`; }).join("");
     return `<div class="cpa-g"><div class="cpa-g-h"><b>${g}</b>Grupo ${g}</div><table><colgroup><col class="c-pos"><col><col class="c-num"><col class="c-num"></colgroup><thead><tr><th></th><th>Jogador</th><th title="Pontos">P</th><th title="Jogos">J</th></tr></thead><tbody>${linhas}</tbody></table></div>`; };
-  const gruposHtml = `<section class="cpa-card"><h3>Fase de grupos</h3>${grupos ? "" : `<p class="cpa-nota" style="margin:0 0 8px">Os grupos são sorteados quando as 32 vagas estiverem preenchidas.</p>`}
+  const gruposHtml = `<section class="cpa-card"><h3>Fase de grupos <small class="cpa-dt">${COPA_DATAS.grupos}</small></h3>${grupos ? "" : `<p class="cpa-nota" style="margin:0 0 8px">Os grupos serão sorteados em ${COPA_DATAS.sorteio}.</p>`}
     <div class="cpa-grupos">${COPA_GRUPOS.map(tabelaGrupo).join("")}</div><div class="cpa-leg"><i></i> passam para as oitavas de final</div></section>`;
   /* chaveamento: esquerda (oitavas, quartas, semi) · final · direita (semi, quartas, oitavas) */
   const rot = c => `${c[0]}º do Grupo ${c[1]}`;
@@ -22828,11 +22852,12 @@ async function telaCopa(){
   const sem = [["Q1", "Q2"], ["Q3", "Q4"]].map(([a, b]) => jogo(venc("Venc. " + a, a), venc("Venc. " + b, b)));
   const chave = `<section class="cpa-card"><h3>Chaveamento</h3><p class="cpa-nota" style="margin:0 0 6px">Arraste para o lado para ver a chave inteira.</p>
     <div class="cpa-chave-w"><div class="cpa-chave">
-      <div class="cpa-fase-t">Oitavas</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Final</div><div class="cpa-fase-t">Semifinal</div><div class="cpa-fase-t">Quartas</div><div class="cpa-fase-t">Oitavas</div>
+      <div class="cpa-fase-t">Oitavas<i>${COPA_DATAS.oitavas}</i></div><div class="cpa-fase-t">Quartas<i>${COPA_DATAS.quartas}</i></div><div class="cpa-fase-t">Semifinal<i>${COPA_DATAS.semi}</i></div><div class="cpa-fase-t">Final<i>${COPA_DATAS.final}</i></div><div class="cpa-fase-t">Semifinal<i>${COPA_DATAS.semi}</i></div><div class="cpa-fase-t">Quartas<i>${COPA_DATAS.quartas}</i></div><div class="cpa-fase-t">Oitavas<i>${COPA_DATAS.oitavas}</i></div>
       <div class="cpa-col e">${oit.slice(0, 4).map((h, i) => h.replace('<div class="cpa-j">', `<div class="cpa-j" title="O${i + 1}">`)).join("")}</div>
       <div class="cpa-col e">${qua.slice(0, 2).join("")}</div>
       <div class="cpa-col e">${sem[0]}</div>
-      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div>${jogo(venc("Venc. S1", "S1"), venc("Venc. S2", "S2"))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div></div>
+      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div>${jogo(venc("Venc. S1", "S1"), venc("Venc. S2", "S2"))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div>
+        <div class="cpa-terc"><div class="cpa-terc-t">Disputa do 3º lugar <i>${COPA_DATAS.terceiro}</i></div>${jogo(venc("Perd. S1", "S1"), venc("Perd. S2", "S2"))}</div></div>
       <div class="cpa-col d">${sem[1]}</div>
       <div class="cpa-col d">${qua.slice(2).join("")}</div>
       <div class="cpa-col d">${oit.slice(4).join("")}</div>
@@ -22849,6 +22874,13 @@ async function telaCopa(){
     <ul class="cpa-ins">${ins.map((x, i) => `<li class="${i >= COPA_VAGAS ? "cpa-espera" : ""}"><em>${i + 1}</em>${av(x)}<span class="n">${esc(x.nome || "Jogador")}</span><em>nível ${x.nivel || 0}${i >= COPA_VAGAS ? " · espera" : ""}</em><button type="button" data-cpatira="${esc(x.uid)}" aria-label="Tirar ${esc(x.nome || "")} da Copa">✕</button></li>`).join("") || `<li>Ninguém inscrito ainda.</li>`}</ul></section>` : "";
   app.innerHTML = `<div class="wrap"><div class="cpa tela-entra">${topo}${como}${premios}${gruposHtml}${chave}${adm}</div></div>`;
   const recarregar = () => { if(tabAtual === "copa") telaCopa(); };
+  const conta = $("cpaConta");
+  if(conta){ const dois = n => String(n).padStart(2, "0"), u = k => conta.querySelector(`[data-u="${k}"]`);
+    const tic = () => { if(!conta.isConnected){ clearInterval(t); return; } let f = Math.max(0, COPA_FIM_INSCR - Date.now());
+      if(!f){ clearInterval(t); recarregar(); return; }
+      const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4); f -= m * 6e4;
+      u("d").textContent = d; u("h").textContent = dois(h); u("m").textContent = dois(m); u("s").textContent = dois(Math.floor(f / 1e3)); };
+    const t = setInterval(tic, 1000); tic(); }
   const b1 = $("cpaEntrar"); if(b1) b1.onclick = async () => {
     if(!(await modalCompra({ nome: "Inscrição na Copa Rolo", tipo: "Copa Rolo", arte: `<span class="cpa-taca" style="width:56px;height:56px;margin:0">${copaTaca()}</span>`, preco: COPA_PRECO, chips: [vagas.length < COPA_VAGAS ? `vaga ${vagas.length + 1} de ${COPA_VAGAS}` : "lista de espera", "devolvidas se sair antes do sorteio"] }))) return;
     ocupado(b1, true);
