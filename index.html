@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.193215">
+<meta name="versao" content="20261210.202606">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22480,7 +22480,7 @@ async function sqVerPerguntas(x){
     copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
     copa.onclick = function(){
       var emBreve = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
-      if(typeof ehMaster === 'function' && ehMaster()){ window.nav('copa'); return; }
+      if((typeof ehMaster === 'function' && ehMaster()) || window.COPA_ABERTA_NO_TESTE){ window.nav('copa'); return; }
       if(typeof copaAberta === 'function') copaAberta().then(function(ab){ if(ab) window.nav('copa'); else emBreve(); }).catch(emBreve); else emBreve();
     };
     /* os 4 ícones (Copa, Baú, Super quiz, Desafios) numa coluna só à esquerda, com a mesma distância entre eles;
@@ -22849,6 +22849,7 @@ async function sqVerPerguntas(x){
 </style>
 <script>
 /* ============================================================ COPA ROLO ============================================================ */
+window.COPA_ABERTA_NO_TESTE = true;          // versão de teste: o troféu abre a página da Copa para todos (no oficial depende do "Abrir a Copa para todos")
 const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32,
   COPA_INI_INSCR = Date.parse("2026-12-14T00:00:00-03:00"),            // inscrições abrem 14/12 à 00:00
   COPA_FIM_INSCR = Date.parse("2027-01-01T00:00:00-03:00"),            // inscrições até meia-noite de 31/12/2026
