@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.030155">
+<meta name="versao" content="20261210.191725">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -19009,13 +19009,18 @@ async function cancelarConflitos(t, visto){
 }
 const trTxtConflito = (c, puro) => `${c.t.de === usuario.uid ? "sua proposta para" : "a proposta de"} ${puro ? trOutro(c.t) : esc(trOutro(c.t))} (${puro ? trNomes(c.veio.length ? c.veio : c.saiu) : esc(trNomes(c.veio.length ? c.veio : c.saiu))})`;
 const _trAvKey = () => KEY + ":trocasCanceladasVistas:" + usuario.uid;
+/* "já vi" guardado na conta: mescla com o que já está lá (merge), sem apagar os outros */
+function vistoNaConta(nome, valor){ if(!usuario || !perfil) return; perfil.vistos = Object.assign({}, perfil.vistos || {}, { [nome]: valor }); DB.salvarUsuario(usuario.uid, { vistos: { [nome]: valor } }).catch(() => {}); }
 function trAvisada(id){ const v = lsGet(_trAvKey(), []); if(!v.includes(id)){ v.push(id); lsSet(_trAvKey(), v.slice(-150)); } }
 /* avisa as propostas canceladas sozinhas (pela troca aceita de alguém) que eu ainda não vi */
 function avisarTrocasCanceladas(){
-  if(!usuario) return; const vistas = lsGet(_trAvKey(), []);
-  const novas = TROCAS.filter(t => t.status === "cancelado" && t.motivo && !vistas.includes(t.id) && (t.de === usuario.uid || t.para === usuario.uid));
+  if(!usuario) return; const vistas = lsGet(_trAvKey(), []), ate = +((perfil && perfil.vistos) || {}).trAte || 0, semana = Date.now() - 7 * 864e5;
+  const novas = TROCAS.filter(t => t.status === "cancelado" && t.motivo && !vistas.includes(t.id) && (t.de === usuario.uid || t.para === usuario.uid)
+    && (+t.respondido || 0) > ate && (+t.respondido || Date.now()) > semana);          // já visto em qualquer aparelho, ou antigo (mais de 7 dias): não avisa de novo
+  TROCAS.filter(t => t.status === "cancelado" && !vistas.includes(t.id) && !novas.includes(t)).forEach(t => trAvisada(t.id));
   if(!novas.length) return;
   novas.forEach(t => trAvisada(t.id));
+  vistoNaConta("trAte", Math.max(ate, ...novas.map(t => +t.respondido || Date.now())));
   const linha = t => { const m = t.motivo || {}, cs = trLista(m.cartas), eu = m.quem === usuario.uid, nome = cs.length ? trNomes(cs) : "a figurinha";
     return `<li><b>${t.de === usuario.uid ? "Sua proposta para " + esc(t.paraNome || "?") : "A proposta de " + esc(t.deNome || "?")}</b><span>${eu ? (m.tipo === "recebeu" ? `Você já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já saiu do seu álbum em outra troca.`)
       : (m.tipo === "recebeu" ? `${esc(String(t.de === usuario.uid ? t.paraNome : t.deNome || "").split(" ")[0] || "A outra pessoa")} já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já foi trocada pela outra pessoa.`)}</span></li>`; };
@@ -21210,6 +21215,8 @@ let _duplaAvisoTentando = false;
 function duplaAvisoDoDia(){
   if(_duplaAvisoTentando || !usuario || !perfil) return;
   const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid;
+  { const l = String(lsGet(chave, "") || ""), r = String(((perfil && perfil.vistos) || {}).dupla || ""), dl = l.split("|")[0], dr = r.split("|")[0];
+    if(r && (dr > dl || (dr === dl && r.length > l.length))) lsSet(chave, r); }
   if(String(lsGet(chave, "")).split("|")[0] === hj && Date.now() - (duplaAvisoDoDia.em || 0) < 5 * 60000) return;          // já viu hoje: só confere de novo (se o master refez o sorteio) a cada 5 min
   duplaAvisoDoDia.em = Date.now();
   _duplaAvisoTentando = true;
@@ -21224,7 +21231,7 @@ function duplaAvisoDoDia(){
       const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0) + (it.par ? ":" + it.par : "")).join(",");
       if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce && !it.d.escolhidas.length))){ _duplaAvisoTentando = false; return; }
       if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
-      lsSet(chave, assinatura); _duplaAvisoTentando = false;
+      lsSet(chave, assinatura); vistoNaConta("dupla", assinatura); _duplaAvisoTentando = false;
       const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
       const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
       const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
