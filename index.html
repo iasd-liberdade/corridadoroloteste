@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.110413">
+<meta name="versao" content="20261211.111619">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22964,6 +22964,95 @@ function copaEtiqueta(){
 }
 setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
+
+/* ---------- contagem dos jogos da Copa ----------
+   Cada jogo vale o quiz do dia (o mesmo de sempre). Conta o resultado feito dentro da janela do jogo:
+   o dia inteiro (00:00 a 23:59); 3º lugar até 16h; Grande Final das 18h às 23:59.
+   Placar só aparece quando os dois jogaram ou quando a janela acabou. Quem não jogou perde (W.O.).
+   Desempate (grupo e mata-mata): saldo na Copa (feitos menos sofridos), depois mais pontos feitos, depois sorteio fixo. */
+const copaFimDia = d => Date.parse(d + "T23:59:59.999-03:00");
+function copaJanela(d, f){
+  const ini = Date.parse(d + "T00:00:00-03:00");
+  if(f === "terceiro") return [ini, Date.parse(d + "T16:00:00-03:00")];
+  if(f === "final") return [Date.parse(d + "T18:00:00-03:00"), copaFimDia(d)];
+  return [ini, copaFimDia(d)];
+}
+function copaLicaoId(d){ const L = (LICOES || []).find(L => (L.dias || []).some(x => x.data === d)); return L ? L.id : null; }
+const _copaRes = {};
+async function copaResultado(uid, d){
+  const k = uid + "|" + d; if(k in _copaRes) return _copaRes[k];
+  const lk = KEY + ":copares:" + COPA_ED + ":" + k, fixo = Date.now() > copaFimDia(d) + 2 * 36e5;
+  if(fixo){ const c = lsGet(lk, undefined); if(c !== undefined) return (_copaRes[k] = c); }
+  const lid = copaLicaoId(d); let r = null;
+  if(lid){ try{ const x = await DB.resultadoDe(uid, lid, d); if(x) r = { pts: +x.pts || 0, quando: +x.quando || 0, acertos: +x.acertos || 0 }; }catch(e){ return null; } }
+  if(fixo) lsSet(lk, r);
+  if(fixo || r) _copaRes[k] = r;           // sem resultado ainda no dia do jogo: pergunta de novo na próxima vez
+  return r;
+}
+function copaSorteio(uid, n){ let h = 2166136261; const s = COPA_ED + "|" + n + "|" + uid; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const copaK = v => { const a = Math.abs(v); return a < 1000 ? String(v) : (v < 0 ? "-" : "") + (a / 1000).toFixed(1).replace(".", ",").replace(",0", "") + "k"; };
+async function copaCalcular(grupos){
+  const agora = Date.now(), jogos = []; let n = 0;
+  COPA_CAL.forEach(dia => {
+    if(dia.grupos) dia.grupos.forEach(([g, r]) => COPA_RODADAS[r - 1].forEach(([x, y]) => jogos.push({ n: ++n, data: dia.data, f: "grupos", g, a: (grupos[g] || [])[x] || null, b: (grupos[g] || [])[y] || null })));
+    if(dia.mata) dia.mata.forEach(m => jogos.push({ n: ++n, data: dia.data, f: m.f, ref: [m.a[0], m.b[0]] }));
+  });
+  const st = {}, S = uid => st[uid] || (st[uid] = { uid, P: 0, J: 0, pf: 0, ps: 0, get S(){ return this.pf - this.ps; } });
+  const melhor = (a, b, n) => { const A = S(a), B = S(b); if(A.S !== B.S) return A.S > B.S ? a : b; if(A.pf !== B.pf) return A.pf > B.pf ? a : b; return copaSorteio(a, n) < copaSorteio(b, n) ? a : b; };
+  const avaliar = async j => {
+    const [ini, fim] = copaJanela(j.data, j.f); j.ini = ini; j.fim = fim;
+    if(!j.a || !j.b || agora < ini) return;
+    const [ra, rb] = await Promise.all([copaResultado(j.a, j.data), copaResultado(j.b, j.data)]);
+    const ok = r => r && r.quando >= ini && r.quando <= fim ? r.pts : null;
+    j.pa = ok(ra); j.pb = ok(rb);
+    j.dec = (j.pa != null && j.pb != null) || agora > fim;
+    if(!j.dec) return;
+    const pa = j.pa || 0, pb = j.pb || 0, A = S(j.a), B = S(j.b);
+    A.pf += pa; A.ps += pb; B.pf += pb; B.ps += pa;
+    if(j.f === "grupos"){
+      A.J++; B.J++;
+      if(j.pa == null && j.pb == null){ j.obs = "Nenhum dos dois jogou"; }
+      else if(j.pb == null){ A.P += 3; j.venc = j.a; j.obs = "W.O."; }
+      else if(j.pa == null){ B.P += 3; j.venc = j.b; j.obs = "W.O."; }
+      else if(pa > pb){ A.P += 3; j.venc = j.a; } else if(pb > pa){ B.P += 3; j.venc = j.b; } else { A.P++; B.P++; j.obs = "Empate"; }
+    } else {
+      if(j.pa == null && j.pb == null){ j.venc = melhor(j.a, j.b, j.n); j.obs = "Ninguém jogou · desempate"; }
+      else if(j.pb == null){ j.venc = j.a; j.obs = "W.O."; } else if(j.pa == null){ j.venc = j.b; j.obs = "W.O."; }
+      else if(pa !== pb) j.venc = pa > pb ? j.a : j.b;
+      else { j.venc = melhor(j.a, j.b, j.n); j.obs = "Empate · passou no desempate"; }
+      j.perd = j.venc === j.a ? j.b : j.a;
+    }
+  };
+  const grp = jogos.filter(j => j.f === "grupos");
+  await Promise.all(grp.map(avaliar));
+  /* tabela de cada grupo */
+  const tabela = {}, pos = {};
+  COPA_GRUPOS.forEach(g => {
+    const uids = (grupos[g] || []).filter(Boolean);
+    tabela[g] = uids.map(u => S(u)).sort((x, y) => y.P - x.P || y.S - x.S || y.pf - x.pf || copaSorteio(x.uid, 0) - copaSorteio(y.uid, 0));
+    const fim = grp.filter(j => j.g === g).every(j => j.dec);
+    tabela[g].fechado = fim && uids.length === 4;
+    if(tabela[g].fechado){ pos["1" + g] = tabela[g][0].uid; pos["2" + g] = tabela[g][1].uid; }
+  });
+  /* mata-mata, na ordem: cada jogo pega os vencedores (ou perdedores, no 3º lugar) dos anteriores */
+  for(const j of jogos.filter(j => j.f !== "grupos")){
+    const pega = r => /^\d+$/.test(r) ? (j.f === "terceiro" ? jogos[+r - 1].perd : jogos[+r - 1].venc) || null : pos[r] || null;
+    j.a = pega(j.ref[0]); j.b = pega(j.ref[1]);
+    await avaliar(j);
+  }
+  const fin = jogos[63], ter = jogos[62];
+  return { jogos, tabela, pos, st, campeao: fin.venc || null, vice: fin.perd || null, terceiro: ter.venc || null };
+}
+/* finalista? (para travar o quiz de domingo até as 18h) */
+let _copaFinal = null;
+async function copaSouFinalista(){
+  if(!usuario) return false;
+  if(_copaFinal && Date.now() - _copaFinal.em < 5 * 6e4) return _copaFinal.v;
+  let v = false;
+  try{ const c = await DB.copaGet(COPA_ED); if(c && c.grupos){ const R = await copaCalcular(c.grupos); const f = R.jogos[63]; v = f.a === usuario.uid || f.b === usuario.uid; } }catch(e){}
+  _copaFinal = { em: Date.now(), v }; return v;
+}
+
 async function telaCopa(){
   tabAtual = "copa"; atualizarCasca(); pararTimer(); window.scrollTo(0, 0);
   app.innerHTML = `<div class="wrap"><div class="cpa"><div class="cpa-card cpa-topo"><p>Carregando a Copa Rolo…</p></div></div></div>`;
@@ -22977,6 +23066,7 @@ async function telaCopa(){
   const eu = usuario && ins.find(x => x.uid === usuario.uid), meuLugar = eu ? ins.indexOf(eu) + 1 : 0;
   if(!eu && !(cfg.grupos || cfg.fechada) && comprado("copa:" + COPA_ED)){ await copaPagar(false); aviso(`Você não está mais inscrito na Copa: as ${COPA_PRECO} moedas voltaram.`); }
   const grupos = cfg.grupos || null, antes = Date.now() < COPA_INI_INSCR, prazoAcabou = Date.now() >= COPA_FIM_INSCR, fechada = !!(cfg.fechada || grupos || prazoAcabou), master = ehMaster();
+  let R = null; if(grupos){ try{ R = await copaCalcular(grupos); }catch(e){ console.warn("copa", e); } if(tabAtual !== "copa") return; }
   const av = x => { try{ return `<span class="cpa-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span>`; }catch(e){ return ""; } };
   const nome = uid => { const x = porUid[uid]; return x ? String(x.nome || "Jogador") : "Jogador"; };
   const pct = Math.min(100, Math.round(vagas.length / COPA_VAGAS * 100));
@@ -22988,15 +23078,36 @@ async function telaCopa(){
     <div class="cpa-pmini"><span>🥇<b>${DINHEIRO}50</b></span><span>🥈<b>${DINHEIRO}20</b></span><span>🥉<b>${DINHEIRO}5</b></span></div>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : `Inscrição: ${MOEDA}${COPA_PRECO} moedas`}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
     ${fechada ? "" : `<div class="cpa-conta ${antes ? "abre" : ""}" id="cpaConta" data-alvo="${antes ? COPA_INI_INSCR : COPA_FIM_INSCR}" aria-live="off"><small>${antes ? "As inscrições abrem em" : "As inscrições terminam em"}</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>${antes ? "14/12 à 00:00 · vão até a meia-noite de 31/12" : `meia-noite de 31/12 · sorteio dos grupos em ${COPA_SORTEIO}`}</small></div>`}
-    <div class="cpa-acoes">${acao}</div>${espera.length ? `<p class="cpa-hero-n">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
+    <div class="cpa-acoes">${acao}</div>${(() => {
+      if(!R || !usuario) return "";
+      const eu = usuario.uid, hj = hoje(), j = R.jogos.find(x => x.data === hj && (x.a === eu || x.b === eu));
+      if(R.campeao && Date.now() > R.jogos[63].fim) return `<div class="cpa-meu"><small>Campeão da Copa Rolo</small><b>🏆 ${esc(nome(R.campeao))}</b><span>${[R.vice ? "🥈 " + esc(nome(R.vice)) : "", R.terceiro ? "🥉 " + esc(nome(R.terceiro)) : ""].filter(Boolean).join(" · ")}</span></div>`;
+      if(!j) return "";
+      const adv = j.a === eu ? j.b : j.a, eu1 = j.a === eu ? j.pa : j.pb, ele = j.a === eu ? j.pb : j.pa;
+      const quando = j.f === "final" ? "Faça o quiz de hoje <b>a partir das 18h</b> (antes disso ele fica travado para os finalistas)." : j.f === "terceiro" ? "Faça o quiz de hoje <b>até as 16h</b>." : "Faça o quiz de hoje até 23:59.";
+      const sit = j.dec ? (j.venc === eu ? "✅ Você venceu!" : j.venc ? "Você perdeu este jogo." : "Empate.") + ` ${fmt(eu1 || 0)} x ${fmt(ele || 0)}` : eu1 != null ? "✓ Você já jogou. O placar aparece quando " + esc(nome(adv)) + " jogar." : quando;
+      return `<div class="cpa-meu"><small>Seu jogo de hoje · Jogo ${j.n}</small><b>Você x ${esc(nome(adv))}</b><span>${sit}</span></div>`;
+    })()}${espera.length ? `<p class="cpa-hero-n">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
   /* ---------- quem joga ---------- */
   const lado = (uid, rot, sub) => uid && porUid[uid]
     ? `<span class="cpa-pl">${av(porUid[uid])}<span class="cpa-pl-n">${esc(nome(uid))}</span></span>`
     : `<span class="cpa-pl"><span class="cpa-av cpa-av-v">${esc(rot)}</span><span class="cpa-pl-n vz">${esc(sub)}</span></span>`;
   const slot = (g, i) => { const uid = grupos && (grupos[g] || [])[i]; return lado(uid, g + (i + 1), "a sortear"); };
-  const cartaJogo = j => { const [a, b] = j.lados;
-    return `<div class="cpa-mt ${j.fase === "final" ? "final" : j.fase === "terceiro" ? "terc" : ""}"><div class="cpa-mt-h"><span>Jogo ${j.n}</span><span>${esc(j.rot)}</span></div>
-      <div class="cpa-mt-b">${a}<span class="cpa-vs">x</span>${b.replace('class="cpa-pl"', 'class="cpa-pl d"')}</div></div>`; };
+  const cartaJogo = j => { const [a, b] = j.lados, x = j.res, eu = usuario && usuario.uid;
+    let meio = `<span class="cpa-vs">x</span>`, rodape = "";
+    if(x && x.a && x.b){
+      if(x.dec){
+        const num = (p, u) => `<b class="${x.venc === u ? "v" : ""}">${p == null ? "–" : fmt(p)}</b>`;
+        meio = `<span class="cpa-pc">${num(x.pa, x.a)}<i>x</i>${num(x.pb, x.b)}</span>`;
+        rodape = (x.obs ? x.obs + " · " : "") + (x.venc ? "venceu " + esc(nome(x.venc)) : "");
+      } else if(Date.now() >= x.ini){
+        meio = `<span class="cpa-vs">${x.pa != null ? "✓ " : ""}x${x.pb != null ? " ✓" : ""}</span>`;
+        rodape = `Valendo agora · até ${x.f === "terceiro" ? "16h" : "23:59"} · o placar aparece quando os dois jogarem`;
+      }
+    }
+    const meu = x && eu && (x.a === eu || x.b === eu);
+    return `<div class="cpa-mt ${j.fase === "final" ? "final" : j.fase === "terceiro" ? "terc" : ""} ${meu ? "meu" : ""}"><div class="cpa-mt-h"><span>Jogo ${j.n}</span><span>${esc(j.rot)}</span></div>
+      <div class="cpa-mt-b">${a}${meio}${b.replace('class="cpa-pl"', 'class="cpa-pl d"')}</div>${rodape ? `<div class="cpa-mt-r">${rodape}</div>` : ""}</div>`; };
   /* monta os 64 jogos na ordem do calendário */
   const jogosDoDia = COPA_CAL.map(dia => {
     const js = [];
@@ -23005,7 +23116,8 @@ async function telaCopa(){
     return Object.assign({}, dia, { jogos: js });
   });
   let n = 0; jogosDoDia.forEach(d => d.jogos.forEach(j => { j.n = ++n; }));
-  const hj = hoje(), diaPadrao = (jogosDoDia.find(d => d.data >= hj) || jogosDoDia[0]).data;
+  if(R) jogosDoDia.forEach(d => d.jogos.forEach(j => { const x = R.jogos[j.n - 1]; j.res = x; if(x && j.fase !== "grupos"){ if(x.a) j.lados[0] = lado(x.a); if(x.b) j.lados[1] = lado(x.b); } }));
+  const hj = hoje(), diaPadrao = (jogosDoDia.find(d => d.data >= hj) || jogosDoDia[jogosDoDia.length - 1]).data;
   if(!_copaDia || !jogosDoDia.some(d => d.data === _copaDia)) _copaDia = diaPadrao;
   const sem = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const dLabel = d => { const x = new Date(d + "T12:00:00"); return { s: sem[x.getDay()], n: d.slice(8, 10) + "/" + d.slice(5, 7) }; };
@@ -23018,25 +23130,31 @@ async function telaCopa(){
       <p class="cpa-nota">Sábado não tem jogo. Cada jogo vale o dia inteiro, até 23:59.</p>`; };
   /* ---------- grupos ---------- */
   const tabelaGrupo = g => { const uids = grupos ? (grupos[g] || []) : [];
-    const linhas = [0, 1, 2, 3].map(i => { const uid = uids[i];
-      return `<tr class="${i < 2 ? "cls" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">${g}${i + 1} · a sortear</td>`}<td>0</td><td>0</td><td>0</td></tr>`; }).join("");
+    const T = R && R.tabela[g] && R.tabela[g].length === uids.filter(Boolean).length ? R.tabela[g] : null;
+    const linhas = [0, 1, 2, 3].map(i => { const t = T && T[i], uid = t ? t.uid : uids[i];
+      const sal = t ? (t.S > 0 ? "+" : "") + copaK(t.S) : "0";
+      return `<tr class="${i < 2 ? "cls" : ""} ${usuario && uid === usuario.uid ? "eu" : ""}"><td class="pos">${i + 1}</td>${uid ? `<td class="n">${av(porUid[uid] || {})}${esc(nome(uid))}</td>` : `<td class="n vazio">${g}${i + 1} · a sortear</td>`}<td><b>${t ? t.P : 0}</b></td><td>${t ? t.J : 0}</td><td title="${t ? fmt(t.S) : 0}">${sal}</td></tr>`; }).join("");
     return `<div class="cpa-g"><div class="cpa-g-h"><b>${g}</b>Grupo ${g}</div><table><colgroup><col class="c-pos"><col><col class="c-num"><col class="c-num"><col class="c-num"></colgroup><thead><tr><th></th><th>Jogador</th><th title="Pontos">P</th><th title="Jogos">J</th><th title="Saldo">S</th></tr></thead><tbody>${linhas}</tbody></table></div>`; };
   const abaGrupos = () => `${grupos ? "" : `<p class="cpa-nota" style="margin:0 0 8px">Os grupos serão sorteados em ${COPA_SORTEIO}.</p>`}
     <div class="cpa-grupos">${COPA_GRUPOS.map(tabelaGrupo).join("")}</div><div class="cpa-leg"><i></i> os 2 primeiros passam para as oitavas · P pontos · J jogos · S saldo</div>`;
   /* ---------- chave ---------- */
   const rot = c => `${c[0]}º do Grupo ${c[1]}`;
-  const jogo = (a, b) => `<div class="cpa-j"><div><span class="tag">${a.t}</span><span class="nm ${a.vz ? "vz" : ""}">${esc(a.n)}</span><span class="pl">–</span></div><div><span class="tag">${b.t}</span><span class="nm ${b.vz ? "vz" : ""}">${esc(b.n)}</span><span class="pl">–</span></div></div>`;
+  const jogo = (a, b) => `<div class="cpa-j"><div class="${a.v ? "v" : ""}"><span class="tag">${a.t}</span><span class="nm ${a.vz ? "vz" : ""}">${esc(a.n)}</span><span class="pl">${a.p == null ? "–" : copaK(a.p)}</span></div><div class="${b.v ? "v" : ""}"><span class="tag">${b.t}</span><span class="nm ${b.vz ? "vz" : ""}">${esc(b.n)}</span><span class="pl">${b.p == null ? "–" : copaK(b.p)}</span></div></div>`;
+  /* o jogo nj da chave: com o nome de quem já está definido e o placar quando o jogo acabou */
+  const jogoN = (nj, pa, pb) => { const x = R && R.jogos[nj - 1];
+    const L = (uid, ph, p) => uid ? { t: ph.t, n: nome(uid), vz: false, p: x.dec ? p : null, v: x.dec && x.venc === uid } : ph;
+    return x ? jogo(L(x.a, pa, x.pa), L(x.b, pb, x.pb)) : jogo(pa, pb); };
   const vaga = c => ({ t: c, n: rot(c), vz: true }), venc = (k, pre) => ({ t: k, n: (pre || "Venc. jogo ") + k, vz: true });
-  const oit = COPA_OITAVAS.map(([a, b]) => jogo(vaga(a), vaga(b)));
-  const qua = [[49, 50], [51, 52], [53, 54], [55, 56]].map(([a, b]) => jogo(venc(a), venc(b)));
-  const sems = [[57, 58], [59, 60]].map(([a, b]) => jogo(venc(a), venc(b)));
+  const oit = COPA_OITAVAS.map(([a, b], i) => jogoN(49 + i, vaga(a), vaga(b)));
+  const qua = [[49, 50], [51, 52], [53, 54], [55, 56]].map(([a, b], i) => jogoN(57 + i, venc(a), venc(b)));
+  const sems = [[57, 58], [59, 60]].map(([a, b], i) => jogoN(61 + i, venc(a), venc(b)));
   const ft = (t, d) => `<div class="cpa-fase-t">${t}<i>${d}</i></div>`;
   const abaChave = () => `<p class="cpa-nota" style="margin:0 0 6px">Arraste para o lado para ver a chave inteira.</p>
     <div class="cpa-chave-w"><div class="cpa-chave">
       ${ft("Oitavas", "12/01")}${ft("Quartas", "14/01")}${ft("Semifinal", "15/01")}${ft("Final", "17/01")}${ft("Semifinal", "15/01")}${ft("Quartas", "14/01")}${ft("Oitavas", "13/01")}
       <div class="cpa-col e">${oit.slice(0, 4).join("")}</div><div class="cpa-col e">${qua.slice(0, 2).join("")}</div><div class="cpa-col e">${sems[0]}</div>
-      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div><div class="cpa-final-s">ao vivo às 18h · 5 perguntas</div>${jogo(venc(61), venc(62))}<div class="cpa-campeao">🏆 Campeão da Copa Rolo</div>
-        <div class="cpa-terc"><div class="cpa-terc-t">Disputa do 3º lugar <i>17/01 · até 16h</i></div>${jogo(venc(61, "Perd. jogo "), venc(62, "Perd. jogo "))}</div></div>
+      <div class="cpa-col cpa-final"><div class="cpa-taca">${copaTaca()}</div><div class="cpa-final-t">GRANDE FINAL</div><div class="cpa-final-s">ao vivo às 18h · 5 perguntas</div>${jogoN(64, venc(61), venc(62))}<div class="cpa-campeao">🏆 ${R && R.campeao ? "Campeão: " + esc(nome(R.campeao)) : "Campeão da Copa Rolo"}</div>
+        <div class="cpa-terc"><div class="cpa-terc-t">Disputa do 3º lugar <i>17/01 · até 16h</i></div>${jogoN(63, venc(61, "Perd. jogo "), venc(62, "Perd. jogo "))}</div></div>
       <div class="cpa-col d">${sems[1]}</div><div class="cpa-col d">${qua.slice(2).join("")}</div><div class="cpa-col d">${oit.slice(4).join("")}</div>
     </div></div>`;
   /* ---------- regras e prêmios ---------- */
@@ -23051,8 +23169,8 @@ async function telaCopa(){
       <li><b>Fase de grupos:</b> vitória 3 pontos, empate 1, derrota 0. Os 2 primeiros de cada grupo vão para as oitavas.</li>
       <li><b>Desempate no grupo:</b> empatando na classificação, passa à frente quem tiver o <b>melhor saldo</b> (pontos feitos menos pontos sofridos na Copa); se continuar, quem fez <b>mais pontos</b>; e, por fim, sorteio.</li>
       <li><b>Mata-mata:</b> quem vence segue. Se o jogo empatar, segue quem tiver o <b>melhor saldo</b> na Copa (pontos feitos menos pontos sofridos); se continuar, quem fez <b>mais pontos</b> na Copa; e, por fim, sorteio.</li>
-      <li><b>Não jogou:</b> perde o jogo (W.O.). Se nenhum dos dois jogar, os dois ficam com derrota no grupo; no mata-mata passa quem tem mais pontos na Copa.</li>
-      <li><b>Grande final:</b> ao vivo, no domingo 17/01, <b>às 18h</b>, com as <b>5 perguntas do quiz do dia</b>. Todos os jogadores podem acompanhar. A disputa do 3º lugar é no mesmo dia, até as 16h.</li>
+      <li><b>Não jogou:</b> perde o jogo (W.O.). Se nenhum dos dois jogar, os dois ficam com derrota no grupo; no mata-mata vale o critério de desempate.</li>
+      <li><b>Grande final:</b> ao vivo, no domingo 17/01, <b>às 18h</b>, com as <b>5 perguntas do quiz do dia</b>. Para os dois finalistas, o quiz de domingo só libera às 18h e só vale se for feito a partir desse horário. Todos os jogadores podem acompanhar. A disputa do 3º lugar é no mesmo dia, até as 16h.</li>
     </ul>`;
   if(!["jogos", "grupos", "chave", "regras"].includes(_copaAba)) _copaAba = "jogos";
   const ABAS = { jogos: ["Jogos", abaJogos], grupos: ["Grupos", abaGrupos], chave: ["Chave", abaChave], regras: ["Regras e prêmios", abaRegras] };
@@ -23143,6 +23261,40 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 @keyframes asxD{0%,100%{transform:rotate(-7deg) scale(1,1)}45%{transform:rotate(15deg) scale(.88,1.04)}60%{transform:rotate(13deg) scale(.9,1.03)}}
 @keyframes asxLuz{0%,100%{opacity:.7}45%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.av-asas .asx-e,.av-asas .asx-d,.av-asas .asx-luz{animation:none}}
+</style>
+<script>
+(function(){
+  if(typeof iniciar !== "function") return;
+  const orig = iniciar;
+  iniciar = function(i){
+    try{
+      const d = LICAO && LICAO.dias && LICAO.dias[i], DF = "2027-01-17";
+      if(d && d.data === DF && Date.now() < Date.parse(DF + "T18:00:00-03:00") && !resDe(LICAO, d) && usuario){
+        const L = LICAO;
+        copaSouFinalista().then(sim => { if(sim){ aviso("Você está na Grande Final da Copa Rolo! 🏆 O quiz de hoje vale para a final e só libera às 18h."); return; } LICAO = L; orig(i); });
+        return;
+      }
+    }catch(e){}
+    return orig(i);
+  };
+})();
+</script>
+<style>
+.cpa-pc{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:#2B2580;white-space:nowrap}
+.cpa-pc b{background:#EEF0FA;border-radius:7px;padding:3px 6px;min-width:22px;text-align:center}
+.cpa-pc b.v{background:#2B2580;color:#fff}
+.cpa-pc i{font-style:normal;font-size:11px;color:#6B67A8}
+.cpa-mt-r{font-size:11px;font-weight:700;color:#56528F;background:#F7F8FE;border-top:1px solid #ECEEF7;padding:3px 8px;text-align:center}
+.cpa-mt.meu{border:2px solid #2B2580}
+.cpa-j>div.v .nm{font-weight:900}
+.cpa-j>div.v .pl{color:#2B2580}
+.cpa-j .pl{width:30px !important;font-size:10.5px}
+.cpa-g col.c-num:last-child{width:34px}
+.cpa-g tr.eu td{background:#EEF0FA}
+.cpa-meu{margin-top:10px;display:grid;gap:2px;text-align:center;background:#fff;border:1px solid #C9CDE8;border-radius:12px;padding:8px 10px;color:#2B2580;font-size:13px}
+.cpa-meu small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#6B67A8 !important;opacity:1 !important}
+.cpa-meu b,.cpa-meu span{color:#2B2580 !important}
+.cpa-meu b{font-size:15px}
 </style>
 </body>
 </html>
