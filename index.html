@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.002118">
+<meta name="versao" content="20261211.021918">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22912,7 +22912,7 @@ async function telaCopa(){
     : eu ? `<span class="cpa-ok">${meuLugar <= COPA_VAGAS ? `✓ Inscrito · vaga ${meuLugar}` : `Lista de espera · ${meuLugar - COPA_VAGAS}º`}</span><button type="button" class="btn btn-ghost btn-sm" id="cpaSair">Cancelar inscrição</button>`
     : `<button type="button" class="btn btn-main" id="cpaEntrar">${vagas.length < COPA_VAGAS ? "Quero participar" : "Entrar na lista de espera"}</button>`;
   /* ---------- topo (estilo Copa) ---------- */
-  const topo = `<section class="cpa-hero"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2><div class="cpa-ed">Edição ${COPA_NOME}</div><p class="cpa-hero-sub">${COPA_PERIODO}</p>
+  const topo = `<section class="cpa-hero"><div class="cpa-taca">${copaTaca()}</div><h2>COPA ROLO</h2><p class="cpa-hero-sub">${COPA_PERIODO}</p>
     <div class="cpa-pmini"><span>🥇<b>${DINHEIRO}50</b></span><span>🥈<b>${DINHEIRO}20</b></span><span>🥉<b>${DINHEIRO}5</b></span></div>
     <div class="cpa-vagas"><div class="cpa-vagas-l"><span>${fechada ? "Inscrições encerradas" : `Inscrição: ${MOEDA}${COPA_PRECO} moedas`}</span><span>${vagas.length}/${COPA_VAGAS} vagas</span></div><div class="cpa-barra"><i style="width:${pct}%"></i></div></div>
     ${fechada ? "" : `<div class="cpa-conta ${antes ? "abre" : ""}" id="cpaConta" data-alvo="${antes ? COPA_INI_INSCR : COPA_FIM_INSCR}" aria-live="off"><small>${antes ? "As inscrições abrem em" : "As inscrições terminam em"}</small><div class="cpa-conta-n"><span><b data-u="d">0</b><i>dias</i></span><span><b data-u="h">00</b><i>horas</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>seg</i></span></div><small>${antes ? "14/12 à 00:00 · vão até a meia-noite de 31/12" : `meia-noite de 31/12 · sorteio dos grupos em ${COPA_SORTEIO}`}</small></div>`}
@@ -23037,6 +23037,10 @@ html body .panel:not(.mjg-ini),html body .post,html body .fd-nova,html body .v2-
 </style>
 <style>
 html body .v2-tiles{background:rgba(43,37,128,.35) !important}
+</style>
+<style>
+.mj-rot{color:#8A4B12 !important}
+.mj-rot::before,.mj-rot::after{background:rgba(138,75,18,.3) !important}
 </style>
 </body>
 </html>
