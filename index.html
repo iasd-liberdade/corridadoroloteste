@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.231405">
+<meta name="versao" content="20261211.000232">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -13519,7 +13519,7 @@ async function carregarSalas(doAparelho){
     }
     // Mantém meu nome/profeta atualizados nas salas
     const nv = typeof nivelAtual === "function" ? nivelAtual() : 0;
-    mems.filter(m => m.salaId !== SALA_GLOBAL_ID).forEach(m => { if(m.nome !== (perfil.nome || "") || m.profeta !== meuBoneco() || (m.nivel || 0) !== nv || (m.pista || "") !== minhaPista() || (m.mov || "") !== meuMovimento()) DB.salvarMembro({ salaId: m.salaId, uid: eu, nome: perfil.nome || "", profeta: meuBoneco(), nivel: nv, pista: minhaPista(), mov: meuMovimento() }).catch(()=>{}); });
+    mems.filter(m => m.salaId !== SALA_GLOBAL_ID).forEach(m => { if(m.nome !== (perfil.nome || "") || m.profeta !== meuBoneco() || (m.nivel || 0) !== nv || (m.pista || "") !== minhaPista() || (m.mov || "") !== meuMovimento() || (m.master === true) !== ehMaster()) DB.salvarMembro({ salaId: m.salaId, uid: eu, nome: perfil.nome || "", profeta: meuBoneco(), nivel: nv, pista: minhaPista(), mov: meuMovimento(), master: ehMaster() }).catch(()=>{}); });
     // Solicitações esperando a minha aprovação (salas privadas que eu criei)
     const minhas = SALAS.filter(x => !x.global && !x.publica && podeGerenciarSala(x));
     const listas = await Promise.all(minhas.map(x => membrosDaSalaG(x.id).catch(() => [])));
@@ -21006,7 +21006,7 @@ async function duplaEscolher(s, dia, par){
   const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
 }
 const duplaInicioDia = dia => Date.parse(dia + "T00:00:00-03:00");
-const DUPLA_BASE_DESDE = "2026-12-10", _dpBase = {};
+const DUPLA_BASE_DESDE = "2026-12-10", DUPLA_TODOS_DESDE = "2026-12-11", _dpBase = {};
 async function duplaBase(s, dia, nonce, lista, pares, solo, fora){
   if(dia < DUPLA_BASE_DESDE) return null;
   const id = s.id + "_" + dia + "_" + (nonce || 0); let b = _dpBase[id];
@@ -21037,12 +21037,15 @@ async function duplasDaSala(s, dia){
   const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId) && !(r.quando > duplaInicioDia(dia)));
   const vezes = {}; res.forEach(r => { vezes[r.uid] = (vezes[r.uid] || 0) + 1; });
   const nonce = await duplaRefazDe(s, dia);
-  const ids = [...new Set(lista.map(m => m.uid))].filter(id => vezes[id] > 0).sort();
-  const fora = lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const todos = dia >= DUPLA_TODOS_DESDE;
+  const ids = [...new Set(lista.map(m => m.uid))].filter(id => todos || vezes[id] > 0).sort();
+  const fora = todos ? [] : lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const mestres = todos ? lista.filter(m => m.master === true).map(m => m.uid).sort() : [];
   const rnd = albumRng("dupla|" + s.id + "|" + dia + (nonce ? "|" + nonce : ""));
   for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
   let solo = null;
-  if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
+  if(ids.length % 2 && mestres.some(u => ids.includes(u))){ const mu = mestres.find(u => ids.includes(u)); solo = ids.splice(ids.indexOf(mu), 1)[0]; }          // ímpar: o master fica fora do sorteio
+  else if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
   const base = await duplaBase(s, dia, nonce, lista, pares, solo, fora);
   if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); if(base.saiu.length) lista = lista.concat(base.saiu); }
