@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.000232">
+<meta name="versao" content="20261211.000832">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21151,7 +21151,7 @@ async function rkDuplasCorpo(sala, lic){
     h += `<section class="panel dp-lista-p"><ol class="dp-lista">${R.lst.map(x => { const v = duplaPremioDe(R, x), meu = x.a === eu || x.b === eu;
       return `<li class="${meu ? "eu" : ""} ${x.p > 0 && x.pos <= 3 ? "p" + x.pos : ""}"><span class="dp-pos">${x.p > 0 ? medalha(x.pos) : "–"}</span><span class="dp-avs">${av(x.a)}${av(x.b)}</span>
         <span class="dp-nomes"><b>${x.b === eu ? `Você e ${esc(primeiro(x.a))}` : `${esc(primeiro(x.a))} e ${esc(primeiro(x.b))}`}</b><small>${x.b === eu ? `${fmt(x.pb)} + ${fmt(x.pa)}` : `${fmt(x.pa)} + ${fmt(x.pb)}`}</small></span><span class="dp-pts"><b>${fmt(x.p)}</b>${v ? `<em>+${v}</em>` : ""}</span></li>`; }).join("")}</ol>
-      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla ${ehHoje ? "hoje" : "nesse dia"}: ${esc(P(R.solo).nome)}.</p>` : ""}
+
       ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
   }
   if(ehMaster() && ehHoje) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
@@ -21230,7 +21230,7 @@ function duplaAvisoDoDia(){
       const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length){ _duplaAvisoTentando = false; return; }
       const itens = [];
       for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
-        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1)) itens.push({ s, d, solo: true }); }
+        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(!ehMaster() && (d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1))) itens.push({ s, d, solo: true }); }
       const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0) + (it.par ? ":" + it.par : "")).join(",");
       if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce && !it.d.escolhidas.length))){ _duplaAvisoTentando = false; return; }
       if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
