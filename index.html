@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.000832">
+<meta name="versao" content="20261211.002118">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22479,13 +22479,9 @@ async function sqVerPerguntas(x){
     rail.appendChild(db);
     /* linha de cima: Copa (em breve) à esquerda e a semana ao lado; o cartão do quiz do dia vem logo abaixo */
     var topo2 = el('div', 'v3-topo2');
-    var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">Em breve</span>');
+    var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">' + (typeof copaEtiqueta === 'function' ? copaEtiqueta().t : '') + '</span>');
     copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
-    copa.onclick = function(){
-      var emBreve = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
-      if((typeof ehMaster === 'function' && ehMaster()) || window.COPA_ABERTA_NO_TESTE){ window.nav('copa'); return; }
-      if(typeof copaAberta === 'function') copaAberta().then(function(ab){ if(ab) window.nav('copa'); else emBreve(); }).catch(emBreve); else emBreve();
-    };
+    copa.onclick = function(){ window.nav('copa'); };
     /* os 4 ícones (Copa, Baú, Super quiz, Desafios) numa coluna só à esquerda, com a mesma distância entre eles;
        à direita, a semana em cima e o cartão do quiz do dia embaixo */
     rail.insertBefore(copa, rail.firstChild);
@@ -22852,7 +22848,6 @@ async function sqVerPerguntas(x){
 </style>
 <script>
 /* ============================================================ COPA ROLO ============================================================ */
-window.COPA_ABERTA_NO_TESTE = true;          // versão de teste: o troféu abre a página da Copa para todos (no oficial depende do "Abrir a Copa para todos")
 const COPA_ED = "copa1", COPA_PRECO = 10, COPA_VAGAS = 32,
   COPA_INI_INSCR = Date.parse("2026-12-14T00:00:00-03:00"),            // inscrições abrem 14/12 à 00:00
   COPA_FIM_INSCR = Date.parse("2027-01-01T00:00:00-03:00"),            // inscrições até meia-noite de 31/12/2026
@@ -22893,7 +22888,7 @@ function copaEtiqueta(){
   if(agora < COPA_INI_INSCR){ let f = COPA_INI_INSCR - agora; const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4), s2 = Math.floor((f - m * 6e4) / 1e3);
     return { t: d ? `${d}d ${dois(h)}h` : h ? `${dois(h)}h ${dois(m)}m` : `${dois(m)}:${dois(s2)}`, a: "Copa Rolo: inscrições abrem em 14/12", c: "conta" }; }
   if(agora < COPA_FIM_INSCR) return { t: "Inscreva-se!", a: "Copa Rolo: inscrições abertas", c: "abre" };
-  return { t: "Em breve", a: "Copa Rolo", c: "" };
+  return { t: "Copa Rolo", a: "Copa Rolo", c: "" };
 }
 setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
@@ -22992,9 +22987,7 @@ async function telaCopa(){
   const corpo = `<section class="cpa-card cpa-corpo"><div class="cpa-abas" role="tablist">${Object.keys(ABAS).map(k => `<button type="button" role="tab" class="${k === _copaAba ? "on" : ""}" aria-selected="${k === _copaAba}" data-cpaaba="${k}">${ABAS[k][0]}</button>`).join("")}</div>
     <div class="cpa-aba" id="cpaAba">${ABAS[_copaAba][1]()}</div></section>`;
   const adm = master ? `<section class="cpa-card cpa-adm"><h3>Master</h3>
-    <p class="cpa-nota" style="margin:0">${cfg.aberta ? "A página está <b>aberta para todos</b>." : "Só você vê esta página. Os outros jogadores ainda veem <b>Em breve</b>."}</p>
     <div class="cpa-acoes" style="justify-content:flex-start">
-      <button type="button" class="btn btn-ghost btn-sm" id="cpaAbrir">${cfg.aberta ? "Voltar para Em breve" : "Abrir a Copa para todos"}</button>
       <button type="button" class="btn btn-main btn-sm" id="cpaSortear" ${vagas.length < COPA_GRUPOS.length * 2 ? "disabled" : ""}>${grupos ? "Refazer sorteio dos grupos" : "Sortear os grupos"}</button>
       ${grupos ? `<button type="button" class="btn btn-ghost btn-sm" id="cpaDesfazer">Desfazer sorteio</button>` : ""}
     </div>
@@ -23022,7 +23015,6 @@ async function telaCopa(){
   const b2 = $("cpaSair"); if(b2) b2.onclick = async () => { if(!(await confirmar("Cancelar inscrição", `Você sai da Copa Rolo, libera a sua vaga e recebe as ${COPA_PRECO} moedas de volta.`, "Sair da Copa", "btn-danger"))) return;
     try{ await DB.copaSair(COPA_ED, usuario.uid); await copaPagar(false); aviso("Inscrição cancelada. As moedas voltaram."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
   if(master){
-    $("cpaAbrir").onclick = async () => { try{ await DB.copaSalvar(COPA_ED, { aberta: !cfg.aberta }); aviso(cfg.aberta ? "A Copa voltou para Em breve." : "A Copa está aberta para todos."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
     $("cpaSortear").onclick = async () => {
       const lista = vagas.slice();
       if(lista.length < COPA_VAGAS && !(await confirmar("Sortear os grupos", `Só ${lista.length} de ${COPA_VAGAS} vagas estão preenchidas. Sortear assim mesmo? Alguns grupos ficam incompletos.`, "Sortear", "btn-main"))) return;
