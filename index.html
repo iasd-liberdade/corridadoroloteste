@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.021918">
+<meta name="versao" content="20261211.022548">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -18211,11 +18211,33 @@ function htmlListaDesafios(){
   return (bloco("Esperando resposta", g.pendente) + bloco("Em andamento", g.andamento) + bloco("Encerrados", g.outros.slice(0, 10)))
     || `<p class="vazio">Nenhum desafio ainda. Na Corrida, toque no personagem de um amigo e escolha <b>Desafiar</b>.</p>`;
 }
-function modalDesafios(){
-  modal("Desafios", `<div class="des-modal" id="desModal"><p class="vazio">Carregando…</p></div>`, m => {
+let _desAba = "meus";
+function modalDesafios(aba){
+  if(aba) _desAba = aba;
+  modal("Desafios", `<div class="des-abas" role="tablist"><button type="button" role="tab" data-desaba="meus">Meus desafios</button><button type="button" role="tab" data-desaba="desafiar">Desafiar</button></div><div class="des-modal" id="desModal"><p class="vazio">Carregando…</p></div>`, (m, fechar) => {
     const el = m.querySelector("#desModal");
-    const pintar = () => { if(el.isConnected) el.innerHTML = `<p class="muted small" style="margin:0">Moedas reservadas em desafios: <b>${moedasEmJogo()}</b> · saldo dos desafios: <b>${moedasDeDesafios() > 0 ? "+" : ""}${moedasDeDesafios()}</b></p>${htmlListaDesafios()}`; };
-    pintar(); conferirDesafios(Date.now() - desafiosEm > 20000).then(pintar);
+    const marcar = () => m.querySelectorAll("[data-desaba]").forEach(b => { const on = b.dataset.desaba === _desAba; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    const pintarMeus = () => { if(el.isConnected && _desAba === "meus") el.innerHTML = `<p class="muted small" style="margin:0">Moedas reservadas em desafios: <b>${moedasEmJogo()}</b> · saldo dos desafios: <b>${moedasDeDesafios() > 0 ? "+" : ""}${moedasDeDesafios()}</b></p>${htmlListaDesafios()}`; };
+    const pintarDesafiar = async () => {
+      el.innerHTML = `<p class="vazio">Carregando os jogadores…</p>`;
+      const salas = SALAS.filter(s => !s.global && !s.vazia), gente = {};
+      await Promise.all(salas.map(s => membrosAtivos(s).catch(() => {})));
+      salas.forEach(s => ((membrosCache[s.id] || {}).lista || []).filter(x => (!x.status || x.status === "ativo") && x.uid && x.uid !== usuario.uid).forEach(x => { if(!gente[x.uid]) gente[x.uid] = Object.assign({ salas: [] }, x); gente[x.uid].salas.push(s.nome); }));
+      const lista = Object.values(gente).sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt"));
+      if(!el.isConnected || _desAba !== "desafiar") return;
+      const abertos = new Set(DESAFIOS.filter(d => ["pendente", "andamento"].includes(estadoDoDesafio(d))).map(d => souDe(d) ? d.para : d.de));
+      const linha = x => `<li class="dsf-j" data-nome="${esc(String(x.nome || "").toLowerCase())}"><span class="dsf-av">${avatarSVG(personagemDe(x.profeta, x.nivel), null, x.nivel || 0)}</span>
+        <span class="dsf-t"><b>${esc(x.nome || "Jogador")}</b><small>nível ${x.nivel || 0} · ${esc(x.salas.join(", "))}</small></span>
+        ${abertos.has(x.uid) ? `<span class="dsf-ok">em desafio</span>` : `<button type="button" class="btn btn-main btn-sm" data-dsf="${esc(x.uid)}">⚔️ Desafiar</button>`}</li>`;
+      el.innerHTML = lista.length ? `<input type="search" class="dsf-busca" placeholder="Buscar jogador" aria-label="Buscar jogador"><ul class="dsf-lista">${lista.map(linha).join("")}</ul>`
+        : `<p class="vazio">Ainda não tem outros jogadores nas suas salas.</p>`;
+      const busca = el.querySelector(".dsf-busca");
+      if(busca) busca.oninput = () => { const q = busca.value.trim().toLowerCase(); el.querySelectorAll(".dsf-j").forEach(li => { li.hidden = q && !li.dataset.nome.includes(q); }); };
+      el.querySelectorAll("[data-dsf]").forEach(b => b.onclick = () => { const x = gente[b.dataset.dsf]; fechar(); modalDesafiar({ uid: x.uid, nome: x.nome || "", profeta: x.profeta || "", nivel: x.nivel || 0 }); });
+    };
+    const pintar = () => { marcar(); if(_desAba === "desafiar") pintarDesafiar(); else pintarMeus(); };
+    m.querySelectorAll("[data-desaba]").forEach(b => b.onclick = () => { _desAba = b.dataset.desaba; pintar(); });
+    pintar(); conferirDesafios(Date.now() - desafiosEm > 20000).then(pintarMeus);
   });
 }
 function htmlDesafiosInicio(){
@@ -23041,6 +23063,23 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 <style>
 .mj-rot{color:#8A4B12 !important}
 .mj-rot::before,.mj-rot::after{background:rgba(138,75,18,.3) !important}
+</style>
+<style>
+.des-abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#2B2580;border-radius:12px;padding:4px;margin-bottom:10px}
+.des-abas button{border:0;border-radius:9px;background:transparent;color:#fff;font:800 14px/1.1 "Barlow",sans-serif;padding:9px 4px;cursor:pointer}
+.des-abas button.on{background:#fff;color:#2B2580}
+.des-abas button{color:#fff !important;opacity:1 !important}.des-abas button.on{color:#2B2580 !important}
+.dsf-j .btn{flex:none !important;width:auto !important;min-width:0 !important;margin:0 !important;padding:7px 10px !important;font-size:13px !important;white-space:nowrap}
+.dsf-busca{width:100%;box-sizing:border-box;border:1px solid #C9CDE8;border-radius:12px;padding:9px 12px;font:600 14px "Barlow",sans-serif;color:#2B2580;background:#fff;margin-bottom:8px}
+.dsf-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:55vh;overflow:auto}
+.dsf-j{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DDE0F2;border-radius:12px;padding:6px 8px}
+.dsf-j[hidden]{display:none}
+.dsf-av{flex:none;width:38px;height:38px;border-radius:10px;overflow:hidden;background:#EEF0FA}
+.dsf-av svg{width:100%;height:100%}
+.dsf-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.dsf-t b{font-size:14px;color:#2B2580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsf-t small{font-size:11.5px;color:#6B67A8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsf-ok{flex:none;font-size:11px;font-weight:800;color:#2B2580;border:1px solid #2B2580;border-radius:99px;padding:3px 8px;background:#fff}
 </style>
 </body>
 </html>
