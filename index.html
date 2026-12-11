@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.022548">
+<meta name="versao" content="20261211.104605">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -9496,7 +9496,14 @@ function pararTimer(){ if(timer){ cancelAnimationFrame(timer); timer = null; } }
 function miolosAjuda(k, nome, sub, n){
   return `<span class="ic">${AJUDAS[k].ic}</span><span class="aj-nome">${nome}</span>${sub ? `<small>${sub}</small>` : ""}${n === null ? "" : `<b>${n}</b>`}`;
 }
+/* durante a Copa Rolo (de 03/01 até o fim do dia 17/01), as ajudas ficam desligadas para todos */
+const COPA_AJ_INI = Date.parse("2027-01-03T00:00:00-03:00"), COPA_AJ_FIM = Date.parse("2027-01-18T00:00:00-03:00");
+function copaAjudasOff(){ const t = Date.now(); return t >= COPA_AJ_INI && t < COPA_AJ_FIM; }
 function barraAjudas(p){
+  if(copaAjudasOff()){
+    const off = (id, k, nome) => `<button type="button" class="ajuda-btn off" id="${id}" disabled title="Desligada durante a Copa Rolo">${miolosAjuda(k, nome, "Copa Rolo", null)}</button>`;
+    return `<div class="ajudas-bar" id="ajBar">${off("ajMeio", "meio", "Meio a meio")}${off("ajDobro", "dobro", "Dobro")}${off("ajPular", "pular", "Pular")}</div><p class="ajuda-dica" id="ajDica">🏆 Durante a Copa Rolo as ajudas ficam desligadas para todos.</p>`;
+  }
   const d = ajudasDisponiveis(), u = jogo.usadas || (jogo.usadas = {}), meioAqui = jogo.meio && jogo.meio.q === jogo.q;
   const nivelOk = nivelAtual() >= NIVEL_PULAR;
   const apagado = (id, k, nome, sub, titulo, n, cls) => `<button type="button" class="ajuda-btn off ${cls || ""}" id="${id}" disabled title="${titulo}">${miolosAjuda(k, nome, sub, n)}</button>`;
@@ -9517,7 +9524,7 @@ function barraAjudas(p){
    (e a mesma chance de pontos). Precisa haver uma pergunta de reserva naquele dia, como na Segunda chance. */
 function pularPergunta(){
   const tiles = $("tiles"); if(!tiles || tiles.classList.contains("done")) return;
-  if(ajudasDisponiveis().pular < 1 || (jogo.usadas || {}).pular) return;
+  if(copaAjudasOff() || ajudasDisponiveis().pular < 1 || (jogo.usadas || {}).pular) return;
   const nova = perguntaReserva();
   if(!nova){ aviso("Hoje não há outra pergunta para pôr no lugar. A ajuda Pular continua guardada."); return; }
   pararTimer();
@@ -9565,6 +9572,7 @@ function perguntaReserva(){
 }
 function usarSegundaChance(){
   const nova = perguntaReserva();
+  if(copaAjudasOff()){ aviso("Durante a Copa Rolo as ajudas ficam desligadas."); return; }
   if(!nova || ajudasDisponiveis().chance < 1){ aviso("Não há outra pergunta disponível para este dia."); return; }
   gastarAjuda("chance"); jogo.usadas = Object.assign(jogo.usadas || {}, { chance: true }); tocar("ajuda");
   // A resposta errada continua registrada para o acompanhamento, mas a vaga passa a ser da nova pergunta
@@ -9626,7 +9634,7 @@ function responder(k){
   if(p.texto) prova += `<blockquote class="verso"><p><em>“${esc(p.texto)}”</em></p><cite>${esc(p.ref||"")}</cite></blockquote>`;
   if(p.img) prova += `<figure class="tira"><div class="rolagem"><img src="${p.img}" alt="Tirinha da ${esc(jogo.L.numero)}" onerror="this.closest('figure').hidden=true"></div><figcaption>${esc(p.ref||"")}. Arraste para o lado para ver a tirinha toda.</figcaption></figure>`;
   // Segunda chance: só quando errou, tem a ajuda, ainda não usou nesta pergunta e existe outra pergunta do dia para pôr no lugar
-  const podeChance = cls === "bad" && !p.reflexao && !(jogo.trocas && jogo.trocas[jogo.q]) && !(jogo.usadas || {}).chance && ajudasDisponiveis().chance > 0 && !!perguntaReserva();
+  const podeChance = cls === "bad" && !copaAjudasOff() && !p.reflexao && !(jogo.trocas && jogo.trocas[jogo.q]) && !(jogo.usadas || {}).chance && ajudasDisponiveis().chance > 0 && !!perguntaReserva();
   $("fb").innerHTML = `<div class="feedback ${cls}"><h3>${esc(titulo)}</h3>${texto?`<p>${esc(texto)}</p>`:""}${prova}</div>
     ${podeChance ? `<div class="chance-box"><p><b>${AJUDAS.chance.ic} Quer usar a Segunda chance?</b> Esta pergunta sai e entra outra no lugar, valendo ponto. Você tem ${ajudasDisponiveis().chance}.</p>
       <div class="btn-row"><button class="btn btn-ok" id="chSim">Sim, trocar a pergunta</button><button class="btn btn-ghost" id="prox">${ultima ? "Não, ver resultado" : "Não, próxima pergunta"}</button></div></div>`
@@ -14214,6 +14222,47 @@ const MOV_QUADROS = { marcha: ["passoA", "passoB"], salto: ["agacha", "salto"], 
    Tudo é desenhado por cima do boneco, em unidades do desenho (o boneco ocupa de 0 a 22 na largura e de 0 a 30 na altura).
    "atras" fica atrás do boneco e "frente" passa na frente dele. Parado (sem animação), cada peça fica onde foi desenhada. */
 let _avMasc = 0;
+/* Par de Asas: duas asas de penas (coberteiras, secundárias e primárias), com degradê e haste, que batem devagar a partir das costas */
+let _asasN = 0, _asasMolde = null;
+function asasSVG(){
+  if(!_asasMolde){
+    const f = n => n.toFixed(2);
+    /* uma pena: base (bx,by), direção em graus (0 = direita, 90 = para baixo), comprimento e largura */
+    const pena = (bx, by, ang, L, w, cls) => {
+      const a = ang * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+      const tx = bx + dx * L, ty = by + dy * L, h = w / 2;
+      const p1x = bx + nx * h, p1y = by + ny * h, p2x = bx - nx * h, p2y = by - ny * h;
+      const c1x = bx + dx * L * .72 + nx * h * 1.2, c1y = by + dy * L * .72 + ny * h * 1.2;
+      const c2x = bx + dx * L * .72 - nx * h * 1.2, c2y = by + dy * L * .72 - ny * h * 1.2;
+      const corpo = `<path class="${cls}" d="M${f(p1x)} ${f(p1y)}Q${f(c1x)} ${f(c1y)} ${f(tx)} ${f(ty)}Q${f(c2x)} ${f(c2y)} ${f(p2x)} ${f(p2y)}Z"/>`;
+      const haste = L > 3 ? `<path class="asx-h" d="M${f(bx)} ${f(by)}L${f(bx + dx * L * .86)} ${f(by + dy * L * .86)}"/>` : "";
+      return corpo + haste;
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    let s = "";
+    /* a asa esquerda, com a raiz nas costas em (8.6, 13.2); o braço sobe até o "pulso" e a mão vai até a ponta */
+    const R = [8.6, 13.2], P = [3.8, 6.7], T = [.6, 5.8];
+    /* primárias: as compridas da ponta, abrindo em leque */
+    for(let i = 0; i < 7; i++){ const t = i / 6; s += pena(lerp(T[0], P[0], t), lerp(T[1], P[1], t), lerp(113, 97, t), lerp(10, 11.2, t), 2.2, "asx-p"); }
+    /* secundárias: do pulso até as costas, mais curtas */
+    for(let i = 0; i < 7; i++){ const t = i / 6; s += pena(lerp(P[0] + .6, R[0] - .4, t), lerp(P[1] + .5, R[1] - 1, t), lerp(96, 88, t), lerp(10.2, 7.4, t), 2.2, "asx-s"); }
+    /* coberteiras: duas fileiras de penas pequenas por cima */
+    for(let i = 0; i < 8; i++){ const t = i / 7; s += pena(lerp(T[0] + 1.4, R[0] - .6, t), lerp(T[1] + 1.6, R[1] - 1.4, t) + Math.sin(t * Math.PI) * -.5, lerp(108, 90, t), lerp(4.6, 4.2, t), 2.1, "asx-c"); }
+    for(let i = 0; i < 9; i++){ const t = i / 8; s += pena(lerp(T[0] + .9, R[0] - .3, t), lerp(T[1] + .6, R[1] - 2.2, t) + Math.sin(t * Math.PI) * -.6, lerp(112, 92, t), lerp(2.7, 2.5, t), 1.8, "asx-m"); }
+    /* borda da frente (o "braço" da asa), arredondada */
+    s += `<path class="asx-b" d="M${R[0] + .3} ${R[1] - 1.2}C${R[0] - 1.6} ${R[1] - 5.4} ${P[0] + 1.4} ${P[1] - 1.2} ${P[0]} ${P[1] - .3}S${T[0] + .6} ${T[1] - .5} ${T[0]} ${T[1] + .3}C${T[0] + 1.2} ${T[1] + 1.4} ${P[0] + 1.2} ${P[1] + 1.1} ${R[0] - .2} ${R[1] - .1}Z"/>`;
+    _asasMolde = `<g transform="translate(8.6 13.2) scale(.92) translate(-8.6 -13.2)">${s}</g>`;
+  }
+  const u = ++_asasN, g = "asg" + u, gs = "ass" + u;
+  const defs = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F6FF"/><stop offset="1" stop-color="#C9D3F0"/></linearGradient>`
+    + `<linearGradient id="${gs}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FF"/><stop offset="1" stop-color="#B7C2E6"/></linearGradient>`
+    + `<radialGradient id="${g}l"><stop offset="0" stop-color="#FFFBE6" stop-opacity=".55"/><stop offset="1" stop-color="#FFFBE6" stop-opacity="0"/></radialGradient></defs>`;
+  const pintura = `fill:url(#${g})`, sombra = `fill:url(#${gs})`;
+  const st = `<style>.asx-${u} .asx-p,.asx-${u} .asx-s{${sombra}}.asx-${u} .asx-c,.asx-${u} .asx-m,.asx-${u} .asx-b{${pintura}}</style>`;
+  return `<g class="av-asas asx-${u}" shape-rendering="geometricPrecision">${defs}${st}<ellipse class="asx-luz" cx="11" cy="11" rx="12.5" ry="8.5" fill="url(#${g}l)"/>`
+    + `<g class="asx-e"><g class="asx-in">${_asasMolde}</g></g>`
+    + `<g class="asx-d"><g transform="translate(22 0) scale(-1 1)"><g class="asx-in">${_asasMolde}</g></g></g></g>`;
+}
 const EFEITOS_LOJA = (() => {
   const n = v => +(+v).toFixed(2);
   const st = (dl, du, x, o) => ` style="--dl:${dl}s;--du:${du}s${x != null ? ";--x:" + x + "px" : ""}${o != null ? ";--o:" + o : ""}"`;
@@ -14347,7 +14396,8 @@ function avatarSVG(id, rotulo, nivel, nvAcess, mov){
   partes.slice(1).forEach(t => { if(t === "v") amostra = true; else if(t.indexOf("m:") === 0) maoTok = t.slice(2); else if(t && !acTok) acTok = t; });
   const acLoja = acTok && typeof LOJA_AC !== "undefined" ? LOJA_AC[acTok] : null;
   const ac = acessorioDe(p0.id, nvAcess != null ? nvAcess : nv), montado = !!(ac && ac.montaria);
-  const p1 = acLoja ? Object.assign({}, p0, { id: p0.id + "+" + acLoja.id, modelo: p0.modelo || p0.id, emb2: acLoja.emb, emb2o: acLoja.o, emb2atras: !!acLoja.atras, semGuardar: amostra }) : (ac && ac.variante ? ac.variante(p0) : p0);
+  const asasVet = !!(acLoja && acLoja.emb === "asas") && mov !== "dormir" && !montado;
+  const p1 = asasVet ? p0 : acLoja ? Object.assign({}, p0, { id: p0.id + "+" + acLoja.id, modelo: p0.modelo || p0.id, emb2: acLoja.emb, emb2o: acLoja.o, emb2atras: !!acLoja.atras, semGuardar: amostra }) : (ac && ac.variante ? ac.variante(p0) : p0);
   const maoAc = maoTok && maoTok !== "-" && typeof LOJA_AC !== "undefined" && naMao(maoTok) ? LOJA_AC[maoTok] : null, maoVazia = maoTok === "-";
   const p = (maoAc || maoVazia) && !montado ? Object.assign({}, p1, { id: p1.id + "+m" + (maoAc ? maoAc.id : "0"), modelo: p1.modelo || p0.modelo || p0.id, emb: maoAc ? maoAc.emb : null, embMao: !!maoAc, semGuardar: !!p1.semGuardar || amostra }) : p1;
   const lbl = String(rotulo || p.nome).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) + (acLoja ? ", com " + acLoja.nome.toLowerCase() : ac ? ", " + ac.rotulo : "") + (maoAc ? ", e " + maoAc.nome.toLowerCase() + " na outra mão" : "");
@@ -14407,7 +14457,7 @@ function avatarSVG(id, rotulo, nivel, nvAcess, mov){
     + `<ellipse class="avl avl-pulsa" cx="11" cy="13.5" rx="13" ry="14.5" fill="url(#avg${uid})" style="--dl:0s;--du:4.2s" shape-rendering="geometricPrecision"/><g class="av-ped" shape-rendering="geometricPrecision"><ellipse cx="11" cy="28.2" rx="9.6" ry="2" fill="${efeito.cor}" opacity=".3"/><ellipse class="av-ped-anel" cx="11" cy="28.2" rx="8.8" ry="1.7" fill="none" stroke="${efeito.cor}" stroke-width=".45" opacity=".85"/></g>` : "";
   const boneco = montado
     ? `<ellipse cx="11" cy="28.4" rx="9.4" ry="1.1" fill="rgba(20,18,60,.32)" shape-rendering="geometricPrecision"/><g class="av-corpo"><g transform="translate(1.3 2.4) scale(.7)">${corpo}</g><image class="av-montaria" href="${JUMENTO_PNG}" x="-.5" y="11.5" width="23" height="17" preserveAspectRatio="none"/></g>`
-    : base + sombra + (efeito ? `<g class="av-loja-atras" shape-rendering="geometricPrecision">${efeito.atras}</g>` : "") + (temGesto ? `<g class="av-corpo">${corpo}</g>` : corpo)
+    : base + sombra + (efeito ? `<g class="av-loja-atras" shape-rendering="geometricPrecision">${efeito.atras}</g>` : "") + (asasVet ? asasSVG() : "") + (temGesto ? `<g class="av-corpo">${corpo}</g>` : corpo)
       + (efeito ? holo + `<g class="av-loja-frente" shape-rendering="geometricPrecision">${efeito.frente}</g>` : "");
   const selo = nv > 0 ? `<g class="av-nivel" shape-rendering="geometricPrecision"><circle cx="19.3" cy="26" r="3.7" fill="#F2BE2E" stroke="#3A2A00" stroke-width=".7"/><text x="19.3" y="27.8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.2" fill="#3A2A00">${nv}</text></g>` : "";
   return `<svg viewBox="-1 -1 24 31" class="avatar${raro ? " raro" : ""}${artic ? " art" : ""}${lend ? " lendario" : ""}${efeito ? " loja" : ""}" role="img" aria-label="${lbl}${nv > 0 ? ", nível " + nv : ""}${lend ? ", personagem lendário" : raro ? ", personagem raro" : efeito ? ", personagem da loja, com o efeito " + efeito.nome : ""}" style="overflow:visible;--d:-${atraso}s">${aura}${brilho}${boneco}${selo}</svg>`;
@@ -22995,8 +23045,8 @@ async function telaCopa(){
       <div class="cpa-pr prata"><span class="cpa-pr-ic">🥈</span><b>Vice-campeão</b><strong>${DINHEIRO}20</strong><small>dinheiro</small></div>
       <div class="cpa-pr semi"><span class="cpa-pr-ic">🥉</span><b>3º lugar</b><strong>${DINHEIRO}5</strong><small>dinheiro</small></div></div>
     <ul class="cpa-regras">
-      <li><b>Como é o jogo:</b> os dois jogadores respondem as <b>mesmas 10 perguntas</b>, tiradas das lições do 4º trimestre de 2026. Ganha quem fizer mais pontos (acerto e rapidez).</li>
-      <li><b>Ajudas da Copa:</b> em cada jogo você pode usar <b>uma de cada ajuda</b> (Meio a meio, Pontos em dobro, Segunda chance e Pular). São um benefício da Copa: não gastam as suas ajudas conquistadas e voltam a cada jogo.</li>
+      <li><b>Como é o jogo:</b> os dois jogadores respondem as <b>perguntas do quiz do dia</b> (o mesmo quiz da lição daquele dia). Ganha quem fizer mais pontos (acerto e rapidez).</li>
+      <li><b>Sem ajudas:</b> enquanto a Copa estiver acontecendo (3 a 17 de janeiro), <b>todas as ajudas ficam desligadas</b> no quiz, para todos os jogadores, mesmo para quem não está na Copa. As ajudas guardadas continuam guardadas para depois.</li>
       <li><b>Quando jogar:</b> no dia do jogo, a qualquer hora até 23:59 (na disputa do 3º lugar, até as 16h). O placar do adversário só aparece quando os dois terminam.</li>
       <li><b>Fase de grupos:</b> vitória 3 pontos, empate 1, derrota 0. Os 2 primeiros de cada grupo vão para as oitavas.</li>
       <li><b>Desempate no grupo:</b> pontos, saldo, total de acertos, confronto direto e, por fim, sorteio.</li>
@@ -23080,6 +23130,19 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 .dsf-t b{font-size:14px;color:#2B2580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsf-t small{font-size:11.5px;color:#6B67A8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dsf-ok{flex:none;font-size:11px;font-weight:800;color:#2B2580;border:1px solid #2B2580;border-radius:99px;padding:3px 8px;background:#fff}
+</style>
+<style>
+.av-asas path{stroke:#8E99C9;stroke-width:.14;stroke-linejoin:round}
+.av-asas .asx-h{fill:none;stroke:#A9B3DA;stroke-width:.12;opacity:.8}
+.av-asas .asx-b{stroke:#8E99C9;stroke-width:.16}
+.av-asas .asx-e,.av-asas .asx-d{transform-box:view-box}
+.av-asas .asx-e{transform-origin:8.6px 13.2px;animation:asxE 2.4s cubic-bezier(.45,0,.35,1) infinite}
+.av-asas .asx-d{transform-origin:13.4px 13.2px;animation:asxD 2.4s cubic-bezier(.45,0,.35,1) infinite}
+.av-asas .asx-luz{animation:asxLuz 2.4s ease-in-out infinite}
+@keyframes asxE{0%,100%{transform:rotate(7deg) scale(1,1)}45%{transform:rotate(-15deg) scale(.88,1.04)}60%{transform:rotate(-13deg) scale(.9,1.03)}}
+@keyframes asxD{0%,100%{transform:rotate(-7deg) scale(1,1)}45%{transform:rotate(15deg) scale(.88,1.04)}60%{transform:rotate(13deg) scale(.9,1.03)}}
+@keyframes asxLuz{0%,100%{opacity:.7}45%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.av-asas .asx-e,.av-asas .asx-d,.av-asas .asx-luz{animation:none}}
 </style>
 </body>
 </html>
