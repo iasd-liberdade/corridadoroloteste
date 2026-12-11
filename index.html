@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.113809">
+<meta name="versao" content="20261211.130916">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -24,7 +24,7 @@
 })();
 </script>
 <title>[TESTE] Corrida do Rolo · Quiz da Lição</title>
-<meta name="theme-color" content="#4C489A">
+<meta name="theme-color" content="#36337A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quiz da Lição">
@@ -23276,6 +23276,18 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 .cpa-meu small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#6B67A8 !important;opacity:1 !important}
 .cpa-meu b,.cpa-meu span{color:#2B2580 !important}
 .cpa-meu b{font-size:15px}
+</style>
+<style>
+/* papel de parede: anil escuro -> anil claro */
+html body,html body[data-tela]{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#2F2B6E 0%,#3F3B8A 35%,#4F4EA6 65%,#6164C2 100%) !important;background-attachment:fixed !important}
+html body::before{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#2F2B6E 0%,#3F3B8A 35%,#4F4EA6 65%,#6164C2 100%) !important}
+html{background:#2F2B6E}
+/* barra de cima e menu: mais escuros, sólidos */
+html body .topbar,html body .v4-hud{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-bottom-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body .topbar::before{background:#403C8A !important}
+html body .bottomnav{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-top-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+/* corrida: cartão das pistas na cor do cartão do Início (sem o lilás claro) */
+html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1):not(#zz2){background:linear-gradient(180deg,#4A4AA0,#414292) !important}
 </style>
 </body>
 </html>
