@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261212.150730">
+<meta name="versao" content="20261212.151737">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -23335,6 +23335,12 @@ html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1):not
 </style>
 <style>
 html body svg.avatar:has(.av-asas2){overflow:visible !important}
+/* batida mais suave e natural (só gira a partir das costas, sem achatar: nada de "torcer" a asa) */
+.av-asas2 .asx-e{animation:asxE2 3s ease-in-out infinite !important}
+.av-asas2 .asx-d{animation:asxD2 3s ease-in-out infinite !important}
+@keyframes asxE2{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-8deg)}}
+@keyframes asxD2{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.av-asas2 .asx-e,.av-asas2 .asx-d{animation:none !important}}
 .av-asas2 image{image-rendering:auto}
 </style>
 <style>
