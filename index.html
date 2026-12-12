@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261212.041621">
+<meta name="versao" content="20261212.042925">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14222,6 +14222,25 @@ const MOV_QUADROS = { marcha: ["passoA", "passoB"], salto: ["agacha", "salto"], 
    Tudo é desenhado por cima do boneco, em unidades do desenho (o boneco ocupa de 0 a 22 na largura e de 0 a 30 na altura).
    "atras" fica atrás do boneco e "frente" passa na frente dele. Parado (sem animação), cada peça fica onde foi desenhada. */
 let _avMasc = 0;
+/* acessórios em imagem: w,h = tamanho (com margem m) em quadradinhos do ícone; g = onde a mão segura [linha, coluna]; o = lugar fixo [linha, coluna] */
+const ITEM_VET = {"trigo":{"w":15,"h":16,"m":3,"g":[6.6,4.5]},"pena":{"w":15,"h":16,"m":3,"g":[8.6,1.4]},"cajado":{"w":11,"h":26,"m":3,"g":[8.5,3.5]},"jarro":{"w":14,"h":14,"m":3,"g":[5.6,1.4]},"peixe":{"w":17,"h":12,"m":3,"g":[3,9.4]},"tamborim":{"w":15,"h":15,"m":3,"g":[7.4,4]},"coracao":{"w":15,"h":14,"m":3,"g":[6.4,4.5]},"pao":{"w":17,"h":12,"m":3,"g":[4.2,5.5]},"rolo":{"w":15,"h":14,"m":3,"g":[4,1]},"lampada":{"w":16,"h":14,"m":3,"g":[4.4,5]},"pomba":{"w":20,"h":17,"m":3,"g":[8.6,6.4]},"trombeta":{"w":17,"h":17,"m":3,"g":[6.6,4.4]},"estrela":{"w":15,"h":15,"m":3,"g":[7.4,4.5]},"harpa":{"w":15,"h":15,"m":3,"g":[7.4,2]},"ovelha":{"w":19,"h":16,"m":3,"o":[30,0]},"candelabro":{"w":15,"h":16,"m":3,"g":[8.8,4.5]},"coroa":{"w":17,"h":12,"m":3,"o":[0,10.5]}};
+function itemVetSVG(ac, lado, p0){
+  const v = ac && ITEM_VET[ac.id]; if(!v) return "";
+  const sx = x => p0 && p0.cr && p0.cr.lg ? 16 + (x - 16) * p0.cr.lg : x;
+  let col, lin, mao = null;
+  if(v.o){ lin = v.o[0]; col = v.o[1]; }
+  else { const hx = lado === "d" ? sx(25.3) : sx(9), hy = lado === "d" ? 26.2 : 30.1; lin = hy - v.g[0]; col = hx - v.g[1]; mao = [hx, hy]; }
+  const X = u => (.75 * u - 1).toFixed(3), Y = u => (.75 * u).toFixed(3);
+  let h = `<image class="av-item" href="figs/x/ac_${ac.id}.webp" x="${X(col - v.m)}" y="${Y(lin - v.m)}" width="${(.75 * v.w).toFixed(3)}" height="${(.75 * v.h).toFixed(3)}" preserveAspectRatio="none"/>`;
+  /* na mão: um pouco maior que o desenho em pixel, crescendo a partir de onde a mão segura */
+  if(mao){ const gx = X(mao[0]), gy = Y(mao[1]), k = ac.id === "cajado" ? 1 : 1.25; h = `<g transform="translate(${gx} ${gy}) scale(${k}) translate(${-gx} ${-gy})">${h}</g>`; }
+  if(mao){
+    /* a mão por cima do objeto, na cor da pele do personagem */
+    const pele = (p0 && p0.pele) || "#E0A878", cx = lado === "d" ? .75 * sx(23.45) - 1 : .75 * mao[0] - 1, cy = lado === "d" ? .75 * 26.95 : .75 * mao[1];
+    h += `<ellipse cx="${cx.toFixed(3)}" cy="${cy.toFixed(3)}" rx="1.1" ry=".86" fill="#2A1E3A" opacity=".55"/><ellipse cx="${cx.toFixed(3)}" cy="${cy.toFixed(3)}" rx=".98" ry=".76" fill="${pele}"/><ellipse cx="${(cx - .25).toFixed(3)}" cy="${(cy - .25).toFixed(3)}" rx=".45" ry=".3" fill="#FFFFFF" opacity=".28"/>`;
+  }
+  return `<g class="av-itemv" shape-rendering="geometricPrecision">${h}</g>`;
+}
 /* Par de Asas: duas asas de penas (coberteiras, secundárias e primárias), com degradê e haste, que batem devagar a partir das costas */
 let _asasN = 0, _asasMolde = null;
 /* asa esquerda em imagem (figs/x/asa_arcanjo.webp); a direita é o espelho. Raiz nas costas em (8.6, 13.2), um pouco maior que o quadro */
@@ -14403,9 +14422,13 @@ function avatarSVG(id, rotulo, nivel, nvAcess, mov){
   const acLoja = acTok && typeof LOJA_AC !== "undefined" ? LOJA_AC[acTok] : null;
   const ac = acessorioDe(p0.id, nvAcess != null ? nvAcess : nv), montado = !!(ac && ac.montaria);
   const asasVet = !!(acLoja && acLoja.emb === "asas") && mov !== "dormir" && !montado;
-  const p1 = asasVet ? p0 : acLoja ? Object.assign({}, p0, { id: p0.id + "+" + acLoja.id, modelo: p0.modelo || p0.id, emb2: acLoja.emb, emb2o: acLoja.o, emb2atras: !!acLoja.atras, semGuardar: amostra }) : (ac && ac.variante ? ac.variante(p0) : p0);
+  const movAtivo = !!(mov && !montado && ((typeof MOV_ART !== "undefined" && MOV_ART[mov]) || (typeof MOV_QUADROS !== "undefined" && MOV_QUADROS[mov])));
+  const acVet = !asasVet && acLoja && typeof ITEM_VET !== "undefined" && ITEM_VET[acLoja.id] && !movAtivo && mov !== "dormir" && !montado ? acLoja : null;
+  const p1 = asasVet || acVet ? p0 : acLoja ? Object.assign({}, p0, { id: p0.id + "+" + acLoja.id, modelo: p0.modelo || p0.id, emb2: acLoja.emb, emb2o: acLoja.o, emb2atras: !!acLoja.atras, semGuardar: amostra }) : (ac && ac.variante ? ac.variante(p0) : p0);
   const maoAc = maoTok && maoTok !== "-" && typeof LOJA_AC !== "undefined" && naMao(maoTok) ? LOJA_AC[maoTok] : null, maoVazia = maoTok === "-";
-  const p = (maoAc || maoVazia) && !montado ? Object.assign({}, p1, { id: p1.id + "+m" + (maoAc ? maoAc.id : "0"), modelo: p1.modelo || p0.modelo || p0.id, emb: maoAc ? maoAc.emb : null, embMao: !!maoAc, semGuardar: !!p1.semGuardar || amostra }) : p1;
+  const maoVet = maoAc && typeof ITEM_VET !== "undefined" && ITEM_VET[maoAc.id] && !movAtivo && mov !== "dormir" && !montado ? maoAc : null;
+  const p = (maoAc || maoVazia) && !montado ? Object.assign({}, p1, { id: p1.id + "+m" + (maoAc && !maoVet ? maoAc.id : "0"), modelo: p1.modelo || p0.modelo || p0.id, emb: maoAc && !maoVet ? maoAc.emb : null, embMao: !!maoAc && !maoVet, semGuardar: !!p1.semGuardar || amostra }) : p1;
+  const itensVet = itemVetSVG(acVet, "e", p0) + itemVetSVG(maoVet, "d", p0);
   const lbl = String(rotulo || p.nome).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) + (acLoja ? ", com " + acLoja.nome.toLowerCase() : ac ? ", " + ac.rotulo : "") + (maoAc ? ", e " + maoAc.nome.toLowerCase() + " na outra mão" : "");
   const raro = !!p.nivel, lend = !!p.lendario;
   const efeito = mov === "dormir" ? null : efeitoDaLoja(p0);      // personagem da loja: brilho holográfico, base de luz e o efeito próprio dele
@@ -14463,7 +14486,7 @@ function avatarSVG(id, rotulo, nivel, nvAcess, mov){
     + `<ellipse class="avl avl-pulsa" cx="11" cy="13.5" rx="13" ry="14.5" fill="url(#avg${uid})" style="--dl:0s;--du:4.2s" shape-rendering="geometricPrecision"/><g class="av-ped" shape-rendering="geometricPrecision"><ellipse cx="11" cy="28.2" rx="9.6" ry="2" fill="${efeito.cor}" opacity=".3"/><ellipse class="av-ped-anel" cx="11" cy="28.2" rx="8.8" ry="1.7" fill="none" stroke="${efeito.cor}" stroke-width=".45" opacity=".85"/></g>` : "";
   const boneco = montado
     ? `<ellipse cx="11" cy="28.4" rx="9.4" ry="1.1" fill="rgba(20,18,60,.32)" shape-rendering="geometricPrecision"/><g class="av-corpo"><g transform="translate(1.3 2.4) scale(.7)">${corpo}</g><image class="av-montaria" href="${JUMENTO_PNG}" x="-.5" y="11.5" width="23" height="17" preserveAspectRatio="none"/></g>`
-    : base + sombra + (efeito ? `<g class="av-loja-atras" shape-rendering="geometricPrecision">${efeito.atras}</g>` : "") + (asasVet ? asasSVG() : "") + (temGesto ? `<g class="av-corpo">${corpo}</g>` : corpo)
+    : base + sombra + (efeito ? `<g class="av-loja-atras" shape-rendering="geometricPrecision">${efeito.atras}</g>` : "") + (asasVet ? asasSVG() : "") + (temGesto ? `<g class="av-corpo">${corpo}${itensVet}</g>` : corpo + itensVet)
       + (efeito ? holo + `<g class="av-loja-frente" shape-rendering="geometricPrecision">${efeito.frente}</g>` : "");
   const selo = nv > 0 ? `<g class="av-nivel" shape-rendering="geometricPrecision"><circle cx="19.3" cy="26" r="3.7" fill="#F2BE2E" stroke="#3A2A00" stroke-width=".7"/><text x="19.3" y="27.8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.2" fill="#3A2A00">${nv}</text></g>` : "";
   return `<svg viewBox="-1 -1 24 31" class="avatar${raro ? " raro" : ""}${artic ? " art" : ""}${lend ? " lendario" : ""}${efeito ? " loja" : ""}" role="img" aria-label="${lbl}${nv > 0 ? ", nível " + nv : ""}${lend ? ", personagem lendário" : raro ? ", personagem raro" : efeito ? ", personagem da loja, com o efeito " + efeito.nome : ""}" style="overflow:visible;--d:-${atraso}s">${aura}${brilho}${boneco}${selo}</svg>`;
