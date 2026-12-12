@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261212.040517">
+<meta name="versao" content="20261212.041621">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14224,10 +14224,10 @@ const MOV_QUADROS = { marcha: ["passoA", "passoB"], salto: ["agacha", "salto"], 
 let _avMasc = 0;
 /* Par de Asas: duas asas de penas (coberteiras, secundárias e primárias), com degradê e haste, que batem devagar a partir das costas */
 let _asasN = 0, _asasMolde = null;
-/* asa esquerda em imagem (figs/x/asa_anjo.webp); a direita é o espelho. Raiz nas costas em (8.6, 13.2), um pouco maior que o quadro */
+/* asa esquerda em imagem (figs/x/asa_arcanjo.webp); a direita é o espelho. Raiz nas costas em (8.6, 13.2), um pouco maior que o quadro */
 function asasSVG(){
-  const R = [8.6, 13.2], s = 1.12, b = { x: -2.4583, y: 5.2292, w: 11.8542, h: 15.0833 };
-  const img = `<g transform="translate(${R[0]} ${R[1]}) scale(${s}) translate(${-R[0]} ${-R[1]})"><image href="figs/x/asa_anjo.webp" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/></g>`;
+  const R = [8.6, 13.2], s = 1.12, b = { x: -7.0625, y: -3.0625, w: 16.2083, h: 23.5208 };
+  const img = `<g transform="translate(${R[0]} ${R[1]}) scale(${s}) translate(${-R[0]} ${-R[1]})"><image href="figs/x/asa_arcanjo.webp" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/></g>`;
   return `<g class="av-asas av-asas2"><g class="asx-e">${img}</g><g class="asx-d"><g transform="translate(22 0) scale(-1 1)">${img}</g></g></g>`;
 }
 function asasSVG_vetor(){
