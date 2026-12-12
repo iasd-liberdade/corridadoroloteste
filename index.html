@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261212.042925">
+<meta name="versao" content="20261212.043415">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14223,7 +14223,7 @@ const MOV_QUADROS = { marcha: ["passoA", "passoB"], salto: ["agacha", "salto"], 
    "atras" fica atrás do boneco e "frente" passa na frente dele. Parado (sem animação), cada peça fica onde foi desenhada. */
 let _avMasc = 0;
 /* acessórios em imagem: w,h = tamanho (com margem m) em quadradinhos do ícone; g = onde a mão segura [linha, coluna]; o = lugar fixo [linha, coluna] */
-const ITEM_VET = {"trigo":{"w":15,"h":16,"m":3,"g":[6.6,4.5]},"pena":{"w":15,"h":16,"m":3,"g":[8.6,1.4]},"cajado":{"w":11,"h":26,"m":3,"g":[8.5,3.5]},"jarro":{"w":14,"h":14,"m":3,"g":[5.6,1.4]},"peixe":{"w":17,"h":12,"m":3,"g":[3,9.4]},"tamborim":{"w":15,"h":15,"m":3,"g":[7.4,4]},"coracao":{"w":15,"h":14,"m":3,"g":[6.4,4.5]},"pao":{"w":17,"h":12,"m":3,"g":[4.2,5.5]},"rolo":{"w":15,"h":14,"m":3,"g":[4,1]},"lampada":{"w":16,"h":14,"m":3,"g":[4.4,5]},"pomba":{"w":20,"h":17,"m":3,"g":[8.6,6.4]},"trombeta":{"w":17,"h":17,"m":3,"g":[6.6,4.4]},"estrela":{"w":15,"h":15,"m":3,"g":[7.4,4.5]},"harpa":{"w":15,"h":15,"m":3,"g":[7.4,2]},"ovelha":{"w":19,"h":16,"m":3,"o":[30,0]},"candelabro":{"w":15,"h":16,"m":3,"g":[8.8,4.5]},"coroa":{"w":17,"h":12,"m":3,"o":[0,10.5]}};
+const ITEM_VET = {"trigo":{"w":15,"h":16,"m":3,"g":[6.6,4.5]},"pena":{"w":15,"h":16,"m":3,"g":[8.6,1.4]},"cajado":{"w":11,"h":26,"m":3,"g":[8.5,3.5]},"jarro":{"w":14,"h":14,"m":3,"g":[5.6,1.4]},"peixe":{"w":17,"h":12,"m":3,"g":[3,9.4]},"tamborim":{"w":15,"h":15,"m":3,"g":[7.4,4]},"coracao":{"w":15,"h":14,"m":3,"g":[6.4,4.5]},"pao":{"w":17,"h":12,"m":3,"g":[4.2,5.5]},"rolo":{"w":15,"h":14,"m":3,"g":[4,1]},"lampada":{"w":16,"h":14,"m":3,"g":[4.4,5]},"pomba":{"w":20,"h":17,"m":3,"g":[8.6,6.4]},"trombeta":{"w":17,"h":17,"m":3,"g":[6.6,4.4]},"estrela":{"w":15,"h":15,"m":3,"g":[7.4,4.5]},"harpa":{"w":15,"h":15,"m":3,"g":[7.4,2]},"ovelha":{"w":19,"h":16,"m":3,"o":[28.3,0]},"candelabro":{"w":15,"h":16,"m":3,"g":[8.8,4.5]},"coroa":{"w":17,"h":12,"m":3,"o":[0,10.5]}};
 function itemVetSVG(ac, lado, p0){
   const v = ac && ITEM_VET[ac.id]; if(!v) return "";
   const sx = x => p0 && p0.cr && p0.cr.lg ? 16 + (x - 16) * p0.cr.lg : x;
