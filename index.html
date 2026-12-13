@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261213.034817">
+<meta name="versao" content="20261213.035446">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14233,7 +14233,7 @@ function itemNovoSVG(ac, atras){
   const an = ac.id === "louros" ? `<animateTransform attributeName="transform" type="rotate" values="-2 ${ox} ${oy};2 ${ox} ${oy};-2 ${ox} ${oy}" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>`
     : ac.id === "aureola" ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 -.45;0 0" dur="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>`
     : ac.id === "arcoiris" ? `<animate attributeName="opacity" values=".78;1;.78" dur="3s" repeatCount="indefinite"/>` : "";
-  return `<g class="av-novo an-${ac.id}" shape-rendering="geometricPrecision">${an}<image href="figs/x/ac_${ac.id}.webp" x="${(.75 * x0 - 1).toFixed(3)}" y="${(.75 * y0).toFixed(3)}" width="${(.75 * v.w * e).toFixed(3)}" height="${(.75 * v.h * e).toFixed(3)}" preserveAspectRatio="none"/></g>`;
+  return `<g class="av-novo an-${ac.id}" shape-rendering="geometricPrecision"><svg x="0" y="0" width="22" height="30" overflow="visible" style="overflow:visible"><g>${an}<image href="figs/x/ac_${ac.id}.webp" x="${(.75 * x0 - 1).toFixed(3)}" y="${(.75 * y0).toFixed(3)}" width="${(.75 * v.w * e).toFixed(3)}" height="${(.75 * v.h * e).toFixed(3)}" preserveAspectRatio="none"/></g></svg></g>`;
 }
 function itemVetSVG(ac, lado, p0){
   if(ac && typeof ITEM_NOVO !== "undefined" && ITEM_NOVO[ac.id]) return itemNovoSVG(ac, false);
@@ -14261,7 +14261,8 @@ function asasSVG(){
   const img = `<g transform="translate(${R[0]} ${R[1]}) scale(${s}) translate(${-R[0]} ${-R[1]})"><image href="figs/x/asa_arcanjo.webp" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/></g>`;
   /* a batida usa a animação do próprio SVG (gira em volta da raiz nas costas): no iPhone o transform-origin do CSS sai deslocado e desalinhava as asas */
   const bat = (a, x) => `<animateTransform attributeName="transform" type="rotate" values="${a} ${x} ${R[1]};${-2 * a} ${x} ${R[1]};${a} ${x} ${R[1]}" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
-  return `<g class="av-asas av-asas2"><g class="asx-e">${bat(4, R[0])}${img}</g><g class="asx-d">${bat(-4, 22 - R[0])}<g transform="translate(22 0) scale(-1 1)">${img}</g></g></g>`;
+  /* tudo dentro de um <svg> sem viewBox: assim o ponto (0,0) é o mesmo em qualquer navegador (no iPhone o viewBox começando em -1 deslocava os giros) */
+  return `<g class="av-asas av-asas2"><svg x="0" y="0" width="22" height="30" overflow="visible" style="overflow:visible"><g class="asx-e"><g>${bat(4, R[0])}${img}</g></g><g class="asx-d"><g>${bat(-4, 22 - R[0])}<g transform="translate(22 0) scale(-1 1)">${img}</g></g></g></svg></g>`;
 }
 function asasSVG_vetor(){
   if(!_asasMolde){
@@ -23342,7 +23343,7 @@ html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1):not
 <style>
 html body svg.avatar:has(.av-asas2){overflow:visible !important}
 /* batida mais suave e natural (só gira a partir das costas, sem achatar: nada de "torcer" a asa) */
-.av-asas2 .asx-e,.av-asas2 .asx-d{animation:none !important}
+.av-asas2 .asx-e,.av-asas2 .asx-d{animation:none !important;transform:none !important;transform-origin:0 0 !important}
 .av-asas2 image{image-rendering:auto}
 </style>
 <style>
