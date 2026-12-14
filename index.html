@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261214.194001">
+<meta name="versao" content="20261214.201554">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7426,6 +7426,11 @@ html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mu
 .ig-lista .ig-item{flex-wrap:wrap}
 .ig-lista .ig-item .info{flex:1 1 180px}
 .ig-lista .ig-item .info span{display:block}
+.ts-salas,.ts-pes{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto;margin:6px 0 10px;padding:2px}
+.ts-salas small,.ts-pes small{opacity:.8}
+.ts-aviso{color:#C8344A}
+.ts-conta{margin:4px 0 8px;font-weight:700}
+.ts-salas input,.ts-pes input{accent-color:#2B2580;width:20px;height:20px}
 </style>
 </head>
 <body class="sem-menu">
@@ -9085,7 +9090,8 @@ function modalNovoConvite(g, depois){
 async function painelIgreja(c, igId, master){
   c.innerHTML = `<section class="panel"><p class="vazio">Carregando…</p></section>`;
   let g, jog = [], convs = [];
-  try{ [g, jog, convs] = await Promise.all([DB.getIgreja(igId), DB.usuariosDaIgreja(igId), DB.convitesDaIgreja(igId), master && !VALORES ? carregarValores() : null]); }
+  let salasT = [];
+  try{ [g, jog, convs, , salasT] = await Promise.all([DB.getIgreja(igId), DB.usuariosDaIgreja(igId), DB.convitesDaIgreja(igId), master && !VALORES ? carregarValores() : null, master ? DB.listarSalas() : []]); }
   catch(e){ c.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p></section>`; return; }
   if(!g){ c.innerHTML = `<section class="panel"><p class="vazio">Igreja não encontrada.</p></section>`; return; }
   if(IGREJA && IGREJA.id === g.id) IGREJA = g;
@@ -9121,7 +9127,7 @@ async function painelIgreja(c, igId, master){
       ${jog.length ? `<ul class="lista">${jog.map(linhaJog).join("")}</ul>` : `<p class="vazio">Ninguém entrou com código ainda.</p>`}
       ${g.id === IGREJA_PADRAO ? `<p class="note">Os jogadores que já estavam no jogo antes dos códigos continuam na Liberdade, mesmo sem aparecer nesta lista.</p>` : ""}</section>
     ${usados.length ? `<section class="panel larga"><h3 class="h3">Códigos usados</h3><ul class="lista">${usados.map(x => `<li><div class="info"><strong class="conv-mini usado">${esc(codigoFmt(x.id))}</strong><span>usado por ${esc(x.usadoNome || "?")}${x.usadoMs ? " em " + dataBR(x.usadoMs) : ""}${x.nome ? " · era para " + esc(x.nome) : ""}</span></div></li>`).join("")}</ul></section>` : ""}
-    ${master ? htmlLicencaMaster(g, jog.length) : ""}`;
+    ${master ? htmlSalasMaster(g, salasT) + htmlLicencaMaster(g, jog.length) : ""}`;
   const recarregar = () => painelIgreja(c, igId, master);
   const add = c.querySelector("#igAdd");
   if(add) add.onclick = () => { if(cheio){ aviso(qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas livres já têm código esperando uso. Cancele um código ou aumente o limite."); return; } modalNovoConvite(g, recarregar); };
@@ -9141,7 +9147,7 @@ async function painelIgreja(c, igId, master){
       aviso((u.nome || "Jogador") + " saiu da igreja"); recarregar();
     }catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
   });
-  if(master) ligarLicencaMaster(c, g, jog, recarregar);
+  if(master){ ligarLicencaMaster(c, g, jog, recarregar); ligarSalasMaster(c, g, salasT, recarregar); }
 }
 async function admMinhaIgreja(){
   const c = $("admC");
@@ -9151,6 +9157,90 @@ async function admMinhaIgreja(){
 
 /* ---------- Master: licenças das igrejas ---------- */
 let admIgSel = null, VALORES = null;
+/* ---------- Salas da igreja (master): sala de entrada e trazer salas que já existem ---------- */
+function htmlSalasMaster(g, salasT){
+  const minhas = salasT.filter(s => !s.global && s.id !== SALA_GLOBAL_ID && igrejaDaSala(s) === g.id).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  return `<section class="panel larga"><h3 class="h3">Salas da igreja (${minhas.length})</h3>
+    ${minhas.length ? `<ul class="lista">${minhas.map(s => `<li><div class="info"><strong>${esc(s.nome)}</strong><span>${s.id === g.sala ? "Sala de entrada: quem usa o código entra nela" : "código da sala " + esc(s.codigo || "")}</span></div>${s.id === g.sala ? '<b class="badge adm">Entrada</b>' : `<button class="btn btn-ghost btn-sm" data-entrada="${esc(s.id)}">Usar como entrada</button>`}</li>`).join("")}</ul>`
+      : `<p class="vazio">Nenhuma sala nesta igreja ainda.</p>`}
+    <div class="btn-row uma"><button class="btn btn-main" id="igTrazer">Trazer salas para esta igreja</button></div>
+    <p class="note">Os jogadores das salas trazidas passam a ser desta igreja e ocupam vagas da licença.</p></section>`;
+}
+function ligarSalasMaster(c, g, salasT, recarregar){
+  c.querySelectorAll("[data-entrada]").forEach(b => b.onclick = async () => {
+    const s = salasT.find(x => x.id === b.dataset.entrada); ocupado(b, true);
+    try{ await DB.salvarIgreja(g.id, { sala: s.id, salaNome: s.nome || "" }); aviso("Sala de entrada: " + s.nome); recarregar(); }catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
+  });
+  const t = c.querySelector("#igTrazer"); if(t) t.onclick = () => modalTrazerSalas(g, salasT, recarregar);
+}
+async function modalTrazerSalas(g, salasT, recarregar){
+  let igs = [];
+  try{ igs = await DB.listarIgrejas(); }catch(e){}
+  const nomeIg = id => ((igs.find(x => x.id === id) || {}).nome) || (id === IGREJA_PADRAO ? "Liberdade" : id);
+  const outras = salasT.filter(s => !s.global && s.id !== SALA_GLOBAL_ID && igrejaDaSala(s) !== g.id).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  modal("Trazer salas para " + g.nome, `<div id="tsC">
+      <p class="muted small" style="margin-top:0">Escolha as salas. Na próxima tela você vê quem vem junto antes de confirmar.</p>
+      ${outras.length ? `<div class="ts-salas">${outras.map(s => `<label class="check"><input type="checkbox" value="${esc(s.id)}"><span><b>${esc(s.nome)}</b> <small>· hoje na ${esc(nomeIg(igrejaDaSala(s)))}</small></span></label>`).join("")}</div>` : `<p class="vazio">Não há outras salas no jogo.</p>`}
+      <p class="erro" id="tsErro"></p><div class="btn-row uma"><button class="btn btn-main" id="tsVer">Ver os jogadores</button></div></div>`, (m, fechar) => {
+    const box = m.querySelector("#tsC");
+    m.querySelector("#tsVer").onclick = async () => {
+      const sel = [...box.querySelectorAll(".ts-salas input:checked")].map(i => i.value);
+      if(!sel.length){ m.querySelector("#tsErro").textContent = "Marque pelo menos uma sala."; return; }
+      const b = m.querySelector("#tsVer"); ocupado(b, true);
+      let mems, us;
+      try{ [mems, us] = await Promise.all([DB.todosMembros(), DB.listarUsuarios()]); }catch(e){ m.querySelector("#tsErro").textContent = erroMsg(e); ocupado(b, false); return; }
+      const selSet = new Set(sel), salaMap = {}; salasT.forEach(s => salaMap[s.id] = s);
+      const uMap = {}; us.forEach(u => uMap[u.id] = u);
+      /* quem vem: membros (ativos e pedidos) das salas marcadas; o master fica como está */
+      const uids = [...new Set(mems.filter(x => selSet.has(x.salaId)).map(x => x.uid))].filter(id => uMap[id] && !uMap[id].master);
+      const pessoas = uids.map(id => {
+        const u = uMap[id];
+        const fora = mems.filter(x => x.uid === id && !selSet.has(x.salaId) && salaMap[x.salaId] && !salaMap[x.salaId].global && igrejaDaSala(salaMap[x.salaId]) !== g.id).map(x => salaMap[x.salaId].nome);
+        return { id, nome: u.nome || "(sem nome)", profeta: u.profeta, atual: u.igreja || IGREJA_PADRAO, fora, ja: u.igreja === g.id };
+      }).sort((a, b) => (b.fora.length > 0) - (a.fora.length > 0) || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+      const masters = [...new Set(mems.filter(x => selSet.has(x.salaId)).map(x => x.uid))].filter(id => uMap[id] && uMap[id].master).length;
+      const lim = +g.limite || 0, jaNa = us.filter(u => u.igreja === g.id).length;
+      const conta = () => jaNa + [...box.querySelectorAll(".ts-pes input:checked")].map(i => i.value).filter(id => !(uMap[id] && uMap[id].igreja === g.id)).length;
+      box.innerHTML = `<p class="muted small" style="margin-top:0">Salas: <b>${sel.map(id => esc(salaMap[id].nome)).join(", ")}</b>. Marcados passam para a <b>${esc(g.nome)}</b> e ocupam vaga. ${pessoas.some(p => p.fora.length) ? "Quem também está em sala de outra igreja vem <b>desmarcado</b>: se marcar, a pessoa sai daquela sala." : ""} Desmarcados saem das salas trazidas e continuam na igreja de hoje.${masters ? " Contas master ficam como estão." : ""}</p>
+        <p class="ts-conta" id="tsConta"></p>
+        <div class="btn-row"><button class="btn btn-ghost btn-sm" id="tsTodos">Marcar todos</button><button class="btn btn-ghost btn-sm" id="tsNenhum">Desmarcar todos</button></div>
+        <div class="ts-pes">${pessoas.map(p => `<label class="check"><input type="checkbox" value="${esc(p.id)}" ${p.fora.length ? "" : "checked"}><span><b>${esc(p.nome)}</b>${p.fora.length ? ` <small class="ts-aviso">· também em ${esc(p.fora.join(", "))}</small>` : ""}</span></label>`).join("") || `<p class="vazio">Ninguém nessas salas.</p>`}</div>
+        <p class="erro" id="tsErro2"></p><div class="btn-row uma"><button class="btn btn-main" id="tsOk">Confirmar</button></div>`;
+      const atual = () => { const n = conta(), el = box.querySelector("#tsConta"); el.innerHTML = `A ${esc(g.nome)} fica com <b>${n}</b>${lim ? ` de ${lim} vagas` : " jogadores"}.${lim && n > lim ? ` <b class="ts-aviso">Passa do limite em ${n - lim}.</b>` : ""}`; };
+      box.querySelectorAll(".ts-pes input").forEach(i => i.onchange = atual); atual();
+      box.querySelector("#tsTodos").onclick = () => { box.querySelectorAll(".ts-pes input").forEach(i => i.checked = true); atual(); };
+      box.querySelector("#tsNenhum").onclick = () => { box.querySelectorAll(".ts-pes input").forEach(i => i.checked = false); atual(); };
+      box.querySelector("#tsOk").onclick = async () => {
+        const vem = new Set([...box.querySelectorAll(".ts-pes input:checked")].map(i => i.value));
+        const n = conta();
+        if(lim && n > lim && !(await confirmar("Passa do limite", `A ${g.nome} vai ficar com ${n} jogadores e a licença é de ${lim}. Continuar mesmo assim? (ninguém novo entra até sobrar vaga)`, "Continuar", "btn-main"))) return;
+        const ok = box.querySelector("#tsOk"); ocupado(ok, true); const er = box.querySelector("#tsErro2");
+        try{
+          let feito = 0; const total = sel.length + pessoas.length;
+          const passo = () => { feito++; ok.textContent = `Aguarde… ${Math.round(feito / total * 100)}%`; };
+          for(const id of sel){ await DB.salvarSala(id, { igreja: g.id }); salaMap[id].igreja = g.id; passo(); }
+          for(const p of pessoas){
+            if(vem.has(p.id)){
+              if(!p.ja) await DB.salvarUsuario(p.id, { igreja: g.id, aprovado: true });
+              uMap[p.id].igreja = g.id;
+              /* sai das salas de outras igrejas */
+              for(const x of mems.filter(x => x.uid === p.id && !selSet.has(x.salaId) && salaMap[x.salaId] && !salaMap[x.salaId].global && igrejaDaSala(salaMap[x.salaId]) !== g.id)) await DB.excluirMembro(x.salaId, p.id).catch(() => {});
+            } else {
+              for(const id of sel) if(mems.some(x => x.uid === p.id && x.salaId === id)) await DB.excluirMembro(id, p.id).catch(() => {});
+            }
+            passo();
+          }
+          /* acerta a contagem de vagas das igrejas que mudaram */
+          const cont = {}; Object.values(uMap).forEach(u => { if(u.igreja) cont[u.igreja] = (cont[u.igreja] || 0) + 1; });
+          for(const x of igs) if((+x.qtd || 0) !== (cont[x.id] || 0)) await DB.salvarIgreja(x.id, { qtd: cont[x.id] || 0 }).catch(e => console.warn("contagem", x.id, e));
+          if(!g.sala) await DB.salvarIgreja(g.id, { sala: sel[0], salaNome: salaMap[sel[0]].nome || "" });
+          fechar(); aviso(`${vem.size} jogador${vem.size === 1 ? "" : "es"} e ${sel.length} sala${sel.length === 1 ? "" : "s"} agora na ${g.nome}`); recarregar();
+          try{ await carregarSalas(); }catch(e){}
+        }catch(e){ er.textContent = erroMsg(e) + " (o que já foi feito fica; pode repetir para terminar)"; ocupado(ok, false); }
+      };
+    };
+  });
+}
 async function carregarValores(){ try{ VALORES = await DB.getValores(); }catch(e){ VALORES = {}; } return VALORES; }
 const valorDe = id => VALORES && VALORES[id] != null ? +VALORES[id] : null;
 const umMesDepois = ms => { const d = new Date(ms); d.setMonth(d.getMonth() + 1); return d.getTime(); };
@@ -9226,7 +9316,7 @@ function modalNovaIgreja(igs, liberdade){
     <div class="field"><label for="niValor">Mensalidade (R$)</label><input type="number" id="niValor" min="0" step="0.01" placeholder="Ex.: 50"></div>
     <div class="field"><label for="niAte">Válida até <small>(vazio = sem vencimento)</small></label><input type="date" id="niAte" value="${dataInput(ateIni)}"></div>
     ${liberdade ? `<div class="field"><label for="niSala">Sala em que entra quem usar o código</label><select id="niSala">${salasLib.map(s => `<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join("")}<option value="">Criar uma sala nova "Liberdade"</option></select></div>`
-      : `<p class="muted small">Uma sala com o nome da igreja é criada junto: é nela que entra quem usar o código (ranking, corrida e mural da igreja).</p>`}
+      : `<div class="field"><label for="niSalaNova">Sala da igreja</label><select id="niSalaNova"><option value="nova">Criar uma sala nova com o nome da igreja</option><option value="">Nenhuma agora (vou trazer salas que já existem)</option></select></div>`}
     <p class="erro" id="niErro"></p><div class="btn-row uma"><button class="btn btn-main" id="niOk">${liberdade ? "Cadastrar" : "Criar igreja"}</button></div>`, (m, fechar) => {
     const q = s => m.querySelector(s), er = q("#niErro");
     q("#niOk").onclick = async () => {
@@ -9240,6 +9330,7 @@ function modalNovaIgreja(igs, liberdade){
         if(await DB.getIgreja(id)){ er.textContent = "Já existe uma igreja com esse nome."; ocupado(b, false); return; }
         let salaId = liberdade ? q("#niSala").value : "", salaNome = "";
         if(salaId) salaNome = (salasLib.find(s => s.id === salaId) || {}).nome || "";
+        else if(!liberdade && q("#niSalaNova").value !== "nova"){ salaId = ""; }
         else {
           salaId = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); salaNome = nome;
           await DB.salvarSala(salaId, { nome, descricao: "Sala da igreja", codigo: await novoCodigoSala(), publica: false, global: false, dono: usuario.uid, donoNome: perfil.nome || "", criadaEm: Date.now(), igreja: id, admins: [] });
