@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261214.205028">
+<meta name="versao" content="20261214.215358">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7431,6 +7431,7 @@ html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mu
 .ts-aviso{color:#C8344A}
 .ts-conta{margin:4px 0 8px;font-weight:700}
 .ts-salas input,.ts-pes input{accent-color:#2B2580;width:20px;height:20px}
+.ig-voltar{margin:0 0 12px}
 </style>
 </head>
 <body class="sem-menu">
@@ -9115,9 +9116,9 @@ async function painelIgreja(c, igId, master){
     return `<li><div class="info"><strong class="conv-mini">${esc(codigoFmt(x.id))}</strong><span>${x.nome ? "para " + esc(x.nome) + " · " : ""}vale até ${horaBR(ate)} de ${dataBR(ate).slice(0, 5)}</span></div>
       <button class="btn btn-main btn-sm" data-cv-wa="${esc(x.id)}">WhatsApp</button><button class="btn btn-ghost btn-sm" data-cv-cp="${esc(x.id)}">Copiar</button><button class="btn btn-danger btn-sm" data-cancelar="${esc(x.id)}">Cancelar</button></li>`; };
   const cheio = lim && qtd + ativos.length >= lim;
-  c.innerHTML = `<section class="panel larga ig-card">
+  c.innerHTML = `${master ? `<div class="btn-row uma ig-voltar"><button class="btn btn-ghost" id="lgVoltar2">‹ Voltar para as igrejas</button></div>` : ""}<section class="panel larga ig-card">
       <div class="ig-topo"><div><small>${master ? "Igreja" : "Sua igreja"}</small><h3>${esc(g.nome)}</h3></div><span class="ig-sit ig-${lic.s}">${lic.s === "ok" ? "Em dia" : lic.s === "tolerancia" ? "Vencida" : "Bloqueada"}</span></div>
-      <div class="ig-vagas"><div class="ig-num"><b>${qtd}</b><span>${lim ? "de " + lim + " vagas usadas" : "jogadores (sem limite)"}</span></div>${lim ? `<div class="ig-barra" role="progressbar" aria-valuenow="${qtd}" aria-valuemin="0" aria-valuemax="${lim}"><i style="width:${pct}%"></i></div>` : ""}
+      <div class="ig-vagas"><div class="ig-num"><b>${qtd}</b><span>${lim ? "de " + lim + " vagas usadas" : (qtd === 1 ? "jogador" : "jogadores") + " (sem limite)"}</span></div>${lim ? `<div class="ig-barra" role="progressbar" aria-valuenow="${qtd}" aria-valuemin="0" aria-valuemax="${lim}"><i style="width:${pct}%"></i></div>` : ""}
         <small>${ativos.length ? `${ativos.length} código${ativos.length > 1 ? "s" : ""} esperando uso · ` : ""}${lim ? `${livres} vaga${livres === 1 ? "" : "s"} livre${livres === 1 ? "" : "s"}` : ""}</small></div>
       <p class="ig-lic">${esc(lic.t)}</p>
       <div class="btn-row uma"><button class="btn btn-main" id="igAdd" ${lic.s === "bloqueada" ? "disabled" : ""}>Adicionar jogador</button></div>
@@ -9128,9 +9129,9 @@ async function painelIgreja(c, igId, master){
       ${ativos.length ? `<ul class="lista ig-cods">${ativos.map(linhaCod).join("")}</ul>` : `<p class="vazio">Nenhum código em aberto. Toque em <b>Adicionar jogador</b> para gerar um.</p>`}</section>
     <section class="panel larga"><h3 class="h3">Jogadores (${jog.length})</h3>
       ${jog.length ? `<ul class="lista">${jog.map(linhaJog).join("")}</ul>` : `<p class="vazio">Ninguém entrou com código ainda.</p>`}
-      ${g.id === IGREJA_PADRAO ? `<p class="note">Os jogadores que já estavam no jogo antes dos códigos continuam na Liberdade, mesmo sem aparecer nesta lista.</p>` : ""}</section>
+      ${g.id === IGREJA_PADRAO && !g.migrado ? `<p class="note">Os jogadores que já estavam no jogo antes dos códigos continuam na Liberdade, mesmo sem aparecer nesta lista.</p>` : ""}</section>
     ${usados.length ? `<section class="panel larga"><h3 class="h3">Códigos usados</h3><ul class="lista">${usados.map(x => `<li><div class="info"><strong class="conv-mini usado">${esc(codigoFmt(x.id))}</strong><span>usado por ${esc(x.usadoNome || "?")}${x.usadoMs ? " em " + dataBR(x.usadoMs) : ""}${x.nome ? " · era para " + esc(x.nome) : ""}</span></div></li>`).join("")}</ul></section>` : ""}
-    ${master ? `<div class="btn-row uma"><button class="btn btn-ghost" id="lgVoltar2">‹ Voltar para as igrejas</button></div>` : ""}`;
+`;
   const recarregar = () => painelIgreja(c, igId, master);
   const add = c.querySelector("#igAdd");
   if(add) add.onclick = () => { if(cheio){ aviso(qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas livres já têm código esperando uso. Cancele um código ou aumente o limite."); return; } modalNovoConvite(g, recarregar); };
@@ -9301,11 +9302,11 @@ function htmlLicencaMaster(g, nJog){
     <p class="erro" id="lgErro"></p>
     <div class="btn-row"><button class="btn btn-main" id="lgSalvar">Salvar licença</button><button class="btn btn-ghost" id="lgRenovar">Renovar +1 mês</button></div>
     <p class="note">Vagas contadas: <b>${+g.qtd || 0}</b> · jogadores com esta igreja no perfil: <b>${nJog}</b>${(+g.qtd || 0) !== nJog ? ` <button class="linkish" id="lgRecontar">acertar a contagem</button>` : ""}${g.sala ? " · sala principal: " + esc(g.salaNome || g.sala) : ""}</p>
-    <div class="btn-row"><button class="btn btn-ghost" id="lgVoltar">‹ Voltar para as igrejas</button>${g.id === IGREJA_PADRAO ? "" : `<button class="btn btn-danger" id="lgExcluir">Remover igreja</button>`}</div></section>`;
+    ${g.id === IGREJA_PADRAO ? "" : `<div class="btn-row uma"><button class="btn btn-danger" id="lgExcluir">Remover igreja</button></div>`}</section>`;
 }
 function ligarLicencaMaster(c, g, jog, recarregar){
   const q = s => c.querySelector(s), er = q("#lgErro");
-  q("#lgVoltar").onclick = () => { admIgSel = null; admIgrejas(); };
+
   q("#lgSalvar").onclick = async () => {
     const nome = q("#lgNome").value.trim().replace(/\s+/g, " "), lim = Math.floor(+q("#lgLim").value || 0), v = q("#lgValor").value, dt = q("#lgAte").value;
     if(nome.length < 3){ er.textContent = "Dê um nome com pelo menos 3 letras."; return; }
@@ -9338,10 +9339,20 @@ async function admIgrejas(){
   c.innerHTML = `<section class="panel"><p class="vazio">Carregando…</p></section>`;
   let igs = [];
   try{ [igs] = await Promise.all([DB.listarIgrejas(), carregarValores()]); }catch(e){ c.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p><p class="note">Se aparecer "sem permissão", publique as regras novas do Firestore.</p></section>`; return; }
+  const lib0 = igs.find(x => x.id === IGREJA_PADRAO);
+  if(lib0 && !lib0.migrado){
+    c.innerHTML = `<section class="panel"><p class="vazio" id="migTx">Ligando os jogadores atuais à ${esc(lib0.nome || "Liberdade")}…</p></section>`;
+    try{
+      const us = await DB.listarUsuarios(), alvo = us.filter(u => !u.igreja && !u.master && (u.aprovado || u.admin));
+      let n = 0; for(const u of alvo){ await DB.salvarUsuario(u.id, { igreja: IGREJA_PADRAO }); n++; const t = $("migTx"); if(t) t.textContent = `Ligando os jogadores atuais à ${lib0.nome || "Liberdade"}… ${n} de ${alvo.length}`; }
+      const qtd = us.filter(u => !u.master && (u.igreja === IGREJA_PADRAO || alvo.includes(u))).length;
+      await DB.salvarIgreja(IGREJA_PADRAO, { qtd, migrado: Date.now() }); lib0.qtd = qtd; lib0.migrado = Date.now();
+    }catch(e){ console.warn("Liberdade", e); }
+  }
   igs.sort((a, b) => (a.id === IGREJA_PADRAO ? -1 : b.id === IGREJA_PADRAO ? 1 : 0) || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
   const temLib = igs.some(x => x.id === IGREJA_PADRAO);
   const card = g => { const lic = textoLicenca(g), lim = +g.limite || 0, qtd = +g.qtd || 0;
-    return `<li class="ig-item" data-ig="${esc(g.id)}"><div class="info"><strong>${esc(g.nome || g.id)}</strong><span>${lim ? qtd + " de " + lim + " vagas" : qtd + " com código · sem limite"}${valorDe(g.id) ? " · R$ " + valorDe(g.id).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "/mês" : ""}</span><span>${esc(lic.t)}</span></div><span class="ig-sit ig-${lic.s}">${lic.s === "ok" ? "Em dia" : lic.s === "tolerancia" ? "Vencida" : "Bloqueada"}</span><button class="btn btn-main btn-sm" data-abrir="${esc(g.id)}">Abrir</button></li>`; };
+    return `<li class="ig-item" data-ig="${esc(g.id)}"><div class="info"><strong>${esc(g.nome || g.id)}</strong><span>${lim ? qtd + " de " + lim + " vagas" : qtd + " jogador" + (qtd === 1 ? "" : "es") + " · sem limite"}${valorDe(g.id) ? " · R$ " + valorDe(g.id).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "/mês" : ""}</span><span>${esc(lic.t)}</span></div><span class="ig-sit ig-${lic.s}">${lic.s === "ok" ? "Em dia" : lic.s === "tolerancia" ? "Vencida" : "Bloqueada"}</span><button class="btn btn-main btn-sm" data-abrir="${esc(g.id)}">Abrir</button></li>`; };
   c.innerHTML = `<section class="panel larga"><div class="adm-cab"><h3 class="h3">Igrejas (${igs.length})</h3><button class="btn btn-main btn-sm" id="igNova">Nova igreja</button></div>
       ${igs.length ? `<ul class="lista ig-lista">${igs.map(card).join("")}</ul>` : `<p class="vazio">Nenhuma igreja cadastrada ainda.</p>`}
       <p class="note">Cada igreja tem o seu limite de jogadores e a sua validade. Vencida, ela tem 5 dias de tolerância; depois, o jogo fica pausado para todos dela até você renovar. O líder gera os códigos de convite em Área do administrador › Minha igreja.</p></section>
