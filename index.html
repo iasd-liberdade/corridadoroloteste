@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261214.120906">
+<meta name="versao" content="20261214.194001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7398,6 +7398,35 @@ html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mu
 .sep-add{display:flex;gap:8px;margin:6px 0}
 .sep-add select{flex:1;min-width:0;border-radius:10px;border:1px solid #C9CDE8;padding:8px;font:600 14px "Barlow",sans-serif;color:#2B2580;background:#fff}
 </style>
+<style id="css-igrejas">
+.conv-panel{text-align:center;max-width:460px;margin-left:auto;margin-right:auto}
+.conv-panel .field{text-align:left}
+.conv-ic{font-size:46px;line-height:1;margin:2px 0 6px}
+.conv-input{font:900 26px/1.2 "Barlow",sans-serif !important;letter-spacing:4px;text-align:center;text-transform:uppercase}
+.conv-cod{margin:10px auto 6px;padding:14px 10px;border-radius:16px;background:#FBF1DE;color:#2B2580;border:1px solid rgba(43,37,128,.25);font:900 38px/1 "Barlow",sans-serif;letter-spacing:6px;text-align:center;user-select:all;-webkit-user-select:all}
+.conv-val{text-align:center;margin:0 0 12px;font-size:14px;opacity:.9}
+.conv-mini{font-family:"Barlow",sans-serif;font-weight:900;letter-spacing:2px}
+.conv-mini.usado{opacity:.6;text-decoration:line-through}
+.ig-card .ig-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ig-card .ig-topo small{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;opacity:.75}
+.ig-card .ig-topo h3{margin:2px 0 0;font:900 24px/1.1 "Barlow",sans-serif}
+.ig-sit{flex:none;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:#fff;color:#2B2580}
+.ig-sit.ig-tolerancia{background:#F5BD45;color:#2B2580;border-color:#F5BD45}
+.ig-sit.ig-bloqueada{background:#C8344A;color:#fff;border-color:#C8344A}
+.ig-vagas{margin:14px 0 6px}
+.ig-num{display:flex;align-items:baseline;gap:8px}
+.ig-num b{font:900 40px/1 "Barlow",sans-serif}
+.ig-num span{font-weight:700;opacity:.9}
+.ig-barra{height:10px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);overflow:hidden;margin:8px 0 6px}
+.ig-barra i{display:block;height:100%;background:#FBF1DE;border-radius:999px}
+.ig-vagas small{opacity:.85}
+.ig-lic{margin:6px 0 12px;font-weight:700}
+.ig-cods li{flex-wrap:wrap}
+.ig-cods li .info{flex:1 1 160px}
+.ig-lista .ig-item{flex-wrap:wrap}
+.ig-lista .ig-item .info{flex:1 1 180px}
+.ig-lista .ig-item .info span{display:block}
+</style>
 </head>
 <body class="sem-menu">
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -7845,8 +7874,7 @@ function dbFirebase(){
     async criarConta(nome, email, senha){
       CADASTRO = { email: String(email).toLowerCase(), nome };          // o aviso de "entrou" chega antes de o perfil ser gravado: guarda o nome digitado para ele
       const cred = await auth.createUserWithEmailAndPassword(email, senha);
-      let auto = false; try{ const c = await col("config").doc("geral").get(); auto = !!(c.exists && c.data().aprovacaoAuto); }catch(e){}
-      await col("usuarios").doc(cred.user.uid).set(novoPerfil(nome, email, auto ? {aprovado:true} : {}), {merge:true});
+      await col("usuarios").doc(cred.user.uid).set(novoPerfil(nome, email, {}), {merge:true});          // entra sem aprovação: o código de convite libera
       await col("usuarios").doc(cred.user.uid).set({ nome }, {merge:true});
     },
     async salvarPrivado(uid, dados){ await col("privado").doc(uid).set(dados, {merge:true}); },
@@ -7988,7 +8016,9 @@ function dbFirebase(){
       await apagar(col("progresso").where("uid","==",uid));
       await apagar(col("membros").where("uid","==",uid));
       await col("privado").doc(uid).delete().catch(()=>{});
-      await col("usuarios").doc(uid).delete();
+      { const pd = await col("usuarios").doc(uid).get(), ig = pd.exists && pd.data().igreja;
+        if(ig){ const b = fs.batch(); b.delete(col("usuarios").doc(uid)); b.update(col("igrejas").doc(ig), { qtd: FV.increment(-1), mov: uid }); await b.commit().catch(async e => { console.warn("vaga da igreja", e); await col("usuarios").doc(uid).delete(); }); }
+        else await col("usuarios").doc(uid).delete(); }          // a vaga da igreja volta junto
       // resultados, desafios e trocas só podem ser apagados depois do perfil
       // (assim ninguém apaga um quiz para jogar de novo, nem um desafio que ia perder)
       await apagar(col("resultados").where("uid","==",uid));
@@ -8011,6 +8041,33 @@ function dbFirebase(){
     async getAviso(id){ const d = await col("avisos").doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null; },
     async listarAvisos(autor){ return autor ? lista(col("avisos").where("autor", "==", autor)) : lista(col("avisos").orderBy("criadoEm", "desc").limit(25)); },
     async salvarAparelho(uid, id, info){ await col("privado").doc(uid).set({ aparelhos: { [id]: info } }, { merge: true }); },
+    /* ---------- igrejas (licenças) e códigos de convite ---------- */
+    async getIgreja(id){ const d = await col("igrejas").doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null; },
+    async listarIgrejas(){ return lista(col("igrejas")); },
+    /* mensalidade de cada igreja: só o master lê (fica fora do documento da igreja, que os jogadores leem) */
+    async getValores(){ const d = await col("licencas").doc("valores").get(); return d.exists ? Object.assign({}, d.data().v || {}) : {}; },
+    async salvarValor(id, v){ await col("licencas").doc("valores").set({ v: { [id]: v } }, { merge: true }); },
+    async salvarIgreja(id, dados){ await col("igrejas").doc(id).set(dados, { merge: true }); },
+    async usuariosDaIgreja(ig){ return lista(col("usuarios").where("igreja", "==", ig)); },
+    async getConvite(c){ const d = await col("convites").doc(c).get(); return d.exists ? convNorm(Object.assign({ id: d.id }, d.data())) : null; },
+    async convitesDaIgreja(ig){ return (await lista(col("convites").where("igreja", "==", ig))).map(convNorm); },
+    async criarConvite(c, dados){ await col("convites").doc(c).set(Object.assign({}, dados, { usado: false, criadoEm: firebase.firestore.FieldValue.serverTimestamp() })); },
+    async excluirConvite(c){ await col("convites").doc(c).delete(); },
+    /* resgate: entrar na igreja, gastar o código e ocupar a vaga numa gravação só (as regras conferem as três juntas) */
+    async resgatarConvite(c, uid, ig, nome){
+      const FV = firebase.firestore.FieldValue, b = fs.batch();
+      b.update(col("usuarios").doc(uid), { aprovado: true, igreja: ig, convite: c, entrouEm: Date.now() });
+      b.update(col("convites").doc(c), { usado: true, usadoPor: uid, usadoNome: String(nome || "").slice(0, 40), usadoEm: FV.serverTimestamp() });
+      b.update(col("igrejas").doc(ig), { qtd: FV.increment(1), mov: uid });
+      await b.commit();
+    },
+    /* tirar da igreja (líder ou master): a vaga volta na mesma gravação */
+    async tirarDaIgreja(uid, ig, contado){
+      const FV = firebase.firestore.FieldValue, b = fs.batch();
+      b.update(col("usuarios").doc(uid), { aprovado: false, igreja: FV.delete(), convite: FV.delete(), saiuEm: Date.now() });
+      if(contado) b.update(col("igrejas").doc(ig), { qtd: FV.increment(-1), mov: uid });
+      await b.commit();
+    },
     async salvarAvisoToken(uid, k, v){ await col("privado").doc(uid).set({ avisoTokens: { [k]: v === null ? firebase.firestore.FieldValue.delete() : v } }, { merge: true }); }
   };
 }
@@ -8046,7 +8103,7 @@ function dbLocal(){
       if(d.usuarios[uid]) throw err("auth/email-already-in-use");
       if(String(senha).length < 6) throw err("auth/weak-password");
       const primeiro = Object.keys(d.usuarios).length === 0;
-      d.usuarios[uid] = novoPerfil(nome, email, primeiro ? {admin:true, master:true, aprovado:true} : ((d.config||{}).aprovacaoAuto ? {aprovado:true} : {}));
+      d.usuarios[uid] = novoPerfil(nome, email, primeiro ? {admin:true, master:true, aprovado:true} : {});
       (d.privado = d.privado || {})[uid] = { email: String(email).toLowerCase() };
       d.senhas[uid] = senha; d.sessao = uid; gravar(d); avisar();
     },
@@ -8065,6 +8122,24 @@ function dbLocal(){
     async exportarColecao(nome){ const d = ler(), m = d[nome] || {}; return Array.isArray(m) ? m : Object.keys(m).map(k => Object.assign({id:k}, m[k])); },
     async salvarUsuario(uid, dados){ const d = ler(); d.usuarios[uid] = Object.assign(d.usuarios[uid]||{}, dados); gravar(d); },
     async listarUsuarios(){ const d = ler(); return Object.keys(d.usuarios).map(k=>Object.assign({id:k}, d.usuarios[k])); },
+    async getIgreja(id){ const d = ler(), g = (d.igrejas || {})[id]; return g ? Object.assign({ id }, g) : null; },
+    async listarIgrejas(){ const d = ler(); return Object.keys(d.igrejas || {}).map(k => Object.assign({ id: k }, d.igrejas[k])); },
+    async getValores(){ const d = ler(); return Object.assign({}, (d.licencas || {}).v || {}); },
+    async salvarValor(id, v){ const d = ler(); d.licencas = d.licencas || { v: {} }; d.licencas.v[id] = v; gravar(d); },
+    async salvarIgreja(id, dados){ const d = ler(); d.igrejas = d.igrejas || {}; d.igrejas[id] = Object.assign(d.igrejas[id] || {}, dados); gravar(d); },
+    async usuariosDaIgreja(ig){ const d = ler(); return Object.keys(d.usuarios).filter(k => d.usuarios[k].igreja === ig).map(k => Object.assign({ id: k }, d.usuarios[k])); },
+    async getConvite(c){ const d = ler(), x = (d.convites || {})[c]; return x ? convNorm(Object.assign({ id: c }, x)) : null; },
+    async convitesDaIgreja(ig){ const d = ler(); return Object.keys(d.convites || {}).filter(k => d.convites[k].igreja === ig).map(k => convNorm(Object.assign({ id: k }, d.convites[k]))); },
+    async criarConvite(c, dados){ const d = ler(); d.convites = d.convites || {}; if(d.convites[c]) throw err("permission-denied", "código repetido"); d.convites[c] = Object.assign({}, dados, { usado: false, criadoEm: Date.now() }); gravar(d); },
+    async excluirConvite(c){ const d = ler(); if(d.convites) delete d.convites[c]; gravar(d); },
+    async resgatarConvite(c, uid, ig, nome){
+      const d = ler(), x = (d.convites || {})[c], g = (d.igrejas || {})[ig], u = d.usuarios[uid];
+      if(!x || x.usado || x.igreja !== ig || Date.now() > x.criadoEm + CONVITE_MS || !g || !u || u.igreja || u.aprovado || licencaSituacao(g) === "bloqueada") throw err("permission-denied", "Missing or insufficient permissions.");
+      if((+g.limite || 0) > 0 && (+g.qtd || 0) + 1 > +g.limite) throw err("permission-denied", "Missing or insufficient permissions.");
+      Object.assign(u, { aprovado: true, igreja: ig, convite: c, entrouEm: Date.now() }); Object.assign(x, { usado: true, usadoPor: uid, usadoNome: String(nome || "").slice(0, 40), usadoEm: Date.now() });
+      g.qtd = (+g.qtd || 0) + 1; g.mov = uid; gravar(d);
+    },
+    async tirarDaIgreja(uid, ig, contado){ const d = ler(), u = d.usuarios[uid]; if(u){ u.aprovado = false; delete u.igreja; delete u.convite; u.saiuEm = Date.now(); } if(contado && d.igrejas && d.igrejas[ig]){ d.igrejas[ig].qtd = (+d.igrejas[ig].qtd || 0) - 1; d.igrejas[ig].mov = uid; } gravar(d); },
     async excluirUsuario(uid){ const d = ler(); delete d.usuarios[uid]; delete d.senhas[uid]; gravar(d); },
     async listarLicoes(){ const d = ler(); return Object.keys(d.licoes).map(k=>Object.assign({id:k}, d.licoes[k])); },
     async getLicao(id){ const d = ler(); return d.licoes[id] ? Object.assign({id}, d.licoes[id]) : null; },
@@ -8224,7 +8299,7 @@ const idRes = r => r.id || (r.uid + "_" + r.licaoId + "_" + r.data);
 
 /* ---------- Configuração: uma leitura só na abertura (o ícone da tela de login e o resto usam a mesma) ---------- */
 let _cfgIni = null;
-function carregarSeparar(){ try{ configInicial().then(c => { SEPARAR = (c && c.separar) || {}; }).catch(() => setTimeout(carregarSeparar, 5000)); }catch(e){ setTimeout(carregarSeparar, 3000); } }
+function carregarSeparar(){ if(usuario && perfil && !perfil.aprovado && !perfil.admin && !ehMaster()) return; try{ configInicial().then(c => { SEPARAR = (c && c.separar) || {}; }).catch(() => setTimeout(carregarSeparar, 5000)); }catch(e){ setTimeout(carregarSeparar, 3000); } }
 setTimeout(carregarSeparar, 1500); setInterval(carregarSeparar, 5 * 60e3);
 function configInicial(){ if(!_cfgIni || Date.now() - _cfgIni.em > MIN) _cfgIni = { em: Date.now(), p: DB.getConfig() }; return _cfgIni.p; }
 
@@ -8464,7 +8539,7 @@ let SALAS = [], SALAS_OUTRAS = [], SALAS_PEDIDOS = [], SALA = null, SALAS_PENDEN
 const emailInicial = ()=> !!(usuario && ADMINS_INICIAIS.map(e=>e.toLowerCase()).includes(String(usuario.email).toLowerCase()));
 const ehMaster = ()=> !!(perfil && (perfil.master || emailInicial()));
 const ehAdminSala = s => !!(s && usuario && Array.isArray(s.admins) && s.admins.includes(usuario.uid));
-const souAdminDeSala = ()=> SALAS.some(s => ehAdminSala(s));
+const souAdminDeSala = ()=> SALAS.some(s => ehAdminSala(s)) || (typeof souLider === "function" && souLider());          // o líder da igreja também abre a área do admin
 const podeAnterior = ()=> !!(CONFIG.liberarAnterior || (perfil && perfil.liberarAnterior) || ehMaster());
 
 function montarLicao(L){
@@ -8668,7 +8743,7 @@ function pintarMoedasTopo(){
 }
 $("topoMoedas").onclick = ()=>{ if(usuario && perfil && perfil.profeta) nav("loja"); };
 function atualizarCasca(){
-  const logado = !!(usuario && perfil && (perfil.aprovado || perfil.admin || ehMaster()));
+  const logado = !window.PAUSADO && !!(usuario && perfil && (perfil.aprovado || perfil.admin || ehMaster()));          // licença da igreja vencida: sem menu
   const comMenu = logado && !!perfil.profeta;          // sem personagem escolhido, o menu só aparece depois da escolha
   $("topbar").hidden = !logado; $("nav").hidden = !comMenu;
   document.body.classList.toggle("sem-menu", !comMenu);
@@ -8852,7 +8927,11 @@ function conferirNomeDoEmail(){
 /* Lista de usuários para o admin: o master junta os e-mails (guardados à parte) e termina de tirar os que ainda estão no perfil público */
 let _privados = null;
 async function listarUsuariosAdm(){
-  const us = await DB.listarUsuarios();
+  /* quem não é master só lista a própria igreja (a Liberdade inclui as contas antigas, sem o campo) */
+  const ig = minhaIgreja();
+  const us = ehMaster() ? await DB.listarUsuarios()
+    : ig === IGREJA_PADRAO ? (await DB.listarUsuarios()).filter(u => (u.igreja || IGREJA_PADRAO) === IGREJA_PADRAO)
+    : await DB.usuariosDaIgreja(ig);
   if(!ehMaster()) return us.map(u => { const c = Object.assign({}, u); delete c.email; return c; });
   try{
     if(!_privados || Date.now() - _privados.em > 10 * MIN){ const m = {}; (await DB.listarPrivados()).forEach(p => m[p.id] = p.email || ""); _privados = { em: Date.now(), m }; }
@@ -8864,6 +8943,316 @@ async function listarUsuariosAdm(){
   }catch(e){ console.warn("e-mails privados (publique as regras novas)", e && e.code); }
   return us;
 }
+/* ============================================================
+   IGREJAS (licenças) E CÓDIGOS DE CONVITE
+   ============================================================ */
+const IGREJA_PADRAO = "liberdade";                     // contas antigas, sem o campo "igreja", são da Liberdade
+const CONVITE_MS = 12 * 3600e3, TOLERANCIA_MS = 5 * 86400e3;
+const CONV_ALFA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";  // sem O, I, 0 e 1 (não dá para confundir)
+let IGREJA = null;                                     // a igreja de quem está jogando (lida na abertura)
+function convNorm(x){ const ms = t => t && typeof t.toMillis === "function" ? t.toMillis() : (+t || 0); x.criadoMs = ms(x.criadoEm); x.usadoMs = ms(x.usadoEm); return x; }
+function minhaIgreja(){ return (perfil && perfil.igreja) || IGREJA_PADRAO; }
+function souLider(){ return !!(IGREJA && usuario && Array.isArray(IGREJA.admins) && IGREJA.admins.includes(usuario.uid)); }
+function igrejaDaSala(s){ return (s && s.igreja) || IGREJA_PADRAO; }
+/* sala de outra igreja não existe para quem não é master (convite de sala, lista de salas) */
+function filtrarSalaIgreja(s){ return s && (ehMaster() || igrejaDaSala(s) === minhaIgreja()) ? s : null; }
+/* "ok" | "tolerancia" (venceu há menos de 5 dias) | "bloqueada" */
+function licencaSituacao(g){
+  if(!g) return "ok";
+  if(g.ativa === false) return "bloqueada";
+  const ate = +g.ate || 0; if(!ate) return "ok";
+  const ag = Date.now(); return ag < ate ? "ok" : ag < ate + TOLERANCIA_MS ? "tolerancia" : "bloqueada";
+}
+const dataBR = ms => new Date(ms).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+const horaBR = ms => new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+function codigoLimpo(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function codigoFmt(c){ c = codigoLimpo(c); return c.length > 4 ? c.slice(0, 4) + "-" + c.slice(4, 8) : c; }
+function gerarCodigoConvite(){ const a = new Uint32Array(8); crypto.getRandomValues(a); let c = ""; for(const v of a) c += CONV_ALFA[v % 32]; return c; }
+function idIgreja(nome){ return String(nome || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "igreja"; }
+function textoLicenca(g){
+  const s = licencaSituacao(g), ate = +g.ate || 0;
+  if(g.ativa === false) return { s, t: "Licença suspensa" };
+  if(!ate) return { s, t: "Licença sem vencimento" };
+  if(s === "ok") return { s, t: "Licença válida até " + dataBR(ate) };
+  if(s === "tolerancia") return { s, t: "Venceu em " + dataBR(ate) + " · bloqueia em " + dataBR(ate + TOLERANCIA_MS) };
+  return { s, t: "Licença vencida desde " + dataBR(ate) };
+}
+
+/* Na abertura: devolve null (pode jogar) ou a tela que deve aparecer no lugar do jogo */
+async function portaoIgreja(){
+  IGREJA = null;
+  if(ehMaster()){ try{ IGREJA = await DB.getIgreja(minhaIgreja()); }catch(e){} return null; }
+  if(!perfil.aprovado && !perfil.admin) return () => telaCodigoIgreja();
+  try{ IGREJA = await DB.getIgreja(minhaIgreja()); }catch(e){ console.warn("igreja", e && e.code); }
+  if(licencaSituacao(IGREJA) === "bloqueada"){ window.PAUSADO = true; return () => telaLicencaVencida(); }          // sem menu: nada do jogo abre
+  return null;
+}
+function telaCodigoIgreja(){
+  pararTimer();
+  app.innerHTML = cabecaLogin() + `<section class="panel conv-panel">
+    <div class="conv-ic" aria-hidden="true">🎟️</div>
+    <h2 class="h2">Código de convite</h2>
+    <p>Olá, <b>${esc(perfil.nome || "")}</b>! Para entrar no jogo, digite o código que o <b>líder da sua igreja</b> te enviou.</p>
+    <div class="field"><label for="cvCod">Código</label><input type="text" id="cvCod" class="conv-input" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX"></div>
+    <p class="erro" id="cvErro" role="alert"></p>
+    <div class="btn-row"><button class="btn btn-main" id="cvOk">Entrar no jogo</button><button class="btn btn-ghost" id="cvSair">Sair</button></div>
+    <p class="note">O código vale por <b>12 horas</b> e só funciona <b>uma vez</b>. Você só digita agora: das próximas vezes, é só entrar com e-mail e senha.</p></section>`;
+  const inp = $("cvCod"), er = $("cvErro"), b = $("cvOk");
+  inp.addEventListener("input", () => { const f = codigoFmt(inp.value); if(inp.value !== f) inp.value = f; er.textContent = ""; });
+  $("cvSair").onclick = () => DB.sair();
+  const kT = KEY + ":convTent:" + usuario.uid;
+  const go = async () => {
+    const c = codigoLimpo(inp.value);
+    if(!/^[A-HJ-NP-Z2-9]{8}$/.test(c)){ er.textContent = "Confira o código: são 8 letras e números (o código não usa O, I, 0 nem 1)."; return; }
+    const tent = lsGet(kT, []).filter(x => Date.now() - x < 10 * MIN);
+    if(tent.length >= 8){ er.textContent = "Muitas tentativas erradas. Espere 10 minutos e tente de novo."; return; }
+    const falha = m => { tent.push(Date.now()); lsSet(kT, tent); er.textContent = m; ocupado(b, false); };
+    ocupado(b, true); er.textContent = "";
+    try{
+      const cv = await DB.getConvite(c);
+      if(!cv) return falha("Código não encontrado. Confira com o líder da sua igreja.");
+      if(cv.usado) return falha("Esse código já foi usado. Peça um novo ao líder da sua igreja.");
+      if(cv.criadoMs && Date.now() > cv.criadoMs + CONVITE_MS) return falha("Esse código venceu (ele vale 12 horas). Peça um novo ao líder.");
+      const g = await DB.getIgreja(cv.igreja);
+      if(!g) return falha("A igreja desse código não está mais no jogo.");
+      if(licencaSituacao(g) === "bloqueada") return falha(`A licença da ${g.nome} está vencida. Avise o líder da sua igreja.`);
+      if((+g.limite || 0) > 0 && (+g.qtd || 0) >= +g.limite) return falha(`A ${g.nome} já está com as ${g.limite} vagas da licença ocupadas. Fale com o líder.`);
+      await DB.resgatarConvite(c, usuario.uid, cv.igreja, perfil.nome || "");
+      perfil.aprovado = true; perfil.igreja = cv.igreja; IGREJA = g;
+      if(g.sala){ try{ await DB.salvarMembro({ salaId: g.sala, uid: usuario.uid, nome: perfil.nome || "", profeta: "", status: "ativo", papel: "membro", quando: Date.now() }); lsSet(KEY + ":sala:" + usuario.uid, g.sala); GUARDA.del("sl:mems:" + usuario.uid); }catch(e){ console.warn("sala da igreja", e); } }
+      try{ localStorage.removeItem(kT); }catch(e){}
+      aviso(`Tudo certo! Bem-vindo à ${g.nome}.`); setTimeout(() => location.reload(), 1000);
+    }catch(e){
+      console.warn("código", e);
+      falha(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para usar esse código: ele pode ter acabado de ser usado ou as vagas acabaram. Peça um novo ao líder." : erroMsg(e));
+    }
+  };
+  b.onclick = go; inp.onkeydown = e => { if(e.key === "Enter") go(); };
+  setTimeout(() => inp.focus(), 80);
+}
+function telaLicencaVencida(){
+  pararTimer();
+  const g = IGREJA || {}, lider = souLider(), susp = g.ativa === false;
+  app.innerHTML = cabecaLogin() + `<section class="panel center conv-panel"><div class="conv-ic" aria-hidden="true">⛪</div><h2 class="h2">Licença ${susp ? "suspensa" : "vencida"}</h2>
+    <p>O jogo da <b>${esc(g.nome || "sua igreja")}</b> está pausado${!susp && g.ate ? " desde " + dataBR(+g.ate + TOLERANCIA_MS) : ""}.</p>
+    <p>${lider ? "Para liberar de novo, renove a licença com o responsável pelo jogo." : "Avise o líder da sua igreja. Assim que a licença for renovada, o jogo volta a abrir normalmente, com tudo o que você já conquistou."}</p>
+    <div class="btn-row"><button class="btn btn-main" id="lvRever">Tentar de novo</button><button class="btn btn-ghost" id="lvSair">Sair</button></div></section>`;
+  $("lvRever").onclick = () => location.reload(); $("lvSair").onclick = () => DB.sair();
+}
+/* Líder: avisa uma vez por dia quando a licença vence em 3 dias ou já venceu (tolerância) */
+function avisoLicenca(){
+  const g = IGREJA; if(!g || !souLider() || !+g.ate || g.ativa === false) return;
+  const k = KEY + ":licAviso:" + g.id, hojeK = hoje(); if(lsGet(k, "") === hojeK) return;
+  const ate = +g.ate, s = licencaSituacao(g), falta = ate - Date.now();
+  if(s === "tolerancia"){
+    const d = Math.max(1, Math.ceil((ate + TOLERANCIA_MS - Date.now()) / 86400e3)); lsSet(k, hojeK);
+    modal("Licença vencida", `<p>A licença da <b>${esc(g.nome)}</b> venceu em <b>${dataBR(ate)}</b>.</p><p>O jogo continua funcionando por mais <b>${d} dia${d > 1 ? "s" : ""}</b>. Depois disso, ele fica pausado para todos da igreja até a renovação.</p><div class="btn-row uma"><button class="btn btn-main" id="laOk">Entendi</button></div>`, (m, fechar) => { m.querySelector("#laOk").onclick = fechar; });
+  } else if(s === "ok" && falta < 3 * 86400e3){ lsSet(k, hojeK); aviso(`A licença da ${g.nome} vence em ${dataBR(ate)}.`); }
+}
+
+/* ---------- Painel da igreja (o líder vê a sua; o master vê qualquer uma) ---------- */
+function linkDoJogo(){ return location.origin + location.pathname; }
+function msgConvite(cod, g, ate){
+  return `Olá! Você foi convidado para jogar a *Corrida do Rolo* com a ${g.nome} 🏃📜\n\n1. Abra ${linkDoJogo()}\n2. Crie sua conta (ou entre, se já tiver)\n3. Digite o código: *${codigoFmt(cod)}*\n\nO código vale até ${horaBR(ate)} de ${dataBR(ate)} e só pode ser usado uma vez.`;
+}
+function ligarCompartilharConvite(raiz, cod, g, ate){
+  const txt = msgConvite(cod, g, ate);
+  raiz.querySelectorAll(`[data-cv-wa="${cod}"]`).forEach(b => b.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"));
+  raiz.querySelectorAll(`[data-cv-cp="${cod}"]`).forEach(b => b.onclick = () => copiarTexto(txt, "Mensagem com o código copiada"));
+}
+function modalNovoConvite(g, depois){
+  modal("Adicionar jogador", `<div id="ncC"><p class="muted small" style="margin-top:0">O código é para <b>uma pessoa</b>. Ele vale por <b>12 horas</b> e deixa de existir depois de usado.</p>
+    <div class="field"><label for="ncNome">Para quem é? <small>(opcional, só para você lembrar)</small></label><input type="text" id="ncNome" maxlength="40" placeholder="Ex.: Ana Clara"></div>
+    <p class="erro" id="ncErro"></p><div class="btn-row uma"><button class="btn btn-main" id="ncOk">Gerar código</button></div></div>`, (m) => {
+    const b = m.querySelector("#ncOk");
+    b.onclick = async () => {
+      const nome = m.querySelector("#ncNome").value.trim().replace(/\s+/g, " ").slice(0, 40);
+      ocupado(b, true); m.querySelector("#ncErro").textContent = "";
+      try{
+        let cod = null;
+        for(let t = 0; t < 3 && !cod; t++){ const c = gerarCodigoConvite(); try{ await DB.criarConvite(c, { igreja: g.id, criadoPor: usuario.uid, nome }); cod = c; }catch(e){ if(t === 2) throw e; } }
+        const ate = Date.now() + CONVITE_MS;
+        m.querySelector("#ncC").innerHTML = `<p class="muted small" style="margin-top:0">Envie para ${nome ? "<b>" + esc(nome) + "</b>" : "a pessoa"}. Ela cria a conta e digita o código na primeira entrada.</p>
+          <div class="conv-cod" aria-label="Código ${esc(codigoFmt(cod))}">${esc(codigoFmt(cod))}</div>
+          <p class="conv-val">Vale até <b>${horaBR(ate)}</b> de ${dataBR(ate)} · uso único</p>
+          <div class="btn-row"><button class="btn btn-main" data-cv-wa="${cod}">Enviar no WhatsApp</button><button class="btn btn-ghost" data-cv-cp="${cod}">Copiar mensagem</button></div>`;
+        ligarCompartilharConvite(m, cod, g, ate);
+        if(depois) depois();
+      }catch(e){ m.querySelector("#ncErro").textContent = erroMsg(e); ocupado(b, false); }
+    };
+  });
+}
+async function painelIgreja(c, igId, master){
+  c.innerHTML = `<section class="panel"><p class="vazio">Carregando…</p></section>`;
+  let g, jog = [], convs = [];
+  try{ [g, jog, convs] = await Promise.all([DB.getIgreja(igId), DB.usuariosDaIgreja(igId), DB.convitesDaIgreja(igId), master && !VALORES ? carregarValores() : null]); }
+  catch(e){ c.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p></section>`; return; }
+  if(!g){ c.innerHTML = `<section class="panel"><p class="vazio">Igreja não encontrada.</p></section>`; return; }
+  if(IGREJA && IGREJA.id === g.id) IGREJA = g;
+  const agora = Date.now(), venceu = x => !x.usado && x.criadoMs && agora > x.criadoMs + CONVITE_MS;
+  /* faxina: código vencido sem uso e código usado há mais de 30 dias saem da lista */
+  const velhos = convs.filter(x => venceu(x) || (x.usado && x.usadoMs && agora - x.usadoMs > 30 * 86400e3));
+  velhos.forEach(x => DB.excluirConvite(x.id).catch(() => {}));
+  convs = convs.filter(x => !velhos.includes(x));
+  const ativos = convs.filter(x => !x.usado).sort((a, b) => (b.criadoMs || agora) - (a.criadoMs || agora));
+  const usados = convs.filter(x => x.usado).sort((a, b) => b.usadoMs - a.usadoMs).slice(0, 15);
+  const lim = +g.limite || 0, qtd = +g.qtd || 0, livres = lim ? Math.max(0, lim - qtd) : Infinity;
+  const lic = textoLicenca(g), pct = lim ? Math.min(100, Math.round(qtd / lim * 100)) : 0;
+  const lideres = new Set(g.admins || []);
+  jog.sort((a, b) => (lideres.has(b.id) - lideres.has(a.id)) || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  const linhaJog = u => `<li><div class="em">${u.profeta ? avatarSVG(u.profeta) : "🙂"}</div><div class="info"><strong>${esc(u.nome || "(sem nome)")}${u.id === usuario.uid ? " (você)" : ""}</strong><span>${lideres.has(u.id) ? '<b class="badge adm">Líder</b> ' : ""}${u.entrouEm ? "entrou em " + dataBR(u.entrouEm) : ""}${master && u.email ? " · " + esc(u.email) : ""}</span></div>
+      ${master ? `<button class="btn btn-ghost btn-sm" data-lider="${esc(u.id)}">${lideres.has(u.id) ? "Tirar líder" : "Tornar líder"}</button>` : ""}
+      ${u.id !== usuario.uid && !u.master ? `<button class="btn btn-danger btn-sm" data-tirar="${esc(u.id)}">Remover</button>` : ""}</li>`;
+  const linhaCod = x => { const ate = (x.criadoMs || agora) + CONVITE_MS;
+    return `<li><div class="info"><strong class="conv-mini">${esc(codigoFmt(x.id))}</strong><span>${x.nome ? "para " + esc(x.nome) + " · " : ""}vale até ${horaBR(ate)} de ${dataBR(ate).slice(0, 5)}</span></div>
+      <button class="btn btn-main btn-sm" data-cv-wa="${esc(x.id)}">WhatsApp</button><button class="btn btn-ghost btn-sm" data-cv-cp="${esc(x.id)}">Copiar</button><button class="btn btn-danger btn-sm" data-cancelar="${esc(x.id)}">Cancelar</button></li>`; };
+  const cheio = lim && qtd + ativos.length >= lim;
+  c.innerHTML = `<section class="panel larga ig-card">
+      <div class="ig-topo"><div><small>${master ? "Igreja" : "Sua igreja"}</small><h3>${esc(g.nome)}</h3></div><span class="ig-sit ig-${lic.s}">${lic.s === "ok" ? "Em dia" : lic.s === "tolerancia" ? "Vencida" : "Bloqueada"}</span></div>
+      <div class="ig-vagas"><div class="ig-num"><b>${qtd}</b><span>${lim ? "de " + lim + " vagas usadas" : "jogadores (sem limite)"}</span></div>${lim ? `<div class="ig-barra" role="progressbar" aria-valuenow="${qtd}" aria-valuemin="0" aria-valuemax="${lim}"><i style="width:${pct}%"></i></div>` : ""}
+        <small>${ativos.length ? `${ativos.length} código${ativos.length > 1 ? "s" : ""} esperando uso · ` : ""}${lim ? `${livres} vaga${livres === 1 ? "" : "s"} livre${livres === 1 ? "" : "s"}` : ""}</small></div>
+      <p class="ig-lic">${esc(lic.t)}</p>
+      <div class="btn-row uma"><button class="btn btn-main" id="igAdd" ${lic.s === "bloqueada" ? "disabled" : ""}>Adicionar jogador</button></div>
+      ${cheio ? `<p class="note">${qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas que sobram já têm código esperando uso."} Para entrar mais gente, ${master ? "aumente o limite abaixo" : "fale com o responsável pelo jogo para aumentar a licença"} ou remova alguém.</p>` : ""}
+    </section>
+    <section class="panel larga"><h3 class="h3">Códigos esperando uso${ativos.length ? " (" + ativos.length + ")" : ""}</h3>
+      ${ativos.length ? `<ul class="lista ig-cods">${ativos.map(linhaCod).join("")}</ul>` : `<p class="vazio">Nenhum código em aberto. Toque em <b>Adicionar jogador</b> para gerar um.</p>`}</section>
+    <section class="panel larga"><h3 class="h3">Jogadores (${jog.length})</h3>
+      ${jog.length ? `<ul class="lista">${jog.map(linhaJog).join("")}</ul>` : `<p class="vazio">Ninguém entrou com código ainda.</p>`}
+      ${g.id === IGREJA_PADRAO ? `<p class="note">Os jogadores que já estavam no jogo antes dos códigos continuam na Liberdade, mesmo sem aparecer nesta lista.</p>` : ""}</section>
+    ${usados.length ? `<section class="panel larga"><h3 class="h3">Códigos usados</h3><ul class="lista">${usados.map(x => `<li><div class="info"><strong class="conv-mini usado">${esc(codigoFmt(x.id))}</strong><span>usado por ${esc(x.usadoNome || "?")}${x.usadoMs ? " em " + dataBR(x.usadoMs) : ""}${x.nome ? " · era para " + esc(x.nome) : ""}</span></div></li>`).join("")}</ul></section>` : ""}
+    ${master ? htmlLicencaMaster(g, jog.length) : ""}`;
+  const recarregar = () => painelIgreja(c, igId, master);
+  const add = c.querySelector("#igAdd");
+  if(add) add.onclick = () => { if(cheio){ aviso(qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas livres já têm código esperando uso. Cancele um código ou aumente o limite."); return; } modalNovoConvite(g, recarregar); };
+  ativos.forEach(x => ligarCompartilharConvite(c, x.id, g, (x.criadoMs || agora) + CONVITE_MS));
+  c.querySelectorAll("[data-cancelar]").forEach(b => b.onclick = async () => {
+    if(!(await confirmar("Cancelar código", `O código ${codigoFmt(b.dataset.cancelar)} deixa de valer na hora.`, "Cancelar código"))) return;
+    ocupado(b, true); try{ await DB.excluirConvite(b.dataset.cancelar); aviso("Código cancelado"); recarregar(); }catch(e){ aviso(erroMsg(e)); ocupado(b, false); } });
+  c.querySelectorAll("[data-tirar]").forEach(b => b.onclick = async () => {
+    const u = jog.find(x => x.id === b.dataset.tirar); if(!u) return;
+    if(!(await confirmar("Remover da igreja", `Tirar ${u.nome || "esta pessoa"} da ${g.nome}? A vaga fica livre na hora. A conta e tudo o que a pessoa conquistou continuam guardados: para voltar, ela precisa de um código novo.`, "Remover"))) return;
+    ocupado(b, true);
+    try{
+      if(lideres.has(u.id) && master){ await DB.salvarIgreja(g.id, { admins: (g.admins || []).filter(x => x !== u.id) }); }
+      await DB.tirarDaIgreja(u.id, g.id, u.igreja === g.id);
+      /* sai também das salas da igreja */
+      try{ const ms = await DB.membrosDoUsuario(u.id); for(const mb of ms){ const s = await DB.getSala(mb.salaId).catch(() => null); if(!s || igrejaDaSala(s) === g.id) await DB.excluirMembro(mb.salaId, u.id).catch(() => {}); } }catch(e){ console.warn("salas de quem saiu", e); }
+      aviso((u.nome || "Jogador") + " saiu da igreja"); recarregar();
+    }catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
+  });
+  if(master) ligarLicencaMaster(c, g, jog, recarregar);
+}
+async function admMinhaIgreja(){
+  const c = $("admC");
+  if(!IGREJA || !souLider()){ c.innerHTML = `<section class="panel"><p class="vazio">Você não é líder de nenhuma igreja.</p></section>`; return; }
+  painelIgreja(c, IGREJA.id, false);
+}
+
+/* ---------- Master: licenças das igrejas ---------- */
+let admIgSel = null, VALORES = null;
+async function carregarValores(){ try{ VALORES = await DB.getValores(); }catch(e){ VALORES = {}; } return VALORES; }
+const valorDe = id => VALORES && VALORES[id] != null ? +VALORES[id] : null;
+const umMesDepois = ms => { const d = new Date(ms); d.setMonth(d.getMonth() + 1); return d.getTime(); };
+const fimDoDia = ms => { const d = new Date(ms); d.setHours(23, 59, 59, 0); return d.getTime(); };
+const dataInput = ms => { if(!ms) return ""; const d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function htmlLicencaMaster(g, nJog){
+  return `<section class="panel larga"><h3 class="h3">Licença (só o master)</h3>
+    <div class="adm-campos">
+      <div class="field"><label for="lgNome">Nome da igreja</label><input type="text" id="lgNome" maxlength="40" value="${esc(g.nome || "")}"></div>
+      <div class="field"><label for="lgLim">Limite de jogadores <small>(0 = sem limite)</small></label><input type="number" id="lgLim" min="0" max="5000" step="1" value="${+g.limite || 0}"></div>
+      <div class="field"><label for="lgValor">Mensalidade (R$)</label><input type="number" id="lgValor" min="0" step="0.01" value="${valorDe(g.id) != null ? valorDe(g.id) : ""}"></div>
+      <div class="field"><label for="lgAte">Válida até <small>(vazio = sem vencimento)</small></label><input type="date" id="lgAte" value="${dataInput(+g.ate || 0)}"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="lgAtiva" ${g.ativa === false ? "" : "checked"}><span>Licença ativa (desmarcado: o jogo fica pausado para a igreja na hora)</span></label>
+    <p class="erro" id="lgErro"></p>
+    <div class="btn-row"><button class="btn btn-main" id="lgSalvar">Salvar licença</button><button class="btn btn-ghost" id="lgRenovar">Renovar +1 mês</button></div>
+    <p class="note">Vagas contadas: <b>${+g.qtd || 0}</b> · jogadores com esta igreja no perfil: <b>${nJog}</b>${(+g.qtd || 0) !== nJog ? ` <button class="linkish" id="lgRecontar">acertar a contagem</button>` : ""}${g.sala ? " · sala principal: " + esc(g.salaNome || g.sala) : ""}</p>
+    <div class="btn-row"><button class="btn btn-ghost" id="lgVoltar">‹ Voltar para as igrejas</button></div></section>`;
+}
+function ligarLicencaMaster(c, g, jog, recarregar){
+  const q = s => c.querySelector(s), er = q("#lgErro");
+  q("#lgVoltar").onclick = () => { admIgSel = null; admIgrejas(); };
+  q("#lgSalvar").onclick = async () => {
+    const nome = q("#lgNome").value.trim().replace(/\s+/g, " "), lim = Math.floor(+q("#lgLim").value || 0), v = q("#lgValor").value, dt = q("#lgAte").value;
+    if(nome.length < 3){ er.textContent = "Dê um nome com pelo menos 3 letras."; return; }
+    if(lim < 0){ er.textContent = "O limite não pode ser negativo."; return; }
+    const b = q("#lgSalvar"); ocupado(b, true);
+    try{ await DB.salvarIgreja(g.id, { nome, limite: lim, ate: dt ? new Date(dt + "T23:59:59").getTime() : 0, ativa: q("#lgAtiva").checked });
+      const vv = v === "" ? null : Math.round(+v * 100) / 100; if(vv !== valorDe(g.id)){ await DB.salvarValor(g.id, vv); (VALORES = VALORES || {})[g.id] = vv; }
+      aviso("Licença salva"); recarregar(); }catch(e){ er.textContent = erroMsg(e); ocupado(b, false); }
+  };
+  q("#lgRenovar").onclick = async () => {
+    const ate = +g.ate || 0, base = ate && ate > Date.now() - TOLERANCIA_MS ? ate : fimDoDia(Date.now()), novo = umMesDepois(base);
+    if(!(await confirmar("Renovar licença", `A licença da ${g.nome} passa a valer até ${dataBR(novo)}.`, "Renovar", "btn-main"))) return;
+    try{ await DB.salvarIgreja(g.id, { ate: novo, ativa: true, renovadaEm: Date.now() }); aviso("Licença renovada até " + dataBR(novo)); recarregar(); }catch(e){ aviso(erroMsg(e)); }
+  };
+  const rc = q("#lgRecontar"); if(rc) rc.onclick = async () => { try{ await DB.salvarIgreja(g.id, { qtd: jog.length }); aviso("Contagem acertada"); recarregar(); }catch(e){ aviso(erroMsg(e)); } };
+  c.querySelectorAll("[data-lider]").forEach(b => b.onclick = async () => {
+    const uid = b.dataset.lider, era = (g.admins || []).includes(uid), admins = era ? (g.admins || []).filter(x => x !== uid) : (g.admins || []).concat(uid);
+    ocupado(b, true);
+    try{
+      await DB.salvarIgreja(g.id, { admins });
+      /* o líder também administra a sala principal da igreja (ranking, mural, avisos) */
+      if(g.sala){ const s = await DB.getSala(g.sala).catch(() => null); if(s){ const sa = (s.admins || []).filter(x => x !== uid).concat(era ? [] : [uid]); await DB.salvarSala(g.sala, { admins: sa }); } }
+      aviso(era ? "Não é mais líder" : "Agora é líder da igreja"); recarregar();
+    }catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
+  });
+}
+async function admIgrejas(){
+  const c = $("admC");
+  if(admIgSel) return painelIgreja(c, admIgSel, true);
+  c.innerHTML = `<section class="panel"><p class="vazio">Carregando…</p></section>`;
+  let igs = [];
+  try{ [igs] = await Promise.all([DB.listarIgrejas(), carregarValores()]); }catch(e){ c.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p><p class="note">Se aparecer "sem permissão", publique as regras novas do Firestore.</p></section>`; return; }
+  igs.sort((a, b) => (a.id === IGREJA_PADRAO ? -1 : b.id === IGREJA_PADRAO ? 1 : 0) || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  const temLib = igs.some(x => x.id === IGREJA_PADRAO);
+  const card = g => { const lic = textoLicenca(g), lim = +g.limite || 0, qtd = +g.qtd || 0;
+    return `<li class="ig-item" data-ig="${esc(g.id)}"><div class="info"><strong>${esc(g.nome || g.id)}</strong><span>${lim ? qtd + " de " + lim + " vagas" : qtd + " com código · sem limite"}${valorDe(g.id) ? " · R$ " + valorDe(g.id).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "/mês" : ""}</span><span>${esc(lic.t)}</span></div><span class="ig-sit ig-${lic.s}">${lic.s === "ok" ? "Em dia" : lic.s === "tolerancia" ? "Vencida" : "Bloqueada"}</span><button class="btn btn-main btn-sm" data-abrir="${esc(g.id)}">Abrir</button></li>`; };
+  c.innerHTML = `<section class="panel larga"><div class="adm-cab"><h3 class="h3">Igrejas (${igs.length})</h3><button class="btn btn-main btn-sm" id="igNova">Nova igreja</button></div>
+      ${igs.length ? `<ul class="lista ig-lista">${igs.map(card).join("")}</ul>` : `<p class="vazio">Nenhuma igreja cadastrada ainda.</p>`}
+      <p class="note">Cada igreja tem o seu limite de jogadores e a sua validade. Vencida, ela tem 5 dias de tolerância; depois, o jogo fica pausado para todos dela até você renovar. O líder gera os códigos de convite em Área do administrador › Minha igreja.</p></section>
+    ${temLib ? "" : `<section class="panel larga"><h3 class="h3">Liberdade (quem já joga)</h3><p class="muted small" style="margin-top:0">Os jogadores atuais continuam jogando normalmente. Cadastre a Liberdade para gerar códigos para gente nova e escolher a sala em que ela entra.</p><div class="btn-row uma"><button class="btn btn-main" id="igLib">Cadastrar a Liberdade</button></div></section>`}`;
+  c.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { admIgSel = b.dataset.abrir; admIgrejas(); });
+  c.querySelector("#igNova").onclick = () => modalNovaIgreja(igs);
+  const lib = c.querySelector("#igLib"); if(lib) lib.onclick = () => modalNovaIgreja(igs, true);
+}
+function modalNovaIgreja(igs, liberdade){
+  const salasLib = SALAS.concat(SALAS_OUTRAS).filter(s => !s.global && igrejaDaSala(s) === IGREJA_PADRAO).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  const ateIni = liberdade ? 0 : umMesDepois(fimDoDia(Date.now()));
+  modal(liberdade ? "Cadastrar a Liberdade" : "Nova igreja", `
+    <div class="field"><label for="niNome">Nome da igreja</label><input type="text" id="niNome" maxlength="40" value="${liberdade ? "Liberdade" : ""}" placeholder="Ex.: IASD Central de Santarém"></div>
+    <div class="field"><label for="niLim">Limite de jogadores <small>(0 = sem limite)</small></label><input type="number" id="niLim" min="0" max="5000" step="1" value="${liberdade ? 0 : 30}"></div>
+    <div class="field"><label for="niValor">Mensalidade (R$)</label><input type="number" id="niValor" min="0" step="0.01" placeholder="Ex.: 50"></div>
+    <div class="field"><label for="niAte">Válida até <small>(vazio = sem vencimento)</small></label><input type="date" id="niAte" value="${dataInput(ateIni)}"></div>
+    ${liberdade ? `<div class="field"><label for="niSala">Sala em que entra quem usar o código</label><select id="niSala">${salasLib.map(s => `<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join("")}<option value="">Criar uma sala nova "Liberdade"</option></select></div>`
+      : `<p class="muted small">Uma sala com o nome da igreja é criada junto: é nela que entra quem usar o código (ranking, corrida e mural da igreja).</p>`}
+    <p class="erro" id="niErro"></p><div class="btn-row uma"><button class="btn btn-main" id="niOk">${liberdade ? "Cadastrar" : "Criar igreja"}</button></div>`, (m, fechar) => {
+    const q = s => m.querySelector(s), er = q("#niErro");
+    q("#niOk").onclick = async () => {
+      const nome = q("#niNome").value.trim().replace(/\s+/g, " "), lim = Math.floor(+q("#niLim").value || 0), v = q("#niValor").value, dt = q("#niAte").value;
+      if(nome.length < 3){ er.textContent = "Dê um nome com pelo menos 3 letras."; return; }
+      if(!liberdade && lim < 1){ er.textContent = "Coloque o número de jogadores da licença."; return; }
+      let id = liberdade ? IGREJA_PADRAO : idIgreja(nome);
+      if(!liberdade){ const base = id; let n = 2; while(igs.some(x => x.id === id) || id === IGREJA_PADRAO) id = base.slice(0, 26) + "-" + n++; }
+      const b = q("#niOk"); ocupado(b, true); er.textContent = "";
+      try{
+        if(await DB.getIgreja(id)){ er.textContent = "Já existe uma igreja com esse nome."; ocupado(b, false); return; }
+        let salaId = liberdade ? q("#niSala").value : "", salaNome = "";
+        if(salaId) salaNome = (salasLib.find(s => s.id === salaId) || {}).nome || "";
+        else {
+          salaId = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); salaNome = nome;
+          await DB.salvarSala(salaId, { nome, descricao: "Sala da igreja", codigo: await novoCodigoSala(), publica: false, global: false, dono: usuario.uid, donoNome: perfil.nome || "", criadaEm: Date.now(), igreja: id, admins: [] });
+        }
+        if(v !== ""){ const vv = Math.round(+v * 100) / 100; await DB.salvarValor(id, vv); (VALORES = VALORES || {})[id] = vv; }
+        await DB.salvarIgreja(id, { nome, limite: lim, qtd: 0, ate: dt ? new Date(dt + "T23:59:59").getTime() : 0, ativa: true, admins: [], sala: salaId, salaNome, criadaEm: Date.now() });
+        if(liberdade && CONFIG.aprovacaoAuto){ try{ await DB.salvarConfig({ aprovacaoAuto: false }); CONFIG.aprovacaoAuto = false; }catch(e){} }
+        fechar(); aviso(liberdade ? "Liberdade cadastrada" : "Igreja criada"); admIgSel = id; admIgrejas();
+        try{ await carregarSalas(); }catch(e){}
+      }catch(e){ er.textContent = erroMsg(e); ocupado(b, false); }
+    };
+  });
+}
 DB.onAuth(async u => {
   usuario = u;
   try{
@@ -8873,13 +9262,13 @@ DB.onAuth(async u => {
     passo(6, "Entrando na sua conta");
     perfil = await DB.getUsuario(u.uid);
     passo(18, "Conferindo o jogo");
-    if(!perfil){ let auto = false; try{ auto = !!((await DB.getConfig()) || {}).aprovacaoAuto; }catch(e){} perfil = novoPerfil((CADASTRO && CADASTRO.email === String(u.email).toLowerCase() && CADASTRO.nome) || u.email.split("@")[0], u.email, auto ? {aprovado:true} : {}); await DB.salvarUsuario(u.uid, perfil); }
+    if(!perfil){ perfil = novoPerfil((CADASTRO && CADASTRO.email === String(u.email).toLowerCase() && CADASTRO.nome) || u.email.split("@")[0], u.email, {}); await DB.salvarUsuario(u.uid, perfil); }
     if(CADASTRO && CADASTRO.email === String(u.email).toLowerCase()){ if(CADASTRO.nome && perfil.nome !== CADASTRO.nome){ perfil.nome = CADASTRO.nome; DB.salvarUsuario(u.uid, { nome: CADASTRO.nome }).catch(()=>{}); } CADASTRO = null; }
     guardarEmailPrivado();
     if(emailInicial() && !(perfil.master && perfil.admin && perfil.aprovado)){
       perfil.master = true; perfil.admin = true; perfil.aprovado = true; await DB.salvarUsuario(u.uid, {master:true, admin:true, aprovado:true});
     }
-    if(!perfil.aprovado && !perfil.admin && !ehMaster()){ fecharBarra(); atualizarCasca(); telaPendente(); return; }
+    { const porta = await portaoIgreja(); if(porta){ fecharBarra(); atualizarCasca(); porta(); return; } }          // sem código (ou licença vencida): para aqui, sem ler mais nada
     aplicarTema(perfil.tema || "auto");
     if(typeof registrarAparelho === "function") setTimeout(registrarAparelho, 4000);
     if(typeof sincronizarCalendario === "function") setTimeout(sincronizarCalendario, 9000);
@@ -8897,6 +9286,7 @@ DB.onAuth(async u => {
     if(!perfil.profeta){ atualizarCasca(); telaProfeta(); fecharBarra(); return; }
     nav("inicio"); fecharBarra();
     conferirConvite();
+    setTimeout(avisoLicenca, 2500);          // líder: licença vencendo ou vencida (tolerância)
     if(typeof sincronizarPerfilPublico === "function") setTimeout(sincronizarPerfilPublico, 2500);        // resumo que os outros veem ao tocar no meu personagem
   }catch(e){ console.error(e); fecharBarra(); app.innerHTML = `<section class="panel"><h2 class="h2">Ops</h2><p>${esc(erroMsg(e))}</p><div class="btn-row"><button class="btn btn-main" onclick="location.reload()">Tentar de novo</button><button class="btn btn-ghost" onclick="DB.sair()">Sair</button></div></section>`; }
 });
@@ -8933,7 +9323,7 @@ function telaCadastro(){
     <div class="field"><label for="cEmail">E-mail</label><input type="email" id="cEmail" autocomplete="email" placeholder="seu@email.com"></div>
     <div class="field"><label for="cSenha">Senha (mínimo 6 caracteres)</label><input type="password" id="cSenha" autocomplete="new-password"></div>
     <div class="field"><label for="cSenha2">Repita a senha</label><input type="password" id="cSenha2" autocomplete="new-password"></div>
-    <p class="note">Depois de criar a conta, um administrador precisa aprovar seu acesso antes de você jogar.</p>
+    <p class="note">Depois de criar a conta, digite o <b>código de convite</b> que o líder da sua igreja te enviou.</p>
     <p class="note priv-nota">Ao criar a conta, você concorda com a <a href="privacidade.html" data-privacidade>Política de privacidade</a>.</p>
     <p class="erro" id="cErro"></p>
     <div class="btn-row"><button class="btn btn-main" id="cOk">Criar conta</button><button class="btn btn-ghost" id="cVoltar">Já tenho conta</button></div></section>`;
@@ -11711,12 +12101,14 @@ let admTab = "painel", admUFiltro = "todos";
 const ADM_TABS = [
   ["painel", "🏠", "Painel", "Visão geral"],
   ["resultados", "📊", "Resultados", "Acompanhar"], ["salas", "🏫", "Salas", "Acompanhar"], ["trocas", "🔁", "Trocas", "Acompanhar"], ["versoes", "🔄", "Versões", "Acompanhar"],
-  ["jogadores", "🎮", "Jogadores", "Pessoas"], ["usuarios", "👥", "Usuários", "Pessoas"], ["aprovar", "✅", "Aprovar", "Pessoas"], ["cadastrar", "➕", "Novo usuário", "Pessoas"],
+  ["igrejas", "⛪", "Igrejas", "Pessoas"], ["jogadores", "🎮", "Jogadores", "Pessoas"], ["usuarios", "👥", "Usuários", "Pessoas"], ["aprovar", "✅", "Aprovar", "Pessoas"], ["cadastrar", "➕", "Novo usuário", "Pessoas"],
   ["licao", "📥", "Importar lição", "Conteúdo"], ["perguntas", "📝", "Perguntas", "Conteúdo"], ["livros", "📚", "Livros (capas)", "Conteúdo"],
   ["avisos", "📣", "Avisos no celular", "Comunicação"],
   ["icone", "🖼️", "Ícone do site", "Sistema"], ["auditoria", "🔍", "Auditoria", "Sistema"], ["exportar", "💾", "Exportar dados", "Sistema"]];
 const ADM_DESC = {
   painel: "O resumo do dia e o que precisa da sua atenção.",
+  igrejas: "Licenças das igrejas: limite de jogadores, validade, renovação e líderes.",
+  igreja: "Gere códigos de convite para novos jogadores e acompanhe as vagas da licença.",
   resultados: "Pontos e acertos por lição, dia, sala e jogador.",
   salas: "Crie salas, acompanhe e escolha quem administra cada uma.",
   versoes: "Quem já está com a versão mais nova do jogo.",
@@ -11752,8 +12144,8 @@ function ajustarGradeAdmin(c){
 }
 function telaAdmin(){
   const master = ehMaster();
-  if(!master && !souAdminDeSala()){ nav("inicio"); return; }
-  const abas = master ? ADM_TABS : [["resultados", "📊", "Resultados", "Acompanhar"], ["salas", "🏫", "Minhas salas", "Acompanhar"], ["avisos", "📣", "Avisos", "Comunicação"]];
+  if(!master && !souAdminDeSala() && !souLider()){ nav("inicio"); return; }
+  const abas = master ? ADM_TABS : (souLider() ? [["igreja", "⛪", "Minha igreja", "Pessoas"]] : []).concat(SALAS.some(s => ehAdminSala(s)) ? [["resultados", "📊", "Resultados", "Acompanhar"], ["salas", "🏫", "Minhas salas", "Acompanhar"], ["avisos", "📣", "Avisos", "Comunicação"]] : []);
   if(!abas.some(([k]) => k === admTab)) admTab = abas[0][0];
   const atual = abas.find(([k]) => k === admTab), topo = (document.querySelector(".topbar") || {}).offsetHeight || 56;
   let grupo = "";
@@ -11762,9 +12154,9 @@ function telaAdmin(){
     return `${cab}<button type="button" role="tab" aria-selected="${admTab === k}" data-t="${k}" data-grp="${esc(g)}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx">${esc(t)}</span>${k === "aprovar" && admPend ? `<span class="adm-n" aria-label="${admPend} aguardando">${admPend}</span>` : ""}</button>`; }).join("");
   app.innerHTML = `<div class="admin-area adm2" style="--topo:${topo}px">
     <div class="adm-marca"><button type="button" class="adm-voltar" id="admVoltar" aria-label="Voltar para Minha conta" title="Voltar para Minha conta">‹</button>
-      <div class="adm-marca-tx"><b>Admin</b><small>${master ? "Master · o jogo inteiro" : "Admin de sala"}</small></div><span class="badge ${master ? "adm" : ""}">${master ? "master" : "sala"}</span></div>
+      <div class="adm-marca-tx"><b>Admin</b><small>${master ? "Master · o jogo inteiro" : souLider() ? "Líder · " + esc(IGREJA.nome || "") : "Admin de sala"}</small></div><span class="badge ${master ? "adm" : ""}">${master ? "master" : souLider() ? "líder" : "sala"}</span></div>
     <aside class="adm-menu"><nav class="adm-nav ${abas.length <= 3 ? "poucas" : ""}" role="tablist" aria-label="Seções do admin">${itens}</nav>
-      ${master ? "" : `<p class="adm-sub">Você administra: <b>${SALAS.filter(ehAdminSala).map(x => esc(x.nome)).join(", ")}</b>.</p>`}</aside>
+      ${master || !SALAS.some(ehAdminSala) ? "" : `<p class="adm-sub">Você administra: <b>${SALAS.filter(ehAdminSala).map(x => esc(x.nome)).join(", ")}</b>.</p>`}</aside>
     <main class="adm-main">
       <header class="adm-pag" data-grp="${esc(atual[3] || "")}"><span class="adm-pag-ic" aria-hidden="true">${atual[1]}</span><div class="adm-pag-tx"><small>${esc(atual[3] || "Admin")}</small><h2>${esc(atual[2])}</h2>${ADM_DESC[admTab] ? `<p>${esc(ADM_DESC[admTab])}</p>` : ""}</div></header>
       <div id="admC" class="adm-c adm-${admTab}"></div>
@@ -11773,7 +12165,7 @@ function telaAdmin(){
   const navEl = app.querySelector(".adm-nav"), sel = navEl.querySelector('[aria-selected="true"]');
   if(sel && navEl.scrollWidth > navEl.clientWidth + 4) navEl.scrollLeft = Math.max(0, sel.offsetLeft - (navEl.clientWidth - sel.offsetWidth) / 2);
   navEl.querySelectorAll("[data-t]").forEach(b=> b.onclick = ()=>{ if(b.dataset.t === admTab) return; const y = window.scrollY; admTab = b.dataset.t; telaAdmin(); if(y > 0) window.scrollTo({ top: 0 }); });
-  ({painel:admPainel, jogadores:admJogadores, trocas:admTrocas, resultados:admResultados, salas:admSalas, usuarios:admUsuarios, aprovar:admAprovar, cadastrar:admCadastrar, licao:admLicao, perguntas:admPerguntas, livros:admLivros, icone:admIcone, avisos:admAvisos, versoes:admVersoes, auditoria:admAuditoria, exportar:admExportar}[admTab])();
+  ({painel:admPainel, igrejas:admIgrejas, igreja:admMinhaIgreja, jogadores:admJogadores, trocas:admTrocas, resultados:admResultados, salas:admSalas, usuarios:admUsuarios, aprovar:admAprovar, cadastrar:admCadastrar, licao:admLicao, perguntas:admPerguntas, livros:admLivros, icone:admIcone, avisos:admAvisos, versoes:admVersoes, auditoria:admAuditoria, exportar:admExportar}[admTab])();
 }
 function linhaUsuario(u, pendente){
   const eu = u.id === usuario.uid;
@@ -11881,8 +12273,7 @@ async function admAprovar(){
     const pend = todosU.filter(u=>!u.aprovado && !u.admin).sort((a,b)=> (a.criadoEm||0)-(b.criadoEm||0));
     c.innerHTML = `<section class="panel"><div class="adm-cab"><h3 class="h3">Aguardando aprovação${pend.length ? " (" + pend.length + ")" : ""}</h3>${pend.length > 1 ? `<button class="btn btn-ok btn-sm" id="apTodos">Aprovar todos</button>` : ""}</div>${pend.length ? `<ul class="lista">${pend.map(u=>linhaUsuario(u,true)).join("")}</ul>` : `<p class="vazio">Nenhum usuário pendente. 🎉</p>`}</section>
       <section class="panel"><h3 class="h3">Novas contas</h3>
-        <label class="check"><input type="checkbox" id="apAuto" ${CONFIG.aprovacaoAuto ? "checked" : ""}><span>Aprovar novas contas automaticamente</span></label>
-        <p class="note">Ligado: quem criar a conta já entra direto no jogo, sem esperar aprovação (bom quando há jovens de outras igrejas). Desligado: cada conta nova espera você aprovar aqui.</p></section>`;
+        <p class="note">As contas novas entram com o <b>código de convite</b> que o líder da igreja gera (Igrejas › abrir a igreja › Adicionar jogador). Aprovar aqui coloca a pessoa na Liberdade.</p></section>`;
     const auto = $("apAuto"); if(auto) auto.onchange = async ()=>{ const v = auto.checked; try{ await DB.salvarConfig({aprovacaoAuto: v}); CONFIG.aprovacaoAuto = v; aviso(v ? "Novas contas serão aprovadas automaticamente" : "Novas contas voltam a esperar aprovação"); }catch(e){ auto.checked = !v; aviso(erroMsg(e)); } };
     const todos = $("apTodos"); if(todos) todos.onclick = async ()=>{ if(!(await confirmar("Aprovar todos", "Aprovar as " + pend.length + " contas que estão aguardando?", "Aprovar todos", "btn-ok"))) return; ocupado(todos, true); try{ for(const u of pend) await DB.salvarUsuario(u.id, {aprovado:true}); aviso("Usuários aprovados"); admAprovar(); }catch(e){ aviso(erroMsg(e)); admAprovar(); } };
     c.querySelectorAll("[data-aprovar]").forEach(b=> b.onclick = async ()=>{ ocupado(b, true); try{ await DB.salvarUsuario(b.dataset.aprovar, {aprovado:true}); aviso("Usuário aprovado"); admAprovar(); }catch(e){ aviso(erroMsg(e)); ocupado(b,false); } });
@@ -13761,7 +14152,7 @@ async function modalCriarSala(){
       try{
         const codigo = await novoCodigoSala();
         const id = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        await DB.salvarSala(id, { nome, descricao: desc, codigo, publica, global: false, dono: usuario.uid, donoNome: perfil.nome || "", criadaEm: Date.now() });
+        await DB.salvarSala(id, { nome, descricao: desc, codigo, publica, global: false, dono: usuario.uid, donoNome: perfil.nome || "", criadaEm: Date.now(), igreja: minhaIgreja() });
         await DB.salvarMembro(novoMembro(id, "ativo", "dono"));
         fechar(); await carregarSalas(); definirSala(id); aviso("Sala criada!");
         if(tabAtual === "admin") telaAdmin(); else { tabAtual = "salas"; atualizarCasca(); await telaSalas(false); }
@@ -13797,7 +14188,7 @@ function modalEntrarCodigo(pre){
       if(cod.length < 4){ erro.textContent = "Digite o código da sala."; return; }
       ocupado(b, true); erro.textContent = "";
       try{
-        const s = cod === SALA_GLOBAL.codigo ? SALAS[0] : await DB.salaPorCodigo(cod);
+        const s = cod === SALA_GLOBAL.codigo ? SALAS[0] : filtrarSalaIgreja(await DB.salaPorCodigo(cod));
         if(!s){ erro.textContent = "Não achei nenhuma sala com esse código. Confira e tente de novo."; ocupado(b, false); return; }
         fechar(); confirmarEntrada(s);
       }catch(e){ erro.textContent = erroMsg(e); ocupado(b, false); }
@@ -13892,7 +14283,7 @@ function escolherAdminSala(s, ativos){
 async function modalSalasPublicas(){
   modal("Salas públicas", `<div class="field"><input type="search" id="spBusca" placeholder="Buscar pelo nome da sala" aria-label="Buscar sala"></div><div id="spLista"><p class="vazio">Carregando…</p></div>`, async (m, fechar) => {
     let salas = [];
-    try{ salas = (await DB.salasPublicas()).filter(s => s.id !== SALA_GLOBAL_ID && !SALAS.some(x => x.id === s.id)).sort((a,b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")); }
+    try{ salas = (await DB.salasPublicas()).filter(s => s.id !== SALA_GLOBAL_ID && !SALAS.some(x => x.id === s.id) && filtrarSalaIgreja(s)).sort((a,b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")); }
     catch(e){ m.querySelector("#spLista").innerHTML = `<p class="erro">${esc(erroMsg(e))}</p>`; return; }
     const norm = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
     const render = () => {
@@ -13912,7 +14303,7 @@ async function conferirConvite(){
   try{ localStorage.removeItem(KEY + ":convite"); }catch(e){}
   if(cod === SALA_GLOBAL.codigo) return;
   try{
-    const s = await DB.salaPorCodigo(cod);
+    const s = filtrarSalaIgreja(await DB.salaPorCodigo(cod));
     if(!s){ aviso("O convite que você abriu não vale mais (sala não encontrada)."); return; }
     confirmarEntrada(s);
   }catch(e){ console.warn("convite", e); }
@@ -13997,7 +14388,7 @@ function modalGerenciarSala(s){
         const dentro = new Set(ativos.map(x => x.uid));
         const listar = () => {
           const q = norm(busca.trim());
-          const fora = todosUsuarios.filter(u => (u.aprovado || u.admin) && !dentro.has(u.id)).sort((a,b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+          const fora = todosUsuarios.filter(u => (u.aprovado || u.admin) && !dentro.has(u.id) && (u.igreja || IGREJA_PADRAO) === igrejaDaSala(s)).sort((a,b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
           const achados = fora.filter(u => !q || norm(u.nome).includes(q) || norm(u.email).includes(q));
           const mostra = achados.slice(0, 20);
           add.innerHTML = mostra.length ? `<ul class="lista gs-membros">${mostra.map(u => `<li><div class="em">${avatarSVG(u.profeta || PROFETA_PADRAO)}</div><div class="info"><strong>${esc(u.nome || "(sem nome)")}</strong><span>${esc(u.email || "")}${pend.some(x => x.uid === u.id) ? " · pediu para entrar" : ""}</span></div><button class="btn btn-main btn-sm" data-incluir="${esc(u.id)}">Incluir</button></li>`).join("")}</ul>${achados.length > mostra.length ? `<p class="note">Mostrando 20 de ${achados.length}. Use a busca para achar os outros.</p>` : ""}`
