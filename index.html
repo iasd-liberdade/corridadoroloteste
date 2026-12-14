@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261213.035446">
+<meta name="versao" content="20261214.111616">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7370,6 +7370,25 @@ html body .com-form textarea{font-family:inherit !important;resize:none;min-heig
 .cp-apo .cp-arte img.a,.cp-apo .cp-arte img.c{width:calc(170*var(--u));height:calc(216*var(--u))}
 .cp-apo .cp-arte img.a{left:calc(-40*var(--u))} .cp-apo .cp-arte img.c{right:calc(-44*var(--u))}
 .cp-apo .cp-arte img.b{width:calc(190*var(--u));height:calc(240*var(--u));margin-left:calc(-95*var(--u))}
+</style>
+<style>
+/* papel de parede: anil escuro -> anil claro */
+/* o fundo fica só na camada fixa (body::before), assim não anda quando a tela rola (no iPhone o "fixed" do body não funciona) */
+html body,html body[data-tela]{background:transparent !important}
+html body::before{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#2F2B6E 0%,#46429C 13%,#6064C4 30%,#5E7CB8 62%,#5E8BB4 100%) !important}
+html{background:#2F2B6E}
+/* tela de carregamento (e tutorial/minijogos, que usam o mesmo fundo): anil com luz no centro */
+html body .carga,html body .tutorial.tu2,html body .mjg-tela{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,radial-gradient(ellipse 75% 60% at 50% 48%,#6B6FCF 0%,#5555B0 45%,#3B378A 80%,#2F2B6E 100%) !important}
+/* barra de cima e menu: mais escuros, sólidos */
+html body .topbar,html body .v4-hud{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-bottom-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body .topbar::before{background:#403C8A !important}
+html body .bottomnav{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-top-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+/* corrida: cartão das pistas na cor do cartão do Início (sem o lilás claro) */
+html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1):not(#zz2){background:linear-gradient(180deg,#4A4AA0,#414292) !important}
+</style>
+<style>
+html body[data-tela="mural"]::before{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#5355B2 0%,#6568C8 25%,#6B6FCF 100%) !important}
+html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mural"] .post .fd-licao:not(#zz1){background:rgba(43,37,128,.35) !important}
 </style>
 </head>
 <body class="sem-menu">
@@ -22934,6 +22953,7 @@ async function sqVerPerguntas(x){
 .cpa-regras li{font-size:13px;line-height:1.35;background:#F7F8FE;border:1px solid #E1E3F3;border-radius:10px;padding:7px 9px;color:#2B2580}
 /* etiqueta do troféu (Início) */
 .v3-copa-lb.conta{font-variant-numeric:tabular-nums;background:#282455;border-color:#F2BE2E;color:#FFE08A}
+.v3-copa-lb.ok{background:#fff;border-color:#2B2580;color:#2B2580}
 .v3-copa-lb.abre{background:linear-gradient(180deg,#FFE08A,#F2BE2E);border-color:#fff;color:#2B2580}
 /* chaveamento */
 .cpa-chave-w{max-width:calc(100% + 20px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px 4px}
@@ -23007,10 +23027,11 @@ function copaEtiqueta(){
   const agora = Date.now(), dois = n => String(n).padStart(2, "0");
   if(agora < COPA_INI_INSCR){ let f = COPA_INI_INSCR - agora; const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4), s2 = Math.floor((f - m * 6e4) / 1e3);
     return { t: d ? `${d}d ${dois(h)}h` : h ? `${dois(h)}h ${dois(m)}m` : `${dois(m)}:${dois(s2)}`, a: "Copa Rolo: inscrições abrem em 14/12", c: "conta" }; }
-  if(agora < COPA_FIM_INSCR) return { t: "Inscreva-se!", a: "Copa Rolo: inscrições abertas", c: "abre" };
+  const inscrito = !!(perfil && perfil.compras && perfil.compras["copa:" + COPA_ED] != null);
+  if(agora < COPA_FIM_INSCR) return inscrito ? { t: "Inscrito ✓", a: "Copa Rolo: você está inscrito", c: "ok" } : { t: "Inscreva-se!", a: "Copa Rolo: inscrições abertas", c: "abre" };
   return { t: "Copa Rolo", a: "Copa Rolo", c: "" };
 }
-setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
+setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); lb.classList.toggle("ok", e.c === "ok"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
 
 /* ---------- contagem dos jogos da Copa ----------
@@ -23326,29 +23347,10 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 .cpa-meu b{font-size:15px}
 </style>
 <style>
-/* papel de parede: anil escuro -> anil claro */
-/* o fundo fica só na camada fixa (body::before), assim não anda quando a tela rola (no iPhone o "fixed" do body não funciona) */
-html body,html body[data-tela]{background:transparent !important}
-html body::before{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#2F2B6E 0%,#46429C 13%,#6064C4 30%,#5E7CB8 62%,#5E8BB4 100%) !important}
-html{background:#2F2B6E}
-/* tela de carregamento (e tutorial/minijogos, que usam o mesmo fundo): anil com luz no centro */
-html body .carga,html body .tutorial.tu2,html body .mjg-tela{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,radial-gradient(ellipse 75% 60% at 50% 48%,#6B6FCF 0%,#5555B0 45%,#3B378A 80%,#2F2B6E 100%) !important}
-/* barra de cima e menu: mais escuros, sólidos */
-html body .topbar,html body .v4-hud{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-bottom-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-html body .topbar::before{background:#403C8A !important}
-html body .bottomnav{background:linear-gradient(180deg,#403C8A,#36337A) !important;border-top-color:#2A275F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-/* corrida: cartão das pistas na cor do cartão do Início (sem o lilás claro) */
-html body .rk-corrida .principal>section.panel.pg-card:has(.lanes):not(#zz1):not(#zz2){background:linear-gradient(180deg,#4A4AA0,#414292) !important}
-</style>
-<style>
 html body svg.avatar:has(.av-asas2){overflow:visible !important}
 /* batida mais suave e natural (só gira a partir das costas, sem achatar: nada de "torcer" a asa) */
 .av-asas2 .asx-e,.av-asas2 .asx-d{animation:none !important;transform:none !important;transform-origin:0 0 !important}
 .av-asas2 image{image-rendering:auto}
-</style>
-<style>
-html body[data-tela="mural"]::before{background:radial-gradient(circle,rgba(40,36,110,.18) 5.4px,transparent 6px) 0 0/27px 27px,linear-gradient(168deg,#5355B2 0%,#6568C8 25%,#6B6FCF 100%) !important}
-html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mural"] .post .fd-licao:not(#zz1){background:rgba(43,37,128,.35) !important}
 </style>
 <style>
 html body svg.avatar:has(.av-novo){overflow:visible !important}
