@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.205022">
+<meta name="versao" content="20261215.205228">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22417,8 +22417,6 @@ function mostrarTutorial(aoFim){
       arte: `<div class="tu2-album"><span class="tu2-pct">${typeof FIG_PACOTE !== "undefined" ? FIG_PACOTE : "🎴"}</span><span class="tu2-cartas"><i>?</i><i>⭐</i><i>?</i></span><span class="tu2-pill ok">Página: +20 ${MOEDA} +5 ${typeof DINHEIRO !== "undefined" ? DINHEIRO : "💵"}</span></div>` },
     { cor: "azul", t: "Baú, super quiz e desafios", d: "Todo dia tem um baú com presente surpresa. No fim de semana abre o super quiz das missões. E você pode desafiar um amigo valendo moedas.",
       arte: `<div class="tu2-trio"><span><i class="tu2-bau">${typeof BAU_SVG !== "undefined" ? BAU_SVG : "🎁"}</i>Baú diário</span><span><i>🏁</i>Super quiz</span><span><i>⚔️</i>Desafios</span></div>` },
-    { cor: "laranja", t: "Corra com a sua turma", d: "Entre na sala da sua classe com o código, ou crie a sua. Cada sala tem a própria corrida, o ranking e o mural para reagir e compartilhar.",
-      arte: `<div class="tu2-sala"><div>${["daniel", "miria", "elias", "debora"].map(p => `<i>${av(p)}</i>`).join("")}</div><span class="tu2-cod"><small>Código da sala</small><b>K7M2QX</b></span></div>` },
     { cor: "verde", t: "Pódio que vale dinheiro", d: "Nas salas que valem dinheiro, os 3 primeiros da semana ganham quando a lição acaba. Use o dinheiro na loja nos itens especiais. Bora para a corrida!",
       arte: `<div class="tu2-podio">${[["2º", 7, "p2"], ["1º", 10, "p1"], ["3º", 5, "p3"]].map(([p, v, c]) => `<span class="${c}"><b>${typeof DINHEIRO !== "undefined" ? DINHEIRO : "💵"}${v}</b><i>${p}</i></span>`).join("")}</div>` }
   ];
