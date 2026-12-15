@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.201740">
+<meta name="versao" content="20261215.205022">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -18426,10 +18426,18 @@ async function carregarPremios(forcar){
   _premiosEm = Date.now();
   try{
     const l = (await DB.meusPremios(usuario.uid)).sort((a, b) => (b.quando || 0) - (a.quando || 0));
-    const antes = new Set(lsGet(KEY + ":premiosVistos:" + usuario.uid, null) || []), primeira = lsGet(KEY + ":premiosVistos:" + usuario.uid, null) === null;
+    const antes = new Set(lsGet(KEY + ":premiosVistos:" + usuario.uid, null) || []);
+    const maisNovo = l.reduce((m, p) => Math.max(m, +p.quando || 0), 0);
+    /* primeira vez com a marca na conta: o que já existe conta como visto (não festeja prêmio antigo) */
+    if(perfil.dinVisto == null){
+      const loc = lsGet(KEY + ":premiosVistos:" + usuario.uid, null);          /* se o aparelho já sabe o que foi visto, vale isso */
+      const base = loc === null ? maisNovo : l.filter(p => antes.has(p.id)).reduce((m, p) => Math.max(m, +p.quando || 0), 0);
+      perfil.dinVisto = base; DB.salvarUsuario(usuario.uid, { dinVisto: base }).catch(() => {});
+    }
     MEUS_PREMIOS = l; lsSet(KEY + ":premios:" + usuario.uid, l);
     lsSet(KEY + ":premiosVistos:" + usuario.uid, l.map(p => p.id));
-    const novos = primeira ? [] : l.filter(p => !antes.has(p.id) && p.valor > 0);
+    const novos = l.filter(p => p.valor > 0 && (+p.quando || 0) > (+perfil.dinVisto || 0) && !antes.has(p.id));
+    if(novos.length){ perfil.dinVisto = maisNovo; DB.salvarUsuario(usuario.uid, { dinVisto: maisNovo }).catch(() => {}); }          // marcado antes de mostrar: não repete
     pintarMoedasTopo();
     if(novos.length) setTimeout(() => celebrarPremios(novos), 900);
   }catch(e){ console.warn("prêmios", e && e.code); }
