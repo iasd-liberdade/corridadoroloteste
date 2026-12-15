@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261214.215358">
+<meta name="versao" content="20261215.201740">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8060,6 +8060,7 @@ function dbFirebase(){
     async convitesDaIgreja(ig){ return (await lista(col("convites").where("igreja", "==", ig))).map(convNorm); },
     async criarConvite(c, dados){ await col("convites").doc(c).set(Object.assign({}, dados, { usado: false, criadoEm: firebase.firestore.FieldValue.serverTimestamp() })); },
     async excluirConvite(c){ await col("convites").doc(c).delete(); },
+    async meusConvites(uid){ return (await lista(col("convites").where("criadoPor", "==", uid))).map(convNorm); },
     /* resgate: entrar na igreja, gastar o código e ocupar a vaga numa gravação só (as regras conferem as três juntas) */
     async resgatarConvite(c, uid, ig, nome){
       const FV = firebase.firestore.FieldValue, b = fs.batch();
@@ -8138,8 +8139,10 @@ function dbLocal(){
     async usuariosDaIgreja(ig){ const d = ler(); return Object.keys(d.usuarios).filter(k => d.usuarios[k].igreja === ig).map(k => Object.assign({ id: k }, d.usuarios[k])); },
     async getConvite(c){ const d = ler(), x = (d.convites || {})[c]; return x ? convNorm(Object.assign({ id: c }, x)) : null; },
     async convitesDaIgreja(ig){ const d = ler(); return Object.keys(d.convites || {}).filter(k => d.convites[k].igreja === ig).map(k => convNorm(Object.assign({ id: k }, d.convites[k]))); },
-    async criarConvite(c, dados){ const d = ler(); d.convites = d.convites || {}; if(d.convites[c]) throw err("permission-denied", "código repetido"); d.convites[c] = Object.assign({}, dados, { usado: false, criadoEm: Date.now() }); gravar(d); },
+    async criarConvite(c, dados){ const d = ler(); d.convites = d.convites || {}; if(d.convites[c]) throw err("permission-denied", "código repetido");
+      { const g = (d.igrejas || {})[dados.igreja]; if(!g || ((+g.limite || 0) > 0 && (+g.qtd || 0) >= +g.limite)) throw err("permission-denied", "Missing or insufficient permissions."); } d.convites[c] = Object.assign({}, dados, { usado: false, criadoEm: Date.now() }); gravar(d); },
     async excluirConvite(c){ const d = ler(); if(d.convites) delete d.convites[c]; gravar(d); },
+    async meusConvites(uid){ const d = ler(); return Object.keys(d.convites || {}).filter(k => d.convites[k].criadoPor === uid).map(k => convNorm(Object.assign({ id: k }, d.convites[k]))); },
     async resgatarConvite(c, uid, ig, nome){
       const d = ler(), x = (d.convites || {})[c], g = (d.igrejas || {})[ig], u = d.usuarios[uid];
       if(!x || x.usado || x.igreja !== ig || Date.now() > x.criadoEm + CONVITE_MS || !g || !u || u.igreja || u.aprovado || licencaSituacao(g) === "bloqueada") throw err("permission-denied", "Missing or insufficient permissions.");
@@ -9027,7 +9030,8 @@ function telaCodigoIgreja(){
       if((+g.limite || 0) > 0 && (+g.qtd || 0) >= +g.limite) return falha(`A ${g.nome} já está com as ${g.limite} vagas da licença ocupadas. Fale com o líder.`);
       await DB.resgatarConvite(c, usuario.uid, cv.igreja, perfil.nome || "");
       perfil.aprovado = true; perfil.igreja = cv.igreja; IGREJA = g;
-      if(g.sala){ try{ await DB.salvarMembro({ salaId: g.sala, uid: usuario.uid, nome: perfil.nome || "", profeta: "", status: "ativo", papel: "membro", quando: Date.now() }); lsSet(KEY + ":sala:" + usuario.uid, g.sala); GUARDA.del("sl:mems:" + usuario.uid); }catch(e){ console.warn("sala da igreja", e); } }
+      const salaEntra = cv.sala || g.sala;          // o código já diz a sala; sem sala, vai para a sala de entrada da igreja
+      if(salaEntra){ try{ await DB.salvarMembro({ salaId: salaEntra, uid: usuario.uid, nome: perfil.nome || "", profeta: "", status: "ativo", papel: "membro", quando: Date.now() }); lsSet(KEY + ":sala:" + usuario.uid, salaEntra); GUARDA.del("sl:mems:" + usuario.uid); }catch(e){ console.warn("sala do convite", e); } }
       try{ localStorage.removeItem(kT); }catch(e){}
       aviso(`Tudo certo! Bem-vindo à ${g.nome}.`); setTimeout(() => location.reload(), 1000);
     }catch(e){
@@ -9060,33 +9064,52 @@ function avisoLicenca(){
 
 /* ---------- Painel da igreja (o líder vê a sua; o master vê qualquer uma) ---------- */
 function linkDoJogo(){ return location.origin + location.pathname; }
-function msgConvite(cod, g, ate){
-  return `Olá! Você foi convidado para jogar a *Corrida do Rolo* com a ${g.nome} 🏃📜\n\n1. Abra ${linkDoJogo()}\n2. Crie sua conta (ou entre, se já tiver)\n3. Digite o código: *${codigoFmt(cod)}*\n\nO código vale até ${horaBR(ate)} de ${dataBR(ate)} e só pode ser usado uma vez.`;
+function msgConvite(cod, g, ate, salaNome){
+  return `Olá! Você foi convidado para jogar a *Corrida do Rolo* com a ${g.nome}${salaNome ? ", na sala *" + salaNome + "*" : ""} 🏃📜\n\n1. Abra ${linkDoJogo()}\n2. Crie sua conta (ou entre, se já tiver)\n3. Digite o código: *${codigoFmt(cod)}*\n\nO código vale até ${horaBR(ate)} de ${dataBR(ate)} e só pode ser usado uma vez.`;
 }
-function ligarCompartilharConvite(raiz, cod, g, ate){
-  const txt = msgConvite(cod, g, ate);
+function ligarCompartilharConvite(raiz, cod, g, ate, salaNome){
+  const txt = msgConvite(cod, g, ate, salaNome);
   raiz.querySelectorAll(`[data-cv-wa="${cod}"]`).forEach(b => b.onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"));
   raiz.querySelectorAll(`[data-cv-cp="${cod}"]`).forEach(b => b.onclick = () => copiarTexto(txt, "Mensagem com o código copiada"));
 }
-function modalNovoConvite(g, depois){
-  modal("Adicionar jogador", `<div id="ncC"><p class="muted small" style="margin-top:0">O código é para <b>uma pessoa</b>. Ele vale por <b>12 horas</b> e deixa de existir depois de usado.</p>
+/* Gerar código de convite. salaFixa: veio do "Convidar" da sala. Sem ela, escolhe a sala da igreja. */
+async function modalNovoConvite(g, depois, salaFixa){
+  let salas = [];
+  if(!salaFixa){ try{ salas = (await DB.listarSalas()).filter(x => !x.global && igrejaDaSala(x) === g.id).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")); }catch(e){} }
+  /* códigos em aberto desta sala (o líder e o master veem os da igreja; o admin da sala, os que ele gerou) */
+  let abertos = [];
+  if(salaFixa){
+    try{
+      const todos = ehMaster() || (souLider() && IGREJA && IGREJA.id === g.id) ? await DB.convitesDaIgreja(g.id) : await DB.meusConvites(usuario.uid);
+      abertos = todos.filter(x => x.sala === salaFixa.id && !x.usado && x.criadoMs && Date.now() < x.criadoMs + CONVITE_MS).sort((a, b) => b.criadoMs - a.criadoMs);
+    }catch(e){}
+  }
+  const lim = +g.limite || 0, qtd = +g.qtd || 0;
+  modal(salaFixa ? "Convidar para " + salaFixa.nome : "Adicionar jogador", `<div id="ncC">
+    ${abertos.length ? `<h3 class="h3" style="margin-top:0">Códigos em aberto (${abertos.length})</h3><ul class="lista ig-cods">${abertos.map(x => { const ate = x.criadoMs + CONVITE_MS; return `<li><div class="info"><strong class="conv-mini">${esc(codigoFmt(x.id))}</strong><span>${x.nome ? "para " + esc(x.nome) + " · " : ""}até ${horaBR(ate)} de ${dataBR(ate).slice(0, 5)}</span></div><button class="btn btn-main btn-sm" data-cv-wa="${esc(x.id)}">WhatsApp</button><button class="btn btn-ghost btn-sm" data-cv-cp="${esc(x.id)}">Copiar</button><button class="btn btn-danger btn-sm" data-nc-cancelar="${esc(x.id)}">Cancelar</button></li>`; }).join("")}</ul><h3 class="h3">Novo código</h3>` : ""}
+    <p class="muted small" style="margin-top:0">O código é para <b>uma pessoa nova</b> no jogo. Vale por <b>12 horas</b>, funciona uma vez só e já coloca a pessoa ${salaFixa ? `na sala <b>${esc(salaFixa.nome)}</b>` : "na sala que você escolher"}.${lim ? ` A ${esc(g.nome)} está com ${qtd} de ${lim} vagas.` : ""}</p>
+    ${salaFixa ? "" : salas.length ? `<div class="field"><label for="ncSala">Sala</label><select id="ncSala">${salas.map(x => `<option value="${esc(x.id)}" ${x.id === g.sala ? "selected" : ""}>${esc(x.nome)}</option>`).join("")}</select></div>` : `<p class="erro">Esta igreja ainda não tem sala. Crie ou traga uma sala antes de convidar.</p>`}
     <div class="field"><label for="ncNome">Para quem é? <small>(opcional, só para você lembrar)</small></label><input type="text" id="ncNome" maxlength="40" placeholder="Ex.: Ana Clara"></div>
-    <p class="erro" id="ncErro"></p><div class="btn-row uma"><button class="btn btn-main" id="ncOk">Gerar código</button></div></div>`, (m) => {
+    <p class="erro" id="ncErro"></p><div class="btn-row uma"><button class="btn btn-main" id="ncOk" ${!salaFixa && !salas.length ? "disabled" : ""}>Gerar código</button></div></div>`, (m) => {
+    abertos.forEach(x => ligarCompartilharConvite(m, x.id, g, x.criadoMs + CONVITE_MS, salaFixa.nome));
+    m.querySelectorAll("[data-nc-cancelar]").forEach(b => b.onclick = async () => { ocupado(b, true); try{ await DB.excluirConvite(b.dataset.ncCancelar); b.closest("li").remove(); aviso("Código cancelado"); if(depois) depois(); }catch(e){ aviso(erroMsg(e)); ocupado(b, false); } });
     const b = m.querySelector("#ncOk");
     b.onclick = async () => {
       const nome = m.querySelector("#ncNome").value.trim().replace(/\s+/g, " ").slice(0, 40);
+      const sl = salaFixa || salas.find(x => x.id === (m.querySelector("#ncSala") || {}).value);
+      if(!sl){ m.querySelector("#ncErro").textContent = "Escolha a sala."; return; }
       ocupado(b, true); m.querySelector("#ncErro").textContent = "";
       try{
         let cod = null;
-        for(let t = 0; t < 3 && !cod; t++){ const c = gerarCodigoConvite(); try{ await DB.criarConvite(c, { igreja: g.id, criadoPor: usuario.uid, nome }); cod = c; }catch(e){ if(t === 2) throw e; } }
+        for(let t = 0; t < 3 && !cod; t++){ const c = gerarCodigoConvite(); try{ await DB.criarConvite(c, { igreja: g.id, criadoPor: usuario.uid, nome, sala: sl.id }); cod = c; }catch(e){ if(t === 2) throw e; } }
         const ate = Date.now() + CONVITE_MS;
-        m.querySelector("#ncC").innerHTML = `<p class="muted small" style="margin-top:0">Envie para ${nome ? "<b>" + esc(nome) + "</b>" : "a pessoa"}. Ela cria a conta e digita o código na primeira entrada.</p>
+        m.querySelector("#ncC").innerHTML = `<p class="muted small" style="margin-top:0">Envie para ${nome ? "<b>" + esc(nome) + "</b>" : "a pessoa"}. Ela cria a conta, digita o código na primeira entrada e já cai na sala <b>${esc(sl.nome)}</b>.</p>
           <div class="conv-cod" aria-label="Código ${esc(codigoFmt(cod))}">${esc(codigoFmt(cod))}</div>
-          <p class="conv-val">Vale até <b>${horaBR(ate)}</b> de ${dataBR(ate)} · uso único</p>
+          <p class="conv-val">Vale até <b>${horaBR(ate)}</b> de ${dataBR(ate)} · uso único · sala ${esc(sl.nome)}</p>
           <div class="btn-row"><button class="btn btn-main" data-cv-wa="${cod}">Enviar no WhatsApp</button><button class="btn btn-ghost" data-cv-cp="${cod}">Copiar mensagem</button></div>`;
-        ligarCompartilharConvite(m, cod, g, ate);
+        ligarCompartilharConvite(m, cod, g, ate, sl.nome);
         if(depois) depois();
-      }catch(e){ m.querySelector("#ncErro").textContent = erroMsg(e); ocupado(b, false); }
+      }catch(e){ m.querySelector("#ncErro").textContent = /permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para gerar: as vagas da licença podem ter acabado ou você não administra esta sala." : erroMsg(e); ocupado(b, false); }
     };
   });
 }
@@ -9094,7 +9117,7 @@ async function painelIgreja(c, igId, master){
   c.innerHTML = `<section class="panel"><p class="vazio">Carregando…</p></section>`;
   let g, jog = [], convs = [];
   let salasT = [];
-  try{ [g, jog, convs, , salasT] = await Promise.all([DB.getIgreja(igId), DB.usuariosDaIgreja(igId), DB.convitesDaIgreja(igId), master && !VALORES ? carregarValores() : null, master ? DB.listarSalas() : []]); }
+  try{ [g, jog, convs, , salasT] = await Promise.all([DB.getIgreja(igId), DB.usuariosDaIgreja(igId), DB.convitesDaIgreja(igId), master && !VALORES ? carregarValores() : null, DB.listarSalas().catch(() => [])]); }
   catch(e){ c.innerHTML = `<section class="panel"><p class="erro">${esc(erroMsg(e))}</p></section>`; return; }
   if(!g){ c.innerHTML = `<section class="panel"><p class="vazio">Igreja não encontrada.</p></section>`; return; }
   if(IGREJA && IGREJA.id === g.id) IGREJA = g;
@@ -9106,6 +9129,7 @@ async function painelIgreja(c, igId, master){
   const ativos = convs.filter(x => !x.usado).sort((a, b) => (b.criadoMs || agora) - (a.criadoMs || agora));
   const usados = convs.filter(x => x.usado).sort((a, b) => b.usadoMs - a.usadoMs).slice(0, 15);
   const lim = +g.limite || 0, qtd = +g.qtd || 0, livres = lim ? Math.max(0, lim - qtd) : Infinity;
+  const nomeSalaIg = id => { const x = salasT.find(y => y.id === id); return x ? x.nome : ""; };
   const lic = textoLicenca(g), pct = lim ? Math.min(100, Math.round(qtd / lim * 100)) : 0;
   const lideres = new Set(g.admins || []);
   jog.sort((a, b) => (lideres.has(b.id) - lideres.has(a.id)) || String(a.nome).localeCompare(String(b.nome), "pt-BR"));
@@ -9113,7 +9137,7 @@ async function painelIgreja(c, igId, master){
       ${master ? `<button class="btn btn-ghost btn-sm" data-lider="${esc(u.id)}">${lideres.has(u.id) ? "Tirar líder" : "Tornar líder"}</button>` : ""}
       ${u.id !== usuario.uid && !u.master ? `<button class="btn btn-danger btn-sm" data-tirar="${esc(u.id)}">Remover</button>` : ""}</li>`;
   const linhaCod = x => { const ate = (x.criadoMs || agora) + CONVITE_MS;
-    return `<li><div class="info"><strong class="conv-mini">${esc(codigoFmt(x.id))}</strong><span>${x.nome ? "para " + esc(x.nome) + " · " : ""}vale até ${horaBR(ate)} de ${dataBR(ate).slice(0, 5)}</span></div>
+    return `<li><div class="info"><strong class="conv-mini">${esc(codigoFmt(x.id))}</strong><span>${x.nome ? "para " + esc(x.nome) + " · " : ""}${x.sala && nomeSalaIg(x.sala) ? "sala " + esc(nomeSalaIg(x.sala)) + " · " : ""}vale até ${horaBR(ate)} de ${dataBR(ate).slice(0, 5)}</span></div>
       <button class="btn btn-main btn-sm" data-cv-wa="${esc(x.id)}">WhatsApp</button><button class="btn btn-ghost btn-sm" data-cv-cp="${esc(x.id)}">Copiar</button><button class="btn btn-danger btn-sm" data-cancelar="${esc(x.id)}">Cancelar</button></li>`; };
   const cheio = lim && qtd + ativos.length >= lim;
   c.innerHTML = `${master ? `<div class="btn-row uma ig-voltar"><button class="btn btn-ghost" id="lgVoltar2">‹ Voltar para as igrejas</button></div>` : ""}<section class="panel larga ig-card">
@@ -9135,7 +9159,7 @@ async function painelIgreja(c, igId, master){
   const recarregar = () => painelIgreja(c, igId, master);
   const add = c.querySelector("#igAdd");
   if(add) add.onclick = () => { if(cheio){ aviso(qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas livres já têm código esperando uso. Cancele um código ou aumente o limite."); return; } modalNovoConvite(g, recarregar); };
-  ativos.forEach(x => ligarCompartilharConvite(c, x.id, g, (x.criadoMs || agora) + CONVITE_MS));
+  ativos.forEach(x => ligarCompartilharConvite(c, x.id, g, (x.criadoMs || agora) + CONVITE_MS, nomeSalaIg(x.sala)));
   c.querySelectorAll("[data-cancelar]").forEach(b => b.onclick = async () => {
     if(!(await confirmar("Cancelar código", `O código ${codigoFmt(b.dataset.cancelar)} deixa de valer na hora.`, "Cancelar código"))) return;
     ocupado(b, true); try{ await DB.excluirConvite(b.dataset.cancelar); aviso("Código cancelado"); recarregar(); }catch(e){ aviso(erroMsg(e)); ocupado(b, false); } });
@@ -14227,13 +14251,13 @@ async function telaSalas(recarregar){
     const ehAtiva = s.id === ativa.id;
     return `<article class="sala ${ehAtiva ? "ativa" : ""}" data-sala="${esc(s.id)}">
       <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}${seloSala(s)}</h3><div>${badgesSala(s)}${ehAtiva ? '<span class="badge sala-ativa">Sala ativa</span>' : ""}</div></div>
-        <div class="sala-cod"><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
+        <div class="sala-cod" hidden><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
       <p class="muted small sala-info">${s.descricao ? esc(s.descricao) + "<br>" : ""}<span data-conta="${esc(s.id)}">${s.global ? "Todos os jogadores" : "Contando membros…"}</span>${!s.global && s.donoNome ? " · criada por " + esc(ehDonoSala(s) ? "você" : s.donoNome) : ""}</p>
       ${s.pendentes ? `<p class="sala-pend"><b>${s.pendentes}</b> ${s.pendentes === 1 ? "pessoa pediu" : "pessoas pediram"} para entrar. Toque em Gerenciar para aprovar.</p>` : ""}
       <div class="sala-acoes">
         <button class="btn ${ehAtiva ? "btn-main" : "btn-ghost"} btn-sm" data-ver="${esc(s.id)}">${ehAtiva ? "Ver a corrida" : "Usar esta sala"}</button>
         <button class="btn btn-ghost btn-sm" data-mural="${esc(s.id)}">Mural</button>
-        <button class="btn btn-ghost btn-sm" data-convidar="${esc(s.id)}">Convidar</button>
+        ${podeGerenciarSala(s) && !s.global ? `<button class="btn btn-ghost btn-sm" data-convidar="${esc(s.id)}">Convidar</button>` : ""}
         ${podeGerenciarSala(s) ? `<button class="btn btn-ghost btn-sm" data-gerenciar="${esc(s.id)}">Gerenciar${s.pendentes ? ` <span class="nav-n fixo">${s.pendentes}</span>` : ""}</button>` : ""}
         ${!s.global ? `<button class="btn btn-ghost btn-sm" data-sair="${esc(s.id)}">Sair</button>` : ""}
       </div></article>`;
@@ -14241,21 +14265,20 @@ async function telaSalas(recarregar){
   app.innerHTML = `<div class="result-area duas"><div class="lado">
     ${botaoVoltar("slVoltarConta", "Minha conta")}${cabPagina("Salas", ehMaster() ? "sem limite (master)" : `${part} de ${MAX_SALAS_PARTICIPA} · criadas ${criadas} de ${MAX_SALAS_CRIADAS}`, "Minhas salas", "A sala ativa é a que aparece na Corrida e no Início.")}
     ${SALAS_ERRO ? `<section class="panel"><p class="erro" style="margin:0">Não deu para carregar as salas agora (${esc(SALAS_ERRO)}). Tente de novo daqui a pouco.</p></section>` : ""}
-    <div class="sala-barra"><button class="btn btn-main" id="slCriar">+ Criar sala</button><button class="btn btn-ghost" id="slCodigo">Entrar com código</button><button class="btn btn-ghost" id="slPublicas">Salas públicas</button></div></div>
-    <div class="principal">${SALAS.length ? `<div class="salas-grid">${SALAS.map(cartao).join("")}</div>` : `<section class="panel sem-sala"><div class="sem-sala-ic" aria-hidden="true">👥</div><h2>Você ainda não está em nenhuma sala</h2><p>Entre na sala da sua classe com o código, procure nas salas públicas ou crie a sua. A Corrida e o Mural são de cada sala.</p></section>`}
+    <div class="sala-barra">${podeCriarSala() ? `<button class="btn btn-main" id="slCriar">+ Criar sala</button>` : ""}<button class="btn btn-ghost" id="slPublicas">Salas públicas</button></div></div>
+    <div class="principal">${SALAS.length ? `<div class="salas-grid">${SALAS.map(cartao).join("")}</div>` : `<section class="panel sem-sala"><div class="sem-sala-ic" aria-hidden="true">👥</div><h2>Você ainda não está em nenhuma sala</h2><p>Peça ao administrador da sua sala para te incluir, ou procure nas salas públicas da sua igreja. A Corrida e o Mural são de cada sala.</p></section>`}
     ${SALAS_OUTRAS.length ? `<section class="panel" id="slOutras"><h3 class="h3">Outras salas do jogo <span class="badge adm">${SALAS_OUTRAS.length}</span></h3>
       <p class="muted small" style="margin-top:0">Salas de que você não participa. Os jogadores não veem você nelas, mas como master você vê a corrida e o mural de cada uma e pode gerenciá-las.</p>
       <div class="salas-grid">${SALAS_OUTRAS.map(s => `<article class="sala ${s.id === ativa.id ? "ativa" : ""}" data-sala="${esc(s.id)}">
         <div class="sala-top"><div class="sala-nome"><h3>${esc(s.nome)}${seloSala(s)}</h3><div>${badgesSala(s)}${s.id === ativa.id ? '<span class="badge sala-ativa">Você está vendo</span>' : ""}</div></div>
-          <div class="sala-cod"><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
+          <div class="sala-cod" hidden><span>Código</span><b>${esc(s.codigo || "")}</b></div></div>
         <p class="muted small sala-info">${s.descricao ? esc(s.descricao) + "<br>" : ""}<span data-conta="${esc(s.id)}">Contando membros…</span>${s.donoNome ? " · criada por " + esc(s.donoNome) : ""}</p>
         <div class="sala-acoes"><button class="btn btn-ghost btn-sm" data-ver="${esc(s.id)}">Ver a corrida</button><button class="btn btn-ghost btn-sm" data-mural="${esc(s.id)}">Mural</button><button class="btn btn-ghost btn-sm" data-gerenciar="${esc(s.id)}">Gerenciar</button><button class="btn btn-ghost btn-sm" data-voltar="${esc(s.id)}">Entrar na sala</button></div></article>`).join("")}</div></section>` : ""}
     ${SALAS_PEDIDOS.length ? `<section class="panel"><h3 class="h3">Aguardando aprovação</h3><ul class="lista">${SALAS_PEDIDOS.map(s => `<li><div class="info"><strong>${esc(s.nome)}${seloSala(s)}</strong><span>Sala privada${s.donoNome ? " de " + esc(s.donoNome) : ""}. O dono precisa aprovar a sua entrada.</span></div><button class="btn btn-ghost btn-sm" data-cancelar="${esc(s.id)}">Cancelar</button></li>`).join("")}</ul></section>` : ""}
   </div></div>`;
   const achar = id => SALAS.find(x => x.id === id) || SALAS_PEDIDOS.find(x => x.id === id) || SALAS_OUTRAS.find(x => x.id === id);
   $("slVoltarConta").onclick = () => nav("conta");
-  $("slCriar").onclick = modalCriarSala;
-  $("slCodigo").onclick = () => modalEntrarCodigo("");
+  if($("slCriar")) $("slCriar").onclick = modalCriarSala;
   $("slPublicas").onclick = modalSalasPublicas;
   app.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => { definirSala(b.dataset.ver); corridaVista = "pista"; nav("ranking"); });
   app.querySelectorAll("[data-mural]").forEach(b => b.onclick = () => { definirSala(b.dataset.mural); nav("mural"); });
@@ -14272,7 +14295,9 @@ async function telaSalas(recarregar){
 }
 
 /* ---------- Criar ---------- */
+function podeCriarSala(){ return ehMaster() || !!(perfil && perfil.admin); }          // acesso "Usuário" não cria salas
 async function modalCriarSala(){
+  if(!podeCriarSala()){ modal("Criar sala", `<p>Só administradores criam salas. Se a sua turma precisa de uma sala nova, fale com o líder da sua igreja.</p>`); return; }
   if(!ehMaster()){
     let criadas = SALAS.filter(x => ehDonoSala(x)).length;
     try{ criadas = Math.max(criadas, (await DB.salasDoDono(usuario.uid)).filter(x => x.id !== SALA_GLOBAL_ID).length); }catch(e){}
@@ -14308,7 +14333,17 @@ async function modalCriarSala(){
 }
 
 /* ---------- Convidar ---------- */
-function convidarSala(s, nova){
+async function convidarSala(s, nova){
+  if(!s || nova) return;
+  if(!podeGerenciarSala(s)){ aviso("Só quem administra a sala convida jogadores."); return; }
+  let g = null; try{ g = await DB.getIgreja(igrejaDaSala(s)); }catch(e){}
+  if(!g){ modal("Sala sem igreja", `<p>A sala <b>${esc(s.nome)}</b> ainda não está ligada a uma igreja cadastrada, então não dá para gerar convites. Fale com o responsável pelo jogo.</p>`); return; }
+  if(licencaSituacao(g) === "bloqueada"){ modal("Licença vencida", `<p>A licença da <b>${esc(g.nome)}</b> está vencida. Os convites voltam quando ela for renovada.</p>`); return; }
+  const lim = +g.limite || 0, qtd = +g.qtd || 0;
+  if(lim && qtd >= lim){ modal("Vagas esgotadas", `<p>A <b>${esc(g.nome)}</b> já está com <b>${qtd} de ${lim}</b> jogadores, somando todas as salas dela.</p><p>Para convidar mais gente, alguém precisa sair da igreja ou a licença precisa aumentar. Fale com o líder da igreja.</p>`); return; }
+  modalNovoConvite(g, null, s);
+}
+function convidarSalaAntigo(s, nova){          // convite antigo por código/link da sala (não é mais usado)
   if(!s) return;
   const link = linkSala(s);
   const texto = `Entre na sala "${s.nome}" no Quiz da Lição e venha correr com a gente!\nCódigo da sala: ${s.codigo}`;
@@ -14446,7 +14481,7 @@ async function conferirConvite(){
   const cod = normalizarCodigo(lsGet(KEY + ":convite", ""));
   if(!cod) return;
   try{ localStorage.removeItem(KEY + ":convite"); }catch(e){}
-  if(cod === SALA_GLOBAL.codigo) return;
+  if(cod) return;          // o convite de sala por código/link acabou: o admin gera um código de uso único já ligado à sala
   try{
     const s = filtrarSalaIgreja(await DB.salaPorCodigo(cod));
     if(!s){ aviso("O convite que você abriu não vale mais (sala não encontrada)."); return; }
@@ -14478,7 +14513,7 @@ function modalGerenciarSala(s){
         <div class="field"><label>Quem pode entrar</label><div class="tabs" role="tablist" style="margin:0"><button type="button" role="tab" aria-selected="${!!s.publica}" data-tipo="1">Pública</button><button type="button" role="tab" aria-selected="${!s.publica}" data-tipo="0">Privada</button></div>
           <span class="hint">${s.publica ? "Qualquer pessoa entra na hora." : "Você aprova cada pedido de entrada."}</span></div>
         <p class="erro" id="gsErro"></p>
-        <div class="btn-row"><button class="btn btn-main" id="gsSalvar">Salvar</button><button class="btn btn-ghost" id="gsConvidar">Convidar (código ${esc(s.codigo)})</button></div>`}
+        <div class="btn-row"><button class="btn btn-main" id="gsSalvar">Salvar</button><button class="btn btn-ghost" id="gsConvidar">Convidar jogador novo</button></div>`}
         <h3 class="h3" style="margin-top:16px">Membros (${ativos.length})</h3>
         ${podeNomearAdmin(s) && ativos.some(x => x.uid !== s.dono && x.uid !== usuario.uid) ? `<p class="muted small" style="margin:0 0 8px">Quem é admin da sala aprova pedidos, inclui e remove membros e muda o nome e o tipo da sala. ${ehDonoSala(s) ? "Para você sair da sala, ela precisa ter outro admin." : ""}</p>` : ""}
         ${ativos.length ? `<ul class="lista gs-membros">${ativos.map(x => linha(x, "a")).join("")}</ul>` : `<p class="vazio">Ninguém na sala ainda.</p>`}
@@ -14501,7 +14536,7 @@ function modalGerenciarSala(s){
           Object.assign(s, { nome, descricao: desc, publica }); mudou = true; aviso("Sala atualizada"); render();
         }catch(e){ c.querySelector("#gsErro").textContent = erroMsg(e); ocupado(sv, false); }
       };
-      const cv = c.querySelector("#gsConvidar"); if(cv) cv.onclick = () => { fechar(); convidarSala(s); };
+      const cv = c.querySelector("#gsConvidar"); if(cv) cv.onclick = () => { fechar(); convidarSala(s); };          // código de uso único, já na sala
       const acao = (sel, fn, msg) => c.querySelectorAll(sel).forEach(b => b.onclick = async () => { ocupado(b, true); try{ await fn(b); mudou = true; if(msg) aviso(msg); }catch(e){ aviso(erroMsg(e)); } render(); });
       acao("[data-aprovar]", b => DB.salvarMembro({ salaId: s.id, uid: b.dataset.aprovar, status: "ativo" }), "Entrada aprovada");
       acao("[data-recusar]", b => DB.excluirMembro(s.id, b.dataset.recusar), "Pedido recusado");
