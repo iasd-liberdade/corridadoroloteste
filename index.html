@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.003228">
+<meta name="versao" content="20261216.003809">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7466,8 +7466,8 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 @keyframes nvCai1{to{transform:translateY(170px)}} @keyframes nvCai2{to{transform:translateY(230px)}} @keyframes nvCai3{to{transform:translateY(320px)}}
 #natalFx .nv1{animation-name:nvCai1} #natalFx .nv2{animation-name:nvCai2} #natalFx .nv3{animation-name:nvCai3}
 @keyframes nvVento{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
-/* trenó: atravessa a tela pelo alto a cada 45 s (fica uns 16 s visível) */
-#natalFx .treno{position:absolute;left:0;top:0;width:360px;opacity:.72;will-change:transform;animation:trVoa 45s linear infinite 4s;transform:translate(-240px,16vh)}
+/* trenó: atravessa (14 s), some, 2 s depois volta do outro lado, virado; e assim para sempre (ciclo de 32 s) */
+#natalFx .treno{position:absolute;left:0;top:0;width:360px;opacity:.72;will-change:transform;animation:trVoa 32s linear infinite 2s;transform:translate(-380px,70vh)}
 #natalFx .treno-in{animation:trBalanca 2.6s ease-in-out infinite alternate}
 #natalFx .tr-cena{position:relative;width:360px;height:120px;transform-origin:left top}
 #natalFx .tr-redeas{position:absolute;inset:0;width:360px;height:120px}
@@ -7477,7 +7477,7 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 #natalFx .r3{left:216px;top:10px;animation-delay:-.16s} #natalFx .r4{left:276px;top:-2px;animation-delay:-.45s}
 @keyframes rnGalope{to{background-position:-642.7px 0}}
 @media (max-width:360px){#natalFx .tr-cena{transform:scale(.85)}}
-@keyframes trVoa{0%{transform:translate(-380px,70vh) rotate(-14deg)}36%{transform:translate(calc(100vw + 40px),18vh) rotate(-14deg)}36.01%,100%{transform:translate(calc(100vw + 40px),18vh) rotate(-14deg)}}
+@keyframes trVoa{0%{transform:translate(-380px,70vh) rotate(-14deg) scaleX(1)}43.75%,50%{transform:translate(calc(100vw + 12px),18vh) rotate(-14deg) scaleX(1)}50.01%{transform:translate(calc(100vw + 5px),70vh) rotate(14deg) scaleX(-1)}93.75%,100%{transform:translate(-376px,18vh) rotate(14deg) scaleX(-1)}}
 @keyframes trBalanca{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
 
 @media (prefers-reduced-motion:reduce){#natalFx .nv,#natalFx .nv-v,#natalFx .treno-in,#natalFx .rn{animation:none}#natalFx .treno{display:none}}
