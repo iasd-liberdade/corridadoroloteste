@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.215319">
+<meta name="versao" content="20261216.215642">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20772,7 +20772,7 @@ const MJ_JOGOS = [
   { id: "arca", nome: "Arca de Noé", aba: "Arca", ic: "🚢", sub: "Leve cada bicho para o seu par", ref: "Gênesis 7", cor: ["#5B8BD9", "#2F4F9A"], meta: 60, max: 2000,
     como: ["Os bichos caem do céu. Toque do lado esquerdo ou direito para mandar o bicho para aquela sala da arca.", "Cada sala espera um bicho (veja quem está nela). Dois iguais = par completo (+5).", "Mandou para a sala errada ou deixou cair na água: perde um ❤️.", "A chuva aperta e os bichos caem cada vez mais rápido. São 3 vidas."], dur: "3 vidas" },
   { id: "pedro", nome: "Pedro sobre as Águas", aba: "Pedro", ic: "🌊", sub: "Ande no mar sem perder a fé", ref: "Mateus 14", cor: ["#3B6FD4", "#1C3A86"], meta: 150, max: 3000,
-    como: ["Toque na tela para pular as ondas.", "A fé (a barra) vai baixando com o tempo e cai muito quando uma onda acerta você.", "Pegue as luzes ✦ para recuperar a fé (+5 pontos).", "Quando a fé acaba pela primeira vez, Jesus estende a mão e você continua. Na segunda, Pedro afunda."], dur: "sem fim" }
+    como: ["Toque na tela para pular as ondas. Toque rápido = pulo curto; segure o dedo = pulo mais alto e mais longo (como o jogo do dinossauro).", "A fé (a barra) vai baixando com o tempo e cai muito quando uma onda acerta você.", "Pegue as luzes ✦ para recuperar a fé (+5 pontos).", "Quando a fé acaba pela primeira vez, Jesus estende a mão e você continua. Na segunda, Pedro afunda."], dur: "sem fim" }
 ];
 const mjJogo = id => MJ_JOGOS.find(j => j.id === id);
 /* ---------- dados do jogador ---------- */
@@ -21419,10 +21419,15 @@ function jogoPedro(palco, api){
       nuvens.push({ c, w, h, x: Math.random() * W, y: H * (.03 + i * .075), v: (6 + i * 4) * e() }); }
   }
   prepararCeu(); B.onResize = prepararCeu;
-  const pular = () => { if(fim) return; if(P.chao){ P.vy = -620 * S.H / 700; P.chao = false; mjSom("vira"); respingo(px(), mar(), 8); } };
+  /* pulo controlado: toque rápido = pulinho; segurar o dedo = pulo mais alto e mais longo */
+  let segura = false, seguraT = 0;
+  const pular = () => { if(fim) return; segura = true; seguraT = 0; if(P.chao){ P.vy = -600 * S.H / 700; P.chao = false; mjSom("vira"); respingo(px(), mar(), 8); } };
+  const soltar = () => { segura = false; const corte = -230 * S.H / 700; if(!P.chao && P.vy < corte) P.vy = corte; };
   function respingo(x, y, n){ for(let i = 0; i < n; i++) B.parts.push({ x: x + (Math.random() - .5) * 20, y, vx: (Math.random() - .5) * 140, vy: -80 - Math.random() * 160, r: 1.5 + Math.random() * 2.2, cor: "rgba(220,235,255,.85)", t: 0, vida: .6, g: 700 }); ondinhas.push({ x, t: 0 }); }
   B.on(cv, "pointerdown", ev => { ev.preventDefault(); pular(); });
-  B.on(window, "keydown", ev => { if(ev.key === " " || ev.key === "ArrowUp" || ev.key === "w"){ ev.preventDefault(); pular(); } });
+  B.on(window, "pointerup", soltar); B.on(window, "pointercancel", soltar);
+  B.on(window, "keydown", ev => { if((ev.key === " " || ev.key === "ArrowUp" || ev.key === "w") && !ev.repeat){ ev.preventDefault(); pular(); } });
+  B.on(window, "keyup", ev => { if(ev.key === " " || ev.key === "ArrowUp" || ev.key === "w") soltar(); });
   function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-fe" title="Fé"><i style="width:${Math.max(0, fe)}%"></i></span><span class="mjg-h-dist">${Math.floor(dist)} m</span>`); }
   let hudT = 0;
   /* uma faixa de ondas (para as camadas do mar) */
@@ -21489,7 +21494,7 @@ function jogoPedro(palco, api){
     proxL -= dt; if(proxL <= 0 && !fim){ luzes.push({ x: W + 30, y: m - hP() * (.7 + Math.random() * 1.1), r: 11 * e() }); proxL = 1.6 + Math.random() * 1.6; }
     obst.forEach(o => o.x -= vel * dt); luzes.forEach(l => l.x -= vel * dt);
     obst = obst.filter(o => o.x > -90); luzes = luzes.filter(l => l.x > -40 && !l.pego);
-    P.vy += 1700 * S.H / 700 * dt; P.y += P.vy * dt; if(P.y >= 0){ if(!P.chao && !fim) respingo(x, m, 10); P.y = 0; P.vy = 0; P.chao = true; }
+    seguraT += dt; const leve = segura && P.vy < 0 && seguraT < .32; P.vy += (leve ? 620 : 1900) * S.H / 700 * dt; P.y += P.vy * dt; if(P.y >= 0){ if(!P.chao && !fim) respingo(x, m, 10); P.y = 0; P.vy = 0; P.chao = true; }
     P.inv = Math.max(0, P.inv - dt);
     const topo = m + P.y - hP() * .95, base = m + P.y + afunda;
     obst.forEach(o => { if(o.bateu || P.inv > 0) return; if(Math.abs(o.x - x) < o.w * .4 && base > m - o.h * .7){ o.bateu = true; fe -= 26; P.inv = 1; B.flash = .8; B.tremor = 1; B.texto(x, topo - 10, "Onda! −fé", "#ff8a8a"); mjSom("dano"); mjVibra(70); respingo(x, m - 10, 14); } });
@@ -21535,7 +21540,7 @@ function jogoPedro(palco, api){
     /* vinheta: escurece quando a fé está baixa */
     const vf = fe < 35 && !fim ? (35 - fe) / 35 : 0, vg = c.createRadialGradient(W / 2, H * .55, H * .2, W / 2, H * .55, H * .85); vg.addColorStop(0, "rgba(0,0,20,0)"); vg.addColorStop(1, `rgba(0,0,20,${.35 + vf * .4})`); c.fillStyle = vg; c.fillRect(0, 0, W, H);
     B.efeitos(dt); c.restore();
-    B.dica("Toque para pular as ondas · pegue as luzes ✦ para manter a fé", 4.5);
+    B.dica("Toque rápido = pulo curto · segure = pulo alto. Pegue as luzes ✦", 4.5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
     if(fim > 1.4){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); B.faixa("Pedro afundou", `${Math.floor(dist)} metros sobre as águas`); api.fim(pontos, `Você andou ${Math.floor(dist)} metros sobre as águas.`); }
   }
