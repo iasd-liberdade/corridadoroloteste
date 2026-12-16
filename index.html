@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.220749">
+<meta name="versao" content="20261216.222053">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -3958,6 +3958,28 @@ body.so-app{overflow:hidden}
 .mjg-tela.mjg-deitado .mjg-camada{top:46px}
 .mjg-vire{text-shadow:none!important;-webkit-text-stroke:0!important;color:#fff}.mjg-vire span{display:block;font-size:64px;animation:mjg-gira 1.2s ease-in-out infinite}.mjg-vire small{display:block;font:800 18px/1.2 Barlow,sans-serif;letter-spacing:0;margin-top:6px}
 @keyframes mjg-gira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+.mja.capa-w{position:absolute;inset:0;display:block;width:auto;height:auto;padding:4px}.mja.capa-w svg.mjcapa{display:block;width:100%;height:100%;border-radius:12px;overflow:hidden}
+.mjg-intro-arte .mja.capa-w{padding:0}
+svg.mjcapa *{transform-box:fill-box}
+.cf-pow{transform-origin:50% 50%;animation:cfPow 1.8s infinite}@keyframes cfPow{0%,82%{opacity:0;transform:scale(.3)}90%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1)}}
+.cj-som path{animation:cjSom 1s infinite}.cj-som path:nth-child(2){animation-delay:.15s}.cj-som path:nth-child(3){animation-delay:.3s}@keyframes cjSom{0%,100%{opacity:.1}50%{opacity:1}}
+.cj-cai{animation:cjCai 1.6s ease-in infinite}@keyframes cjCai{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(40px) rotate(40deg);opacity:0}}
+.ca-chuva{animation:caChuva .7s linear infinite}@keyframes caChuva{from{transform:translateY(-10px)}to{transform:translateY(14px)}}
+.ca-pomba{animation:caPomba 2s ease-in-out infinite}@keyframes caPomba{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-4px)}}
+.ca-giraf{transform-origin:50% 100%;animation:caGir 2.4s ease-in-out infinite}@keyframes caGir{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.cp-onda{transform-origin:50% 100%;animation:cpOnda 2.2s ease-in-out infinite}@keyframes cpOnda{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px) scaleY(1.06)}}
+.cp-pedro{animation:cpPedro 1.4s ease-in-out infinite}@keyframes cpPedro{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cp-fe{transform-origin:50% 50%;animation:cpFe 1.6s ease-in-out infinite}@keyframes cpFe{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+.cg-chama,.ce-chama{transform-origin:50% 100%;animation:chamaC .35s ease-in-out infinite alternate}.cl-chama{transform-origin:50% 100%;animation:chamaC .3s ease-in-out infinite alternate}.cl-2 .cl-chama{animation-delay:-.15s}
+@keyframes chamaC{from{transform:scale(.94,1)}to{transform:scale(1.05,1.1)}}
+.ce-pedra{animation:cePedra 1.8s ease-in-out infinite alternate}@keyframes cePedra{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.ce-feixe{animation:ceFeixe 2s ease-in-out infinite}@keyframes ceFeixe{0%,100%{opacity:.5}50%{opacity:1}}
+.cn-baleia{animation:cnBal 3s ease-in-out infinite}@keyframes cnBal{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-3px)}}
+.cn-jonas{animation:cpPedro 1.2s ease-in-out infinite}
+.cn-bolhas{animation:cnBol 2s linear infinite}@keyframes cnBol{from{transform:translateY(8px);opacity:0}30%{opacity:.9}to{transform:translateY(-14px);opacity:0}}
+.cm-pedra{animation:cmPedra 2s ease-in infinite}@keyframes cmPedra{0%{transform:translateY(-14px);opacity:0}15%{opacity:1}60%,85%{transform:translateY(32px);opacity:1}100%{transform:translateY(32px);opacity:0}}
+.cz-zaq{animation:cpPedro 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){svg.mjcapa *{animation:none!important}}
 .mja.gideao{display:flex;align-items:center;justify-content:center;gap:14px;font-size:30px}.mja.gideao .t{font-size:38px;animation:mja-pula .7s ease-in-out infinite}.mja.gideao .j{animation:mja-treme 1s infinite}.mja.gideao .j2{animation-delay:-.5s}
 .mja.elias{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:6px}.mja.elias i{display:block;width:64px;height:12px;border-radius:5px;background:linear-gradient(#D9CDB8,#9A8D78);margin-top:2px}.mja.elias i:nth-child(2){width:58px;transform:translateX(3px)}.mja.elias i:nth-child(3){width:54px}.mja.elias i:nth-child(4){width:50px;animation:mja-vai 1.4s ease-in-out infinite alternate}.mja.elias .f{font-size:24px;line-height:1;animation:mja-pula .8s ease-in-out infinite}
 @keyframes mja-vai{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
@@ -20755,6 +20777,12 @@ const MJ_JOGOS = [
     como: ["Toque nas palavras na ordem do versículo.", "Errou a ordem? A palavra balança e conta um erro.", "3 versículos: o primeiro é o da semana."], dur: "3 versículos" },
   { id: "funda", nome: "Funda de Davi", aba: "Funda", ic: "🎯", sub: "Acerte a testa do gigante", ref: "1 Samuel 17", cor: ["#F2A65A", "#C0552B"], meta: 60, max: 1500,
     como: ["O jogo é deitado: vire o celular.", "Puxe o dedo para trás (em qualquer lugar da tela) e solte: a pedra sai para o lado oposto, como um estilingue.", "A mira pontilhada <b>não mostra o vento</b>. Olhe a biruta e as rajadas no céu e compense.", "Na testa: Golias cai, você ganha pontos e a pedra de volta. Acertos seguidos e acertos contra vento forte valem mais. Na armadura ou no escudo: só +1.", "A cada acerto o vento fica mais forte e Golias anda mais. Depois do 2º acerto ele levanta o escudo para proteger o rosto: espere o “!” passar.", "São 5 pedras. Acabaram, acabou o jogo."], deitado: true, dur: "5 pedras" },
+  { id: "jerico", nome: "Muralhas de Jericó", aba: "Jericó", ic: "📯", sub: "Marche no ritmo e derrube o muro", ref: "Josué 6", cor: ["#E9B949", "#B5761E"], meta: 150, max: 800,
+    como: ["Toque quando a 📯 trombeta chegar dentro do círculo. No tempo certo é Perfeito.", "Errar ou deixar passar gasta a fé do povo (a barra). Sem fé, a marcha para.", "São 7 voltas, cada uma mais rápida.", "Na 7ª volta: gritem! Toque sem parar para encher a barra e a muralha cai."], dur: "7 voltas" },
+  { id: "arca", nome: "Arca de Noé", aba: "Arca", ic: "🚢", sub: "Leve cada bicho para o seu par", ref: "Gênesis 7", cor: ["#5B8BD9", "#2F4F9A"], meta: 60, max: 2000,
+    como: ["Os bichos caem do céu. Toque do lado esquerdo ou direito para mandar o bicho para aquela sala da arca.", "Cada sala espera um bicho (veja quem está nela). Dois iguais = par completo (+5).", "Mandou para a sala errada ou deixou cair na água: perde um ❤️.", "A chuva aperta e os bichos caem cada vez mais rápido. São 3 vidas."], dur: "3 vidas" },
+  { id: "pedro", nome: "Pedro sobre as Águas", aba: "Pedro", ic: "🌊", sub: "Ande no mar sem perder a fé", ref: "Mateus 14", cor: ["#3B6FD4", "#1C3A86"], meta: 150, max: 3000,
+    como: ["Toque na tela para pular as ondas. Toque rápido = pulo curto; segure o dedo = pulo mais alto e mais longo (como o jogo do dinossauro).", "A fé (a barra) vai baixando com o tempo e cai muito quando uma onda acerta você.", "Pegue as luzes ✦ para recuperar a fé (+5 pontos).", "Se a fé acabar, Pedro afunda e o jogo termina."], dur: "sem fim" },
   { id: "gideao", nome: "Gideão e as Tochas", aba: "Gideão", ic: "🔥", sub: "Quebre os cântaros e acenda as tochas", ref: "Juízes 7", cor: ["#E8743A", "#8E2F25"], meta: 60, max: 2000,
     como: ["Cântaros aparecem no acampamento por pouco tempo. Toque neles para quebrar e acender a tocha.", "Se um cântaro some sem ser quebrado, você perde um ❤️.", "Cuidado com os escudos midianitas (✕): tocar neles tira um ❤️.", "A cada 10 seguidos: “Espada do Senhor e de Gideão!” +5.", "A cada 20 segundos sobe um nível: os cântaros somem mais rápido, aparecem mais de uma vez e há mais escudos. Não para de apertar!"], dur: "3 vidas" },
   { id: "elias", nome: "Elias e o Fogo", aba: "Elias", ic: "🪨", sub: "Empilhe as pedras do altar sem errar", ref: "1 Reis 18", cor: ["#D9773A", "#7A3E8A"], meta: 60, max: 3000,
@@ -20766,13 +20794,7 @@ const MJ_JOGOS = [
   { id: "zaqueu", nome: "Zaqueu na Figueira", aba: "Zaqueu", ic: "🌳", sub: "Suba para ver Jesus passar", ref: "Lucas 19", cor: ["#B5761E", "#6B4423"], meta: 80, max: 5000,
     como: ["Você pula sozinho de galho em galho. Incline o celular para a esquerda ou para a direita para mover Zaqueu (no computador, use ← →; se o celular não tiver sensor, arraste o dedo).", "Cada metro vale 1 ponto. Os figos 🟣 valem +5.", "Galhos secos (sem folhas) quebram. Alguns galhos andam (⇆).", "Saiu pela borda? Aparece do outro lado. Se cair, acabou."], giro: true, dur: "sem fim" },
   { id: "lampadas", nome: "As Lâmpadas", aba: "Lâmpadas", ic: "🪔", sub: "Mantenha o azeite até o noivo chegar", ref: "Mateus 25", cor: ["#E8B830", "#7A4A10"], meta: 70, max: 600,
-    como: ["Toque na lâmpada para pôr azeite. Quando a barra está baixinha vale +3; no meio, +1; cheia, nada.", "Se uma lâmpada apagar, você perde um ❤️ (depois ela reacende).", "A cada 7 segundos chega mais uma lâmpada, até 8, e o azeite acaba cada vez mais rápido.", "À meia-noite o noivo chega: +5 por lâmpada acesa."], dur: "60 s" },
-  { id: "jerico", nome: "Muralhas de Jericó", aba: "Jericó", ic: "📯", sub: "Marche no ritmo e derrube o muro", ref: "Josué 6", cor: ["#E9B949", "#B5761E"], meta: 150, max: 800,
-    como: ["Toque quando a 📯 trombeta chegar dentro do círculo. No tempo certo é Perfeito.", "Errar ou deixar passar gasta a fé do povo (a barra). Sem fé, a marcha para.", "São 7 voltas, cada uma mais rápida.", "Na 7ª volta: gritem! Toque sem parar para encher a barra e a muralha cai."], dur: "7 voltas" },
-  { id: "arca", nome: "Arca de Noé", aba: "Arca", ic: "🚢", sub: "Leve cada bicho para o seu par", ref: "Gênesis 7", cor: ["#5B8BD9", "#2F4F9A"], meta: 60, max: 2000,
-    como: ["Os bichos caem do céu. Toque do lado esquerdo ou direito para mandar o bicho para aquela sala da arca.", "Cada sala espera um bicho (veja quem está nela). Dois iguais = par completo (+5).", "Mandou para a sala errada ou deixou cair na água: perde um ❤️.", "A chuva aperta e os bichos caem cada vez mais rápido. São 3 vidas."], dur: "3 vidas" },
-  { id: "pedro", nome: "Pedro sobre as Águas", aba: "Pedro", ic: "🌊", sub: "Ande no mar sem perder a fé", ref: "Mateus 14", cor: ["#3B6FD4", "#1C3A86"], meta: 150, max: 3000,
-    como: ["Toque na tela para pular as ondas. Toque rápido = pulo curto; segure o dedo = pulo mais alto e mais longo (como o jogo do dinossauro).", "A fé (a barra) vai baixando com o tempo e cai muito quando uma onda acerta você.", "Pegue as luzes ✦ para recuperar a fé (+5 pontos).", "Se a fé acabar, Pedro afunda e o jogo termina."], dur: "sem fim" }
+    como: ["Toque na lâmpada para pôr azeite. Quando a barra está baixinha vale +3; no meio, +1; cheia, nada.", "Se uma lâmpada apagar, você perde um ❤️ (depois ela reacende).", "A cada 7 segundos chega mais uma lâmpada, até 8, e o azeite acaba cada vez mais rápido.", "À meia-noite o noivo chega: +5 por lâmpada acesa."], dur: "60 s" }
 ];
 const mjJogo = id => MJ_JOGOS.find(j => j.id === id);
 /* ---------- dados do jogador ---------- */
@@ -20865,7 +20887,7 @@ function htmlJogosInicio(){
   const lib = mjLiberado(), m = mjDados(), feitos = MJ_JOGOS.filter(j => m.dia[hoje() + "|" + j.id]).length;
   return `<section class="panel hm-card mjg-ini" data-ir-jogos role="button" tabindex="0" aria-label="Abrir os jogos">
     <div class="mjg-ini-arte" aria-hidden="true">${MJ_JOGOS.map(j => `<span style="--c1:${j.cor[0]};--c2:${j.cor[1]}">${j.ic}</span>`).join("")}</div>
-    <div class="mjg-ini-tx"><b>🎮 Jogos da Lição</b><small>${lib ? (feitos >= MJ_JOGOS.length ? "Prêmios de hoje pegos ✓ · treine e bata recordes" : `${MJ_JOGOS.length - feitos} ${MJ_JOGOS.length - feitos === 1 ? "jogo vale" : "jogos valem"} moedas hoje`) : "🔒 Libera depois do quiz de hoje"}</small></div>
+    <div class="mjg-ini-tx"><b>🎮 Jogos</b><small>${lib ? (feitos >= MJ_JOGOS.length ? "Prêmios de hoje pegos ✓ · treine e bata recordes" : `${MJ_JOGOS.length - feitos} ${MJ_JOGOS.length - feitos === 1 ? "jogo vale" : "jogos valem"} moedas hoje`) : "🔒 Libera depois do quiz de hoje"}</small></div>
     <span class="mjg-ini-seta" aria-hidden="true">›</span></section>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest ? e.target.closest("[data-ir-jogos]") : null; if(!b) return; e.preventDefault(); tocar("toque"); nav("jogos"); });
@@ -20910,7 +20932,7 @@ function telaJogos(){
       <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</span>` : `<span class="mjg-tranca">🔒</span>`}</span>
       <span class="mjg-play" aria-hidden="true">▶</span></button>`; };
   app.innerHTML = `<div class="mjg-hub tela-entra">
-    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos da Lição", "Dezesseis minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
+    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Dezesseis minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
     ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${totalHoje} de ${maxHoje} possíveis</small></div><span class="mjg-hoje-barra"><i style="width:${Math.round(100 * totalHoje / maxHoje)}%"></i></span></div>`
       : `<div class="mjg-trava"><span aria-hidden="true">🔒</span><div><b>Faça o quiz de hoje para liberar</b><small>Primeiro a lição, depois a diversão!</small></div><button type="button" class="btn btn-main btn-sm" id="mjQuiz">Fazer o quiz</button></div>`}
     <div class="mjg-grade">${MJ_JOGOS.map(cartao).join("")}</div>
@@ -20933,7 +20955,168 @@ async function mjPintarRanking(){
     : `<li class="vazio">${geral ? `Ninguém da sala jogou o ${esc(mjJogo(id).nome)} ainda. Seja o primeiro!` : `Ninguém jogou o ${esc(mjJogo(id).nome)} nesta semana. Seja o primeiro!`}</li>`;
 }
 /* arte de cada cartão (CSS + emojis) */
+/* ---------- capas ilustradas dos minijogos novos (SVG desenhado à mão) ---------- */
+const MJ_CAPA = {
+funda: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cfC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB8EE"/><stop offset=".7" stop-color="#F6DDB0"/></linearGradient>
+<linearGradient id="cfB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D88C"/><stop offset=".5" stop-color="#C9973F"/><stop offset="1" stop-color="#7A531C"/></linearGradient>
+<radialGradient id="cfE" cx=".35" cy=".35"><stop offset="0" stop-color="#F7DC92"/><stop offset=".6" stop-color="#C38F38"/><stop offset="1" stop-color="#6E4A16"/></radialGradient></defs>
+
+<path d="M0 62 Q40 48 80 58 T160 54 V96 H0Z" fill="#C7AE72"/><path d="M0 76 Q50 68 100 74 T160 72 V96 H0Z" fill="#D9B97E"/>
+<path d="M124 8 L118 92" stroke="#6B4A2A" stroke-width="2.6"/><path d="M120.5 0 L126.8 9 L122 10Z" fill="#DDE2EA"/>
+<rect x="111" y="70" width="7" height="20" rx="2" fill="url(#cfB)"/><rect x="123" y="70" width="7" height="20" rx="2" fill="url(#cfB)"/>
+<path d="M108 66 h26 l3 10 h-32z" fill="#8E2F25"/>
+<path d="M107 38 q14 -5 28 0 l-1 30 q-13 3 -26 0z" fill="url(#cfB)"/>
+<path d="M109 44 h24 M109 50 h24 M109 56 h24 M109 62 h24" stroke="#7A531C" stroke-width=".8" stroke-dasharray="3 1.5" opacity=".7"/>
+<circle cx="139" cy="54" r="12" fill="url(#cfE)" stroke="#4E3410" stroke-width="1.6"/><circle cx="139" cy="54" r="3.4" fill="#FFF2C4"/>
+<rect x="115" y="22" width="12" height="15" rx="4" fill="#D9A274"/><path d="M114 30 q7 12 14 0 v5 q-7 6 -14 0z" fill="#2E1C10"/>
+<path d="M113 24 q8 -14 16 0 z" fill="url(#cfB)"/><path d="M113 23 q4 -14 15 -11 q4 3 3 9 q-3 -6 -9 -6 q-6 0 -9 8z" fill="#C2342B"/>
+<circle cx="118" cy="27" r="1" fill="#222"/><circle cx="123" cy="27" r="1" fill="#222"/>
+<path d="M20 84 l4 -20 h8 l4 20z" fill="#E8D7B0"/><circle cx="28" cy="58" r="6" fill="#C98B5A"/><path d="M22 57 a6 6 0 0 1 12 0z" fill="#5A3416"/>
+<path d="M34 66 L40 52" stroke="#C98B5A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 52 q10 -18 20 -4" stroke="#7A4A24" stroke-width="1" fill="none"/>
+<path d="M42 48 Q80 0 119 26" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 4" fill="none" opacity=".85"/>
+<circle r="3.4" fill="#9C978E" stroke="#5E5A52" stroke-width=".6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M42 48 Q80 0 119 26" keyTimes="0;1" keySplines=".2 .6 .6 1" calcMode="spline"/></circle>
+<g class="cf-pow"><path d="M121 20 l3 -7 l2 6 l6 -3 l-3 6 l6 2 l-7 2 l1 6 l-5 -4 l-4 5 l0 -6 l-6 -1z" fill="#FFE27A"/></g>
+</svg>`,
+
+jerico: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cjC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient>
+<pattern id="cjT" width="16" height="9" patternUnits="userSpaceOnUse"><rect width="16" height="9" fill="#D6AE76"/><path d="M0 8.5 H16 M8 0 V4.5 M0 4.5 H16 M0 4.5 V9 M16 4.5 V9" stroke="#A8804A" stroke-width="1"/></pattern>
+<linearGradient id="cjH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".6" stop-color="#E2B66A"/><stop offset="1" stop-color="#8A5A24"/></linearGradient></defs>
+<circle cx="132" cy="18" r="10" fill="#FFF3D0" opacity=".9"/>
+<rect x="56" y="34" width="104" height="54" fill="url(#cjT)"/><rect x="118" y="20" width="26" height="68" fill="url(#cjT)"/>
+<path d="M118 20 v-5 h5 v5 h4 v-5 h5 v5 h4 v-5 h5 v5 h3" fill="#C79A5E"/><rect x="127" y="50" width="9" height="14" rx="4" fill="#5A3A1A"/>
+<path d="M88 34 l5 9 l-6 7 l7 9 l-5 10 l6 9" stroke="#3B200C" stroke-width="1.8" fill="none"/><path d="M104 34 l-3 8 l5 6 l-4 8" stroke="#3B200C" stroke-width="1.4" fill="none"/>
+<g class="cj-cai"><rect x="84" y="26" width="9" height="6" rx="1" fill="#C99A62" transform="rotate(14 88 29)"/><rect x="98" y="20" width="7" height="5" rx="1" fill="#D6AE76" transform="rotate(-20 101 22)"/></g>
+<rect x="0" y="84" width="160" height="12" fill="#D9B47A"/>
+<g transform="translate(8 46) rotate(-18)"><path d="M0 14 Q2 2 14 2 Q30 2 38 -10 L42 -6 Q34 10 16 12 Q8 13 6 18z" fill="url(#cjH)" stroke="#7A4A1A" stroke-width=".8"/><path d="M10 6 q2 6 0 10 M18 4 q2 6 0 9 M26 1 q2 5 0 9" stroke="#9C6A2E" stroke-width=".8" fill="none"/></g>
+<g class="cj-som" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M50 22 q6 6 0 12"/><path d="M56 18 q9 10 0 20"/><path d="M62 14 q12 14 0 28"/></g>
+</svg>`,
+
+arca: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="caC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5378"/><stop offset="1" stop-color="#8FA6C6"/></linearGradient>
+<linearGradient id="caM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6234"/><stop offset="1" stop-color="#5C3416"/></linearGradient></defs>
+
+<g class="ca-chuva" stroke="#D6E6FA" stroke-width="1" opacity=".55"><path d="M10 4 l-3 9 M30 14 l-3 9 M52 2 l-3 9 M74 12 l-3 9 M98 4 l-3 9 M120 16 l-3 9 M142 6 l-3 9 M20 30 l-3 9 M64 32 l-3 9 M132 30 l-3 9"/></g>
+<path d="M22 58 H138 L128 78 Q80 84 32 78Z" fill="url(#caM)"/><path d="M28 64 H133 M31 70 H130" stroke="#3E200A" stroke-width=".9" opacity=".6"/>
+<rect x="50" y="38" width="62" height="21" fill="#B07A44"/><path d="M44 40 L81 24 L118 40Z" fill="#7A4A22"/><path d="M50 46 H112 M50 52 H112" stroke="#7E5028" stroke-width=".7"/>
+<rect x="60" y="44" width="10" height="9" rx="2" fill="#2E1A0C"/><rect x="92" y="44" width="10" height="9" rx="2" fill="#2E1A0C"/>
+<g class="ca-giraf"><path d="M95 46 Q94 30 99 20" stroke="#E8B850" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="102" cy="18" rx="5.5" ry="3.6" fill="#E8B850"/><circle cx="98" cy="31" r="1.3" fill="#9A6A24"/><circle cx="97" cy="38" r="1.2" fill="#9A6A24"/><path d="M99 14 l-1 -4 M102 14 l1 -4" stroke="#9A6A24" stroke-width="1.2"/><circle cx="104" cy="17" r=".9" fill="#222"/></g>
+<g><ellipse cx="65" cy="49.5" rx="4.8" ry="4" fill="#A9A9B6"/><path d="M62 51 q-3 4 -1 7" stroke="#A9A9B6" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="66" cy="48" r=".8" fill="#222"/></g>
+<g class="ca-pomba"><path d="M128 26 q6 -6 10 0 q-5 -1 -6 3z" fill="#fff"/><path d="M130 25 q-4 -6 -8 -4 q4 2 5 5z" fill="#fff"/><path d="M137 25 l4 -1" stroke="#5E7A3A" stroke-width="1.4"/></g>
+<path d="M0 78 Q20 72 40 78 T80 78 T120 78 T160 78 V96 H0Z" fill="#3B76B8"/><path d="M0 84 Q20 79 40 84 T80 84 T120 84 T160 84 V96 H0Z" fill="#2A5C9A"/>
+<path d="M8 77 q6 -3 12 0 M58 77 q6 -3 12 0 M108 77 q6 -3 12 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"/>
+</svg>`,
+
+pedro: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cpC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1230"/><stop offset="1" stop-color="#3A5180"/></linearGradient>
+<linearGradient id="cpM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA8"/><stop offset="1" stop-color="#0E2D58"/></linearGradient>
+<radialGradient id="cpL"><stop offset="0" stop-color="#E8EEFF" stop-opacity=".7"/><stop offset="1" stop-color="#E8EEFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="cpF"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".4" stop-color="#FFD66A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD66A" stop-opacity="0"/></radialGradient></defs>
+
+<circle cx="124" cy="22" r="26" fill="url(#cpL)"/><circle cx="124" cy="22" r="10" fill="#F4F2E8"/>
+<g fill="#fff" opacity=".8"><circle cx="20" cy="12" r=".9"/><circle cx="46" cy="26" r=".7"/><circle cx="70" cy="10" r="1"/><circle cx="96" cy="30" r=".7"/><circle cx="150" cy="44" r=".8"/></g>
+<path d="M0 62 Q20 56 40 62 T80 62 T120 62 T160 62 V96 H0Z" fill="url(#cpM)"/>
+<g class="cp-onda"><path d="M104 64 C112 52 122 40 134 42 C144 44 146 52 140 56 C136 50 128 52 132 60 C136 66 146 64 152 66Z" fill="#4A93D0"/><path d="M130 44 q8 -2 12 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<path d="M0 74 Q20 68 40 74 T80 74 T120 74 T160 74 V96 H0Z" fill="#163E70" opacity=".9"/>
+<g class="cp-pedro"><path d="M50 64 l3 -24 h10 l3 24z" fill="#C9A46A"/><path d="M53 40 h10 l-2 10 h-6z" fill="#8E5A2E"/><path d="M52 44 L38 36 M64 44 L78 38" stroke="#C98B5A" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="33" r="6.5" fill="#C98B5A"/><path d="M52 34 q6 8 12 0 v3 q-6 6 -12 0z" fill="#5A3A22"/><path d="M51.5 31 a6.5 6.5 0 0 1 13 0z" fill="#E8DCC4"/></g>
+<ellipse cx="58" cy="64.5" rx="12" ry="2" fill="#fff" opacity=".5"/>
+<circle cx="96" cy="36" r="12" fill="url(#cpF)"/><path class="cp-fe" d="M96 28 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill="#FFF6D0"/>
+</svg>`,
+
+gideao: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0E2A"/><stop offset="1" stop-color="#3A2A52"/></linearGradient>
+<linearGradient id="cgJ" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A3818"/><stop offset=".4" stop-color="#D07A40"/><stop offset="1" stop-color="#6A2E12"/></linearGradient>
+<radialGradient id="cgL"><stop offset="0" stop-color="#FFB050" stop-opacity=".75"/><stop offset="1" stop-color="#FF8030" stop-opacity="0"/></radialGradient></defs>
+
+<g fill="#fff" opacity=".75"><circle cx="16" cy="12" r=".9"/><circle cx="40" cy="22" r=".7"/><circle cx="120" cy="10" r="1"/><circle cx="146" cy="26" r=".8"/><circle cx="96" cy="8" r=".6"/></g>
+<path d="M0 82 L14 70 L28 82Z M120 84 L136 70 L152 84Z" fill="#1C1430"/>
+<circle cx="80" cy="44" r="34" fill="url(#cgL)"/>
+<g transform="translate(66 58)"><path d="M0 0 C-2 8 -1 18 8 20 L8 4 Q4 4 3 -2z" fill="url(#cgJ)"/></g>
+<g transform="translate(94 58) scale(-1 1)"><path d="M0 0 C-2 8 -1 18 8 20 L8 4 Q4 4 3 -2z" fill="url(#cgJ)"/></g>
+<rect x="77" y="44" width="6" height="34" rx="1.5" fill="#6B4423"/>
+<g class="cg-chama"><path d="M80 8 C72 20 70 30 74 38 C76 44 84 44 86 38 C90 30 86 22 80 8Z" fill="#FF7A1A"/><path d="M80 18 C76 26 75 33 78 38 C79 41 82 41 83 38 C85 32 83 26 80 18Z" fill="#FFC23D"/><path d="M80 28 C78 32 78 36 80 39 C82 36 82 32 80 28Z" fill="#FFF1B0"/></g>
+<g fill="#B8622F"><path d="M56 70 l-5 4 l3 3z"/><path d="M104 66 l6 3 l-4 3z"/><path d="M62 82 l-4 2 l3 2z"/></g>
+<g transform="translate(22 40)"><path d="M0 4 C-2 14 -1 26 10 28 C21 26 22 14 20 4 C18 0 14 -2 13 -6 H7 C6 -2 2 0 0 4Z" fill="url(#cgJ)"/><ellipse cx="10" cy="-6" rx="5" ry="1.6" fill="#9C5228"/></g>
+<g transform="translate(118 38) rotate(14)"><path d="M0 14 Q2 2 14 2 Q28 2 34 -8 L38 -5 Q32 10 16 12 Q8 13 6 18z" fill="#E2B66A" stroke="#7A4A1A" stroke-width=".7"/></g>
+</svg>`,
+
+elias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="ceC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3F7A"/><stop offset=".6" stop-color="#D98A5A"/><stop offset="1" stop-color="#F3C88A"/></linearGradient>
+<linearGradient id="ceF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B0" stop-opacity="0"/><stop offset="1" stop-color="#FFD27A" stop-opacity=".85"/></linearGradient>
+<linearGradient id="ceP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DACA"/><stop offset="1" stop-color="#9A8D78"/></linearGradient></defs>
+
+<path d="M0 70 Q40 50 80 58 T160 60 V96 H0Z" fill="#8C5E4A"/><rect y="84" width="160" height="12" fill="#A8784E"/>
+<path class="ce-feixe" d="M66 0 H94 L90 46 H70Z" fill="url(#ceF)"/>
+<g stroke="#6B5E48" stroke-width=".6"><rect x="52" y="78" width="56" height="8" rx="2" fill="url(#ceP)"/><rect x="55" y="70" width="50" height="8" rx="2" fill="url(#ceP)"/><rect x="57" y="62" width="46" height="8" rx="2" fill="url(#ceP)"/><rect x="60" y="54" width="40" height="8" rx="2" fill="url(#ceP)"/></g>
+<g class="ce-pedra"><rect x="62" y="38" width="36" height="8" rx="2" fill="url(#ceP)" stroke="#6B5E48" stroke-width=".6"/></g>
+<path d="M62 54 h36 l-2 -4 h-32z" fill="#7E5230"/>
+<path d="M44 86 h72" stroke="#5AA0E0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<g class="ce-chama"><path d="M80 14 C70 28 66 40 72 50 H88 C94 40 90 28 80 14Z" fill="#FF7A1A"/><path d="M80 26 C74 34 73 42 76 50 H84 C87 42 86 34 80 26Z" fill="#FFC23D"/><path d="M80 36 C78 40 78 45 80 50 C82 45 82 40 80 36Z" fill="#FFF1B0"/></g>
+</svg>`,
+
+jonas: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cnC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47B4E0"/><stop offset=".5" stop-color="#1F6FB0"/><stop offset="1" stop-color="#0A2A5C"/></linearGradient>
+<linearGradient id="cnP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3560"/><stop offset=".5" stop-color="#4F74B0"/><stop offset=".68" stop-color="#9FBCE0"/><stop offset="1" stop-color="#E6EEF7"/></linearGradient>
+<linearGradient id="cnR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6F0" stop-opacity=".3"/><stop offset="1" stop-color="#FFE6F0" stop-opacity="0"/></linearGradient></defs>
+
+<path d="M30 0 h14 l-30 96 h-14z M90 0 h10 l-24 96 h-10z" fill="url(#cnR)"/>
+<path d="M0 86 Q40 80 80 86 T160 84 V96 H0Z" fill="#D9BC82"/>
+<g stroke-linecap="round" fill="none"><path d="M140 86 v-14 M140 78 l-6 -8 M140 74 l6 -9 M134 70 l-3 -5 M146 65 l2 -5" stroke="#FF8FA8" stroke-width="2.6"/><path d="M124 86 v-8 M124 80 l-4 -5 M124 79 l4 -6" stroke="#FFB36B" stroke-width="2.2"/></g>
+<g class="cn-baleia"><path d="M8 50 C16 26 60 22 92 36 C100 40 104 46 100 52 C92 64 50 70 20 64 L4 74 L8 58 L-6 48 L6 50Z" fill="url(#cnP)"/>
+<path d="M100 52 C90 56 82 56 74 54" stroke="#1E3560" stroke-width="1.6" fill="none"/><path d="M60 60 q8 10 22 8 q-10 -6 -14 -12z" fill="#8FB0D8"/>
+<g stroke="#5C7FB4" stroke-width=".9" opacity=".7"><path d="M90 56 q-10 4 -24 2 M88 59 q-10 4 -24 2"/></g>
+<circle cx="84" cy="42" r="2.6" fill="#0A1024"/><circle cx="85" cy="41" r=".9" fill="#fff"/>
+<g fill="#DCE6F2" opacity=".6"><circle cx="40" cy="34" r="1.3"/><circle cx="52" cy="31" r="1.1"/><circle cx="64" cy="32" r="1.4"/><circle cx="46" cy="40" r="1"/></g></g>
+<g class="cn-jonas"><path d="M116 34 l12 -2 l2 6 l-12 3z" fill="#C9A46A"/><circle cx="114" cy="36" r="4.4" fill="#C98B5A"/><path d="M110 35 a4.4 4.4 0 0 1 8 -2z" fill="#E8DCC4"/><path d="M128 33 l6 -4 M129 37 l6 2" stroke="#C98B5A" stroke-width="2" stroke-linecap="round"/></g>
+<g class="cn-bolhas" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"><circle cx="108" cy="26" r="2"/><circle cx="104" cy="18" r="1.4"/><circle cx="110" cy="10" r="1"/></g>
+</svg>`,
+
+neemias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="cmC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5468B0"/><stop offset=".65" stop-color="#E9A66C"/><stop offset="1" stop-color="#F6D9A6"/></linearGradient>
+<linearGradient id="cmP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDAA"/><stop offset="1" stop-color="#C29A5E"/></linearGradient></defs>
+<circle cx="128" cy="20" r="9" fill="#FFF0C8"/>
+<g fill="#B88E68"><rect x="6" y="40" width="20" height="44"/><rect x="30" y="34" width="16" height="50"/><path d="M110 30 h22 v54 h-22z"/><path d="M108 30 a13 13 0 0 1 26 0z"/></g>
+<g stroke="#8E6A3C" stroke-width=".7" fill="url(#cmP)">
+<rect x="40" y="76" width="18" height="10" rx="1.5"/><rect x="58" y="76" width="18" height="10" rx="1.5"/><rect x="76" y="76" width="18" height="10" rx="1.5"/><rect x="94" y="76" width="18" height="10" rx="1.5"/>
+<rect x="40" y="66" width="18" height="10" rx="1.5"/><rect x="58" y="66" width="18" height="10" rx="1.5"/><rect x="94" y="66" width="18" height="10" rx="1.5"/>
+<rect x="40" y="56" width="18" height="10" rx="1.5"/><rect x="94" y="56" width="18" height="10" rx="1.5"/></g>
+<g class="cm-pedra"><rect x="76" y="34" width="18" height="10" rx="1.5" fill="url(#cmP)" stroke="#8E6A3C" stroke-width=".7"/></g>
+<path d="M85 56 v4" stroke="#fff" stroke-width="1.2" stroke-dasharray="1.5 2"/>
+<path d="M0 86 H160 V96 H0Z" fill="#9A7550"/>
+<g transform="translate(128 58) rotate(-35)"><rect x="-1.5" y="-14" width="3" height="24" rx="1" fill="#C9CED6"/><rect x="-6" y="8" width="12" height="2.6" rx="1" fill="#C9973F"/><rect x="-1.4" y="10" width="2.8" height="7" fill="#6B4423"/></g>
+<g transform="translate(140 66) rotate(30)"><path d="M-6 -8 L6 -8 L0 4z" fill="#C9CED6"/><rect x="-1.2" y="3" width="2.4" height="10" rx="1" fill="#6B4423"/></g>
+</svg>`,
+
+zaqueu: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="czC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA0E0"/><stop offset="1" stop-color="#F8E7C2"/></linearGradient>
+<linearGradient id="czT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A3C22"/><stop offset=".5" stop-color="#8E6A44"/><stop offset="1" stop-color="#4A2E16"/></linearGradient></defs>
+
+<path d="M70 96 C72 70 70 56 76 40 L86 40 C90 56 88 70 92 96Z" fill="url(#czT)"/>
+<path d="M78 52 C64 46 50 46 38 40 M84 46 C98 40 112 40 124 32 M80 40 C78 30 80 22 84 14" stroke="#6B4423" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g fill="#7A7A3A"><circle cx="40" cy="34" r="12"/><circle cx="56" cy="28" r="13"/><circle cx="84" cy="12" r="14"/><circle cx="104" cy="22" r="13"/><circle cx="124" cy="26" r="12"/><circle cx="70" cy="20" r="11"/></g>
+<g fill="#8C8446"><circle cx="46" cy="30" r="7"/><circle cx="88" cy="8" r="8"/><circle cx="110" cy="18" r="7"/><circle cx="128" cy="22" r="6"/></g>
+<g fill="#7A3E98"><ellipse cx="50" cy="38" rx="2.6" ry="3.2"/><ellipse cx="100" cy="30" rx="2.6" ry="3.2"/><ellipse cx="120" cy="34" rx="2.4" ry="3"/><ellipse cx="66" cy="28" rx="2.4" ry="3"/></g>
+<g class="cz-zaq"><path d="M104 38 l2 -14 h9 l2 14z" fill="#8E4AA8"/><circle cx="110.5" cy="19" r="5.5" fill="#C98B5A"/><path d="M105 18 a5.5 5.5 0 0 1 11 0z" fill="#3A2412"/><path d="M114 24 l7 -6" stroke="#C98B5A" stroke-width="2.4" stroke-linecap="round"/><path d="M116 16 h6" stroke="#C98B5A" stroke-width="2" stroke-linecap="round"/></g>
+<g><path d="M0 96 V86 H160 V96Z" fill="#B08A5A"/><g fill="#4A5A8A"><circle cx="12" cy="82" r="4"/><circle cx="34" cy="83" r="4"/><circle cx="118" cy="82" r="4"/><circle cx="142" cy="83" r="4"/></g><g fill="#7A4A5A"><circle cx="24" cy="84" r="4"/><circle cx="130" cy="84" r="4"/><circle cx="152" cy="84" r="3.6"/></g></g>
+</svg>`,
+
+lampadas: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
+<linearGradient id="clC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0E2A"/><stop offset="1" stop-color="#3A2E4E"/></linearGradient>
+<linearGradient id="clB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D89058"/><stop offset="1" stop-color="#7A3E1C"/></linearGradient>
+<radialGradient id="clL"><stop offset="0" stop-color="#FFC060" stop-opacity=".7"/><stop offset="1" stop-color="#FF9030" stop-opacity="0"/></radialGradient>
+<g id="clA"><circle cx="20" cy="-6" r="18" fill="url(#clL)"/><path d="M-16 2 Q-15 12 0 12 Q14 12 22 0 L24 -4 Q16 -2 8 -5 Q0 -8 -12 -4 Q-18 -2 -16 2Z" fill="url(#clB)"/><ellipse cx="0" cy="-5" rx="4" ry="1.4" fill="#3A1A08"/><path d="M-10 4 q10 5 22 0" stroke="#F2C49A" stroke-width=".8" fill="none" opacity=".6"/>
+<path class="cl-chama" d="M23 -4 C18 -10 18 -16 23 -24 C28 -16 28 -10 23 -4Z" fill="#FFB23D"/><path class="cl-chama" d="M23 -5 C21 -9 21 -12 23 -16 C25 -12 25 -9 23 -5Z" fill="#FFF1B0"/></g></defs>
+<circle cx="136" cy="16" r="7" fill="#F7F0D8"/>
+<g fill="#fff" opacity=".7"><circle cx="20" cy="12" r=".8"/><circle cx="58" cy="8" r=".7"/><circle cx="96" cy="16" r=".9"/><circle cx="112" cy="6" r=".6"/></g>
+<path d="M0 78 H160 V96 H0Z" fill="#1E1A30"/>
+<use href="#clA" x="26" y="66"/><use href="#clA" x="72" y="56" class="cl-2"/><use href="#clA" x="118" y="66"/>
+<g fill="#5A3A22"><rect x="70" y="68" width="4" height="12"/><rect x="62" y="78" width="20" height="3" rx="1.5"/></g>
+</svg>`
+};
 function mjArteCartao(id){
+  if(MJ_CAPA[id]) return `<span class="mja capa-w">${MJ_CAPA[id]}</span>`;
   const im = k => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(MJ_ARTE[k])}" alt="">`;
   if(id === "mana") return `<span class="mja mana">${im("tenda")}<i class="m1"></i><i class="m2"></i><i class="m3"></i><span class="cesto">🧺</span></span>`;
   if(id === "ovelhas") return `<span class="mja ovelhas"><span class="cerca"></span>${im("ovelha")}${im("ovelha")}${im("ovelha")}</span>`;
@@ -24538,7 +24721,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos da Lição', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
