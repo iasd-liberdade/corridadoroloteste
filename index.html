@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.215920">
+<meta name="versao" content="20261216.220749">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20756,7 +20756,7 @@ const MJ_JOGOS = [
   { id: "funda", nome: "Funda de Davi", aba: "Funda", ic: "🎯", sub: "Acerte a testa do gigante", ref: "1 Samuel 17", cor: ["#F2A65A", "#C0552B"], meta: 60, max: 1500,
     como: ["O jogo é deitado: vire o celular.", "Puxe o dedo para trás (em qualquer lugar da tela) e solte: a pedra sai para o lado oposto, como um estilingue.", "A mira pontilhada <b>não mostra o vento</b>. Olhe a biruta e as rajadas no céu e compense.", "Na testa: Golias cai, você ganha pontos e a pedra de volta. Acertos seguidos e acertos contra vento forte valem mais. Na armadura ou no escudo: só +1.", "A cada acerto o vento fica mais forte e Golias anda mais. Depois do 2º acerto ele levanta o escudo para proteger o rosto: espere o “!” passar.", "São 5 pedras. Acabaram, acabou o jogo."], deitado: true, dur: "5 pedras" },
   { id: "gideao", nome: "Gideão e as Tochas", aba: "Gideão", ic: "🔥", sub: "Quebre os cântaros e acenda as tochas", ref: "Juízes 7", cor: ["#E8743A", "#8E2F25"], meta: 60, max: 2000,
-    como: ["Cântaros aparecem no acampamento por pouco tempo. Toque neles para quebrar e acender a tocha.", "Se um cântaro some sem ser quebrado, você perde um ❤️.", "Cuidado com os escudos midianitas (✕): tocar neles tira um ❤️.", "A cada 10 seguidos: “Espada do Senhor e de Gideão!” +5. Fica cada vez mais rápido."], dur: "3 vidas" },
+    como: ["Cântaros aparecem no acampamento por pouco tempo. Toque neles para quebrar e acender a tocha.", "Se um cântaro some sem ser quebrado, você perde um ❤️.", "Cuidado com os escudos midianitas (✕): tocar neles tira um ❤️.", "A cada 10 seguidos: “Espada do Senhor e de Gideão!” +5.", "A cada 20 segundos sobe um nível: os cântaros somem mais rápido, aparecem mais de uma vez e há mais escudos. Não para de apertar!"], dur: "3 vidas" },
   { id: "elias", nome: "Elias e o Fogo", aba: "Elias", ic: "🪨", sub: "Empilhe as pedras do altar sem errar", ref: "1 Reis 18", cor: ["#D9773A", "#7A3E8A"], meta: 60, max: 3000,
     como: ["A pedra vai e volta no alto. Toque para soltar em cima da pedra de baixo.", "O que ficar para fora é cortado. Bem em cima = Perfeito (vale mais, e seguidos valem ainda mais).", "As pedras são infinitas, mas cada uma é um pouco menor e mais rápida que a anterior.", "A cada 12 pedras (uma por tribo) cai fogo do céu: +20.", "Errou uma vez, a pedra cai e acabou o jogo."], dur: "sem fim" },
   { id: "jonas", nome: "Jonas e o Peixe", aba: "Jonas", ic: "🐋", sub: "Nade entre as rochas do mar", ref: "Jonas 1–2", cor: ["#3B8BD4", "#1C3A86"], meta: 25, max: 2000,
@@ -21536,13 +21536,13 @@ function mjChama(c, x, y, s, t, forte){          // chama animada (tocha, lâmpa
 /* ============ 🔥 GIDEÃO E AS TOCHAS (Juízes 7) ============ */
 function jogoGideao(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
-  let pontos = 0, vidas = 3, combo = 0, jarros = [], tochas = [], spawn = 1, fim = 0, quebrados = 0;
+  let pontos = 0, vidas = 3, combo = 0, jarros = [], tochas = [], spawn = 1, fim = 0, quebrados = 0, nivel = 1;
   const estrelas = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * .55, r: .4 + Math.random() * 1.3, f: Math.random() * 6 }));
   const R = () => 30 * Math.min(1.25, B.e());
   function novo(){
     for(let t = 0; t < 25; t++){ const x = S.W * (.13 + Math.random() * .74), y = S.H * (.2 + Math.random() * .5);
-      if(jarros.every(j => Math.hypot(j.x - x, j.y - y) > R() * 2.6)){ const inimigo = B.t > 7 && Math.random() < Math.min(.32, .12 + B.t / 260);
-        jarros.push({ x, y, t: 0, vida: Math.max(.85, 2.1 - B.t * .018), tipo: inimigo ? "escudo" : "jarro", quebra: 0 }); return; } }
+      if(jarros.every(j => Math.hypot(j.x - x, j.y - y) > R() * 2.6)){ const inimigo = B.t > 7 && Math.random() < Math.min(.45, .12 + B.t / 200);
+        jarros.push({ x, y, t: 0, vida: 2.1 / (1 + B.t / 55), tipo: inimigo ? "escudo" : "jarro", quebra: 0 }); return; } }
   }
   B.on(cv, "pointerdown", e => { if(fim) return; const p = mjToque(cv, e); let alvo = null, d = 1e9;
     jarros.forEach(j => { if(j.quebra) return; const dd = Math.hypot(j.x - p.x, j.y - p.y); if(dd < R() * 1.25 && dd < d){ d = dd; alvo = j; } });
@@ -21553,7 +21553,7 @@ function jogoGideao(palco, api){
     B.texto(alvo.x, alvo.y - 40, "+" + g, "#FFE27A"); tochas.push({ x: alvo.x, y: alvo.y + 6, t: 0 });
     if(combo % 10 === 0){ pontos += 5; B.texto(S.W / 2, S.H * .16, "“Espada do Senhor e de Gideão!” +5", "#FFE27A", true); mjSom("ouro"); }
   });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>🔥 ${quebrados}</span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>Nível ${nivel}</span><span>🔥 ${quebrados}</span>`); }
   let hudT = 0;
   function jarro(c, j){
     const r = R(), pop = Math.min(1, j.t / .15), sai = j.t > j.vida - .35 ? (Math.floor(j.t * 14) % 2 ? .45 : 1) : 1;
@@ -21578,7 +21578,8 @@ function jogoGideao(palco, api){
   }
   function quadro(dt){
     const c = ctx, W = S.W, H = S.H;
-    if(!fim){ spawn -= dt; if(spawn <= 0){ novo(); if(B.t > 20 && Math.random() < .3) novo(); spawn = Math.max(.42, 1.05 - B.t * .011); } }
+    if(!fim){ spawn -= dt; if(spawn <= 0){ novo(); if(B.t > 15 && Math.random() < Math.min(.85, B.t / 90)) novo(); if(B.t > 60 && Math.random() < Math.min(.6, (B.t - 60) / 120)) novo(); spawn = 1.05 / (1 + B.t / 50); }
+      const nv = Math.floor(B.t / 20) + 1; if(nv > nivel){ nivel = nv; if(nv > 1){ B.texto(S.W / 2, S.H * .22, `Nível ${nv}: mais rápido!`, "#FFE27A", true); mjSom("fase"); } } }
     for(let i = jarros.length - 1; i >= 0; i--){ const j = jarros[i]; j.t += dt;
       if(j.quebra){ j.quebra += dt; if(j.quebra > .25) jarros.splice(i, 1); continue; }
       if(j.t > j.vida){ jarros.splice(i, 1); if(j.tipo === "jarro" && !fim){ vidas--; combo = 0; B.flash = .8; B.texto(j.x, j.y - 30, "Apagou!", "#ff8a8a"); mjSom("erro"); } } }
