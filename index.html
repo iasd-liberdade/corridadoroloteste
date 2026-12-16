@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.212608">
+<meta name="versao" content="20261216.213806">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20757,8 +20757,8 @@ const MJ_JOGOS = [
     como: ["O jogo é deitado: vire o celular.", "Puxe o dedo para trás (em qualquer lugar da tela) e solte: a pedra sai para o lado oposto, como um estilingue.", "A mira pontilhada <b>não mostra o vento</b>. Olhe a biruta e as rajadas no céu e compense.", "Na testa: Golias cai, você ganha pontos e a pedra de volta. Acertos seguidos e acertos contra vento forte valem mais. Na armadura ou no escudo: só +1.", "A cada acerto o vento fica mais forte e Golias anda mais. Depois do 2º acerto ele levanta o escudo para proteger o rosto: espere o “!” passar.", "São 5 pedras. Acabaram, acabou o jogo."], deitado: true, dur: "5 pedras" },
   { id: "gideao", nome: "Gideão e as Tochas", aba: "Gideão", ic: "🔥", sub: "Quebre os cântaros e acenda as tochas", ref: "Juízes 7", cor: ["#E8743A", "#8E2F25"], meta: 60, max: 2000,
     como: ["Cântaros aparecem no acampamento por pouco tempo. Toque neles para quebrar e acender a tocha.", "Se um cântaro some sem ser quebrado, você perde um ❤️.", "Cuidado com os escudos midianitas (✕): tocar neles tira um ❤️.", "A cada 10 seguidos: “Espada do Senhor e de Gideão!” +5. Fica cada vez mais rápido."], dur: "3 vidas" },
-  { id: "elias", nome: "Elias e o Fogo", aba: "Elias", ic: "🪨", sub: "Monte o altar das 12 pedras", ref: "1 Reis 18", cor: ["#D9773A", "#7A3E8A"], meta: 60, max: 200,
-    como: ["A pedra vai e volta no alto. Toque para soltar em cima da pedra de baixo.", "O que ficar para fora é cortado e a pedra seguinte fica menor. Bem em cima = Perfeito.", "3 perfeitos seguidos fazem a pedra crescer de novo.", "Com as 12 pedras (uma por tribo), toque 3 vezes para jogar água… e o fogo do céu cai (+30). Se a pedra cair fora, acabou."], dur: "12 pedras" },
+  { id: "elias", nome: "Elias e o Fogo", aba: "Elias", ic: "🪨", sub: "Empilhe as pedras do altar sem errar", ref: "1 Reis 18", cor: ["#D9773A", "#7A3E8A"], meta: 60, max: 3000,
+    como: ["A pedra vai e volta no alto. Toque para soltar em cima da pedra de baixo.", "O que ficar para fora é cortado. Bem em cima = Perfeito (vale mais, e seguidos valem ainda mais).", "As pedras são infinitas, mas cada uma é um pouco menor e mais rápida que a anterior.", "A cada 12 pedras (uma por tribo) cai fogo do céu: +20.", "Errou uma vez, a pedra cai e acabou o jogo."], dur: "sem fim" },
   { id: "jonas", nome: "Jonas e o Peixe", aba: "Jonas", ic: "🐋", sub: "Nade entre as rochas do mar", ref: "Jonas 1–2", cor: ["#3B8BD4", "#1C3A86"], meta: 25, max: 2000,
     como: ["Toque para nadar para cima. Sem tocar, você afunda.", "Passe entre a rocha de cima e o coral de baixo: +1 cada. Pérolas: +3.", "Bateu ou encostou no fundo: perde um ❤️ e o grande peixe chega mais perto.", "Com 3 batidas o peixe engole Jonas. Fica cada vez mais rápido."], dur: "3 vidas" },
   { id: "neemias", nome: "Neemias e o Muro", aba: "Neemias", ic: "🧱", sub: "Reconstrua o muro de Jerusalém", ref: "Neemias 4", cor: ["#C9973F", "#6E4A16"], meta: 70, max: 1000,
@@ -21555,22 +21555,23 @@ function jogoElias(palco, api){
   let pontos = 0, pilha = [], cur = null, caindo = [], fase = "pilha", agua = 0, fogo = 0, cam = 0, fimT = 0, perfeitos = 0, combo = 0, tons = [];
   const hP = () => 30 * Math.min(1.2, B.e()), base = () => S.H * .86;
   function iniciar(){ pilha = [{ x: S.W / 2, w: Math.min(S.W * .56, 260 * B.e()), cor: 0 }]; novaPedra(); }
-  function novaPedra(){ const n = pilha.length, topo = pilha[n - 1]; const dir = n % 2 ? 1 : -1; cur = { x: dir > 0 ? -topo.w / 2 : S.W + topo.w / 2, w: topo.w, dir, v: (150 + n * 16) * Math.min(1.3, B.e()), cor: Math.random() }; }
+  function novaPedra(){ const n = pilha.length, topo = pilha[n - 1]; const dir = n % 2 ? 1 : -1, w = n > 1 ? Math.max(10 * B.e(), topo.w * .965) : topo.w; cur = { x: dir > 0 ? -w / 2 : S.W + w / 2, w, dir, v: Math.min(520, 150 + n * 9) * Math.min(1.3, B.e()), cor: Math.random() }; }
   const yDe = i => base() - (i + 1) * hP();
   B.on(cv, "pointerdown", e => {
     if(fase === "pilha" && cur){ const topo = pilha[pilha.length - 1], a = Math.max(cur.x - cur.w / 2, topo.x - topo.w / 2), b = Math.min(cur.x + cur.w / 2, topo.x + topo.w / 2), sob = b - a;
       if(sob <= 2){ caindo.push({ x: cur.x, y: yDe(pilha.length), w: cur.w, vy: 0, r: 0, vr: cur.dir * 2, cor: cur.cor }); cur = null; fase = "caiu"; fimT = .01; mjSom("dano"); mjVibra(80); B.texto(S.W / 2, S.H * .3, "A pedra caiu!", "#ff8a8a", true); return; }
       let g;
       if(Math.abs(cur.x - topo.x) < 5 * B.e()){ cur.x = topo.x; cur.w = topo.w; perfeitos++; combo++; g = 5 + Math.min(5, combo - 1); B.texto(cur.x, yDe(pilha.length) - 20 - cam, "Perfeito +" + g, "#FFE27A"); mjSom("pega2"); B.estoura(cur.x, yDe(pilha.length) + hP() / 2 - cam, "#fff", 14, .6);
-        if(combo >= 3){ cur.w = Math.min(cur.w + 8 * B.e(), Math.min(S.W * .56, 260 * B.e())); } }
+      }
       else { combo = 0; const sobra = cur.w - sob, lado = cur.x > topo.x ? 1 : -1, cx = lado > 0 ? b + sobra / 2 : a - sobra / 2;
         caindo.push({ x: cx, y: yDe(pilha.length), w: sobra, vy: 0, r: 0, vr: lado * 3, cor: cur.cor }); cur.x = (a + b) / 2; cur.w = sob; g = 1 + Math.round(3 * sob / topo.w); B.texto(cur.x, yDe(pilha.length) - 20 - cam, "+" + g, "#fff"); mjSom("pega"); }
       pontos += g; pilha.push({ x: cur.x, w: cur.w, cor: cur.cor }); mjVibra(15);
-      if(pilha.length > 12){ cur = null; fase = "agua"; B.texto(S.W / 2, S.H * .25, "Altar pronto! Toque 3 vezes para jogar água", "#FFE27A", true); mjSom("fase"); } else novaPedra();
+      if((pilha.length - 1) % 12 === 0){ pontos += 20; fogo = .01; B.texto(S.W / 2, S.H * .22, "12 pedras! Fogo do céu +20", "#FFE27A", true); mjSom("ouro"); mjVibra([60, 40, 120]); }
+      novaPedra();
       return; }
     if(fase === "agua" && agua < 3 && !tons.length){ agua++; tons.push({ t: 0 }); pontos += 5; mjSom("pega"); if(agua === 3){ setTimeout(() => { if(!B.acabou){ fase = "fogo"; fogo = .01; mjSom("ouro"); mjVibra([60, 40, 120]); } }, 1100); } }
   });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🪨 ${Math.min(12, pilha.length - 1)}/12</span><span>✨ ${perfeitos}</span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🪨 ${pilha.length - 1}</span><span>✨ ${perfeitos}</span>`); }
   let hudT = 0;
   function pedra(c, x, y, w, h, cor, nome){
     const l = 150 + cor * 40, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, `rgb(${l + 30},${l + 18},${l - 6})`); g.addColorStop(1, `rgb(${l - 40},${l - 48},${l - 62})`); c.fillStyle = g;
@@ -21590,8 +21591,6 @@ function jogoElias(palco, api){
     ceu.addColorStop(0, "#3A3F7A"); ceu.addColorStop(.55, "#D98A5A"); ceu.addColorStop(1, "#F3C88A"); c.fillStyle = ceu; c.fillRect(0, 0, W, H);
     c.save(); c.translate(0, -cam * .3);
     c.fillStyle = "#8C5E4A"; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * .62); c.bezierCurveTo(W * .25, H * .5, W * .4, H * .44, W * .62, H * .52); c.bezierCurveTo(W * .8, H * .58, W * .9, H * .6, W, H * .58); c.lineTo(W, H); c.fill();
-    /* altar de Baal, sem fogo, ao longe */
-    c.fillStyle = "#5E4038"; c.fillRect(W * .78, H * .53, 40 * B.e(), 22 * B.e()); c.fillStyle = "#4A302A"; for(let i = 0; i < 8; i++){ c.beginPath(); c.arc(W * .7 + i * 12 * B.e(), H * .6, 4 * B.e(), 0, 7); c.fill(); c.fillRect(W * .7 + i * 12 * B.e() - 3, H * .6, 6, 10 * B.e()); }
     c.restore();
     c.save(); c.translate(0, -cam);
     const chao = c.createLinearGradient(0, base(), 0, H + 200); chao.addColorStop(0, "#A8784E"); chao.addColorStop(1, "#6E4A2E"); c.fillStyle = chao; c.fillRect(0, base(), W, H - base() - cam + 200);
@@ -21600,8 +21599,8 @@ function jogoElias(palco, api){
     /* valeta em volta do altar (enche de água) */
     const b0 = pilha[0]; c.fillStyle = "#5A3A22"; c.beginPath(); c.roundRect(b0.x - b0.w / 2 - 26, base() - 4, b0.w + 52, 12, 6); c.fill();
     if(agua){ c.fillStyle = `rgba(90,160,230,${.4 + agua * .18})`; c.beginPath(); c.roundRect(b0.x - b0.w / 2 - 24, base() - 2 - agua, b0.w + 48, 8 + agua, 5); c.fill(); }
-    pilha.forEach((p, i) => pedra(c, p.x, yDe(i), p.w, h, p.cor, i > 0 ? TRIBOS[i - 1] : null));
-    if(cur) pedra(c, cur.x, yDe(pilha.length) - 0, cur.w, h, cur.cor, TRIBOS[pilha.length - 1]);
+    pilha.forEach((p, i) => pedra(c, p.x, yDe(i), p.w, h, p.cor, i > 0 ? TRIBOS[(i - 1) % 12] : null));
+    if(cur) pedra(c, cur.x, yDe(pilha.length) - 0, cur.w, h, cur.cor, TRIBOS[(pilha.length - 1) % 12]);
     caindo.forEach(p => { c.save(); c.translate(p.x, p.y + h / 2); c.rotate(p.r); pedra(c, 0, -h / 2, p.w, h, p.cor); c.restore(); });
     /* lenha e o novilho em cima do altar */
     if(fase === "agua" || fase === "fogo"){ const t = pilha[pilha.length - 1], y = yDe(pilha.length - 1);
@@ -21617,8 +21616,8 @@ function jogoElias(palco, api){
     B.efeitos(dt);
     B.dica("Toque para soltar a pedra bem em cima da outra", 4);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
-    if(fogo > 2.6 && !fimT){ pontos += 30; B.texto(W / 2, H * .25, "“O Senhor é Deus!” +30", "#FFE27A", true); fimT = .01; fase = "fim"; }
-    if(fimT){ fimT += dt; if(fimT > (fase === "caiu" ? 1.4 : 1.6)){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(fase === "caiu" ? "errado" : "missao"); B.faixa(fase === "caiu" ? "O altar ficou pela metade" : "Caiu fogo do céu!", `${pilha.length - 1} de 12 pedras`); api.fim(pontos, `Você montou ${pilha.length - 1} das 12 pedras${fase === "caiu" ? "" : " e o fogo caiu"}.`); } }
+    if(fogo > 1.8) fogo = 0;
+    if(fimT){ fimT += dt; if(fimT > (fase === "caiu" ? 1.4 : 1.6)){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(pilha.length > 13 ? "missao" : "errado"); B.faixa("A pedra caiu!", `${pilha.length - 1} pedras no altar`); api.fim(pontos, `Você empilhou ${pilha.length - 1} pedras no altar.`); } }
   }
   iniciar(); hud(); B.onResize = () => { const s = Math.min(S.W * .56, 260 * B.e()); if(pilha[0].w > s) pilha[0].w = s; pilha[0].x = S.W / 2; };
   B.loop(quadro);
