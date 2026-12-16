@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.222053">
+<meta name="versao" content="20261216.223520">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22147,7 +22147,7 @@ function jogoZaqueu(palco, api){
   function quadro(dt){
     const c = ctx, W = S.W, H = S.H;
     if(!fim){
-      if(dedo != null){ const alvo = (dedo - P.x) * 8; P.vx += (alvo - P.vx) * Math.min(1, dt * 10); } else if(giro != null){ const g = Math.abs(giro) < 2 ? 0 : giro, alvo = Math.max(-1, Math.min(1, g / 22)) * 560 * e(); P.vx += (alvo - P.vx) * Math.min(1, dt * 12); } else if(teclas){ P.vx += (teclas * 360 * e() - P.vx) * Math.min(1, dt * 10); } else P.vx *= Math.pow(.02, dt);
+      if(dedo != null){ const alvo = (dedo - P.x) * 8; P.vx += (alvo - P.vx) * Math.min(1, dt * 10); } else if(giro != null){ /* menos sensível: zona morta de 4°, curva suave e velocidade máxima só a 34° */ const ab = Math.max(0, Math.abs(giro) - 4), n = Math.min(1, ab / 30), alvo = Math.sign(giro) * Math.pow(n, 1.6) * 460 * e(); P.vx += (alvo - P.vx) * Math.min(1, dt * 6); } else if(teclas){ P.vx += (teclas * 360 * e() - P.vx) * Math.min(1, dt * 10); } else P.vx *= Math.pow(.02, dt);
       P.vx = Math.max(-520 * e(), Math.min(520 * e(), P.vx)); P.x += P.vx * dt; if(P.x < -20) P.x = W + 20; if(P.x > W + 20) P.x = -20;
       const yAntes = P.y; P.vy += GR() * dt; P.y += P.vy * dt;
       if(P.vy > 0) galhos.forEach(g => { if(g.quebra) return; if(yAntes <= g.y && P.y >= g.y && Math.abs(P.x - g.x) < g.w / 2 + 8){ if(g.seco){ g.quebra = .01; mjSom("ruim"); B.texto(g.x, g.y - cam - 20, "Galho seco!", "#ff8a8a"); return; } P.y = g.y; P.vy = PULO(); P.amassa = 1; mjSom("vira"); } });
