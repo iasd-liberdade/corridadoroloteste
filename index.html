@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.102827">
+<meta name="versao" content="20261216.111254">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -10223,9 +10223,11 @@ function ligarAjudas(p){
 function perguntaReserva(){
   const dia = jogo.L.dias[jogo.i]; if(!dia) return null;
   const vistas = new Set(jogo.dia.perguntas.map(x => x.p).concat((jogo.resp || []).map(r => r.p)).concat(Object.values(jogo.trocas || {})));
-  const grupo = grupoSeparar(usuario.uid);
-  if(grupo) grupo.filter(u => u !== usuario.uid).forEach(u => { try{ perguntasDoDiaDe(jogo.L, jogo.i, u).forEach(x => vistas.add(x.p)); }catch(e){} });
-  const livres = dia.perguntas.filter(x => !x.reflexao && !vistas.has(x.p));
+  const grupo = grupoSeparar(usuario.uid), dosOutros = new Set();
+  if(grupo) grupo.filter(u => u !== usuario.uid).forEach(u => { try{ perguntasDoDiaDe(jogo.L, jogo.i, u).forEach(x => dosOutros.add(x.p)); }catch(e){} });
+  const minhasLivres = dia.perguntas.filter(x => !x.reflexao && !vistas.has(x.p));
+  const semRepetir = minhasLivres.filter(x => !dosOutros.has(x.p));
+  const livres = semRepetir.length ? semRepetir : minhasLivres;          // sem sobra, aceita repetir a do outro jogador
   return livres.length ? embaralhar(livres, semente(usuario.uid + "|" + jogo.dia.data + "|" + jogo.q))[0] : null;
 }
 function usarSegundaChance(){
