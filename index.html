@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.160225">
+<meta name="versao" content="20261217.164221">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21326,7 +21326,7 @@ function jogoFunda(palco, api){
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
   const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.38667],"gq_fim":[22.5,405.0,0.38667],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248],"gw_e":[221.4,802.9,0.34286],"gq_5":[180.0,574.5,0.38667],"dv_5":[145.8,518.7,0.23634]};
   function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
-  const ANDA = ["gw_c", "gw_e", "gw_d", "gw_e"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
+  const ANDA = ["gol_anda", "gol_pe"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
   /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
   const quedaX = () => { const pe = Math.min(gol.x - 40, VW - 320); return { pe, meio: pe + 135 }; };
   function goliasPintado(c){
@@ -21339,14 +21339,14 @@ function jogoFunda(palco, api){
       const p0 = gol.x + 25;          // pé de trás, que fica firme enquanto ele tomba
       if(t < .4){ /* o impacto: a cabeça vai para trás e ele perde o equilíbrio */ const n = ["gq_1", "gq_2", "gq_3", "gq_4"][Math.min(3, Math.floor(t / .1))]; if(!quadroImg(c, n, p0, CHAO)) quadroImg(c, "gol_pe", gol.x, CHAO); }
       else if(t < .62){ /* tomba de costas: o quadro do meio da queda, inclinando até o chão */ const u = (t - .4) / .22, e2 = u * u;
-        if(IM.gq_5) quadroImg(c, "gq_5", p0 - 40 + (q.pe + 10 - (p0 - 40)) * u, CHAO + e2 * 6, e2 * .55); else quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
+        if(IM.gq_5){ /* o tronco sai de onde estava no quadro anterior e chega exatamente onde fica deitado */ quadroImg(c, "gq_5", p0 - 95 + (q.pe + 58 - (p0 - 95)) * e2, CHAO - 42 + 42 * e2, e2 * .35); } else quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
       else { /* bate no chão, quica um pouco e fica desacordado */ const u = Math.min(1, (t - .62) / .18), pulo = Math.sin(u * Math.PI) * 10 * (1 - u); quadroImg(c, t < .8 ? "gq_chao" : "gq_fim", q.pe, CHAO - pulo) || quadroImg(c, "gol_cai", q.meio, CHAO); }
       c.globalAlpha = 1;
       if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 250 + k2 * 140, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
       c.restore(); return; }
     c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x, CHAO + 2, 75, 9, 0, 0, 7); c.fill();
-    const e = gol.escudo, fase = Math.floor(B.t * 6.5) % 4, resp = Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
-    const normal = anda ? ANDA[fase] : "gol_pe", comEsc = anda && IM.ge_a ? ANDA_ESC[fase] : "gol_escudo";
+    const e = gol.escudo, passo = B.t * (gol.entra ? 7 : 4), fase = Math.floor(passo) % 4, resp = anda ? -Math.abs(Math.sin(passo * Math.PI)) * 3 : Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
+    const normal = anda ? ANDA[fase % 2] : "gol_pe", comEsc = anda && IM.ge_a ? ANDA_ESC[fase] : "gol_escudo";
     if(e < .98){ c.globalAlpha = 1 - (IM.gol_escudo ? e : 0); quadroImg(c, normal, gol.x, y) || quadroImg(c, "gol_pe", gol.x, y); }
     if(e > .02 && IM.gol_escudo){ c.globalAlpha = e; quadroImg(c, comEsc, gol.x, y) || quadroImg(c, "gol_escudo", gol.x, y); }
     c.globalAlpha = 1;
@@ -22092,7 +22092,7 @@ function jogoJonas(palco, api){
   /* ---------- versão pintada (desenho animado), com as imagens geradas no Gemini ---------- */
   const JN = {"rocha1": [123.5, 598.1], "rocha2": [129.6, 530.1], "coral1": [113.2, 10.3], "coral2": [113.2, 10.3], "peixe_a": [631.4, 132.6], "peixe_b": [660.6, 133.7], "peixe_c": [661.7, 133.7], "peixe_meia": [661.7, 133.7], "peixe_aberta": [661.7, 133.7], "jonas_assusta": [109.5, 138.9], "jonas_tonto": [106.2, 156.6], "jonas_afunda": [108.6, 138.6], "jonas_plana": [111.0, 140.4], "jonas_b3": [109.2, 137.4], "jonas_b2": [105.0, 137.4], "jonas_b1": [109.2, 137.1], "perola": [59.4, 61.9], "peixinho_a": [79.4, 51.7], "peixinho_b": [79.4, 51.7], "agua_a": [65.8, 0.0], "agua_b": [79.0, 0.0]};
   const temImg = () => !!(IM.fundo && IM.rocha1 && IM.coral1 && IM.peixe_a && IM.jonas_plana);
-  let peixeY = null, dist = 0, braco = 9, olha = 0, olhaT = 4, deco = null;
+  let engoliu = 0, peixeY = null, dist = 0, braco = 9, olha = 0, olhaT = 4, deco = null;
   /* desenha um quadro pela âncora; largura final em px da tela */
   function spr(c, n, x, y, larg, rot, vira){ const im = IM[n]; if(!im) return false; const a = JN[n] || [im.width / 2, im.height / 2], s = larg / im.width; c.save(); c.translate(x, y); if(rot) c.rotate(rot); if(vira) c.scale(-1, 1); c.drawImage(im, -a[0] * s, -a[1] * s, im.width * s, im.height * s); c.restore(); return true; }
   /* rocha (pendurada) e coral (de pé) balançando: a imagem é cortada em fatias, que mexem mais na ponta solta */
@@ -22111,6 +22111,9 @@ function jogoJonas(palco, api){
     deco = { peixes: Array.from({ length: 4 }, (_, i) => ({ x: Math.random() * W, y: H * (.18 + i * .16), s: .55 + Math.random() * .5, v: 30 + Math.random() * 40, f: Math.random() * 6 })),
       aguas: Array.from({ length: 2 }, (_, i) => ({ x: W * (.45 + i * .45), y: H * (.25 + i * .3), s: .7 + i * .25, f: Math.random() * 6 })) };
   }
+  /* partes do corpo de Jonas (cabeça, tronco e pés) como círculos, girando junto com ele */
+  function circulos(){ const r = rP(), rot = Math.max(-.35, Math.min(.45, P.vy / 900)), cr = Math.cos(rot), sr = Math.sin(rot), ax = px(), ay = P.y + .7 * r;
+    return [[1.26, -1.95, .78], [0, -.69, .85], [-1.83, -.11, .45]].map(([dx, dy, rr]) => [ax + (dx * cr - dy * sr) * r, ay + (dx * sr + dy * cr) * r, rr * r]); }
   function desenharPintado(c, dt, W, H, r, v){
     if(!deco) prepararDeco();
     /* fundo do mar: anda devagar, dando profundidade */
@@ -22140,25 +22143,33 @@ function jogoJonas(palco, api){
     bolhas.forEach(b => { b.y -= b.v * dt; if(b.y < 0) b.y = 1; const x = b.x * W + Math.sin(B.t * 2 + b.x * 9) * 3, y = b.y * H; c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, b.r, 0, 7); c.stroke(); c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(x - b.r * .3, y - b.r * .3, b.r * .3, 0, 7); c.fill(); });
     /* o grande peixe: no começo só a cabeça aparece na borda; a cada vida perdida ele chega mais perto */
     const L = Math.min(W * .58, H * 1.55), estagio = Math.max(0, peixe), frente = [.13, .2, .26, .26][Math.min(3, estagio)] * W;
-    const alvo = fim ? px() + 18 * e() : frente + Math.sin(B.t * .9) * 8 * e();
+    const alvo = fim ? px() + 30 * e() : frente + Math.sin(B.t * .9) * 8 * e();
     if(comeu === 0) comeu = -L * .2; comeu += (alvo - comeu) * Math.min(1, dt * (fim ? 4 : 1.1));
     if(peixeY == null) peixeY = H * .5; peixeY += ((fim ? Math.max(H * .3, Math.min(H * .7, P.y)) : Math.max(H * .32, Math.min(H * .66, P.y * .35 + H * .5 * .65))) - peixeY) * Math.min(1, dt * (fim ? 5 : .9));
-    let pn; if(fim) pn = fim < .55 ? "peixe_aberta" : "peixe_a";
+    let pn; if(fim) pn = fim < .8 ? "peixe_aberta" : "peixe_a";
     else if(estagio >= 2) pn = Math.sin(B.t * 2.2) > -.2 ? "peixe_meia" : "peixe_aberta";
     else if(estagio === 1 && Math.sin(B.t * 1.3) > .55) pn = "peixe_meia";
     else pn = ["peixe_a", "peixe_b", "peixe_a", "peixe_c"][Math.floor(B.t * 5) % 4];
-    const fy = peixeY + Math.sin(B.t * 1.7) * 6 * e(), gulp = fim > .55 ? 1 + Math.sin(Math.min(1, (fim - .55) * 3) * Math.PI) * .06 : 1;
+    const fy = peixeY + Math.sin(B.t * 1.7) * 6 * e(), gulp = fim > .8 ? 1 + Math.sin(Math.min(1, (fim - .8) * 3) * Math.PI) * .08 : 1;
     c.save(); c.translate(comeu, fy); c.scale(gulp, gulp); spr(c, pn, 0, 0, L * IM[pn].width / IM.peixe_a.width); c.restore();
     /* a escuridão de onde o peixe vem */
     const esc = c.createLinearGradient(0, 0, W * .22, 0); esc.addColorStop(0, `rgba(3,14,40,${.55 - Math.min(2, estagio) * .15})`); esc.addColorStop(1, "rgba(3,14,40,0)"); c.fillStyle = esc; c.fillRect(0, 0, W * .22, H);
     /* Jonas: braçada quando toca, plana, afunda, fica tonto quando bate e olha assustado para trás quando o peixe está perto */
-    if(fim) P.y += (fy - P.y) * Math.min(1, dt * 5);          /* sugado para a boca do peixe */
-    if(!(fim > .55)){
+    /* engolido: Jonas é puxado girando para dentro da boca aberta, encolhe lá dentro e o peixe fecha a boca */
+    if(fim){
+      const sF = L / IM.peixe_a.width, mx = comeu - 62 * sF, my = fy + 44 * sF;
+      if(fim < .8){
+        const k = Math.min(1, fim / .8), ee = k * k * (3 - 2 * k), jx = px() + (mx - 10 * sF - px()) * ee, jy = P.y + (my - P.y) * ee, esc = 1 - .72 * Math.max(0, (k - .35) / .65), gira = -ee * 5.5;
+        c.save(); if(k > .35){ c.beginPath(); c.ellipse(mx, my, 62 * sF, 50 * sF, 0, 0, 7); c.clip(); }
+        spr(c, k < .3 ? "jonas_assusta" : "jonas_tonto", jx, jy + .7 * r * esc, r * 5.4 * esc, gira); c.restore();
+      } else if(!engoliu){ engoliu = 1; B.estoura(comeu + 10, fy + 20 * sF, "rgba(220,245,255,.9)", 14, .6); B.tremor = .6; mjVibra(60); }
+    }
+    if(!fim){
       braco += dt; olhaT -= dt; if(olhaT <= 0){ olha = .8; olhaT = estagio >= 1 ? 2.2 + Math.random() * 2 : 5 + Math.random() * 3; } olha = Math.max(0, olha - dt);
       let jn; if(inv > .75 || fim) jn = "jonas_tonto"; else if(braco < .1) jn = "jonas_b1"; else if(braco < .2) jn = "jonas_b2"; else if(braco < .32) jn = "jonas_b3";
       else if(olha > 0 && estagio >= 1) jn = "jonas_assusta"; else if(P.vy > 240) jn = "jonas_afunda"; else jn = "jonas_plana";
       if(inv > 0 && inv <= .75 && Math.floor(B.t * 12) % 2) c.globalAlpha = .45;
-      spr(c, jn, px(), P.y, r * 5.4, jn === "jonas_tonto" ? Math.sin(B.t * 9) * .2 : Math.max(-.35, Math.min(.45, P.vy / 900)));
+      spr(c, jn, px(), P.y + .7 * r, r * 5.4, jn === "jonas_tonto" ? Math.sin(B.t * 9) * .2 : Math.max(-.35, Math.min(.45, P.vy / 900)));
       c.globalAlpha = 1; }
   }
   const nadar = () => { if(fim) return; braco = 0; P.vy = -330 * Math.min(1.25, B.e()); mjSom("vira"); for(let i = 0; i < 3; i++) B.parts.push({ x: px() - 10, y: P.y + 6, vx: -40 - Math.random() * 40, vy: -20 - Math.random() * 30, r: 1.5 + Math.random() * 2, cor: "rgba(220,240,255,.7)", t: 0, vida: .7, g: -120 }); };
@@ -22237,7 +22248,7 @@ function jogoJonas(palco, api){
     return { c, W, H: alt + 10 };
   }
   function novoObst(){
-    const H = S.H, gap = Math.max(H * .2, H * .32 - B.t * .9), meio = sup() + gap / 2 + 20 + Math.random() * (fundo() - sup() - gap - 40), w = 58 * e(), t = meio - gap / 2, b = meio + gap / 2;
+    const H = S.H, gap = Math.max(H * .27, H * .4 - B.t * .8), meio = sup() + gap / 2 + 20 + Math.random() * (fundo() - sup() - gap - 40), w = 58 * e(), t = meio - gap / 2, b = meio + gap / 2;
     obst.push({ vr: Math.random() < .5 ? 1 : 2, vc: Math.random() < .5 ? 1 : 2, vira: Math.random() < .5, x: S.W + 60, w, meio, gap, conta: false, rocha: temImg() ? null : fazerRocha(w, t), coral: temImg() ? null : fazerCoral(w, H - b) });
     if(Math.random() < .45) perolas.push({ x: S.W + 60 + 160 * e(), y: meio + (Math.random() - .5) * gap * .4 });
   }
@@ -22278,12 +22289,12 @@ function jogoJonas(palco, api){
     const c = ctx, W = S.W, H = S.H, v = fim ? 0 : vel(), r = rP();
     dist += v * dt;
     if(!recife) prepararRecife();
-    if(!fim){ P.vy += 980 * Math.min(1.25, B.e()) * dt; P.y += P.vy * dt; if(P.y < sup() + r){ P.y = sup() + r; P.vy = 30; } if(P.y > fundo() - r){ P.y = fundo() - r; P.vy = -260; bater(); } }
+    if(!fim){ P.vy += 980 * Math.min(1.25, B.e()) * dt; P.y += P.vy * dt; if(P.y < sup() + r * (temImg() ? 2.1 : 1)){ P.y = sup() + r * (temImg() ? 2.1 : 1); P.vy = 30; } if(P.y > fundo() - r){ P.y = fundo() - r; P.vy = -260; bater(); } }
     inv = Math.max(0, inv - dt);
     prox -= dt; if(prox <= 0 && !fim){ novoObst(); prox = Math.max(1.05, 1.75 - B.t * .01); }
     obst.forEach(o => { o.x -= v * dt; if(!o.conta && o.x + o.w / 2 < px()){ o.conta = true; passou++; pontos += 1; mjSom("pega"); }
-      if(Math.abs(o.x - px()) < o.w / 2 + r * .7 && (P.y - r * .7 < o.meio - o.gap / 2 || P.y + r * .7 > o.meio + o.gap / 2)) bater(); });
-    perolas.forEach(p => { p.x -= v * dt; if(!p.pego && Math.hypot(p.x - px(), p.y - P.y) < r + 12){ p.pego = true; pontos += 3; B.estoura(p.x, p.y, "#FFF6E0", 10, .5); B.texto(p.x, p.y - 20, "+3", "#FFE27A"); mjSom("ouro"); } });
+      if(temImg() ? circulos().some(([cx, cy, cr]) => Math.abs(o.x - cx) < o.w / 2 + cr * .85 && (cy - cr < o.meio - o.gap / 2 || cy + cr > o.meio + o.gap / 2)) : Math.abs(o.x - px()) < o.w / 2 + r * .7 && (P.y - r * .7 < o.meio - o.gap / 2 || P.y + r * .7 > o.meio + o.gap / 2)) bater(); });
+    perolas.forEach(p => { p.x -= v * dt; if(!p.pego && Math.hypot(p.x - px(), p.y - P.y) < r + 16){ p.pego = true; pontos += 3; B.estoura(p.x, p.y, "#FFF6E0", 10, .5); B.texto(p.x, p.y - 20, "+3", "#FFE27A"); mjSom("ouro"); } });
     obst = obst.filter(o => o.x > -100); perolas = perolas.filter(p => p.x > -30 && !p.pego);
     if(B.t > 18 && peixe < 0) peixe = 0;
     /* ---------- fundo do mar ---------- */
@@ -22333,7 +22344,7 @@ function jogoJonas(palco, api){
     B.efeitos(dt); c.restore();
     B.dica("Toque para nadar para cima. Passe entre as rochas", 4);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
-    if(fim){ fim += dt; if(fim > 1.6){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("errado"); B.faixa("O peixe engoliu Jonas!", "…e Deus o salvou (Jonas 2:10)"); api.fim(pontos, `Você passou por ${passou} rochas antes do grande peixe.`); } }
+    if(fim){ fim += dt; if(fim > 2.1){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("errado"); B.faixa("O peixe engoliu Jonas!", "…e Deus o salvou (Jonas 2:10)"); api.fim(pontos, `Você passou por ${passou} rochas antes do grande peixe.`); } }
   }
   B.onResize = () => { recife = null; deco = null; };
   Promise.all([pBon, IM.pronto]).then(() => { if(B.acabou) return; hud(); B.loop(quadro); });
