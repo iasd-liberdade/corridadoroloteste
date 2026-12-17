@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.113602">
+<meta name="versao" content="20261217.114345">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -23443,7 +23443,7 @@ function jogoRede(palco, api){
     /* gaivotas */
     gaivotas.forEach(g => { g.x += g.v * dt; if(g.x > W + 30) g.x = -30; const asa = Math.sin(B.t * 6 + g.f) * 4 * e(); c.strokeStyle = "rgba(40,30,50,.7)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.x - 9 * e(), g.y - asa); c.quadraticCurveTo(g.x - 4 * e(), g.y - 3 * e(), g.x, g.y); c.quadraticCurveTo(g.x + 4 * e(), g.y - 3 * e(), g.x + 9 * e(), g.y - asa); c.stroke(); });
     /* debaixo d'água */
-    c.drawImage(fundoCv, 0, sp, W, H - sp, 0, sp, W, H - sp);
+    c.drawImage(fundoCv, 0, Math.round(sp * S.dpr), fundoCv.width, fundoCv.height - Math.round(sp * S.dpr), 0, sp, W, H - sp);
     if(tp > 0){ c.fillStyle = `rgba(10,20,40,${tp * .35})`; c.fillRect(0, sp, W, H - sp); }
     c.save(); c.beginPath(); c.rect(0, sp, W, H - sp); c.clip();
     /* feixes de luz e cáusticas */
