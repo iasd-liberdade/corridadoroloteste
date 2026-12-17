@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.141131">
+<meta name="versao" content="20261217.143551">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21000,28 +21000,7 @@ async function mjPintarRanking(){
 /* arte de cada cartão (CSS + emojis) */
 /* ---------- capas ilustradas dos minijogos novos (SVG desenhado à mão) ---------- */
 const MJ_CAPA = {
-funda: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
-<linearGradient id="cfC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB8EE"/><stop offset=".7" stop-color="#F6DDB0"/></linearGradient>
-<linearGradient id="cfB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D88C"/><stop offset=".5" stop-color="#C9973F"/><stop offset="1" stop-color="#7A531C"/></linearGradient>
-<radialGradient id="cfE" cx=".35" cy=".35"><stop offset="0" stop-color="#F7DC92"/><stop offset=".6" stop-color="#C38F38"/><stop offset="1" stop-color="#6E4A16"/></radialGradient></defs>
-
-<path d="M0 62 Q40 48 80 58 T160 54 V96 H0Z" fill="#C7AE72"/><path d="M0 76 Q50 68 100 74 T160 72 V96 H0Z" fill="#D9B97E"/>
-<path d="M124 8 L118 92" stroke="#6B4A2A" stroke-width="2.6"/><path d="M120.5 0 L126.8 9 L122 10Z" fill="#DDE2EA"/>
-<rect x="111" y="70" width="7" height="20" rx="2" fill="url(#cfB)"/><rect x="123" y="70" width="7" height="20" rx="2" fill="url(#cfB)"/>
-<path d="M108 66 h26 l3 10 h-32z" fill="#8E2F25"/>
-<path d="M107 38 q14 -5 28 0 l-1 30 q-13 3 -26 0z" fill="url(#cfB)"/>
-<path d="M109 44 h24 M109 50 h24 M109 56 h24 M109 62 h24" stroke="#7A531C" stroke-width=".8" stroke-dasharray="3 1.5" opacity=".7"/>
-<circle cx="139" cy="54" r="12" fill="url(#cfE)" stroke="#4E3410" stroke-width="1.6"/><circle cx="139" cy="54" r="3.4" fill="#FFF2C4"/>
-<rect x="115" y="22" width="12" height="15" rx="4" fill="#D9A274"/><path d="M114 30 q7 12 14 0 v5 q-7 6 -14 0z" fill="#2E1C10"/>
-<path d="M113 24 q8 -14 16 0 z" fill="url(#cfB)"/><path d="M113 23 q4 -14 15 -11 q4 3 3 9 q-3 -6 -9 -6 q-6 0 -9 8z" fill="#C2342B"/>
-<circle cx="118" cy="27" r="1" fill="#222"/><circle cx="123" cy="27" r="1" fill="#222"/>
-<path d="M20 84 l4 -20 h8 l4 20z" fill="#E8D7B0"/><circle cx="28" cy="58" r="6" fill="#C98B5A"/><path d="M22 57 a6 6 0 0 1 12 0z" fill="#5A3416"/>
-<path d="M34 66 L40 52" stroke="#C98B5A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M40 52 q10 -18 20 -4" stroke="#7A4A24" stroke-width="1" fill="none"/>
-<path d="M42 48 Q80 0 119 26" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 4" fill="none" opacity=".85"/>
-<circle r="3.4" fill="#9C978E" stroke="#5E5A52" stroke-width=".6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M42 48 Q80 0 119 26" keyTimes="0;1" keySplines=".2 .6 .6 1" calcMode="spline"/></circle>
-<g class="cf-pow"><path d="M121 20 l3 -7 l2 6 l6 -3 l-3 6 l6 2 l-7 2 l1 6 l-5 -4 l-4 5 l0 -6 l-6 -1z" fill="#FFE27A"/></g>
-</svg>`,
+funda: `<span class="mjcapa-foto"><img src="img/funda/capa.webp?v=1" alt="" decoding="async"></span>`,
 
 jerico: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <linearGradient id="cjC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient>
@@ -21317,6 +21296,13 @@ function mjBase(palco){
 const mjCoracoes = (n, max) => `<span class="mjg-h-vidas">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "foi"}">❤️</i>`).join("")}</span>`;
 
 /* ============ 🎯 FUNDA DE DAVI (1 Samuel 17) — jogo deitado ============ */
+const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "gol_cai", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano"];
+let _fdImg = null;
+function fdImagens(){
+  if(_fdImg) return _fdImg; const o = { ok: 0 };
+  o.pronto = Promise.all(FD_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/funda/" + n + ".webp?v=1"; }))).then(() => { o.ok = 1; return o; });
+  return (_fdImg = o);
+}
 function jogoFunda(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
   B.e = () => 1;          // aqui tudo é desenhado no "mundo" (420 de altura), já escalado
@@ -21330,6 +21316,72 @@ function jogoFunda(palco, api){
   const DX = () => Math.max(95, VW * .13);          // onde Davi fica
   const GSC = .66;          // tamanho de Golias (o desenho tem ~370 de altura)
   const faixaG = () => { const lv = Math.min(1, acertos / 8), lo = Math.max(DX() + 300, VW * (.56 + lv * .14)), hi = VW - 70; return [Math.min(lo, hi - 40), hi]; };
+  /* ---------- imagens pintadas (geradas no Gemini e recortadas) ---------- */
+  const IM = fdImagens(), temImg = () => !!(IM.gol_pe && IM.davi_gira && IM.cenario);
+  /* medidas tiradas das imagens originais (em pixels da imagem original) */
+  const GS = .24, DS = .1364;          // mundo por pixel original: Golias ~272 de altura, Davi ~120
+  const GIMG = { gol_pe: [320, 1148, .7], gol_escudo: [320, 1148, .7], gol_anda: [320, 1120, .7], gol_cai: [600, 772, .7] };
+  const DIMG = { davi_gira: [350, 1062, .55], davi_solta: [362, 910, .55], davi_viva: [330, 1088, .55] };
+  const davi = { solta: 0, viva: 0 };
+  const geo = {
+    rosto: () => ({ x: gol.x - 20 * GS, y: CHAO - 955 * GS, r: 62 * GS }),
+    escudo: () => { const e = gol.escudo; return { x: gol.x + (235 + (-80 - 235) * e) * GS, y: CHAO + (-228 + (-860 + 228) * e) * GS, r: (135 + 13 * e) * GS }; },
+    elmo: () => ({ x: gol.x + 10 * GS, y: CHAO - 1045 * GS, r: 60 * GS }),
+    corpo: p => Math.abs(p.x - gol.x) < 160 * GS && p.y > CHAO - 880 * GS && p.y < CHAO
+  };
+  /* desenha uma imagem pela âncora (pé no chão), na escala do mundo */
+  function img(c, im, ancora, esc, x, y, vira){ const [ax, ay, f] = ancora, s = esc / f; c.save(); c.translate(x, y); if(vira) c.scale(-1, 1); c.drawImage(im, -ax * f * s, -ay * f * s, im.width * s, im.height * s); c.restore(); }
+  function fundoPintado(g, W){
+    const im = IM.cenario, s = Math.max(W / im.width, VH / im.height), iw = im.width * s, ih = im.height * s;
+    let oy = CHAO - im.height * .79 * s; oy = Math.min(0, Math.max(VH - ih, oy)); g.drawImage(im, (W - iw) / 2, oy, iw, ih);
+    /* faixa do riacho com as pedras lisas na frente (1 Sm 17:40) */
+    if(IM.riacho){ const r = IM.riacho, h = 60, w = h * r.width / r.height; for(let x = -w * .15; x < W; x += w - 2) g.drawImage(r, x, VH - h + 6, w, h); }
+    const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
+  }
+  function goliasPintado(c){
+    const anda = gol.v > 1 || gol.entra > 0, resp = Math.sin(B.t * 2.2) * 1.2, t = gol.cai;
+    c.save();
+    c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x - (t > .3 ? 40 : 0), CHAO + 2, 75 * (1 + Math.min(1, t) * .7), 9, 0, 0, 7); c.fill();
+    if(t > 0){
+      const fade = t > 1.4 ? Math.max(0, 1 - (t - 1.4) * 2.5) : 1; c.globalAlpha = fade;
+      if(t < .3 || !IM.gol_cai){ /* começa a tombar para a frente */ c.save(); c.translate(gol.x, CHAO); c.rotate(-Math.min(1, t / .3) * .38); img(c, IM.gol_pe, GIMG.gol_pe, GS, 0, 0); c.restore(); }
+      else { const u = Math.min(1, (t - .3) / .55), ease = 1 - Math.pow(1 - u, 3); c.save(); c.translate(gol.x - 30, CHAO - (1 - ease) * 50); c.rotate(-(1 - ease) * .3); img(c, IM.gol_cai, GIMG.gol_cai, GS, 0, 0); c.restore(); }
+      c.globalAlpha = 1;
+      if(t >= 1 && IM.poeira){ const q = t - 1, a = Math.max(0, 1 - q / .9), w = (240 + q * 140), h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, gol.x - 40 - w / 2, CHAO + 8 - h, w, h); c.globalAlpha = 1; }
+      c.restore(); return; }
+    const passo = anda ? Math.floor(B.t * 4.5) % 2 : 0, base = passo ? IM.gol_anda : IM.gol_pe, anc = passo ? GIMG.gol_anda : GIMG.gol_pe, y = CHAO + resp * .5;
+    const e = gol.escudo;
+    if(e < .98){ c.globalAlpha = 1 - (IM.gol_escudo ? e : 0); img(c, base, anc, GS, gol.x, y); }
+    if(e > .02 && IM.gol_escudo){ c.globalAlpha = e; img(c, IM.gol_escudo, GIMG.gol_escudo, GS, gol.x, y); }
+    c.globalAlpha = 1;
+    if(gol.aviso > 0 && gol.escudo < .2){ c.fillStyle = "#FFE27A"; c.strokeStyle = "rgba(60,20,0,.6)"; c.lineWidth = 4; c.font = "900 46px Barlow, sans-serif"; c.textAlign = "center"; const ax = gol.x + 70, ay = CHAO - 1080 * GS + Math.sin(B.t * 30) * 3; c.strokeText("!", ax, ay); c.fillText("!", ax, ay); }
+    c.restore();
+    if(gol.grita > 0){ const f = geo.rosto(), x = f.x - 80, y = f.y - 50; c.globalAlpha = Math.min(1, gol.grita * 3); c.fillStyle = "#fff"; c.beginPath(); c.roundRect(x - 62, y - 20, 124, 30, 15); c.fill(); c.beginPath(); c.moveTo(x + 30, y + 8); c.lineTo(x + 52, y + 22); c.lineTo(x + 44, y + 6); c.fill();
+      c.fillStyle = "#5A1A12"; c.font = "800 14px Barlow, sans-serif"; c.textAlign = "center"; c.fillText(acertos < 3 ? "Vem, menino!" : "Agora não erro!", x, y); c.globalAlpha = 1; }
+  }
+  function daviPintado(c){
+    const x = DX();
+    c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(x, CHAO + 2, 38, 6, 0, 0, 7); c.fill();
+    /* as pedras que ainda tem, no chão ao lado */
+    for(let i = 0; i < pedras; i++){ const px = x - 46 - (i % 3) * 11, py = CHAO - 3 - Math.floor(i / 3) * 7; if(IM.pedra){ const w = 12, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, px - w / 2, py - h / 2, w, h); } }
+    const fimV = fimT && acertos > 0, n = davi.viva > 0 || fimV ? "davi_viva" : davi.solta > 0 || (fimT && !acertos) || (!pedras && !voando) ? "davi_solta" : "davi_gira";
+    const im = IM[n] || IM.davi_gira, pulo = n === "davi_viva" ? Math.abs(Math.sin(B.t * 7)) * 6 : 0;
+    img(c, im, DIMG[IM[n] ? n : "davi_gira"], DS, x, CHAO - pulo);
+    /* enquanto mira, um brilho na bolsa da funda mostra a força */
+    if(mira && n === "davi_gira"){ const m = mao(), f = Math.min(1, Math.hypot(mira.dx, mira.dy) / 110), g = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, 14 + f * 10); g.addColorStop(0, `rgba(255,230,140,${.35 + f * .4})`); g.addColorStop(1, "rgba(255,230,140,0)"); c.fillStyle = g; c.beginPath(); c.arc(m.x, m.y, 24, 0, 7); c.fill(); }
+  }
+  /* bandeira no meio do vale: o pano ondula e mostra a força e o lado do vento */
+  function bandeiraPintada(c, vs){
+    const M = IM.band_mastro, P = IM.band_pano, s = .1 / .5, bx = VW * .44, by = CHAO - 2;
+    const mw = M.width * s, mh = M.height * s, topo = by - mh + 4, mx = bx - 34 * .5 * s;          // 34 = meio do mastro na imagem original
+    const fv = Math.min(1, Math.abs(vs) / 260), dir = vs < 0 ? -1 : 1, caida = (1 - fv) * 1.15;
+    const px = 49 * .5 * s, py = 297 * .5 * s, pw = P.width * s, ph = P.height * s, ay = 110 * .5 * s;
+    c.save(); c.translate(mx + px, topo + py); c.scale(dir, 1); c.rotate(caida);
+    const N = 14, sw = P.width / N, freq = 5 + fv * 9, amp = (2 + fv * 3);
+    for(let i = 0; i < N; i++){ const f = i / N, dy = Math.sin(B.t * freq - f * 6) * amp * f * 1.6; c.drawImage(P, i * sw, 0, sw + 1, P.height, f * pw, -ay + dy, pw / N + .6, ph); }
+    c.restore();
+    c.drawImage(M, mx, topo, mw, mh);
+  }
   /* número "fixo" para o cenário sair sempre igual */
   let sem = 7; const rnd = () => { sem = (sem * 16807) % 2147483647; return (sem - 1) / 2147483646; };
 
@@ -21339,6 +21391,7 @@ function jogoFunda(palco, api){
     escala(); sem = 7;
     fundo = document.createElement("canvas"); fundo.width = Math.round(S.W * S.dpr); fundo.height = Math.round(S.H * S.dpr);
     const g = fundo.getContext("2d"); g.setTransform(S.dpr * k, 0, 0, S.dpr * k, 0, 0); const W = VW;
+    if(temImg()){ fundoPintado(g, W); return; }
     const ceu = g.createLinearGradient(0, 0, 0, CHAO); ceu.addColorStop(0, "#4F8FDB"); ceu.addColorStop(.55, "#A9CDEE"); ceu.addColorStop(1, "#F5DFB6"); g.fillStyle = ceu; g.fillRect(0, 0, W, VH);
     /* sol */
     const sx = W * .2, sy = 62, sg = g.createRadialGradient(sx, sy, 0, sx, sy, 150); sg.addColorStop(0, "rgba(255,250,225,1)"); sg.addColorStop(.12, "rgba(255,244,200,.95)"); sg.addColorStop(.3, "rgba(255,236,180,.35)"); sg.addColorStop(1, "rgba(255,236,180,0)"); g.fillStyle = sg; g.fillRect(0, 0, W, 260);
@@ -21395,8 +21448,9 @@ function jogoFunda(palco, api){
   const forca = () => { const a = Math.abs(vento); return a < 25 ? 0 : a < 90 ? 1 : a < 170 ? 2 : 3; };
 
   /* ---------- Golias (desenho detalhado, ~370 de altura no modelo) ---------- */
-  const rosto = () => { const s = GSC; return { x: gol.x - 6 * s, y: CHAO - 286 * s, r: 19 * s }; };
+  const rosto = () => { if(temImg()) return geo.rosto(); const s = GSC; return { x: gol.x - 6 * s, y: CHAO - 286 * s, r: 19 * s }; };
   function desenharGolias(c){
+    if(temImg()) return goliasPintado(c);
     const s = GSC, anda = gol.v > 1 || gol.entra > 0, fase = B.t * 6, passo = anda ? Math.sin(fase) : 0, resp = Math.sin(B.t * 2.2) * 1.5;
     c.save(); c.translate(gol.x, CHAO);
     c.fillStyle = "rgba(60,35,10,.28)"; c.beginPath(); c.ellipse(0, 2, 70 * s * (1 + gol.cai * .6), 10 * s, 0, 0, 7); c.fill();
@@ -21475,8 +21529,9 @@ function jogoFunda(palco, api){
       c.fillStyle = "#5A1A12"; c.font = "800 14px Barlow, sans-serif"; c.textAlign = "center"; c.fillText(acertos < 3 ? "Vem, menino!" : "Agora não erro!", x, y); c.globalAlpha = 1; }
   }
   /* ---------- Davi com a funda ---------- */
-  const mao = () => ({ x: DX() + 14, y: CHAO - 74 });
+  const mao = () => temImg() ? { x: DX() - 40 * DS, y: CHAO - 1032 * DS } : { x: DX() + 14, y: CHAO - 74 };
   function desenharDavi(c){
+    if(temImg()) return daviPintado(c);
     const x = DX(), h = 104;
     c.fillStyle = "rgba(60,35,10,.28)"; c.beginPath(); c.ellipse(x, CHAO + 2, 34, 6, 0, 0, 7); c.fill();
     /* as pedras que ainda tem, no chão ao lado */
@@ -21503,7 +21558,7 @@ function jogoFunda(palco, api){
   B.on(cv, "pointerdown", e => { if(voando || pedras <= 0 || fimT || espera > 0) return; try{ cv.setPointerCapture(e.pointerId); }catch(x){} const p = ponto(e); mira = { x0: p.x, y0: p.y, dx: 0, dy: 0 }; });
   B.on(cv, "pointermove", e => { if(!mira) return; const p = ponto(e); mira.dx = p.x - mira.x0; mira.dy = p.y - mira.y0; });
   const soltar = () => { if(!mira) return; const m = mira; mira = null; if(Math.hypot(m.dx, m.dy) < 14) return; const v = velTiro(m), h = mao();
-    voando = { x: h.x, y: h.y, vx: v.vx, vy: v.vy, rot: 0, rastro: [] }; pedras--; mjSom("vira"); mjVibra(15); };
+    voando = { x: h.x, y: h.y, vx: v.vx, vy: v.vy, rot: 0, rastro: [] }; pedras--; davi.solta = .5; mjSom("vira"); mjVibra(15); };
   B.on(cv, "pointerup", soltar); B.on(cv, "pointercancel", () => { mira = null; });
   /* ---------- HUD ---------- */
   function hud(){ const f = forca(), seta = vento < 0 ? "←" : "→"; api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-pedras" title="Pedras">${"●".repeat(pedras)}<i>${"●".repeat(Math.max(0, 5 - pedras))}</i></span><span class="mjg-h-vento">${f === 0 ? "Sem vento" : `Vento ${seta.repeat(f)} ${["", "fraco", "médio", "forte"][f]}`}</span>`); }
@@ -21524,19 +21579,19 @@ function jogoFunda(palco, api){
     }
     gol.escudo += ((gol.escAlvo || 0) - gol.escudo) * Math.min(1, dt * 10);
     gol.gritaT -= dt; if(gol.gritaT <= 0 && !gol.cai){ gol.grita = 1.4; gol.gritaT = 6 + Math.random() * 5; } gol.grita = Math.max(0, gol.grita - dt);
-    espera = Math.max(0, espera - dt);
+    espera = Math.max(0, espera - dt); davi.solta = Math.max(0, davi.solta - dt); davi.viva = Math.max(0, davi.viva - dt);
     /* a pedra voando: o vento empurra durante todo o voo */
     if(voando){
       const p = voando; p.vx += vento * dt; p.vy += G * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 18; p.rastro.push([p.x, p.y]); if(p.rastro.length > 12) p.rastro.shift();
-      const f = rosto(), s = GSC, eX = gol.x + (66 - gol.escudo * 78) * s, eY = CHAO + (-205 - gol.escudo * 92) * s;
-      const naCabeca = !gol.cai && Math.hypot(p.x - f.x, p.y - f.y) < f.r + 5, noEscudo = !gol.cai && Math.hypot(p.x - eX, p.y - eY) < 58 * s;
+      const f = rosto(), s = GSC, pint = temImg(), q = pint ? geo.escudo() : null, eX = pint ? q.x : gol.x + (66 - gol.escudo * 78) * s, eY = pint ? q.y : CHAO + (-205 - gol.escudo * 92) * s, eR = pint ? q.r : 58 * s;
+      const naCabeca = !gol.cai && (!pint || gol.escudo < .5) && Math.hypot(p.x - f.x, p.y - f.y) < f.r + 5, noEscudo = !gol.cai && Math.hypot(p.x - eX, p.y - eY) < eR;
       if(noEscudo && (gol.escudo > .5 || !naCabeca)){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#F3DB94", 12, .7); B.texto(p.x, p.y - 20, "Clang! +1", "#F3DB94"); mjSom("ruim"); }
       else if(naCabeca){
-        voando = null; acertos++; combo++; const bonus = Math.round(Math.abs(vento) / 40), ganho = 10 + (combo - 1) * 5 + bonus; pontos += ganho; pedras = Math.min(5, pedras + 1); gol.cai = .01; gol.grita = 0; B.tremor = 1;
+        voando = null; acertos++; combo++; const bonus = Math.round(Math.abs(vento) / 40), ganho = 10 + (combo - 1) * 5 + bonus; pontos += ganho; pedras = Math.min(5, pedras + 1); gol.cai = .01; gol.grita = 0; B.tremor = 1; davi.viva = 1.5; davi.solta = 0;
         B.estoura(f.x, f.y, "#FFE27A", 26, 1); B.texto(f.x, f.y - 34, `+${ganho}${combo > 1 ? " ×" + combo : ""}`, "#FFE27A", true); if(bonus >= 3) B.texto(f.x, f.y - 6, "Contra o vento!", "#fff"); mjSom("ouro"); mjVibra([30, 30, 60]);
         if(acertos === 1) B.texto(VW / 2, 130, "Golias caiu!", "#fff", true); if(acertos === 2) B.texto(VW / 2, 160, "Cuidado: agora ele usa o escudo!", "#FFE27A");
-      } else if(!gol.cai && Math.hypot(p.x - (gol.x - 2 * s), p.y - (CHAO - 340 * s)) < 36 * s){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#F3DB94", 10, .6); B.texto(p.x, p.y - 20, "No elmo +1", "#F3DB94"); mjSom("ruim"); }
-      else if(!gol.cai && Math.abs(p.x - gol.x) < 58 * s && p.y > CHAO - 262 * s && p.y < CHAO){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#D9AE58", 10, .6); B.texto(p.x, p.y - 20, "Na armadura +1", "#F3DB94"); mjSom("ruim"); }
+      } else if(!gol.cai && (pint ? Math.hypot(p.x - geo.elmo().x, p.y - geo.elmo().y) < geo.elmo().r : Math.hypot(p.x - (gol.x - 2 * s), p.y - (CHAO - 340 * s)) < 36 * s)){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#F3DB94", 10, .6); B.texto(p.x, p.y - 20, "No elmo +1", "#F3DB94"); mjSom("ruim"); }
+      else if(!gol.cai && (pint ? geo.corpo(p) : Math.abs(p.x - gol.x) < 58 * s && p.y > CHAO - 262 * s && p.y < CHAO)){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#D9AE58", 10, .6); B.texto(p.x, p.y - 20, "Na armadura +1", "#F3DB94"); mjSom("ruim"); }
       else if(p.y > CHAO + 4 || p.x > VW + 60 || p.x < -60 || p.y < -400){ voando = null; combo = 0; const x = Math.max(20, Math.min(VW - 20, p.x)); B.estoura(x, Math.min(p.y, CHAO), "#C9A46A", 10, .5); B.texto(x, CHAO - 26, "Errou", "#fff"); mjSom("erro"); }
       if(!voando){ novoVento(); espera = .25; }
     }
@@ -21549,25 +21604,25 @@ function jogoFunda(palco, api){
     rajadas.forEach(r => { r.x += (vs * .9 + (vs >= 0 ? 12 : -12)) * dt / VW; if(r.x > 1.1) r.x = -.1; if(r.x < -.1) r.x = 1.1; const a = Math.min(1, Math.abs(vs) / 160) * r.a; if(a < .02) return; c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = 2; const x = r.x * VW, y = r.y + Math.sin(B.t * 2 + r.l) * 4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - Math.sign(vs) * r.l * .5, y - 3, x - Math.sign(vs) * r.l, y); c.stroke(); });
     c.lineCap = "butt";
     /* biruta no meio do vale */
-    const bx = VW * .44, by = CHAO - 4; c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - 86); c.stroke();
+    if(IM.band_mastro && IM.band_pano) bandeiraPintada(c, vs); else { const bx = VW * .44, by = CHAO - 4; c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - 86); c.stroke();
     const fv = Math.min(1, Math.abs(vs) / 260), dir = vs < 0 ? -1 : 1, caida = (1 - fv) * 1.2;
     for(let i = 0; i < 4; i++){ const t0 = i / 4, t1 = (i + 1) / 4, L = 54, ang = dir > 0 ? caida : Math.PI - caida, onda = Math.sin(B.t * (6 + fv * 10) + i) * (2 + fv * 2);
       const p0x = bx + Math.cos(ang) * L * t0, p0y = by - 82 + Math.sin(ang) * L * t0 + (i ? onda : 0), p1x = bx + Math.cos(ang) * L * t1, p1y = by - 82 + Math.sin(ang) * L * t1 + onda, w0 = 9 - i * 1.6, w1 = 9 - (i + 1) * 1.6;
-      const nx = -Math.sin(ang), ny = Math.cos(ang); c.fillStyle = i % 2 ? "#FFFFFF" : "#E2483F"; c.beginPath(); c.moveTo(p0x + nx * w0, p0y + ny * w0); c.lineTo(p1x + nx * w1, p1y + ny * w1); c.lineTo(p1x - nx * w1, p1y - ny * w1); c.lineTo(p0x - nx * w0, p0y - ny * w0); c.closePath(); c.fill(); }
+      const nx = -Math.sin(ang), ny = Math.cos(ang); c.fillStyle = i % 2 ? "#FFFFFF" : "#E2483F"; c.beginPath(); c.moveTo(p0x + nx * w0, p0y + ny * w0); c.lineTo(p1x + nx * w1, p1y + ny * w1); c.lineTo(p1x - nx * w1, p1y - ny * w1); c.lineTo(p0x - nx * w0, p0y - ny * w0); c.closePath(); c.fill(); } }
     desenharGolias(c); desenharDavi(c);
     /* mira: mostra só o começo do caminho e NÃO conta o vento */
     if(mira && Math.hypot(mira.dx, mira.dy) > 12){ const v = velTiro(mira), m = mao(); let x = m.x, y = m.y, vx = v.vx, vy = v.vy;
       for(let i = 0; i < 6; i++){ for(let q = 0; q < 4; q++){ vy += G * .011; x += vx * .011; y += vy * .011; } c.fillStyle = `rgba(255,255,255,${.95 - i * .13})`; c.beginPath(); c.arc(x, y, 4.2 - i * .45, 0, 7); c.fill(); }
       c.fillStyle = "rgba(20,10,50,.55)"; c.beginPath(); c.roundRect(m.x - 30, m.y - 132, 60, 10, 5); c.fill(); c.fillStyle = v.f > .85 ? "#FFB547" : "#FFE27A"; c.beginPath(); c.roundRect(m.x - 30, m.y - 132, 60 * v.f, 10, 5); c.fill(); }
     if(voando){ const p = voando; p.rastro.forEach(([x, y], i) => { c.globalAlpha = i / p.rastro.length * .45; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, 1 + i / p.rastro.length * 2.5, 0, 7); c.fill(); }); c.globalAlpha = 1;
-      c.save(); c.translate(p.x, p.y); c.rotate(p.rot); const pg = c.createRadialGradient(-1.5, -1.5, .5, 0, 0, 5.5); pg.addColorStop(0, "#F4F1EA"); pg.addColorStop(1, "#7E786E"); c.fillStyle = pg; c.beginPath(); c.ellipse(0, 0, 5.5, 4.4, 0, 0, 7); c.fill(); c.restore(); }
+      c.save(); c.translate(p.x, p.y); c.rotate(p.rot); if(IM.pedra){ const w = 13, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, -w / 2, -h / 2, w, h); c.restore(); } else { const pg = c.createRadialGradient(-1.5, -1.5, .5, 0, 0, 5.5); pg.addColorStop(0, "#F4F1EA"); pg.addColorStop(1, "#7E786E"); c.fillStyle = pg; c.beginPath(); c.ellipse(0, 0, 5.5, 4.4, 0, 0, 7); c.fill(); c.restore(); } }
     B.efeitos(dt); c.restore();
     B.dica("Puxe para trás e solte. Olhe o vento: a mira não mostra ele!", 4.5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
     if(fimT){ fimT += dt; if(fimT > .8){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(acertos ? "missao" : "errado"); B.faixa("Acabaram as pedras", `${acertos} acerto${acertos === 1 ? "" : "s"} na testa`); api.fim(pontos, `Você derrubou Golias ${acertos} ${acertos === 1 ? "vez" : "vezes"}.`); } }
   }
   ajustar(); novoVento();
-  Promise.all([mjPreCarregar(), pBoneco]).then(() => { if(B.acabou) return; ajustar(); hud(); B.loop(quadro); });
+  Promise.all([mjPreCarregar(), pBoneco, IM.pronto]).then(() => { if(B.acabou) return; ajustar(); hud(); B.loop(quadro); });
   return { _dbg: () => ({ gol, pedras, pontos, acertos, rosto: rosto(), vento, k, VW }), _congela(){ parado = true; vento = 0; },
     _sim(dx, dy){ const v = velTiro({ dx, dy }), m = mao(), f = rosto(); let x = m.x, y = m.y, vx = v.vx, vy = v.vy, d = 1e9; for(let i = 0; i < 600; i++){ vx += vento / 120; vy += G / 120; x += vx / 120; y += vy / 120; d = Math.min(d, Math.hypot(x - f.x, y - f.y) - f.r); if(y > CHAO) break; } return d; },
     _k: () => k, parar: B.parar };
