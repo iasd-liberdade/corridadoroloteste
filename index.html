@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.002932">
+<meta name="versao" content="20261217.004559">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -24013,6 +24013,52 @@ async function duplaBase(s, dia, nonce, lista, pares, solo, fora){
   const saiu = [...visto].filter(x => x && !ativos.has(x)).map(x => Object.assign({ uid: x, status: "ativo", saiu: true }, (b.gente || {})[x] || {}));
   return { pares: ps, solo: b.solo && ativos.has(b.solo) ? b.solo : null, fora: fo.concat([...ativos].filter(x => !visto.has(x))), saiu };
 }
+/* histórico de duplas dos dias anteriores (o sorteio gravado de cada dia) */
+const _dpHist = {};
+async function duplaHistorico(s, dia, n){
+  const k = s.id + "|" + dia; if(_dpHist[k]) return _dpHist[k];
+  let refaz = {}; try{ await duplaRefazDe(s, dia); refaz = (_dpRefaz[s.id] && _dpRefaz[s.id].v) || {}; }catch(e){}
+  const maxDias = Math.min(60, Math.max(14, 2 * n)), dias = [];
+  for(let i = 1; i <= maxDias; i++){ const d = duplaDiaMais(dia, -i); if(d < DUPLA_BASE_DESDE) break; dias.push(d); }
+  const bases = await Promise.all(dias.map(d => { const id = s.id + "_" + d + "_" + (+(refaz[d] || 0)); if(_dpBase[id]) return Promise.resolve(_dpBase[id]); return DB.getDuplaBase(id).then(b => { if(b) _dpBase[id] = b; return b; }).catch(() => null); }));
+  const hist = dias.map((d, i) => ({ dia: d, pares: ((bases[i] && bases[i].pares) || []).map(t => String(t).split("|")).filter(p => p[0] && p[1]) }));
+  return (_dpHist[k] = hist);
+}
+/* monta as duplas evitando repetir: uma dupla só volta depois que todos da sala já formaram dupla com todos
+   (dentro do ciclo atual); se não der para evitar, repete a dupla que está há mais tempo sem acontecer */
+function duplaSemRepetir(ids, hist, rnd, semente){
+  const n = ids.length; if(n < 4) return null;
+  const chave = (a, b) => a < b ? a + "|" + b : b + "|" + a, presentes = new Set(ids);
+  const total = n * (n - 1) / 2, usadas = new Map();          // chave -> há quantos dias aconteceu (no ciclo atual)
+  const parceiros = {}; ids.forEach(x => { parceiros[x] = 0; });
+  for(let i = 0; i < hist.length; i++){
+    const novas = hist[i].pares.filter(([a, b]) => presentes.has(a) && presentes.has(b)).map(([a, b]) => chave(a, b)).filter(k => !usadas.has(k));
+    /* daqui para trás é o ciclo anterior: não sobraria nem um dia de duplas novas, ou alguém já teria feito dupla com todos */
+    if(usadas.size + novas.length > total - Math.floor(n / 2)) break;
+    const cont = Object.assign({}, parceiros); novas.forEach(k => k.split("|").forEach(x => { cont[x]++; }));
+    if(Object.values(cont).some(v => v >= n - 1)) break;
+    novas.forEach(k => usadas.set(k, i + 1)); Object.assign(parceiros, cont);
+  }
+  const custo = (a, b) => { const d = usadas.get(chave(a, b)); return d ? 1000 - d : 0; };
+  const somar = ps => ps.reduce((t, [a, b]) => t + custo(a, b), 0);
+  let melhor = null, melhorC = Infinity;
+  /* 1º: rodízio completo (método do círculo) com uma ordem fixa da sala; se o grupo não muda, cada rodada é nova até todos formarem dupla com todos */
+  if(n % 2 === 0){ const h = x => { let v = 2166136261; const t = (semente || "") + "|" + x; for(let i = 0; i < t.length; i++){ v ^= t.charCodeAt(i); v = Math.imul(v, 16777619); } return v >>> 0; };
+    const L = ids.slice().sort((a, b) => h(a) - h(b) || (a < b ? -1 : 1));
+    for(let r = 0; r < n - 1 && melhorC > 0; r++){ const resto = L.slice(1), rot = resto.slice(r).concat(resto.slice(0, r)), arr = [L[0]].concat(rot), ps = []; for(let i = 0; i < n / 2; i++) ps.push([arr[i], arr[n - 1 - i]]); const cc = somar(ps); if(cc < melhorC){ melhorC = cc; melhor = ps; } } }
+  for(let tent = 0; tent < 120 && melhorC > 0; tent++){
+    const v = ids.slice(); for(let i = v.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = v[i]; v[i] = v[j]; v[j] = x; }
+    const ps = []; for(let i = 0; i + 1 < v.length; i += 2) ps.push([v[i], v[i + 1]]);
+    /* melhora trocando parceiros entre duas duplas enquanto diminuir as repetições */
+    let mudou = true, voltas = 0;
+    while(mudou && voltas++ < 60){ mudou = false;
+      for(let i = 0; i < ps.length; i++) for(let j = i + 1; j < ps.length; j++){
+        const [a, b] = ps[i], [c, d] = ps[j], agora = custo(a, b) + custo(c, d), o1 = custo(a, c) + custo(b, d), o2 = custo(a, d) + custo(b, c);
+        if(o1 < agora && o1 <= o2){ ps[i] = [a, c]; ps[j] = [b, d]; mudou = true; } else if(o2 < agora){ ps[i] = [a, d]; ps[j] = [b, c]; mudou = true; } } }
+    const cc = somar(ps); if(cc < melhorC){ melhorC = cc; melhor = ps; }
+  }
+  return melhor;
+}
 async function duplasDaSala(s, dia){
   if(!s || s.global || s.vazia || !dia) return null;
   await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
@@ -24032,6 +24078,12 @@ async function duplasDaSala(s, dia){
   if(ids.length % 2 && mestres.some(u => ids.includes(u))){ const mu = mestres.find(u => ids.includes(u)); solo = ids.splice(ids.indexOf(mu), 1)[0]; }          // ímpar: o master fica fora do sorteio
   else if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
+  /* hoje e ainda sem sorteio gravado: monta evitando duplas repetidas */
+  if(dia >= DUPLA_BASE_DESDE && dia === hoje() && usuario && ids.length >= 4){
+    const idb = s.id + "_" + dia + "_" + (nonce || 0); let jaTem = _dpBase[idb];
+    if(!jaTem){ try{ jaTem = await DB.getDuplaBase(idb); if(jaTem) _dpBase[idb] = jaTem; }catch(e){} }
+    if(!jaTem){ try{ const hist = await duplaHistorico(s, dia, ids.length), novos = duplaSemRepetir(ids, hist, rnd, s.id); if(novos){ pares.length = 0; novos.forEach(p => pares.push(p)); } }catch(e){ console.warn("duplas sem repetir", e); } }
+  }
   const base = await duplaBase(s, dia, nonce, lista, pares, solo, fora);
   if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); if(base.saiu.length) lista = lista.concat(base.saiu); }
   /* quem ficou sem dupla (o ímpar e quem não entrou no sorteio) pode escolher outra pessoa que também está sem dupla */
