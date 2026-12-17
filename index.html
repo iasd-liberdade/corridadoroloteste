@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.184834">
+<meta name="versao" content="20261217.192251">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21285,7 +21285,7 @@ const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "davi_
 let _fdImg = null;
 function fdImagens(){
   if(_fdImg) return _fdImg; const o = { ok: 0 };
-  o.pronto = Promise.all(FD_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/funda/" + n + ".webp?v=2"; }))).then(() => { o.ok = 1; return o; });
+  o.pronto = Promise.all(FD_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/funda/" + n + ".webp?v=3"; }))).then(() => { o.ok = 1; return o; });
   return (_fdImg = o);
 }
 function jogoFunda(palco, api){
@@ -21324,7 +21324,7 @@ function jogoFunda(palco, api){
     const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
   }
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
-  const FR = {"gol_pe":[217.8,680.4,0.41667],"gol_anda":[217.8,680.4,0.41667],"gw_c":[218.4,681.0,0.41667],"gw_e":[218.4,680.4,0.41667],"gol_escudo":[217.8,681.0,0.41667],"ge_a":[218.4,680.4,0.41667],"ge_b":[218.4,681.0,0.41667],"ge_c":[217.8,681.0,0.41667],"ge_d":[217.8,680.4,0.41667],"dv_1":[165.9,384.3,0.37952],"dv_2":[99.5,435.5,0.37952],"dv_3":[99.5,401.5,0.37952],"dv_4":[99.5,336.8,0.37952],"dv_5":[134.0,336.8,0.37952],"davi_solta":[128.9,336.0,0.37952],"davi_viva":[146.6,345.7,0.37952],"davi_gira":[165.9,384.3,0.37952],"gq_1":[147.9,457.2,0.62167],"gq_2":[143.4,457.2,0.62167],"gq_4":[610.3,438.6,0.485],"gq_chao":[634.7,385.8,0.43],"gq_fim":[634.7,408.6,0.43]};
+  const FR = {"gol_pe":[217.8,680.4,0.41667],"gol_anda":[217.8,680.4,0.41667],"gw_c":[218.4,681.0,0.41667],"gw_e":[218.4,680.4,0.41667],"gol_escudo":[218.4,681.0,0.41667],"ge_a":[218.4,680.4,0.41667],"ge_b":[218.4,681.0,0.41667],"ge_c":[217.8,680.4,0.41667],"ge_d":[217.8,680.4,0.41667],"dv_1":[165.9,384.3,0.37952],"dv_2":[99.5,435.5,0.37952],"dv_3":[99.5,401.5,0.37952],"dv_4":[99.5,336.8,0.37952],"dv_5":[134.0,336.8,0.37952],"davi_solta":[128.9,336.0,0.37952],"davi_viva":[146.6,345.7,0.37952],"davi_gira":[165.9,384.3,0.37952],"gq_1":[147.9,457.2,0.62167],"gq_2":[143.4,457.2,0.62167],"gq_4":[610.3,438.6,0.485],"gq_chao":[634.7,385.8,0.43],"gq_fim":[634.7,408.6,0.43]};
   function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
   const ANDA = ["gol_anda", "gw_c", "gw_e", "gw_c"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_b"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
   /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
