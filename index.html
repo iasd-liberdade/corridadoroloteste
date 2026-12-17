@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.004559">
+<meta name="versao" content="20261217.005828">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -4027,6 +4027,8 @@ svg.mjcapa *{transform-box:fill-box}
 /* ===== tela do jogo ===== */
 body.mjg-aberto{overflow:hidden}
 .mjg-tela{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:auto 1fr;background:#14123C linear-gradient(170deg,#1E1A58,#14123C);color:#fff;animation:mjg-entra .28s cubic-bezier(.2,1,.3,1);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.mjg-tela,.mjg-tela *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+.mjg-tela canvas{touch-action:none}
 .mjg-tela.saindo{animation:mjg-sai .22s ease forwards}
 @keyframes mjg-entra{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 @keyframes mjg-sai{to{opacity:0;transform:scale(.98)}}
@@ -23063,6 +23065,11 @@ function abrirMiniJogo(id){
   mjIntro(J);
 }
 document.addEventListener("keydown", e => { if(e.key === "Escape" && $("mjTela")) fecharMiniJogo(); });
+/* dentro do jogo: nada de seleção de texto, lupa ou menu de "copiar" ao segurar o dedo */
+["selectstart", "contextmenu", "dragstart"].forEach(t => document.addEventListener(t, e => { if(e.target && e.target.closest && e.target.closest(".mjg-tela")) e.preventDefault(); }, { capture: true }));
+document.addEventListener("selectionchange", () => { if(!$("mjTela")) return; const s = window.getSelection && window.getSelection(); if(s && s.rangeCount && !s.isCollapsed) s.removeAllRanges(); });
+/* no palco do jogo o toque é só do jogo: impede o "segurar" do iPhone (seleção/lupa/menu); os jogos usam eventos de ponteiro, que continuam funcionando */
+["touchstart", "touchmove", "touchend"].forEach(t => document.addEventListener(t, e => { const cvj = e.target && e.target.closest ? e.target.closest(".mjg-tela canvas") : null; if(cvj && e.cancelable) e.preventDefault(); }, { passive: false, capture: true }));
 const mjHtmlRanking = J => `<section class="mjg-rank mjg-rank-jogo"><div class="mjg-rank-cab"><b>🏆 Ranking</b><small id="mjRankSala"></small></div>
     <div class="mjg-rk-per" role="tablist" aria-label="Período do ranking"><button type="button" role="tab" data-mjrk="semana" aria-selected="true">Da semana</button><button type="button" role="tab" data-mjrk="geral" aria-selected="false">Geral</button></div>
     <ol class="mjg-rank-l" id="mjRankL"><li class="vazio">Carregando…</li></ol>
