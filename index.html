@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.123019">
+<meta name="versao" content="20261217.123743">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -23500,7 +23500,9 @@ function jogoRede(palco, api){
     c.globalCompositeOperation = "source-over"; if(!pint){ c.fillStyle = "#FFF4D8"; c.beginPath(); c.arc(sx, sy, 15 * e(), 0, 7); c.fill(); }
     if(tp > 0){ c.fillStyle = `rgba(30,36,60,${tp * .55})`; c.fillRect(0, 0, W, sp + 4); }
     /* gaivotas */
-    gaivotas.forEach(g => { if(IM.gaivota){ g.x += g.v * dt; if(g.x > W + 40) g.x = -40; const w = 34 * e(), h = w * IM.gaivota.height / IM.gaivota.width, bate = Math.sin(B.t * 5 + g.f); c.save(); c.translate(g.x, g.y + bate * 2); c.scale(1, .75 + bate * .25); c.drawImage(IM.gaivota, -w / 2, -h / 2, w, h); c.restore(); return; }
+    gaivotas.forEach(g => { if(IM.gaivota){ g.x += g.v * dt; if(g.x > W + 40) g.x = -40; /* planando, como as gaivotas fazem: sobe e desce devagar no vento e inclina o corpo na direção do movimento (sem esticar a imagem) */
+        const w = 34 * e(), h = w * IM.gaivota.height / IM.gaivota.width, t = B.t * .9 + g.f, dy = Math.sin(t) * 7 * e() + Math.sin(t * 2.3) * 2 * e(), vy = Math.cos(t) * 7 * e() * .9;
+        c.save(); c.translate(g.x, g.y + dy); c.rotate(Math.atan2(vy, g.v) * .9 + Math.sin(t * .5) * .05); c.drawImage(IM.gaivota, -w / 2, -h / 2, w, h); c.restore(); return; }
       g.x += g.v * dt; if(g.x > W + 30) g.x = -30; const asa = Math.sin(B.t * 6 + g.f) * 4 * e(); c.strokeStyle = "rgba(40,30,50,.7)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.x - 9 * e(), g.y - asa); c.quadraticCurveTo(g.x - 4 * e(), g.y - 3 * e(), g.x, g.y); c.quadraticCurveTo(g.x + 4 * e(), g.y - 3 * e(), g.x + 9 * e(), g.y - asa); c.stroke(); });
     /* debaixo d'água */
     c.drawImage(fundoCv, 0, Math.round(sp * S.dpr), fundoCv.width, fundoCv.height - Math.round(sp * S.dpr), 0, sp, W, H - sp);
