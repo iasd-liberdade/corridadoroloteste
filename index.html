@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.152948">
+<meta name="versao" content="20261217.153515">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21339,11 +21339,11 @@ function jogoFunda(palco, api){
     const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
   }
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
-  const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.47867],"gq_fim":[22.5,405.0,0.47867],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248],"gw_e":[221.4,802.9,0.34286],"gq_5":[180.0,574.5,0.47867],"dv_5":[145.8,518.7,0.23634]};
+  const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.38667],"gq_fim":[22.5,405.0,0.38667],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248],"gw_e":[221.4,802.9,0.34286],"gq_5":[180.0,574.5,0.38667],"dv_5":[145.8,518.7,0.23634]};
   function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
-  const ANDA = ["gol_anda", "gw_e", "gw_c", "gol_pe"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
+  const ANDA = ["gw_c", "gw_e", "gw_d", "gw_e"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
   /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
-  const quedaX = () => { const pe = Math.min(gol.x - 40, VW - 370); return { pe, meio: pe + 160 }; };
+  const quedaX = () => { const pe = Math.min(gol.x - 40, VW - 320); return { pe, meio: pe + 135 }; };
   function goliasPintado(c){
     const anda = gol.v > 1 || gol.entra > 0, t = gol.cai;
     c.save();
@@ -21357,7 +21357,7 @@ function jogoFunda(palco, api){
         if(IM.gq_5) quadroImg(c, "gq_5", p0 - 40 + (q.pe + 10 - (p0 - 40)) * u, CHAO + e2 * 6, e2 * .55); else quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
       else { /* bate no chão, quica um pouco e fica desacordado */ const u = Math.min(1, (t - .62) / .18), pulo = Math.sin(u * Math.PI) * 10 * (1 - u); quadroImg(c, t < .8 ? "gq_chao" : "gq_fim", q.pe, CHAO - pulo) || quadroImg(c, "gol_cai", q.meio, CHAO); }
       c.globalAlpha = 1;
-      if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 300 + k2 * 160, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
+      if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 250 + k2 * 140, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
       c.restore(); return; }
     c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x, CHAO + 2, 75, 9, 0, 0, 7); c.fill();
     const e = gol.escudo, fase = Math.floor(B.t * 6.5) % 4, resp = Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
