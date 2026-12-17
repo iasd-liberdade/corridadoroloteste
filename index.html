@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.125714">
+<meta name="versao" content="20261217.131231">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21616,7 +21616,7 @@ function jogoJerico(palco, api){
   function prepararMuro(){ pedrasMuro = []; const W = S.W, base = S.H * .58, alt = S.H * .2, lw = W * .8, x0 = W * .1, tam = 22 * B.e();
     for(let y = 0; y < alt; y += tam * .62) for(let x = 0; x < lw; x += tam){ const off = (Math.floor(y / (tam * .62)) % 2) * tam / 2; pedrasMuro.push({ x: x0 + x + off, y: base - y, w: tam - 2, h: tam * .62 - 2, vx: 0, vy: 0, r: 0, vr: 0, cor: 150 + Math.random() * 40 }); } }
   B.onResize = prepararMuro; prepararMuro();
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-volta">Volta <b>${Math.min(volta, VOLTAS)}</b>/${VOLTAS}</span><span class="mjg-h-fe" title="Fé"><i style="width:${Math.max(0, fe)}%"></i></span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-volta">Volta <b>${Math.min(volta, VOLTAS)}</b>/${VOLTAS}</span><span class="mjg-h-fe" title="Fé"><i style="width:${Math.max(0, Math.round(fe))}%"></i></span>`); }
   let hudT = 0, ritmo = 0;
   function quadro(dt){
     if(fase === "marcha"){
@@ -21779,7 +21779,7 @@ function jogoPedro(palco, api){
   B.on(window, "pointerup", soltar); B.on(window, "pointercancel", soltar);
   B.on(window, "keydown", ev => { if((ev.key === " " || ev.key === "ArrowUp" || ev.key === "w") && !ev.repeat){ ev.preventDefault(); pular(); } });
   B.on(window, "keyup", ev => { if(ev.key === " " || ev.key === "ArrowUp" || ev.key === "w") soltar(); });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-fe" title="Fé"><i style="width:${Math.max(0, fe)}%"></i></span><span class="mjg-h-dist">${Math.floor(dist)} m</span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-fe" title="Fé"><i style="width:${Math.max(0, Math.round(fe))}%"></i></span><span class="mjg-h-dist">${Math.floor(dist)} m</span>`); }
   let hudT = 0;
   /* uma faixa de ondas (para as camadas do mar) */
   function faixa(c, y, amp, comp, vel2, c1, c2, espuma){
@@ -21876,7 +21876,7 @@ function jogoPedro(palco, api){
    MINIJOGOS (lote 3): Gideão, Elias, Jonas, Neemias, Zaqueu, As lâmpadas
    ============================================================ */
 const mjToque = (cv, e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-const mjTempoHud = (resta, tot) => `<span class="mjg-h-tempo"><span class="mjg-h-barra"><i style="width:${Math.max(0, resta / tot * 100)}%"></i></span><small>${Math.ceil(Math.max(0, resta))}s</small></span>`;
+const mjTempoHud = (resta, tot) => `<span class="mjg-h-tempo"><span class="mjg-h-barra"><i style="width:${Math.max(0, Math.round(resta / tot * 100))}%"></i></span><small>${Math.ceil(Math.max(0, resta))}s</small></span>`;
 function mjChama(c, x, y, s, t, forte){          // chama animada (tocha, lâmpada, fogo)
   forte = forte == null ? 1 : forte; if(forte <= 0) return;
   const f = Math.sin(t * 17) * .08 + Math.sin(t * 29) * .05, h = s * (1 + f) * (.45 + forte * .55), w = s * .42 * (.6 + forte * .4);
@@ -23012,7 +23012,7 @@ function jogoHarpa(palco, api){
   }
   B.on(cv, "pointerdown", ev => { ev.preventDefault(); const p = mjToque(cv, ev); let i = 0, d = 1e9; [0, 1, 2].forEach(k => { const dd = Math.abs(p.x - lx(k)); if(dd < d){ d = dd; i = k; } }); tocarCorda(i); });
   B.on(window, "keydown", ev => { if(ev.repeat) return; const k = { a: 0, s: 1, d: 2, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2, j: 0, k: 1, l: 2 }[ev.key]; if(k != null){ ev.preventDefault(); tocarCorda(k); } });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🎵 ${acertos}</span><span class="mjg-h-fe mjg-h-saul" title="Saul"><i style="width:${Math.min(100, saul)}%"></i></span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🎵 ${acertos}</span><span class="mjg-h-fe mjg-h-saul" title="Saul"><i style="width:${Math.min(100, Math.round(saul))}%"></i></span>`); }
   let hudT = 0;
   function quadro(dt){
     const c = ctx, W = S.W, H = S.H, v = vel();
@@ -23135,7 +23135,7 @@ function jogoJosue(palco, api){
   const soltar = () => { if(!segura) return; segura = false; if(B.t - t0 < .2 && nuvem && nuvem.ativa && !nuvem.caiu){ nuvem.caiu = 1; mjSom("pega2"); for(let i = 0; i < 40; i++) granizo.push({ x: nuvem.x + (Math.random() - .5) * 120 * e(), y: nuvem.y, vy: 200 + Math.random() * 200, r: 2 + Math.random() * 2.5 }); prog += forca() * .28; pontos += 5; B.texto(nuvem.x, nuvem.y - 30, "Pedras de granizo! +5", "#E8F4FF", true); } };
   B.on(window, "pointerup", soltar); B.on(window, "pointercancel", soltar);
   B.on(window, "keydown", ev => { if(ev.key === " " && !ev.repeat){ ev.preventDefault(); segura = true; t0 = B.t; } }); B.on(window, "keyup", ev => { if(ev.key === " ") soltar(); });
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>⚔️ ${vitorias}</span><span class="mjg-h-fe mjg-h-oracao" title="Oração"><i style="width:${Math.max(0, energia)}%"></i></span>`); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>⚔️ ${vitorias}</span><span class="mjg-h-fe mjg-h-oracao" title="Oração"><i style="width:${Math.max(0, Math.round(energia))}%"></i></span>`); }
   let hudT = 0;
   function soldado(c, x, y, s, cor, escudo, f, lado){
     const p = Math.sin(B.t * 8 + f) * 2; c.save(); c.translate(x, y); c.scale(s * lado, s);
@@ -23376,7 +23376,7 @@ function jogoRede(palco, api){
   }
   function hud(){
     const peso = dedo && !puxando ? peixes.filter(naRede).reduce((s, p) => s + TIPOS[p.k].peso, 0) : 0;
-    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🕸️ ${redes}</span>${dedo ? `<span style="color:${peso > CAP ? "#FF8A8A" : peso > CAP * .75 ? "#FFE27A" : "#fff"}">${peso.toFixed(1).replace(".0", "")}/${CAP} kg</span>` : missao ? `<span class="rd-missao"><img src="img/rede/${RD_PX[missao.k][0]}.webp?v=1" alt="" onerror="this.remove()">${missao.tem}/${missao.n} ${TIPOS[missao.k].nome}</span>` : ""}${mjTempoHud(tempo, DUR)}`);
+    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🕸️ ${redes}</span>${dedo ? `<span style="color:${peso > CAP ? "#FF8A8A" : peso > CAP * .75 ? "#FFE27A" : "#fff"}">${Math.round(peso)}/${CAP} kg</span>` : missao ? `<span>🎯 ${missao.tem}/${missao.n}</span>` : ""}${mjTempoHud(tempo, DUR)}`);
   }
   let hudT = 0;
   /* ---------- desenhos dos peixes ---------- */
@@ -23766,7 +23766,7 @@ function mjContagem(J){
 function mjComecar(J){
   const palco = $("mjPalco"), hud = $("mjHud"); palco.innerHTML = "";
   const api = {
-    hud(h){ hud.innerHTML = h; },
+    hud(h){ if(hud._ult !== h){ hud._ult = h; hud.innerHTML = h; } },
     fim(pts, resumo){ if(!$("mjTela") || api.acabou) return; api.acabou = true; try{ MJ_ATUAL && MJ_ATUAL.parar && MJ_ATUAL.parar(); }catch(e){} MJ_ATUAL = null; setTimeout(() => mjResultado(J, pts, resumo), 650); }
   };
   const f = { mana: jogoMana, ovelhas: jogoOvelhas, palavra: jogoPalavra, salve: jogoSalve, memoria: jogoMemoria, versiculo: jogoVersiculo, funda: jogoFunda, jerico: jogoJerico, arca: jogoArca, pedro: jogoPedro, gideao: jogoGideao, elias: jogoElias, jonas: jogoJonas, neemias: jogoNeemias, zaqueu: jogoZaqueu, lampadas: jogoLampadas, daniel: jogoDaniel, sansao: jogoSansao, codornizes: jogoCodornizes, egito: jogoEgito, harpa: jogoHarpa, perdida: jogoPerdida, josue: jogoJosue, babel: jogoBabel, rede: jogoRede, quem: jogoQuem, samaritano: jogoSamaritano }[J.id];
