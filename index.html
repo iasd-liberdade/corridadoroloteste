@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.132408">
+<meta name="versao" content="20261217.135833">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21132,18 +21132,7 @@ neemias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <g transform="translate(140 66) rotate(30)"><path d="M-6 -8 L6 -8 L0 4z" fill="#C9CED6"/><rect x="-1.2" y="3" width="2.4" height="10" rx="1" fill="#6B4423"/></g>
 </svg>`,
 
-zaqueu: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
-<linearGradient id="czC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA0E0"/><stop offset="1" stop-color="#F8E7C2"/></linearGradient>
-<linearGradient id="czT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A3C22"/><stop offset=".5" stop-color="#8E6A44"/><stop offset="1" stop-color="#4A2E16"/></linearGradient></defs>
-
-<path d="M70 96 C72 70 70 56 76 40 L86 40 C90 56 88 70 92 96Z" fill="url(#czT)"/>
-<path d="M78 52 C64 46 50 46 38 40 M84 46 C98 40 112 40 124 32 M80 40 C78 30 80 22 84 14" stroke="#6B4423" stroke-width="4" stroke-linecap="round" fill="none"/>
-<g fill="#7A7A3A"><circle cx="40" cy="34" r="12"/><circle cx="56" cy="28" r="13"/><circle cx="84" cy="12" r="14"/><circle cx="104" cy="22" r="13"/><circle cx="124" cy="26" r="12"/><circle cx="70" cy="20" r="11"/></g>
-<g fill="#8C8446"><circle cx="46" cy="30" r="7"/><circle cx="88" cy="8" r="8"/><circle cx="110" cy="18" r="7"/><circle cx="128" cy="22" r="6"/></g>
-<g fill="#7A3E98"><ellipse cx="50" cy="38" rx="2.6" ry="3.2"/><ellipse cx="100" cy="30" rx="2.6" ry="3.2"/><ellipse cx="120" cy="34" rx="2.4" ry="3"/><ellipse cx="66" cy="28" rx="2.4" ry="3"/></g>
-<g class="cz-zaq"><path d="M104 38 l2 -14 h9 l2 14z" fill="#8E4AA8"/><circle cx="110.5" cy="19" r="5.5" fill="#C98B5A"/><path d="M105 18 a5.5 5.5 0 0 1 11 0z" fill="#3A2412"/><path d="M114 24 l7 -6" stroke="#C98B5A" stroke-width="2.4" stroke-linecap="round"/><path d="M116 16 h6" stroke="#C98B5A" stroke-width="2" stroke-linecap="round"/></g>
-<g><path d="M0 96 V86 H160 V96Z" fill="#B08A5A"/><g fill="#4A5A8A"><circle cx="12" cy="82" r="4"/><circle cx="34" cy="83" r="4"/><circle cx="118" cy="82" r="4"/><circle cx="142" cy="83" r="4"/></g><g fill="#7A4A5A"><circle cx="24" cy="84" r="4"/><circle cx="130" cy="84" r="4"/><circle cx="152" cy="84" r="3.6"/></g></g>
-</svg>`,
+zaqueu: `<span class="mjcapa-foto"><img src="img/zaqueu/capa.webp?v=1" alt="" decoding="async"></span>`,
 
 lampadas: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <linearGradient id="clC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0E2A"/><stop offset="1" stop-color="#3A2E4E"/></linearGradient>
@@ -22284,18 +22273,26 @@ function jogoNeemias(palco, api){
 }
 
 /* ============ 🌳 ZAQUEU NA FIGUEIRA (Lucas 19) ============ */
+const ZQ_IMGS = ["ceu", "tronco", "galho1", "galho2", "seco", "figo", "folhagem", "multidao", "pomba", "zq_pula", "zq_cai"];
+let _zqImg = null;
+function zqImagens(){
+  if(_zqImg) return _zqImg; const o = { ok: 0 };
+  o.pronto = Promise.all(ZQ_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/zaqueu/" + n + ".webp?v=1"; }))).then(() => { o.ok = 1; return o; });
+  return (_zqImg = o);
+}
 function jogoZaqueu(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
   let pontos = 0, galhos = [], figos = [], boneco = null, cam = 0, fim = 0, alturaMax = 0, dedo = null, teclas = 0, topoGerado = 0, figosPegos = 0, giro = null, giroZero = null;
   const e = () => Math.min(1.3, B.e()), GR = () => 1500 * e(), PULO = () => -760 * e();
   const P = { x: 0, y: 0, vx: 0, vy: 0, amassa: 0 };
-  const pBon = mjBoneco().then(b => { boneco = b; });
+  const IM = zqImagens(); let pombas = [], troncoCv = null;
+  const pBon = Promise.all([mjBoneco().then(b => { boneco = b; }), IM.pronto]);
   function galho(y){ const w = (70 + Math.random() * 40) * e(); const alt = -y / e(); const seco = alt > 800 && Math.random() < Math.min(.3, alt / 8000); const move = alt > 1500 && !seco && Math.random() < Math.min(.35, alt / 9000);
-    const g = { x: w / 2 + Math.random() * (S.W - w), y, w, seco, move, vx: move ? (Math.random() < .5 ? -1 : 1) * 70 * e() : 0, quebra: 0 }; galhos.push(g);
+    const g = { v: Math.random() < .5 ? 1 : 2, x: w / 2 + Math.random() * (S.W - w), y, w, seco, move, vx: move ? (Math.random() < .5 ? -1 : 1) * 70 * e() : 0, quebra: 0 }; galhos.push(g);
     if(!seco && Math.random() < .22) figos.push({ x: g.x + (Math.random() - .5) * w * .5, y: y - 26 * e() });
     /* todo galho seco ganha um galho firme na mesma altura, do outro lado: sempre existe caminho para subir */
     if(seco){ const w2 = (70 + Math.random() * 30) * e(), lado = g.x < S.W / 2 ? 1 : -1; const x2 = Math.max(w2 / 2, Math.min(S.W - w2 / 2, g.x + lado * (S.W * .3 + Math.random() * S.W * .25)));
-      galhos.push({ x: x2, y: y + (Math.random() * 16 - 8) * e(), w: w2, seco: false, move: false, vx: 0, quebra: 0 }); } }
+      galhos.push({ v: Math.random() < .5 ? 1 : 2, x: x2, y: y + (Math.random() * 16 - 8) * e(), w: w2, seco: false, move: false, vx: 0, quebra: 0 }); } }
   function iniciar(){ galhos = []; figos = []; const base = S.H * .9; galhos.push({ x: S.W / 2, y: base, w: S.W * 1.2, chao: 1, quebra: 0 }); P.x = S.W / 2; P.y = base; P.vy = PULO(); topoGerado = base;
     while(topoGerado > -S.H){ topoGerado -= (60 + Math.random() * 50) * e(); galho(topoGerado); } }
   iniciar();
@@ -22323,30 +22320,52 @@ function jogoZaqueu(palco, api){
       if(P.y > cam + H + 40){ fim = .01; mjSom("dano"); }
     }
     P.amassa = Math.max(0, P.amassa - dt * 5);
-    /* céu muda com a altura */
-    const alt = Math.min(1, alturaMax / (6000 * e())), ceu = c.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, `rgb(${70 - alt * 40},${140 - alt * 60},${220 - alt * 40})`); ceu.addColorStop(1, "#F8E7C2"); c.fillStyle = ceu; c.fillRect(0, 0, W, H);
-    /* tronco grande da figueira-brava (sicômoro) no fundo */
-    c.save(); c.translate(0, -cam * .5 % 400);
-    const tg = c.createLinearGradient(W * .38, 0, W * .62, 0); tg.addColorStop(0, "#6B4A2E"); tg.addColorStop(.5, "#8E6A44"); tg.addColorStop(1, "#5A3C22"); c.fillStyle = tg; c.fillRect(W * .4, -400, W * .2, H + 800);
-    c.strokeStyle = "rgba(40,25,10,.3)"; c.lineWidth = 2; for(let y = -400; y < H + 400; y += 40){ c.beginPath(); c.moveTo(W * .42, y); c.quadraticCurveTo(W * .5, y + 14, W * .58, y + 4); c.stroke(); }
-    c.restore();
-    c.save(); c.translate(0, -cam * .7 % 300); for(let i = 0; i < 8; i++){ const x = (i * 97) % W, y = (i * 131) % (H + 300) - 150; c.fillStyle = i % 2 ? "rgba(122,122,58,.55)" : "rgba(140,132,70,.5)"; c.beginPath(); c.arc(x, y, 50 * e(), 0, 7); c.arc(x + 40 * e(), y + 10, 40 * e(), 0, 7); c.fill(); } c.restore();
+    if(IM.ceu){
+      /* céu pintado com Jericó: desce devagar enquanto Zaqueu sobe, e acima dele o céu vai ficando mais fundo */
+      const im = IM.ceu, k = Math.max(W / im.width, H / im.height), iw = im.width * k, ih = im.height * k, desce = Math.min(ih * .55, -cam * .12), iy = H - ih + desce;
+      const alt = Math.min(1, alturaMax / (6000 * e())), topo = c.createLinearGradient(0, 0, 0, Math.max(1, iy + ih * .2));
+      topo.addColorStop(0, `rgb(${Math.round(110 - alt * 60)},${Math.round(160 - alt * 55)},${Math.round(212 - alt * 25)})`); topo.addColorStop(1, "rgb(158,189,212)");
+      c.fillStyle = topo; c.fillRect(0, 0, W, H); c.drawImage(im, (W - iw) / 2, iy, iw, ih);
+      if(iy > -80){ const em = c.createLinearGradient(0, iy, 0, iy + 90); em.addColorStop(0, "rgb(158,189,212)"); em.addColorStop(1, "rgba(158,189,212,0)"); c.fillStyle = em; c.fillRect(0, iy - 1, W, 91); }
+      if(alt > 0){ c.fillStyle = `rgba(40,60,130,${alt * .35})`; c.fillRect(0, 0, W, H); }
+    } else { const ceu = c.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, "rgb(70,140,220)"); ceu.addColorStop(1, "#F8E7C2"); c.fillStyle = ceu; c.fillRect(0, 0, W, H); }
+    /* pombas passando ao longe */
+    if(IM.pomba){ if(pombas.length < 2 && Math.random() < dt * .25){ const d = Math.random() < .5 ? 1 : -1; pombas.push({ x: d > 0 ? -60 : W + 60, y: H * (.12 + Math.random() * .4), d, v: (40 + Math.random() * 30) * e(), s: (.55 + Math.random() * .35) * e(), f: Math.random() * 6 }); }
+      pombas.forEach(p => { p.x += p.d * p.v * dt; p.f += dt; const w = 46 * p.s, h = w * IM.pomba.height / IM.pomba.width; c.save(); c.globalAlpha = .9; c.translate(p.x, p.y + Math.sin(p.f * 2) * 6); if(p.d < 0) c.scale(-1, 1); c.drawImage(IM.pomba, -w / 2, -h / 2, w, h); c.restore(); });
+      pombas = pombas.filter(p => p.x > -80 && p.x < W + 80); }
+    /* tronco do sicômoro no fundo, repetindo a textura pintada */
+    if(IM.tronco){ if(!troncoCv){ /* o tronco fica um pouco mais escuro e sombreado nas bordas: está atrás dos galhos */
+        const t = IM.tronco; troncoCv = document.createElement("canvas"); troncoCv.width = t.width; troncoCv.height = t.height; const q = troncoCv.getContext("2d"); q.drawImage(t, 0, 0); q.globalCompositeOperation = "source-atop";
+        const sb = q.createLinearGradient(0, 0, t.width, 0); sb.addColorStop(0, "rgba(25,15,30,.55)"); sb.addColorStop(.35, "rgba(25,15,30,.15)"); sb.addColorStop(.7, "rgba(25,15,30,.15)"); sb.addColorStop(1, "rgba(25,15,30,.6)"); q.fillStyle = sb; q.fillRect(0, 0, t.width, t.height); }
+      const tw = Math.min(W * .27, 120 * e()), th = tw * troncoCv.height / troncoCv.width, off = ((-cam * .5) % th + th) % th;
+      for(let y = off - th; y < H; y += th - 1) c.drawImage(troncoCv, W / 2 - tw / 2, y, tw, th); }
+    else { c.save(); c.translate(0, -cam * .5 % 400); c.fillStyle = "#7A5A3A"; c.fillRect(W * .4, -400, W * .2, H + 800); c.restore(); }
+    /* folhagem do fundo, mais apagada, dá profundidade */
+    if(IM.folhagem){ const f = IM.folhagem; c.save(); c.globalAlpha = .55; const ciclo = H * 1.3, sh = (-cam * .7) % ciclo;
+      [[.08, .1, .9, 1], [.86, .45, 1, -1], [.18, .8, .75, -1], [.92, 1.1, .8, 1]].forEach(([fx, fy, sc, vira]) => { const w = 170 * sc * e(), h = w * f.height / f.width; let y = fy * ciclo + sh; y = ((y % ciclo) + ciclo) % ciclo - h; c.save(); c.translate(fx * W, y); c.scale(vira, 1); c.drawImage(f, -w / 2, 0, w, h); c.restore(); });
+      c.restore(); }
     c.save(); c.translate(0, -cam);
-    /* a multidão lá embaixo */
-    const base = S.H * .9; c.fillStyle = "#B08A5A"; c.fillRect(0, base, W, 400);
-    for(let i = 0; i < 14; i++){ const x = (i + .5) * W / 14, y = base + 4; c.fillStyle = ["#7A4A5A", "#4A5A8A", "#8A6A3A", "#6A3A3A"][i % 4]; c.beginPath(); c.roundRect(x - 9, y - 34, 18, 36, 7); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(x, y - 40, 8, 0, 7); c.fill(); }
-    /* galhos */
-    galhos.forEach(g => { if(g.chao) return; c.save(); c.translate(g.x, g.y + (g.quebra ? g.quebra * g.quebra * 400 : 0)); if(g.quebra) c.rotate(g.quebra * 2);
-      c.fillStyle = g.seco ? "#9C8A6A" : "#6B4423"; c.beginPath(); c.moveTo(-g.w / 2, 0); c.quadraticCurveTo(0, -8, g.w / 2, -2); c.lineTo(g.w / 2, 6); c.quadraticCurveTo(0, 4, -g.w / 2, 10); c.closePath(); c.fill();
-      if(!g.seco){ [[-.35, "#7A7A3A"], [0, "#8C8446"], [.35, "#6E6A34"]].forEach(([f, cor]) => { c.fillStyle = cor; c.beginPath(); c.ellipse(g.w * f, -6, 12 * e(), 7 * e(), f, 0, 7); c.fill(); }); }
-      else { c.strokeStyle = "#7A6A4A"; c.lineWidth = 2; c.beginPath(); c.moveTo(-g.w * .1, 2); c.lineTo(-g.w * .05, -12); c.moveTo(g.w * .2, 1); c.lineTo(g.w * .28, -10); c.stroke(); }
-      if(g.move){ c.fillStyle = "rgba(255,255,255,.6)"; c.font = "bold 12px Barlow"; c.textAlign = "center"; c.fillText("⇆", 0, 22); }
-      c.restore(); });
-    figos.forEach(f => { const g = c.createRadialGradient(f.x - 3, f.y - 3, 1, f.x, f.y, 10 * e()); g.addColorStop(0, "#C58ADB"); g.addColorStop(1, "#5E2A78"); c.fillStyle = g; c.beginPath(); c.ellipse(f.x, f.y + Math.sin(B.t * 3 + f.x) * 2, 8 * e(), 10 * e(), 0, 0, 7); c.fill(); c.fillStyle = "#6B4423"; c.fillRect(f.x - 1, f.y - 12 * e(), 2, 5); });
-    /* Zaqueu (o personagem do jogador) */
-    const h = 64 * e(), am = P.amassa; c.save(); c.translate(P.x, P.y); c.scale(1 + am * .15, 1 - am * .15);
-    if(boneco && boneco.img){ const im = boneco.img, iw = h * im.width / im.height; if(P.vx < -20) c.scale(-1, 1); c.drawImage(im, -iw / 2, -h, iw, h); }
-    else { c.fillStyle = "#7B5CE0"; c.beginPath(); c.roundRect(-14, -h, 28, h, 10); c.fill(); }
+    /* a multidão lá embaixo, esperando Jesus passar */
+    const base = S.H * .9; c.fillStyle = "#9C7A4E"; c.fillRect(0, base, W, 400);
+    if(IM.multidao){ const m = IM.multidao, mw = Math.max(W * 1.15, 360 * e()), mh = mw * m.height / m.width; c.drawImage(m, (W - mw) / 2, base + 30 * e() - mh, mw, mh); const ch = c.createLinearGradient(0, base + 30 * e(), 0, base + 120); ch.addColorStop(0, "#8A6A42"); ch.addColorStop(1, "#6E5232"); c.fillStyle = ch; c.fillRect(0, base + 30 * e(), W, 400); }
+    else { for(let i = 0; i < 14; i++){ const x = (i + .5) * W / 14, y = base + 4; c.fillStyle = ["#7A4A5A", "#4A5A8A", "#8A6A3A", "#6A3A3A"][i % 4]; c.beginPath(); c.roundRect(x - 9, y - 34, 18, 36, 7); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(x, y - 40, 8, 0, 7); c.fill(); } }
+    /* galhos pintados: a ponta grossa fica sempre virada para o tronco */
+    galhos.forEach(g => { if(g.chao) return; const im = g.seco ? IM.seco : IM["galho" + (g.v || 1)];
+      if(!im){ c.save(); c.translate(g.x, g.y + (g.quebra ? g.quebra * g.quebra * 400 : 0)); if(g.quebra) c.rotate(g.quebra * 2); c.fillStyle = g.seco ? "#9C8A6A" : "#6B4423"; c.fillRect(-g.w / 2, 0, g.w, 8); c.restore(); return; }
+      const w = g.w * 1.55, h = w * im.height / im.width, topo = (g.seco ? .4 : .44) * h, vira = g.x < W / 2 ? -1 : 1;
+      if(g.quebra){ /* o galho seco racha no meio e as duas metades caem girando */
+        const q = g.quebra, cai = q * q * 420; [[-1, 0], [1, im.width / 2]].forEach(([lado, sx]) => { const sw = im.width / 2; c.save(); c.globalAlpha = Math.max(0, 1 - q); c.translate(g.x + lado * q * 30, g.y + cai); c.rotate(lado * q * 1.6); c.scale(vira, 1); c.drawImage(im, sx, 0, sw, im.height, -w / 2 + (sx / im.width) * w, -topo, w / 2, h); c.restore(); });
+        return; }
+      c.save(); c.translate(g.x, g.y); c.scale(vira, 1); c.drawImage(im, -w / 2, -topo, w, h); c.restore();
+      if(g.move){ c.fillStyle = "rgba(255,255,255,.8)"; c.font = `bold ${Math.round(13 * e())}px Barlow`; c.textAlign = "center"; c.fillText("⇆", g.x, g.y + h * .5); } });
+    figos.forEach(f => { const y = f.y + Math.sin(B.t * 3 + f.x) * 2;
+      if(IM.figo){ const h = 24 * e(), w = h * IM.figo.width / IM.figo.height; c.save(); c.shadowColor = "rgba(255,230,140,.8)"; c.shadowBlur = 10 + Math.sin(B.t * 4 + f.x) * 4; c.drawImage(IM.figo, f.x - w / 2, y - h / 2, w, h); c.restore(); }
+      else { c.fillStyle = "#5E2A78"; c.beginPath(); c.ellipse(f.x, y, 8 * e(), 10 * e(), 0, 0, 7); c.fill(); } });
+    /* Zaqueu: braços para cima quando sobe, braços abertos quando desce */
+    const am = P.amassa, zq = P.vy < 60 ? IM.zq_pula : IM.zq_cai; c.save(); c.translate(P.x, P.y); c.scale(1 + am * .15, 1 - am * .15);
+    if(zq){ const h = 76 * e(), iw = h * zq.width / zq.height; if(P.vx < -20) c.scale(-1, 1); c.rotate(Math.max(-.15, Math.min(.15, Math.abs(P.vx) / 3000))); c.drawImage(zq, -iw / 2, -h, iw, h); }
+    else if(boneco && boneco.img){ const h = 64 * e(), im = boneco.img, iw = h * im.width / im.height; if(P.vx < -20) c.scale(-1, 1); c.drawImage(im, -iw / 2, -h, iw, h); }
+    else { const h = 64 * e(); c.fillStyle = "#7B5CE0"; c.beginPath(); c.roundRect(-14, -h, 28, h, 10); c.fill(); }
     c.restore();
     c.restore();
     B.efeitos(dt);
