@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.143551">
+<meta name="versao" content="20261217.150424">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21296,7 +21296,7 @@ function mjBase(palco){
 const mjCoracoes = (n, max) => `<span class="mjg-h-vidas">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "foi"}">❤️</i>`).join("")}</span>`;
 
 /* ============ 🎯 FUNDA DE DAVI (1 Samuel 17) — jogo deitado ============ */
-const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "gol_cai", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano"];
+const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "gol_cai", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "gw_d", "ge_a", "ge_b", "ge_c", "ge_d", "gq_1", "gq_2", "gq_3", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4"];
 let _fdImg = null;
 function fdImagens(){
   if(_fdImg) return _fdImg; const o = { ok: 0 };
@@ -21315,7 +21315,7 @@ function jogoFunda(palco, api){
   const pBoneco = mjBoneco().then(b => { boneco = b; });
   const DX = () => Math.max(95, VW * .13);          // onde Davi fica
   const GSC = .66;          // tamanho de Golias (o desenho tem ~370 de altura)
-  const faixaG = () => { const lv = Math.min(1, acertos / 8), lo = Math.max(DX() + 300, VW * (.56 + lv * .14)), hi = VW - 70; return [Math.min(lo, hi - 40), hi]; };
+  const faixaG = () => { const lv = Math.min(1, acertos / 8), lo = Math.max(DX() + 300, VW * (.56 + lv * .14)), hi = VW - (temImg() ? 170 : 70); return [Math.min(lo, hi - 40), hi]; };
   /* ---------- imagens pintadas (geradas no Gemini e recortadas) ---------- */
   const IM = fdImagens(), temImg = () => !!(IM.gol_pe && IM.davi_gira && IM.cenario);
   /* medidas tiradas das imagens originais (em pixels da imagem original) */
@@ -21338,37 +21338,49 @@ function jogoFunda(palco, api){
     if(IM.riacho){ const r = IM.riacho, h = 60, w = h * r.width / r.height; for(let x = -w * .15; x < W; x += w - 2) g.drawImage(r, x, VH - h + 6, w, h); }
     const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
   }
+  /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
+  const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.47867],"gq_fim":[22.5,405.0,0.47867],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248]};
+  function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
+  const ANDA = ["gol_anda", "gw_c", "gol_pe", "gw_d"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4"];
+  /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
+  const quedaX = () => { const pe = Math.min(gol.x - 40, VW - 370); return { pe, meio: pe + 160 }; };
   function goliasPintado(c){
-    const anda = gol.v > 1 || gol.entra > 0, resp = Math.sin(B.t * 2.2) * 1.2, t = gol.cai;
+    const anda = gol.v > 1 || gol.entra > 0, t = gol.cai;
     c.save();
-    c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x - (t > .3 ? 40 : 0), CHAO + 2, 75 * (1 + Math.min(1, t) * .7), 9, 0, 0, 7); c.fill();
     if(t > 0){
-      const fade = t > 1.4 ? Math.max(0, 1 - (t - 1.4) * 2.5) : 1; c.globalAlpha = fade;
-      if(t < .3 || !IM.gol_cai){ /* começa a tombar para a frente */ c.save(); c.translate(gol.x, CHAO); c.rotate(-Math.min(1, t / .3) * .38); img(c, IM.gol_pe, GIMG.gol_pe, GS, 0, 0); c.restore(); }
-      else { const u = Math.min(1, (t - .3) / .55), ease = 1 - Math.pow(1 - u, 3); c.save(); c.translate(gol.x - 30, CHAO - (1 - ease) * 50); c.rotate(-(1 - ease) * .3); img(c, IM.gol_cai, GIMG.gol_cai, GS, 0, 0); c.restore(); }
+      const q = quedaX(), deitado = t >= .62, sx = deitado ? q.meio : gol.x;
+      c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(sx, CHAO + 2, deitado ? 170 : 75, deitado ? 12 : 9, 0, 0, 7); c.fill();
+      c.globalAlpha = t > 1.4 ? Math.max(0, 1 - (t - 1.4) * 2.5) : 1;
+      const p0 = gol.x + 25;          // pé de trás, que fica firme enquanto ele tomba
+      if(t < .4){ /* o impacto: a cabeça vai para trás e ele perde o equilíbrio */ const n = ["gq_1", "gq_2", "gq_3", "gq_4"][Math.min(3, Math.floor(t / .1))]; if(!quadroImg(c, n, p0, CHAO)) quadroImg(c, "gol_pe", gol.x, CHAO); }
+      else if(t < .62){ /* tomba de costas, girando sobre os pés */ const u = (t - .4) / .22, e2 = u * u; quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
+      else { /* bate no chão, quica um pouco e fica desacordado */ const u = Math.min(1, (t - .62) / .18), pulo = Math.sin(u * Math.PI) * 10 * (1 - u); quadroImg(c, t < .8 ? "gq_chao" : "gq_fim", q.pe, CHAO - pulo) || quadroImg(c, "gol_cai", q.meio, CHAO); }
       c.globalAlpha = 1;
-      if(t >= 1 && IM.poeira){ const q = t - 1, a = Math.max(0, 1 - q / .9), w = (240 + q * 140), h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, gol.x - 40 - w / 2, CHAO + 8 - h, w, h); c.globalAlpha = 1; }
+      if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 300 + k2 * 160, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
       c.restore(); return; }
-    const passo = anda ? Math.floor(B.t * 4.5) % 2 : 0, base = passo ? IM.gol_anda : IM.gol_pe, anc = passo ? GIMG.gol_anda : GIMG.gol_pe, y = CHAO + resp * .5;
-    const e = gol.escudo;
-    if(e < .98){ c.globalAlpha = 1 - (IM.gol_escudo ? e : 0); img(c, base, anc, GS, gol.x, y); }
-    if(e > .02 && IM.gol_escudo){ c.globalAlpha = e; img(c, IM.gol_escudo, GIMG.gol_escudo, GS, gol.x, y); }
+    c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x, CHAO + 2, 75, 9, 0, 0, 7); c.fill();
+    const e = gol.escudo, fase = Math.floor(B.t * 6.5) % 4, resp = Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
+    const normal = anda ? ANDA[fase] : "gol_pe", comEsc = anda && IM.ge_a ? ANDA_ESC[fase] : "gol_escudo";
+    if(e < .98){ c.globalAlpha = 1 - (IM.gol_escudo ? e : 0); quadroImg(c, normal, gol.x, y) || quadroImg(c, "gol_pe", gol.x, y); }
+    if(e > .02 && IM.gol_escudo){ c.globalAlpha = e; quadroImg(c, comEsc, gol.x, y) || quadroImg(c, "gol_escudo", gol.x, y); }
     c.globalAlpha = 1;
     if(gol.aviso > 0 && gol.escudo < .2){ c.fillStyle = "#FFE27A"; c.strokeStyle = "rgba(60,20,0,.6)"; c.lineWidth = 4; c.font = "900 46px Barlow, sans-serif"; c.textAlign = "center"; const ax = gol.x + 70, ay = CHAO - 1080 * GS + Math.sin(B.t * 30) * 3; c.strokeText("!", ax, ay); c.fillText("!", ax, ay); }
     c.restore();
-    if(gol.grita > 0){ const f = geo.rosto(), x = f.x - 80, y = f.y - 50; c.globalAlpha = Math.min(1, gol.grita * 3); c.fillStyle = "#fff"; c.beginPath(); c.roundRect(x - 62, y - 20, 124, 30, 15); c.fill(); c.beginPath(); c.moveTo(x + 30, y + 8); c.lineTo(x + 52, y + 22); c.lineTo(x + 44, y + 6); c.fill();
-      c.fillStyle = "#5A1A12"; c.font = "800 14px Barlow, sans-serif"; c.textAlign = "center"; c.fillText(acertos < 3 ? "Vem, menino!" : "Agora não erro!", x, y); c.globalAlpha = 1; }
+    if(gol.grita > 0){ const f = geo.rosto(), x = f.x - 80, y2 = f.y - 50; c.globalAlpha = Math.min(1, gol.grita * 3); c.fillStyle = "#fff"; c.beginPath(); c.roundRect(x - 62, y2 - 20, 124, 30, 15); c.fill(); c.beginPath(); c.moveTo(x + 30, y2 + 8); c.lineTo(x + 52, y2 + 22); c.lineTo(x + 44, y2 + 6); c.fill();
+      c.fillStyle = "#5A1A12"; c.font = "800 14px Barlow, sans-serif"; c.textAlign = "center"; c.fillText(acertos < 3 ? "Vem, menino!" : "Agora não erro!", x, y2); c.globalAlpha = 1; }
   }
+  let giroF = 0;
   function daviPintado(c){
     const x = DX();
     c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(x, CHAO + 2, 38, 6, 0, 0, 7); c.fill();
-    /* as pedras que ainda tem, no chão ao lado */
     for(let i = 0; i < pedras; i++){ const px = x - 46 - (i % 3) * 11, py = CHAO - 3 - Math.floor(i / 3) * 7; if(IM.pedra){ const w = 12, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, px - w / 2, py - h / 2, w, h); } }
-    const fimV = fimT && acertos > 0, n = davi.viva > 0 || fimV ? "davi_viva" : davi.solta > 0 || (fimT && !acertos) || (!pedras && !voando) ? "davi_solta" : "davi_gira";
-    const im = IM[n] || IM.davi_gira, pulo = n === "davi_viva" ? Math.abs(Math.sin(B.t * 7)) * 6 : 0;
-    img(c, im, DIMG[IM[n] ? n : "davi_gira"], DS, x, CHAO - pulo);
-    /* enquanto mira, um brilho na bolsa da funda mostra a força */
-    if(mira && n === "davi_gira"){ const m = mao(), f = Math.min(1, Math.hypot(mira.dx, mira.dy) / 110), g = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, 14 + f * 10); g.addColorStop(0, `rgba(255,230,140,${.35 + f * .4})`); g.addColorStop(1, "rgba(255,230,140,0)"); c.fillStyle = g; c.beginPath(); c.arc(m.x, m.y, 24, 0, 7); c.fill(); }
+    const fimV = fimT && acertos > 0, n = davi.viva > 0 || fimV ? "davi_viva" : davi.solta > 0 || (fimT && !acertos) || (!pedras && !voando) ? "davi_solta" : "gira";
+    if(n === "gira"){
+      /* a funda dá a volta por cima da cabeça; puxando mais forte, gira mais rápido */
+      const f = mira ? Math.min(1, Math.hypot(mira.dx, mira.dy) / 110) : 0; giroF += B.dtUlt * (9 + f * 9);
+      if(!quadroImg(c, IM.dv_1 ? GIRO[Math.floor(giroF) % 4] : "davi_gira", x, CHAO)) quadroImg(c, "davi_gira", x, CHAO);
+      if(mira){ const m = mao(), g = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, 16 + f * 12); g.addColorStop(0, `rgba(255,230,140,${.3 + f * .4})`); g.addColorStop(1, "rgba(255,230,140,0)"); c.fillStyle = g; c.beginPath(); c.arc(m.x, m.y, 28, 0, 7); c.fill(); }
+    } else { const pulo = n === "davi_viva" ? Math.abs(Math.sin(B.t * 7)) * 6 : 0; quadroImg(c, n, x, CHAO - pulo); }
   }
   /* bandeira no meio do vale: o pano ondula e mostra a força e o lado do vento */
   function bandeiraPintada(c, vs){
@@ -21529,7 +21541,7 @@ function jogoFunda(palco, api){
       c.fillStyle = "#5A1A12"; c.font = "800 14px Barlow, sans-serif"; c.textAlign = "center"; c.fillText(acertos < 3 ? "Vem, menino!" : "Agora não erro!", x, y); c.globalAlpha = 1; }
   }
   /* ---------- Davi com a funda ---------- */
-  const mao = () => temImg() ? { x: DX() - 40 * DS, y: CHAO - 1032 * DS } : { x: DX() + 14, y: CHAO - 74 };
+  const mao = () => temImg() ? (IM.dv_1 ? { x: DX() - 21, y: CHAO - 126 } : { x: DX() - 40 * DS, y: CHAO - 1032 * DS }) : { x: DX() + 14, y: CHAO - 74 };
   function desenharDavi(c){
     if(temImg()) return daviPintado(c);
     const x = DX(), h = 104;
@@ -21564,10 +21576,10 @@ function jogoFunda(palco, api){
   function hud(){ const f = forca(), seta = vento < 0 ? "←" : "→"; api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-pedras" title="Pedras">${"●".repeat(pedras)}<i>${"●".repeat(Math.max(0, 5 - pedras))}</i></span><span class="mjg-h-vento">${f === 0 ? "Sem vento" : `Vento ${seta.repeat(f)} ${["", "fraco", "médio", "forte"][f]}`}</span>`); }
   let hudT = 0;
   function quadro(dt){
-    const c = ctx; girar += dt * 12;
+    const c = ctx; girar += dt * 12; B.dtUlt = dt;
     const [lo, hi] = faixaG();
     /* Golias: entra, anda, provoca e (depois de 2 acertos) levanta o escudo */
-    if(gol.cai > 0){ gol.cai += dt * 1.25; if(gol.cai >= 1 && !gol.poeira){ gol.poeira = 1; B.tremor = 1.4; for(let i = 0; i < 26; i++) B.parts.push({ x: gol.x - 120 * GSC + Math.random() * 200 * GSC, y: CHAO, vx: (Math.random() - .5) * 160, vy: -Math.random() * 90, r: 4 + Math.random() * 6, cor: "rgba(214,190,140,.8)", t: 0, vida: .9, g: 60 }); mjVibra(80); }
+    if(gol.cai > 0){ gol.cai += dt * 1.25; if(gol.cai >= (temImg() ? .62 : 1) && !gol.poeira){ gol.poeira = 1; B.tremor = 1.4; for(let i = 0; i < 26; i++) B.parts.push({ x: temImg() ? quedaX().meio - 150 + Math.random() * 300 : gol.x - 120 * GSC + Math.random() * 200 * GSC, y: CHAO, vx: (Math.random() - .5) * 160, vy: -Math.random() * 90, r: 4 + Math.random() * 6, cor: "rgba(214,190,140,.8)", t: 0, vida: .9, g: 60 }); mjVibra(80); }
       if(gol.cai > 1.9){ gol.cai = 0; gol.poeira = 0; gol.escudo = 0; gol.aviso = 0; gol.x = VW + 90; gol.alvo = lo + Math.random() * (hi - lo); gol.entra = 1; novoVento(); } }
     else if(gol.entra){ gol.v = 240; gol.x -= gol.v * dt; if(gol.x <= gol.alvo){ gol.x = gol.alvo; gol.entra = 0; } }
     else {
