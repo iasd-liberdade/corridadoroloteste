@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.153515">
+<meta name="versao" content="20261217.160225">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20809,7 +20809,7 @@ const MJ_JOGOS = [
   { id: "elias", nome: "Elias e o Fogo", aba: "Elias", ic: "🪨", sub: "Empilhe as pedras do altar sem errar", ref: "1 Reis 18", cor: ["#D9773A", "#7A3E8A"], meta: 60, max: 3000,
     como: ["A pedra vai e volta no alto. Toque para soltar em cima da pedra de baixo.", "O que ficar para fora é cortado. Bem em cima = Perfeito (vale mais, e seguidos valem ainda mais).", "As pedras são infinitas, mas cada uma é um pouco menor e mais rápida que a anterior.", "A cada 12 pedras (uma por tribo) cai fogo do céu: +20.", "Errou uma vez, a pedra cai e acabou o jogo."], dur: "sem fim" },
   { id: "jonas", nome: "Jonas e o Peixe", aba: "Jonas", ic: "🐋", sub: "Nade entre as rochas do mar", ref: "Jonas 1–2", cor: ["#3B8BD4", "#1C3A86"], meta: 25, max: 2000,
-    como: ["Toque para nadar para cima. Sem tocar, você afunda.", "Passe entre a rocha de cima e o coral de baixo: +1 cada. Pérolas: +3.", "Bateu ou encostou no fundo: perde um ❤️ e o grande peixe chega mais perto.", "Com 3 batidas o peixe engole Jonas. Fica cada vez mais rápido."], dur: "3 vidas" },
+    como: ["O jogo é deitado: vire o celular.", "Toque para nadar para cima. Sem tocar, você afunda.", "Passe entre a rocha de cima e o coral de baixo: +1 cada. Pérolas: +3.", "O grande peixe vem atrás de você. Bateu ou encostou no fundo: perde um ❤️ e ele chega mais perto, de boca aberta.", "Com 3 batidas o peixe engole Jonas. Fica cada vez mais rápido."], deitado: true, dur: "3 vidas" },
   { id: "neemias", nome: "Neemias e o Muro", aba: "Neemias", ic: "🧱", sub: "Reconstrua o muro de Jerusalém", ref: "Neemias 4", cor: ["#C9973F", "#6E4A16"], meta: 70, max: 1000,
     como: ["Toque numa coluna para pôr a pedra ali (veja a próxima no alto). Algumas pedras ocupam 2 colunas.", "Encha todas as colunas até a linha tracejada: muro completo, bônus e +10 segundos. Menos buracos = mais bônus.", "Inimigos sobem pela escada dos lados. Toque neles para espantar (+3). Se chegarem, derrubam pedras e você perde um ❤️.", "Uma mão na obra e outra na espada!"], dur: "90 s" },
   { id: "zaqueu", nome: "Zaqueu na Figueira", aba: "Zaqueu", ic: "🌳", sub: "Suba para ver Jesus passar", ref: "Lucas 19", cor: ["#B5761E", "#6B4423"], meta: 80, max: 5000,
@@ -21078,22 +21078,7 @@ elias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <g class="ce-chama"><path d="M80 14 C70 28 66 40 72 50 H88 C94 40 90 28 80 14Z" fill="#FF7A1A"/><path d="M80 26 C74 34 73 42 76 50 H84 C87 42 86 34 80 26Z" fill="#FFC23D"/><path d="M80 36 C78 40 78 45 80 50 C82 45 82 40 80 36Z" fill="#FFF1B0"/></g>
 </svg>`,
 
-jonas: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
-<linearGradient id="cnC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47B4E0"/><stop offset=".5" stop-color="#1F6FB0"/><stop offset="1" stop-color="#0A2A5C"/></linearGradient>
-<linearGradient id="cnP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3560"/><stop offset=".5" stop-color="#4F74B0"/><stop offset=".68" stop-color="#9FBCE0"/><stop offset="1" stop-color="#E6EEF7"/></linearGradient>
-<linearGradient id="cnR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6F0" stop-opacity=".3"/><stop offset="1" stop-color="#FFE6F0" stop-opacity="0"/></linearGradient></defs>
-
-<path d="M30 0 h14 l-30 96 h-14z M90 0 h10 l-24 96 h-10z" fill="url(#cnR)"/>
-<path d="M0 86 Q40 80 80 86 T160 84 V96 H0Z" fill="#D9BC82"/>
-<g stroke-linecap="round" fill="none"><path d="M140 86 v-14 M140 78 l-6 -8 M140 74 l6 -9 M134 70 l-3 -5 M146 65 l2 -5" stroke="#FF8FA8" stroke-width="2.6"/><path d="M124 86 v-8 M124 80 l-4 -5 M124 79 l4 -6" stroke="#FFB36B" stroke-width="2.2"/></g>
-<g class="cn-baleia"><path d="M8 50 C16 26 60 22 92 36 C100 40 104 46 100 52 C92 64 50 70 20 64 L4 74 L8 58 L-6 48 L6 50Z" fill="url(#cnP)"/>
-<path d="M100 52 C90 56 82 56 74 54" stroke="#1E3560" stroke-width="1.6" fill="none"/><path d="M60 60 q8 10 22 8 q-10 -6 -14 -12z" fill="#8FB0D8"/>
-<g stroke="#5C7FB4" stroke-width=".9" opacity=".7"><path d="M90 56 q-10 4 -24 2 M88 59 q-10 4 -24 2"/></g>
-<circle cx="84" cy="42" r="2.6" fill="#0A1024"/><circle cx="85" cy="41" r=".9" fill="#fff"/>
-<g fill="#DCE6F2" opacity=".6"><circle cx="40" cy="34" r="1.3"/><circle cx="52" cy="31" r="1.1"/><circle cx="64" cy="32" r="1.4"/><circle cx="46" cy="40" r="1"/></g></g>
-<g class="cn-jonas"><path d="M116 34 l12 -2 l2 6 l-12 3z" fill="#C9A46A"/><circle cx="114" cy="36" r="4.4" fill="#C98B5A"/><path d="M110 35 a4.4 4.4 0 0 1 8 -2z" fill="#E8DCC4"/><path d="M128 33 l6 -4 M129 37 l6 2" stroke="#C98B5A" stroke-width="2" stroke-linecap="round"/></g>
-<g class="cn-bolhas" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"><circle cx="108" cy="26" r="2"/><circle cx="104" cy="18" r="1.4"/><circle cx="110" cy="10" r="1"/></g>
-</svg>`,
+jonas: `<span class="mjcapa-foto"><img src="img/jonas/capa.webp?v=1" alt="" decoding="async"></span>`,
 
 neemias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <linearGradient id="cmC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5468B0"/><stop offset=".65" stop-color="#E9A66C"/><stop offset="1" stop-color="#F6D9A6"/></linearGradient>
@@ -22085,6 +22070,13 @@ function jogoElias(palco, api){
 }
 
 /* ============ 🐋 JONAS E O GRANDE PEIXE (Jonas 1–2) ============ */
+const JN_IMGS = ["fundo", "areia", "rocha1", "rocha2", "coral1", "coral2", "peixe_a", "peixe_b", "peixe_c", "peixe_meia", "peixe_aberta", "jonas_assusta", "jonas_tonto", "jonas_afunda", "jonas_plana", "jonas_b3", "jonas_b2", "jonas_b1", "perola", "peixinho_a", "peixinho_b", "agua_a", "agua_b"];
+let _jnImg = null;
+function jnImagens(){
+  if(_jnImg) return _jnImg; const o = { ok: 0 };
+  o.pronto = Promise.all(JN_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/jonas/" + n + ".webp?v=1"; }))).then(() => { o.ok = 1; return o; });
+  return (_jnImg = o);
+}
 function jogoJonas(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
   let pontos = 0, vidas = 3, obst = [], perolas = [], prox = 1.2, boneco = null, fim = 0, passou = 0, peixe = -1, inv = 0, comeu = 0, recife = null, cardumes = [];
@@ -22096,7 +22088,80 @@ function jogoJonas(palco, api){
   const px = () => S.W * .3, rP = () => 17 * e(), sup = () => S.H * .08, fundo = () => S.H * .9;
   const vel = () => Math.min(310, 145 + B.t * 2.4) * e();
   P.y = S.H * .45;
-  const nadar = () => { if(fim) return; P.vy = -330 * Math.min(1.25, B.e()); mjSom("vira"); for(let i = 0; i < 3; i++) B.parts.push({ x: px() - 10, y: P.y + 6, vx: -40 - Math.random() * 40, vy: -20 - Math.random() * 30, r: 1.5 + Math.random() * 2, cor: "rgba(220,240,255,.7)", t: 0, vida: .7, g: -120 }); };
+  const IM = jnImagens();
+  /* ---------- versão pintada (desenho animado), com as imagens geradas no Gemini ---------- */
+  const JN = {"rocha1": [123.5, 598.1], "rocha2": [129.6, 530.1], "coral1": [113.2, 10.3], "coral2": [113.2, 10.3], "peixe_a": [631.4, 132.6], "peixe_b": [660.6, 133.7], "peixe_c": [661.7, 133.7], "peixe_meia": [661.7, 133.7], "peixe_aberta": [661.7, 133.7], "jonas_assusta": [109.5, 138.9], "jonas_tonto": [106.2, 156.6], "jonas_afunda": [108.6, 138.6], "jonas_plana": [111.0, 140.4], "jonas_b3": [109.2, 137.4], "jonas_b2": [105.0, 137.4], "jonas_b1": [109.2, 137.1], "perola": [59.4, 61.9], "peixinho_a": [79.4, 51.7], "peixinho_b": [79.4, 51.7], "agua_a": [65.8, 0.0], "agua_b": [79.0, 0.0]};
+  const temImg = () => !!(IM.fundo && IM.rocha1 && IM.coral1 && IM.peixe_a && IM.jonas_plana);
+  let peixeY = null, dist = 0, braco = 9, olha = 0, olhaT = 4, deco = null;
+  /* desenha um quadro pela âncora; largura final em px da tela */
+  function spr(c, n, x, y, larg, rot, vira){ const im = IM[n]; if(!im) return false; const a = JN[n] || [im.width / 2, im.height / 2], s = larg / im.width; c.save(); c.translate(x, y); if(rot) c.rotate(rot); if(vira) c.scale(-1, 1); c.drawImage(im, -a[0] * s, -a[1] * s, im.width * s, im.height * s); c.restore(); return true; }
+  /* rocha (pendurada) e coral (de pé) balançando: a imagem é cortada em fatias, que mexem mais na ponta solta */
+  function balanca(c, im, x, yPonta, larg, deCima, fase){
+    const a = JN[im.__n], s = larg / im.width, x0 = x - a[0] * s, y0 = yPonta - a[1] * s;
+    /* nas rochas, as algas que passam da ponta ficam curtas (para não esconder a passagem) e somem aos poucos */
+    const altF = deCima ? Math.min(im.height, a[1] + 24 * e() / s) : im.height, h = altF * s, N = 12, fh = altF / N;
+    for(let i = 0; i < N; i++){ const yi = i * fh; c.globalAlpha = deCima && yi > a[1] ? Math.max(0, 1 - (yi - a[1]) / (altF - a[1])) : 1; k = deCima ? Math.max(0, (i / N - .25) / .75) : Math.max(0, 1 - (i + 1) / N - .2) / .8, dx = Math.sin(B.t * 1.6 + fase + i * .35) * 5 * k * k * e();
+      c.drawImage(im, 0, yi, im.width, fh + 1, x0 + dx, y0 + yi * s, larg, fh * s + 1); } c.globalAlpha = 1;
+    /* se a coluna não chega até a borda da tela, completa esticando a ponta presa */
+    if(deCima && y0 > 0) c.drawImage(im, 0, 0, im.width, 2, x0, 0, larg, y0 + 1);
+    if(!deCima && y0 + h < S.H) c.drawImage(im, 0, im.height - 2, im.width, 2, x0, y0 + h - 1, larg, S.H - (y0 + h) + 2);
+  }
+  function prepararDeco(){
+    const W = S.W, H = S.H;
+    deco = { peixes: Array.from({ length: 4 }, (_, i) => ({ x: Math.random() * W, y: H * (.18 + i * .16), s: .55 + Math.random() * .5, v: 30 + Math.random() * 40, f: Math.random() * 6 })),
+      aguas: Array.from({ length: 2 }, (_, i) => ({ x: W * (.45 + i * .45), y: H * (.25 + i * .3), s: .7 + i * .25, f: Math.random() * 6 })) };
+  }
+  function desenharPintado(c, dt, W, H, r, v){
+    if(!deco) prepararDeco();
+    /* fundo do mar: anda devagar, dando profundidade */
+    const fb = IM.fundo, fw = H * fb.width / fb.height, ox = -((dist * .18) % fw);
+    for(let x = ox; x < W; x += fw - 1) c.drawImage(fb, x, 0, fw, H);
+    /* luz tremulando lá de cima */
+    c.globalCompositeOperation = "lighter"; for(let i = 0; i < 4; i++){ const x = ((i * .29 + B.t * .01) % 1.2) * W, a = .05 + Math.sin(B.t * .9 + i * 2) * .03; const lg = c.createLinearGradient(0, 0, 0, H * .8); lg.addColorStop(0, `rgba(200,245,255,${a})`); lg.addColorStop(1, "rgba(200,245,255,0)"); c.fillStyle = lg; c.beginPath(); c.moveTo(x - 30, 0); c.lineTo(x + 30, 0); c.lineTo(x - 60, H * .8); c.lineTo(x - 140, H * .8); c.fill(); }
+    c.globalCompositeOperation = "source-over";
+    /* águas-vivas pulsando e peixinhos passando ao fundo */
+    deco.aguas.forEach(a => { a.x -= v * .25 * dt; a.f += dt; if(a.x < -60){ a.x = W + 60 + Math.random() * W * .5; a.y = H * (.15 + Math.random() * .45); }
+      const p = (Math.sin(a.f * 2.4) + 1) / 2, n = p > .5 ? "agua_a" : "agua_b"; c.globalAlpha = .85; spr(c, n, a.x, a.y - p * 8, 34 * a.s * e()); c.globalAlpha = 1; a.y -= Math.max(0, Math.cos(a.f * 2.4)) * 6 * dt; });
+    deco.peixes.forEach(p => { p.x -= (v * .35 + p.v) * dt; p.f += dt; if(p.x < -50){ p.x = W + 50 + Math.random() * 120; p.y = H * (.12 + Math.random() * .62); p.s = .55 + Math.random() * .5; }
+      c.globalAlpha = .9; spr(c, Math.floor(p.f * 7) % 2 ? "peixinho_a" : "peixinho_b", p.x, p.y + Math.sin(p.f * 2) * 4, 34 * p.s * e(), 0, true); c.globalAlpha = 1; });
+    neve.forEach(n => { n.y += n.v * dt; n.x -= .01 * dt; if(n.y > 1) n.y = 0; if(n.x < 0) n.x = 1; c.fillStyle = "rgba(230,245,255,.35)"; c.beginPath(); c.arc(n.x * W, n.y * H, n.r, 0, 7); c.fill(); });
+    /* rochas de cima e corais de baixo */
+    obst.forEach((o, i) => {
+      const t = o.meio - o.gap / 2, b = o.meio + o.gap / 2, R = IM[o.vr === 2 && IM.rocha2 ? "rocha2" : "rocha1"], C = IM[o.vc === 2 && IM.coral2 ? "coral2" : "coral1"];
+      R.__n = R === IM.rocha2 ? "rocha2" : "rocha1"; C.__n = C === IM.coral2 ? "coral2" : "coral1";
+      c.save(); if(o.vira){ c.translate(o.x * 2, 0); c.scale(-1, 1); }
+      balanca(c, R, o.x, t + 4 * e(), o.w * 2.25, true, o.x * .01);
+      balanca(c, C, o.x, b - 2 * e(), o.w * 1.75, false, o.x * .013 + 2);
+      c.restore(); });
+    /* areia na frente, andando junto com as rochas */
+    if(IM.areia){ const a = IM.areia, ah = H * .17, aw = ah * a.width / a.height, ax = -(dist % aw); for(let x = ax; x < W; x += aw - 1) c.drawImage(a, x, H - ah, aw, ah); }
+    /* pérolas brilhando */
+    perolas.forEach(p => { const y = p.y + Math.sin(B.t * 3 + p.x) * 3, gl = c.createRadialGradient(p.x, y, 0, p.x, y, 26 * e()); gl.addColorStop(0, "rgba(255,250,225,.55)"); gl.addColorStop(1, "rgba(255,250,225,0)"); c.fillStyle = gl; c.beginPath(); c.arc(p.x, y, 26 * e(), 0, 7); c.fill(); spr(c, "perola", p.x, y, 30 * e(), Math.sin(B.t * 2 + p.x) * .12); });
+    bolhas.forEach(b => { b.y -= b.v * dt; if(b.y < 0) b.y = 1; const x = b.x * W + Math.sin(B.t * 2 + b.x * 9) * 3, y = b.y * H; c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, b.r, 0, 7); c.stroke(); c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(x - b.r * .3, y - b.r * .3, b.r * .3, 0, 7); c.fill(); });
+    /* o grande peixe: no começo só a cabeça aparece na borda; a cada vida perdida ele chega mais perto */
+    const L = Math.min(W * .58, H * 1.55), estagio = Math.max(0, peixe), frente = [.13, .2, .26, .26][Math.min(3, estagio)] * W;
+    const alvo = fim ? px() + 18 * e() : frente + Math.sin(B.t * .9) * 8 * e();
+    if(comeu === 0) comeu = -L * .2; comeu += (alvo - comeu) * Math.min(1, dt * (fim ? 4 : 1.1));
+    if(peixeY == null) peixeY = H * .5; peixeY += ((fim ? Math.max(H * .3, Math.min(H * .7, P.y)) : Math.max(H * .32, Math.min(H * .66, P.y * .35 + H * .5 * .65))) - peixeY) * Math.min(1, dt * (fim ? 5 : .9));
+    let pn; if(fim) pn = fim < .55 ? "peixe_aberta" : "peixe_a";
+    else if(estagio >= 2) pn = Math.sin(B.t * 2.2) > -.2 ? "peixe_meia" : "peixe_aberta";
+    else if(estagio === 1 && Math.sin(B.t * 1.3) > .55) pn = "peixe_meia";
+    else pn = ["peixe_a", "peixe_b", "peixe_a", "peixe_c"][Math.floor(B.t * 5) % 4];
+    const fy = peixeY + Math.sin(B.t * 1.7) * 6 * e(), gulp = fim > .55 ? 1 + Math.sin(Math.min(1, (fim - .55) * 3) * Math.PI) * .06 : 1;
+    c.save(); c.translate(comeu, fy); c.scale(gulp, gulp); spr(c, pn, 0, 0, L * IM[pn].width / IM.peixe_a.width); c.restore();
+    /* a escuridão de onde o peixe vem */
+    const esc = c.createLinearGradient(0, 0, W * .22, 0); esc.addColorStop(0, `rgba(3,14,40,${.55 - Math.min(2, estagio) * .15})`); esc.addColorStop(1, "rgba(3,14,40,0)"); c.fillStyle = esc; c.fillRect(0, 0, W * .22, H);
+    /* Jonas: braçada quando toca, plana, afunda, fica tonto quando bate e olha assustado para trás quando o peixe está perto */
+    if(fim) P.y += (fy - P.y) * Math.min(1, dt * 5);          /* sugado para a boca do peixe */
+    if(!(fim > .55)){
+      braco += dt; olhaT -= dt; if(olhaT <= 0){ olha = .8; olhaT = estagio >= 1 ? 2.2 + Math.random() * 2 : 5 + Math.random() * 3; } olha = Math.max(0, olha - dt);
+      let jn; if(inv > .75 || fim) jn = "jonas_tonto"; else if(braco < .1) jn = "jonas_b1"; else if(braco < .2) jn = "jonas_b2"; else if(braco < .32) jn = "jonas_b3";
+      else if(olha > 0 && estagio >= 1) jn = "jonas_assusta"; else if(P.vy > 240) jn = "jonas_afunda"; else jn = "jonas_plana";
+      if(inv > 0 && inv <= .75 && Math.floor(B.t * 12) % 2) c.globalAlpha = .45;
+      spr(c, jn, px(), P.y, r * 5.4, jn === "jonas_tonto" ? Math.sin(B.t * 9) * .2 : Math.max(-.35, Math.min(.45, P.vy / 900)));
+      c.globalAlpha = 1; }
+  }
+  const nadar = () => { if(fim) return; braco = 0; P.vy = -330 * Math.min(1.25, B.e()); mjSom("vira"); for(let i = 0; i < 3; i++) B.parts.push({ x: px() - 10, y: P.y + 6, vx: -40 - Math.random() * 40, vy: -20 - Math.random() * 30, r: 1.5 + Math.random() * 2, cor: "rgba(220,240,255,.7)", t: 0, vida: .7, g: -120 }); };
   B.on(cv, "pointerdown", ev => { ev.preventDefault(); nadar(); });
   B.on(window, "keydown", ev => { if(ev.key === " " || ev.key === "ArrowUp"){ ev.preventDefault(); nadar(); } });
   function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>🌊 ${passou}</span>`); }
@@ -22173,7 +22238,7 @@ function jogoJonas(palco, api){
   }
   function novoObst(){
     const H = S.H, gap = Math.max(H * .2, H * .32 - B.t * .9), meio = sup() + gap / 2 + 20 + Math.random() * (fundo() - sup() - gap - 40), w = 58 * e(), t = meio - gap / 2, b = meio + gap / 2;
-    obst.push({ x: S.W + 60, w, meio, gap, conta: false, rocha: fazerRocha(w, t), coral: fazerCoral(w, H - b) });
+    obst.push({ vr: Math.random() < .5 ? 1 : 2, vc: Math.random() < .5 ? 1 : 2, vira: Math.random() < .5, x: S.W + 60, w, meio, gap, conta: false, rocha: temImg() ? null : fazerRocha(w, t), coral: temImg() ? null : fazerCoral(w, H - b) });
     if(Math.random() < .45) perolas.push({ x: S.W + 60 + 160 * e(), y: meio + (Math.random() - .5) * gap * .4 });
   }
   /* ---------- o grande peixe ---------- */
@@ -22211,6 +22276,7 @@ function jogoJonas(palco, api){
   }
   function quadro(dt){
     const c = ctx, W = S.W, H = S.H, v = fim ? 0 : vel(), r = rP();
+    dist += v * dt;
     if(!recife) prepararRecife();
     if(!fim){ P.vy += 980 * Math.min(1.25, B.e()) * dt; P.y += P.vy * dt; if(P.y < sup() + r){ P.y = sup() + r; P.vy = 30; } if(P.y > fundo() - r){ P.y = fundo() - r; P.vy = -260; bater(); } }
     inv = Math.max(0, inv - dt);
@@ -22222,6 +22288,7 @@ function jogoJonas(palco, api){
     if(B.t > 18 && peixe < 0) peixe = 0;
     /* ---------- fundo do mar ---------- */
     c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 8 * B.tremor, 0);
+    if(temImg()) desenharPintado(c, dt, W, H, r, v); else {
     const mar = c.createLinearGradient(0, 0, 0, H); mar.addColorStop(0, "#47B4E0"); mar.addColorStop(.18, "#1F7EBE"); mar.addColorStop(.55, "#0F4B8C"); mar.addColorStop(1, "#061E44"); c.fillStyle = mar; c.fillRect(0, 0, W, H);
     /* feixes de luz */
     c.globalCompositeOperation = "lighter"; for(let i = 0; i < 6; i++){ const x = ((i * .19 + B.t * .008) % 1.25) * W, a = .05 + Math.sin(B.t * .7 + i) * .025; const lg = c.createLinearGradient(0, 0, 0, H * .85); lg.addColorStop(0, `rgba(180,230,255,${a})`); lg.addColorStop(1, "rgba(180,230,255,0)"); c.fillStyle = lg; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 50, 0); c.lineTo(x - 60, H * .85); c.lineTo(x - 150, H * .85); c.fill(); }
@@ -22260,6 +22327,7 @@ function jogoJonas(palco, api){
       if(boneco && boneco.img){ const im = boneco.img, ih = r * 3.4, iw = ih * im.width / im.height; c.drawImage(im, -iw / 2, -ih / 2, iw, ih); }
       else { c.fillStyle = "#E8D7B0"; c.beginPath(); c.ellipse(0, 0, r, r * 1.3, 0, 0, 7); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(0, -r * 1.2, r * .6, 0, 7); c.fill(); }
       c.restore(); c.globalAlpha = 1; }
+    }
     /* vinheta */
     const vg = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .8); vg.addColorStop(0, "rgba(0,10,30,0)"); vg.addColorStop(1, "rgba(0,10,30,.45)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
     B.efeitos(dt); c.restore();
@@ -22267,8 +22335,8 @@ function jogoJonas(palco, api){
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
     if(fim){ fim += dt; if(fim > 1.6){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("errado"); B.faixa("O peixe engoliu Jonas!", "…e Deus o salvou (Jonas 2:10)"); api.fim(pontos, `Você passou por ${passou} rochas antes do grande peixe.`); } }
   }
-  B.onResize = () => { recife = null; };
-  pBon.then(() => { if(B.acabou) return; hud(); B.loop(quadro); });
+  B.onResize = () => { recife = null; deco = null; };
+  Promise.all([pBon, IM.pronto]).then(() => { if(B.acabou) return; hud(); B.loop(quadro); });
   return { _dbg: () => ({ P, obst, vidas, pontos, passou }), _peixe(n){ peixe = n; }, parar: B.parar };
 }
 
