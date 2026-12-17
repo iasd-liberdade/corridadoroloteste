@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.005828">
+<meta name="versao" content="20261217.103333">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -3999,6 +3999,12 @@ svg.mjcapa *{transform-box:fill-box}
 .cv-lupa{animation:cvL 3s ease-in-out infinite}@keyframes cvL{0%,100%{transform:translate(-40px,-6px)}45%,70%{transform:translate(0,0)}}
 .cv-ovelha{animation:cpPedro 1.4s ease-in-out infinite}.cv-brilho{transform-origin:50% 50%;animation:cpFe 1.6s ease-in-out infinite}
 .mjg-h-saul::before{content:"Saul"!important}.mjg-h-saul i{background:linear-gradient(90deg,#FFB547,#FF4A4A)!important}
+.cjo-raios{transform-origin:50% 50%;animation:cpFe 2s linear infinite}.cjo-israel{animation:cdL1 1.6s ease-in-out infinite}.cjo-gran{animation:cnBol 1s linear infinite reverse}
+.cb-gancho{transform-origin:50% 0;animation:cbG 1.6s ease-in-out infinite alternate}@keyframes cbG{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}.cb-falas g{animation:ceFeixe 1.6s ease-in-out infinite}.cb-falas g:nth-child(2){animation-delay:-.5s}.cb-falas g:nth-child(3){animation-delay:-1s}
+.cr-rede{transform-origin:50% 0;animation:crR 2.4s ease-in-out infinite}@keyframes crR{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}.cr-p1{animation:cdL1 2s ease-in-out infinite}.cr-p2{animation:cnBal 3s ease-in-out infinite}
+.cq-tiles rect{animation:cqT 3s ease-in-out infinite}.cq-tiles .t2{animation-delay:-1s}.cq-tiles .t3{animation-delay:-2s}@keyframes cqT{0%,60%{opacity:1}75%,95%{opacity:0}100%{opacity:1}}.cq-int{animation:ceFeixe 1.4s ease-in-out infinite}
+.cs-ferido{transform-origin:50% 100%;animation:csF 1.4s ease-in-out infinite alternate}@keyframes csF{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.cs-bal{animation:csB 1.4s ease-in-out infinite alternate}@keyframes csB{from{transform:translateX(-10px)}to{transform:translateX(10px)}}.cs-burro{animation:cpPedro .6s ease-in-out infinite}
+.mjg-h-oracao::before{content:"Oração"!important}.mjg-h-oracao i{background:linear-gradient(90deg,#FFE9A0,#FFB547)!important}
 .mjg-h-pedras{letter-spacing:1px;color:#D9D9D9}.mjg-h-pedras i{font-style:normal;opacity:.25}
 .mjg-h-fe{width:74px;height:20px;padding:0!important;overflow:hidden;position:relative}.mjg-h-fe::before{content:"Fé";position:absolute;left:8px;top:2px;font-size:11px;z-index:1}
 .mjg-h-fe i{display:block;height:100%;background:linear-gradient(90deg,#FFE27A,#FFC23D);transition:width .15s linear;opacity:.85}
@@ -20819,7 +20825,17 @@ const MJ_JOGOS = [
   { id: "harpa", nome: "A Harpa de Davi", aba: "Harpa", ic: "🎵", sub: "Toque para acalmar o rei Saul", ref: "1 Samuel 16", cor: ["#9B5CFF", "#4A1E8A"], meta: 80, max: 3000,
     como: ["As notas descem pelas cordas da harpa. Toque na corda quando a nota chegar no círculo.", "No tempo certo é Perfeito (+3). Acertos seguidos valem mais.", "Errar ou deixar passar deixa Saul nervoso (a barra no alto). Se encher, ele atira a lança e acaba.", "A música fica cada vez mais rápida, e às vezes vêm duas notas juntas."], dur: "sem fim" },
   { id: "perdida", nome: "A Ovelha Perdida", aba: "Perdida", ic: "🔍", sub: "Ache a ovelha escondida", ref: "Lucas 15", cor: ["#4C9BD4", "#2A4F9A"], meta: 60, max: 2000,
-    como: ["Em cada rodada, uma ovelha está escondida no campo. Toque nela!", "Quanto mais rápido achar, mais pontos. Tocar no lugar errado tira 1 segundo.", "Se o tempo acabar, você perde um ❤️ e ela aparece marcada.", "A cada rodada: menos tempo, mais coisas no campo e a ovelha mais escondida. Depois aparecem lobos para confundir."], dur: "3 vidas" }
+    como: ["Em cada rodada, uma ovelha está escondida no campo. Toque nela!", "Quanto mais rápido achar, mais pontos. Tocar no lugar errado tira 1 segundo.", "Se o tempo acabar, você perde um ❤️ e ela aparece marcada.", "A cada rodada: menos tempo, mais coisas no campo e a ovelha mais escondida. Depois aparecem lobos para confundir."], dur: "3 vidas" },
+  { id: "josue", nome: "Josué e o Sol", aba: "Josué", ic: "☀️", sub: "Pare o sol até a vitória", ref: "Josué 10", cor: ["#F2A23A", "#B5541E"], meta: 50, max: 2000,
+    como: ["Israel só avança na batalha enquanto é dia. O sol vai descendo sozinho.", "SEGURE o dedo na tela para parar o sol (Josué orou). Isso gasta a barra de oração; solte para ela encher de novo.", "Quando aparecer uma nuvem escura, dê um toque RÁPIDO: caem pedras de granizo sobre os inimigos (+5).", "Cada onda vencida vale pontos e o sol passa a correr mais rápido. Quando o sol se pôr, acabou."], dur: "até o pôr do sol" },
+  { id: "babel", nome: "Torre de Babel", aba: "Babel", ic: "🧱", sub: "Empilhe sem derrubar", ref: "Gênesis 11", cor: ["#D9773A", "#7A3E1E"], meta: 40, max: 3000,
+    como: ["O tijolo balança no gancho do guindaste. Toque para soltar.", "O tijolo não é cortado: se ficar torto, a torre fica torta. Se o peso de cima passar da beirada, ela desaba!", "Bem no meio é Perfeito, e perfeitos seguidos valem mais.", "A cada 12 tijolos vem a confusão das línguas: o gancho fica doido por alguns segundos."], dur: "sem fim" },
+  { id: "rede", nome: "A Rede de Pedro", aba: "Rede", ic: "🎣", sub: "Pesque sem rasgar a rede", ref: "Lucas 5 · João 21", cor: ["#3B8BD4", "#1C3A86"], meta: 80, max: 2000,
+    como: ["O jogo é deitado: vire o celular.", "Segure o dedo para descer a rede, arraste para mover o barco e solte para puxar: os peixes dentro da rede vêm junto.", "Peixes grandes valem mais e pesam mais. Se passar de 32 kg, a rede rasga (o peso aparece no alto). São 3 redes.", "Quando ouvir “lancem a rede do lado direito”, vem um cardume do lado direito. O peixe dourado vale 15!"], deitado: true, dur: "75 s" },
+  { id: "quem", nome: "Quem é o Personagem?", aba: "Quem é?", ic: "🕵️", sub: "Descubra quem está escondido", ref: "Personagens bíblicos", cor: ["#9B5CFF", "#4A1E8A"], meta: 60, max: 2000,
+    como: ["Um personagem está escondido atrás dos quadradinhos, que vão sumindo aos poucos.", "Escolha o nome certo entre as 4 opções. Quanto antes acertar, mais pontos.", "Errar, ou deixar tudo aparecer sem responder, tira um ❤️.", "A cada rodada os quadradinhos somem mais rápido. Depois de cada resposta aparece o que o personagem disse."], dur: "3 vidas" },
+  { id: "samaritano", nome: "O Bom Samaritano", aba: "Samaritano", ic: "🫏", sub: "Leve o ferido até a hospedaria", ref: "Lucas 10", cor: ["#2E9AAA", "#1E5A6E"], meta: 60, max: 3000,
+    como: ["O homem ferido vai deitado na jumentinha e fica balançando. Incline o celular (ou arraste o dedo) para mantê-lo equilibrado. O medidor embaixo mostra o equilíbrio.", "Toque rápido para a jumentinha passar por cima de pedras e buracos; se bater, ele balança muito.", "Pegue óleo e vinho (+5) e denários (+3). Alguns estão no alto: toque para pular e pegar.", "Chegou à hospedaria: +20 e vem outro ferido, numa estrada mais difícil. Se ele cair 3 vezes, acabou."], giro: true, dur: "3 vidas" }
 ];
 const mjJogo = id => MJ_JOGOS.find(j => j.id === id);
 /* ---------- dados do jogador ---------- */
@@ -20957,7 +20973,7 @@ function telaJogos(){
       <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</span>` : `<span class="mjg-tranca">🔒</span>`}</span>
       <span class="mjg-play" aria-hidden="true">▶</span></button>`; };
   app.innerHTML = `<div class="mjg-hub tela-entra">
-    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Vinte e dois minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
+    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Vinte e sete minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
     ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${totalHoje} de ${maxHoje} possíveis</small></div><span class="mjg-hoje-barra"><i style="width:${Math.round(100 * totalHoje / maxHoje)}%"></i></span></div>`
       : `<div class="mjg-trava"><span aria-hidden="true">🔒</span><div><b>Faça o quiz de hoje para liberar</b><small>Primeiro a lição, depois a diversão!</small></div><button type="button" class="btn btn-main btn-sm" id="mjQuiz">Fazer o quiz</button></div>`}
     <div class="mjg-grade">${MJ_JOGOS.map(cartao).join("")}</div>
@@ -21214,6 +21230,55 @@ perdida: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <g fill="#6F7A35"><circle cx="104" cy="76" r="8"/><circle cx="112" cy="72" r="9"/><circle cx="108" cy="82" r="7"/></g>
 <g class="cv-lupa"><circle cx="96" cy="72" r="14" fill="url(#cvL)" stroke="#6B4423" stroke-width="3"/><path d="M106 82 l12 12" stroke="#6B4423" stroke-width="5" stroke-linecap="round"/></g>
 <path d="M30 30 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#FFE27A" class="cv-brilho"/>
+</svg>`
+});
+
+Object.assign(MJ_CAPA, {
+josue: `<svg viewBox="0 0 160 96" class="mjcapa"><defs><radialGradient id="cjoS"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD66A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB040" stop-opacity="0"/></radialGradient></defs>
+<path d="M10 70 Q80 -20 150 70" stroke="#fff" stroke-width="1" stroke-dasharray="2 4" fill="none" opacity=".6"/>
+<circle cx="80" cy="25" r="26" fill="url(#cjoS)"/><g class="cjo-raios" stroke="#FFE9A0" stroke-width="2.2" stroke-linecap="round"><path d="M80 5 v-4 M80 45 v4 M60 25 h-4 M100 25 h4 M66 11 l-3 -3 M94 11 l3 -3 M66 39 l-3 3 M94 39 l3 3"/></g><circle cx="80" cy="25" r="10" fill="#FFF4C8"/>
+<circle cx="138" cy="12" r="5" fill="#F4F2E8" opacity=".7"/>
+<path d="M0 66 Q40 52 80 62 T160 58 V96 H0Z" fill="#C8A872"/>
+<g class="cjo-israel"><g fill="#2F5FB0"><rect x="30" y="66" width="7" height="11" rx="2"/><rect x="42" y="68" width="7" height="11" rx="2"/><rect x="54" y="66" width="7" height="11" rx="2"/><rect x="36" y="78" width="7" height="11" rx="2"/><rect x="48" y="80" width="7" height="11" rx="2"/><rect x="60" y="78" width="7" height="11" rx="2"/></g>
+<g fill="#C98B5A"><circle cx="33.5" cy="63.5" r="3"/><circle cx="45.5" cy="65.5" r="3"/><circle cx="57.5" cy="63.5" r="3"/><circle cx="39.5" cy="75.5" r="3"/><circle cx="51.5" cy="77.5" r="3"/><circle cx="63.5" cy="75.5" r="3"/></g>
+<path d="M64 60 v30" stroke="#6B4423" stroke-width="1.4"/><path d="M64 60 l10 3 l-10 3z" fill="#E8E1D0"/></g>
+<g fill="#A8302A"><rect x="96" y="66" width="7" height="11" rx="2"/><rect x="108" y="68" width="7" height="11" rx="2"/><rect x="120" y="66" width="7" height="11" rx="2"/><rect x="102" y="78" width="7" height="11" rx="2"/><rect x="114" y="80" width="7" height="11" rx="2"/></g>
+<g fill="#C98B5A"><circle cx="99.5" cy="63.5" r="3"/><circle cx="111.5" cy="65.5" r="3"/><circle cx="123.5" cy="63.5" r="3"/><circle cx="105.5" cy="75.5" r="3"/><circle cx="117.5" cy="77.5" r="3"/></g>
+<g class="cjo-gran" fill="#EAF4FF"><circle cx="104" cy="40" r="1.8"/><circle cx="114" cy="34" r="1.6"/><circle cx="122" cy="44" r="1.8"/><circle cx="110" cy="50" r="1.4"/></g>
+</svg>`,
+babel: `<svg viewBox="0 0 160 96" class="mjcapa"><defs><linearGradient id="cbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A070"/><stop offset="1" stop-color="#A86434"/></linearGradient></defs>
+<path d="M0 84 H160 V96 H0Z" fill="#D9B884"/>
+<path d="M14 6 H146" stroke="#6B4423" stroke-width="3"/>
+<g class="cb-gancho"><path d="M80 6 L80 22" stroke="#3A2412" stroke-width="1"/><rect x="69" y="22" width="22" height="8" rx="2" fill="url(#cbT)"/></g>
+<g fill="url(#cbT)" stroke="#7A4018" stroke-width=".6"><rect x="58" y="76" width="44" height="8" rx="2"/><rect x="60" y="68" width="40" height="8" rx="2"/><rect x="63" y="60" width="36" height="8" rx="2"/><rect x="61" y="52" width="34" height="8" rx="2"/><rect x="65" y="44" width="30" height="8" rx="2"/><rect x="67" y="36" width="26" height="8" rx="2"/></g>
+<g class="cb-falas" font-family="Barlow,sans-serif" font-weight="800" font-size="8"><g><rect x="8" y="40" width="34" height="13" rx="6" fill="#fff"/><text x="25" y="49.5" text-anchor="middle" fill="#3A2A5A">Hello!</text></g><g><rect x="112" y="30" width="38" height="13" rx="6" fill="#fff"/><text x="131" y="39.5" text-anchor="middle" fill="#3A2A5A">Shalom!</text></g><g><rect x="116" y="56" width="32" height="13" rx="6" fill="#fff"/><text x="132" y="65.5" text-anchor="middle" fill="#3A2A5A">¡Hola!</text></g></g>
+</svg>`,
+rede: `<svg viewBox="0 0 160 96" class="mjcapa"><defs><linearGradient id="crA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A8AC0"/><stop offset="1" stop-color="#123058"/></linearGradient>
+<g id="crP"><path d="M-9 0 l-5 -4 l1 4 l-1 4z" fill="#6A7A88"/><ellipse cx="0" cy="0" rx="9" ry="4.5" fill="#B8C8D8"/><circle cx="5" cy="-1" r="1" fill="#111"/></g></defs>
+<path d="M0 34 H160 V96 H0Z" fill="url(#crA)"/>
+<g class="cr-rede"><path d="M58 34 L56 74 Q80 80 104 74 L102 34" fill="rgba(235,225,195,.12)" stroke="#E8DCC0" stroke-width=".8"/><path d="M62 34 l-2 40 M70 34 l-1 42 M78 34 v43 M86 34 l1 43 M94 34 l1 42 M100 34 l2 40 M57 44 h46 M57 54 h46 M56 64 h48" stroke="#E8DCC0" stroke-width=".6" opacity=".8"/></g>
+<g class="cr-p1"><use href="#crP" x="66" y="60"/><use href="#crP" x="84" y="66"/><use href="#crP" x="76" y="52"/></g>
+<g class="cr-p2"><use href="#crP" x="22" y="70"/><use href="#crP" x="134" y="58"/><use href="#crP" x="140" y="80"/></g>
+<path d="M48 26 Q52 36 64 37 H96 Q108 36 112 24 L104 28 H56Z" fill="#6A3E1E"/><path d="M78 28 V2" stroke="#4A2E16" stroke-width="1.6"/><path d="M79 4 Q94 14 80 26Z" fill="#F2E8D0"/>
+<g fill="#3A6AB0"><rect x="62" y="16" width="6" height="11" rx="2"/></g><g fill="#A8502E"><rect x="92" y="16" width="6" height="11" rx="2"/></g><g fill="#C98B5A"><circle cx="65" cy="14" r="3"/><circle cx="95" cy="14" r="3"/></g>
+<path d="M0 34 Q10 32 20 34 T40 34 T60 34 T80 34 T100 34 T120 34 T140 34 T160 34" stroke="#E6F0FF" stroke-width="1.2" fill="none" opacity=".7"/>
+</svg>`,
+quem: `<svg viewBox="0 0 160 96" class="mjcapa">
+<rect x="50" y="6" width="60" height="72" rx="8" fill="#E8C25A"/><rect x="54" y="10" width="52" height="64" rx="6" fill="#7B6CF0"/>
+<g><path d="M66 74 l3 -22 h22 l3 22z" fill="#B5462F"/><circle cx="80" cy="42" r="11" fill="#C68A5E"/><path d="M69 42 q11 18 22 0 v6 q-11 12 -22 0z" fill="#ECE7DC"/><path d="M69 38 a11 11 0 0 1 22 0z" fill="#ECE7DC"/><circle cx="76" cy="41" r="1.4" fill="#222"/><circle cx="84" cy="41" r="1.4" fill="#222"/></g>
+<g class="cq-tiles" fill="#4A2E88" stroke="#E8C25A" stroke-opacity=".4" stroke-width=".6"><rect class="t1" x="54" y="10" width="13" height="16"/><rect class="t2" x="67" y="10" width="13" height="16"/><rect class="t3" x="93" y="10" width="13" height="16"/><rect class="t1" x="80" y="26" width="13" height="16"/><rect class="t2" x="54" y="42" width="13" height="16"/><rect class="t3" x="93" y="42" width="13" height="16"/><rect class="t1" x="67" y="58" width="13" height="16"/><rect class="t2" x="93" y="58" width="13" height="16"/></g>
+<g font-family="Barlow,sans-serif" font-weight="800" font-size="8" text-anchor="middle"><rect x="6" y="80" width="46" height="13" rx="6" fill="#3E4FC9"/><text x="29" y="89.5" fill="#fff">Elias</text><rect x="57" y="80" width="46" height="13" rx="6" fill="#fff"/><text x="80" y="89.5" fill="#2B2580">Moisés</text><rect x="108" y="80" width="46" height="13" rx="6" fill="#3E4FC9"/><text x="131" y="89.5" fill="#fff">Daniel</text></g>
+<text x="128" y="40" font-size="26" font-weight="900" fill="#FFE27A" font-family="Barlow,sans-serif" class="cq-int">?</text><text x="20" y="54" font-size="20" font-weight="900" fill="#FFE27A" font-family="Barlow,sans-serif" class="cq-int">?</text>
+</svg>`,
+samaritano: `<svg viewBox="0 0 160 96" class="mjcapa">
+<path d="M0 60 Q40 40 80 56 T160 50 V96 H0Z" fill="#C9A88A" opacity=".8"/><path d="M0 78 H160 V96 H0Z" fill="#D9B884"/>
+<g class="cs-burro"><g fill="#77737E"><rect x="58" y="60" width="4" height="18"/><rect x="66" y="60" width="4" height="18"/><rect x="88" y="60" width="4" height="18"/><rect x="96" y="60" width="4" height="18"/></g>
+<ellipse cx="78" cy="56" rx="24" ry="10" fill="#9C98A4"/><path d="M96 52 q10 -10 16 -12 l4 5 q-8 6 -14 14z" fill="#9C98A4"/><ellipse cx="112" cy="36" rx="2.6" ry="7" fill="#6E6A74" transform="rotate(25 112 36)"/><circle cx="114" cy="42" r="1" fill="#111"/>
+<rect x="64" y="46" width="28" height="6" rx="2" fill="#C2342B"/>
+<g class="cs-ferido"><rect x="58" y="38" width="40" height="10" rx="5" fill="#E8DCC4"/><path d="M70 38 v10 M80 38 v10" stroke="#fff" stroke-width="2"/><circle cx="100" cy="42" r="5" fill="#C98B5A"/><rect x="96" y="37" width="9" height="2.5" fill="#fff"/></g></g>
+<g><path d="M30 78 l2 -30 h10 l2 30z" fill="#2E7A8A"/><circle cx="37" cy="44" r="5.5" fill="#C98B5A"/><path d="M31 43 a6 6 0 0 1 12 0z" fill="#F2E8D0"/><path d="M42 54 q20 0 22 -2" stroke="#8A6A3A" stroke-width="1" fill="none"/></g>
+<path d="M60 18 A26 26 0 0 1 100 18" stroke="rgba(0,0,0,.25)" stroke-width="5" fill="none" stroke-linecap="round"/><circle class="cs-bal" cx="80" cy="9" r="3.6" fill="#FFE27A"/>
+<g transform="translate(130 60)"><path d="M-6 8 q-3 -8 3 -12 h6 q6 4 3 12z" fill="#C8A040"/><rect x="-2" y="-8" width="4" height="4" fill="#7A3A2A"/></g>
 </svg>`
 });
 
@@ -23046,6 +23111,383 @@ function jogoPerdida(palco, api){
   return { _dbg: () => ({ ovelha, rodada, vidas, pontos, tempo, estado }), parar: B.parar };
 }
 
+
+/* ============================================================
+   MINIJOGOS (lote 5): Josué e o sol parado, Torre de Babel, A rede de Pedro, Quem é o personagem?, O bom samaritano
+   ============================================================ */
+
+/* ============ ☀️ JOSUÉ E O SOL PARADO (Josué 10) ============ */
+function jogoJosue(palco, api){
+  const B = mjBase(palco), { ctx, S, cv } = B;
+  let pontos = 0, sol = 0, energia = 100, segura = false, t0 = 0, onda = 1, prog = 0, fim = 0, nuvem = null, granizo = [], fogem = 0, vitorias = 0, proxNuvem = 5;
+  const e = () => Math.min(1.3, B.e()), hor = () => S.H * .62;
+  const forca = () => 100 + (onda - 1) * 45, velSol = () => .032 * (1 + (onda - 1) * .13);
+  B.on(cv, "pointerdown", ev => { ev.preventDefault(); if(fim) return; segura = true; t0 = B.t; });
+  const soltar = () => { if(!segura) return; segura = false; if(B.t - t0 < .2 && nuvem && nuvem.ativa && !nuvem.caiu){ nuvem.caiu = 1; mjSom("pega2"); for(let i = 0; i < 40; i++) granizo.push({ x: nuvem.x + (Math.random() - .5) * 120 * e(), y: nuvem.y, vy: 200 + Math.random() * 200, r: 2 + Math.random() * 2.5 }); prog += forca() * .28; pontos += 5; B.texto(nuvem.x, nuvem.y - 30, "Pedras de granizo! +5", "#E8F4FF", true); } };
+  B.on(window, "pointerup", soltar); B.on(window, "pointercancel", soltar);
+  B.on(window, "keydown", ev => { if(ev.key === " " && !ev.repeat){ ev.preventDefault(); segura = true; t0 = B.t; } }); B.on(window, "keyup", ev => { if(ev.key === " ") soltar(); });
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>⚔️ ${vitorias}</span><span class="mjg-h-fe mjg-h-oracao" title="Oração"><i style="width:${Math.max(0, energia)}%"></i></span>`); }
+  let hudT = 0;
+  function soldado(c, x, y, s, cor, escudo, f, lado){
+    const p = Math.sin(B.t * 8 + f) * 2; c.save(); c.translate(x, y); c.scale(s * lado, s);
+    c.fillStyle = "#3A2412"; c.fillRect(-4, -10, 3, 10 + p * .5); c.fillRect(1, -10, 3, 10 - p * .5);
+    c.fillStyle = cor; c.beginPath(); c.roundRect(-6, -26, 12, 17, 3); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(0, -30, 5, 0, 7); c.fill();
+    c.fillStyle = escudo; c.beginPath(); c.ellipse(6, -18, 4, 7, 0, 0, 7); c.fill(); c.strokeStyle = "#6B4423"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-6, 2); c.lineTo(-9 + p, -42); c.stroke(); c.fillStyle = "#D7DCE4"; c.beginPath(); c.moveTo(-11 + p, -40); c.lineTo(-9 + p, -47); c.lineTo(-7 + p, -40); c.fill();
+    c.restore();
+  }
+  function quadro(dt){
+    const c = ctx, W = S.W, H = S.H, h = hor();
+    /* o sol anda, a não ser que Josué ore (dedo segurando) */
+    const parado = segura && energia > 0 && !fim;
+    if(parado){ energia = Math.max(0, energia - 26 * dt); } else { if(!fim) sol += velSol() * dt; energia = Math.min(100, energia + 8 * dt); }
+    const luz = sol > 0 && sol < 1 ? .55 + .45 * Math.sin(sol * Math.PI) : 0;
+    if(!fim && !fogem){ prog += 22 * luz * dt * (1 + vitorias * .04); if(prog >= forca()){ vitorias++; const g = 10 + onda * 2; pontos += g; fogem = .01; B.texto(W / 2, H * .3, `Vitória! +${g}`, "#FFE27A", true); mjSom("ouro"); mjVibra([30, 30, 60]); } }
+    if(fogem){ fogem += dt; if(fogem > 1.6){ fogem = 0; onda++; prog = 0; B.texto(W / 2, H * .36, `Onda ${onda}: o sol corre mais!`, "#fff"); mjSom("fase"); } }
+    proxNuvem -= dt; if(proxNuvem <= 0 && !nuvem && !fim){ nuvem = { x: W * (.6 + Math.random() * .25), y: H * .26, t: 0, ativa: true }; proxNuvem = 6 + Math.random() * 4; }
+    if(nuvem){ nuvem.t += dt; if(nuvem.t > 3.2) nuvem = null; }
+    granizo.forEach(g => { g.y += g.vy * dt; }); granizo = granizo.filter(g => g.y < h + 30);
+    if(sol >= 1 && !fim){ fim = .01; mjSom("lobo"); }
+    /* céu muda com a hora do dia */
+    const k = Math.max(0, Math.min(1, sol)), dia = Math.sin(k * Math.PI);
+    const ceu = c.createLinearGradient(0, 0, 0, h);
+    const topo = k < .5 ? `rgb(${Math.round(60 + 20 * dia)},${Math.round(70 + 90 * dia)},${Math.round(140 + 90 * dia)})` : `rgb(${Math.round(60 + 40 * (1 - dia))},${Math.round(50 + 110 * dia)},${Math.round(120 + 100 * dia)})`;
+    const baixo = dia > .75 ? "#CDE6F8" : `rgb(${Math.round(250)},${Math.round(150 + 80 * dia)},${Math.round(90 + 120 * dia)})`;
+    ceu.addColorStop(0, sol >= 1 ? "#0C1236" : topo); ceu.addColorStop(1, sol >= 1 ? "#3A2E5E" : baixo); c.fillStyle = ceu; c.fillRect(0, 0, W, h + 2);
+    /* lua sobre o vale de Aijalom (Js 10:12) */
+    c.fillStyle = "rgba(245,245,255,.55)"; c.beginPath(); c.arc(W * .86, H * .1, 12 * e(), 0, 7); c.fill();
+    /* o sol */
+    const sx = W * (.06 + .88 * k), sy = h - Math.sin(k * Math.PI) * H * .46;
+    const r = 22 * e(), gl = c.createRadialGradient(sx, sy, r * .5, sx, sy, r * (parado ? 5 : 3.4)); gl.addColorStop(0, "rgba(255,246,200,.95)"); gl.addColorStop(1, "rgba(255,210,120,0)"); c.fillStyle = gl; c.beginPath(); c.arc(sx, sy, r * (parado ? 5 : 3.4), 0, 7); c.fill();
+    if(parado){ c.save(); c.translate(sx, sy); c.rotate(B.t * .8); c.strokeStyle = "rgba(255,240,180,.75)"; c.lineWidth = 3; for(let i = 0; i < 12; i++){ c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(r * 1.4, 0); c.lineTo(r * 2.3, 0); c.stroke(); } c.restore(); }
+    c.fillStyle = "#FFF4C8"; c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.22)"; c.setLineDash([3, 6]); c.lineWidth = 1.5; c.beginPath(); for(let i = 0; i <= 30; i++){ const kk = i / 30; c.lineTo(W * (.06 + .88 * kk), h - Math.sin(kk * Math.PI) * H * .46); } c.stroke(); c.setLineDash([]);
+    /* nuvem de granizo */
+    if(nuvem){ const a = Math.min(1, nuvem.t * 3, (3.2 - nuvem.t) * 2); c.globalAlpha = a; c.fillStyle = "#5A6280"; [[0, 0, 34], [28, 6, 26], [-28, 6, 26], [10, -14, 24]].forEach(([dx, dy, rr]) => { c.beginPath(); c.arc(nuvem.x + dx * e(), nuvem.y + dy * e(), rr * e(), 0, 7); c.fill(); });
+      if(!nuvem.caiu){ c.fillStyle = "#FFE27A"; c.font = `900 ${14 * e()}px Barlow`; c.textAlign = "center"; c.fillText("toque rápido!", nuvem.x, nuvem.y + 38 * e()); } c.globalAlpha = 1; }
+    granizo.forEach(g => { c.fillStyle = "#EAF4FF"; c.beginPath(); c.arc(g.x, g.y, g.r * e(), 0, 7); c.fill(); });
+    /* montes de Gibeom e o vale */
+    c.fillStyle = sol >= 1 ? "#2A2440" : "#8A7A5A"; c.beginPath(); c.moveTo(0, h); c.quadraticCurveTo(W * .2, h - 50 * e(), W * .42, h - 10 * e()); c.quadraticCurveTo(W * .7, h - 60 * e(), W, h - 20 * e()); c.lineTo(W, h + 2); c.fill();
+    const chao = c.createLinearGradient(0, h, 0, H); chao.addColorStop(0, sol >= 1 ? "#3A3048" : "#C8A872"); chao.addColorStop(1, sol >= 1 ? "#201A2E" : "#9A7A48"); c.fillStyle = chao; c.fillRect(0, h, W, H - h);
+    /* a batalha: Israel (azul) empurra os amorreus (vermelho) */
+    const linha = W * (.22 + Math.min(1, prog / forca()) * .5) + (fogem ? fogem * W * .3 : 0);
+    for(let row = 0; row < 4; row++) for(let i = 0; i < 7; i++){ const y = h + 26 * e() + row * 24 * e(), s = (.9 + row * .15) * e();
+      const xi = linha - 16 * e() - i * 22 * e() - (row % 2) * 10 * e(); soldado(c, xi, y, s, "#2F5FB0", "#E8E1D0", i + row, 1);
+      if(!fogem || fogem < 1.2){ const xe = linha + 16 * e() + i * 22 * e() + (row % 2) * 10 * e() + (fogem ? fogem * W * .5 : 0); soldado(c, xe, y, s, "#A8302A", "#5A3A6A", i * 3 + row, -1); } }
+    c.fillStyle = "rgba(230,210,170,.5)"; for(let i = 0; i < 6; i++){ c.beginPath(); c.arc(linha + Math.sin(B.t * 3 + i) * 12, h + 40 * e() + i * 14 * e(), (8 + Math.sin(B.t * 5 + i) * 3) * e(), 0, 7); c.fill(); }
+    /* barra da batalha */
+    const bw = W * .6, bx = W * .2, by = H * .93; c.fillStyle = "rgba(0,0,0,.4)"; c.beginPath(); c.roundRect(bx, by, bw, 12 * e(), 6); c.fill(); c.fillStyle = "#4A7AD0"; c.beginPath(); c.roundRect(bx, by, bw * Math.min(1, prog / forca()), 12 * e(), 6); c.fill();
+    c.fillStyle = "#fff"; c.font = `800 ${11 * e()}px Barlow`; c.textAlign = "center"; c.fillText(`Onda ${onda}`, W / 2, by - 4);
+    if(sol >= 1){ c.fillStyle = "rgba(10,12,40,.35)"; c.fillRect(0, 0, W, H); }
+    B.efeitos(dt);
+    B.dica("SEGURE o dedo para parar o sol · toque rápido na nuvem", 5);
+    hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
+    if(fim){ fim += dt; if(fim > 1){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(vitorias ? "missao" : "errado"); B.faixa("O sol se pôs", `${vitorias} vitória${vitorias === 1 ? "" : "s"}`); api.fim(pontos, `Israel venceu ${vitorias} ${vitorias === 1 ? "onda" : "ondas"} de inimigos antes do anoitecer.`); } }
+  }
+  hud(); B.loop(quadro);
+  return { _dbg: () => ({ sol, energia, prog, onda, vitorias, pontos, nuvem }), _segurar(v){ if(v){ segura = true; t0 = B.t; } else soltar(); }, parar: B.parar };
+}
+
+/* ============ 🧱 A TORRE DE BABEL (Gênesis 11) ============ */
+function jogoBabel(palco, api){
+  const B = mjBase(palco), { ctx, S, cv } = B;
+  const LINGUAS = ["Olá!", "Hello!", "¡Hola!", "Shalom!", "Ciao!", "Bonjour!", "Hallo!", "你好!", "Привет!", "Merhaba!", "Salut!", "Jambo!"];
+  let pontos = 0, torre = [], caindo = null, cam = 0, fim = 0, combo = 0, perfeitos = 0, confusao = 0, proxConf = 12, vento = 0, falas = [], desaba = 0, oscil = 0;
+  const e = () => Math.min(1.3, B.e()), BW = () => 74 * e(), BH = () => 26 * e(), chao = () => S.H * .88;
+  torre.push({ x: S.W / 2, base: 1 });
+  const ganchoY = () => cam + S.H * .16;
+  let fase = 0, velG = 1.6;
+  const ganchoX = () => S.W / 2 + Math.sin(fase) * S.W * .3;
+  function soltar(){ if(fim || caindo || desaba) return; caindo = { x: ganchoX(), y: ganchoY() + 30 * e(), vy: 0, vx: vento * 20 }; mjSom("vira"); }
+  B.on(cv, "pointerdown", ev => { ev.preventDefault(); soltar(); });
+  B.on(window, "keydown", ev => { if(ev.key === " " || ev.key === "Enter"){ ev.preventDefault(); soltar(); } });
+  const topoY = () => chao() - torre.length * BH();
+  function estavel(){
+    for(let i = 0; i < torre.length - 1; i++){ const cima = torre.slice(i + 1), cx = cima.reduce((s, b) => s + b.x, 0) / cima.length; if(Math.abs(cx - torre[i].x) > BW() * .52) return i; }
+    return -1;
+  }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🧱 ${torre.length - 1}</span><span>✨ ${perfeitos}</span>`); }
+  let hudT = 0;
+  function tijolo(c, x, y, w, h, k, rot){
+    c.save(); c.translate(x, y + h / 2); if(rot) c.rotate(rot); const g = c.createLinearGradient(0, -h / 2, 0, h / 2); const l = 200 + (k % 3) * 8; g.addColorStop(0, `rgb(${l},${l - 70},${l - 140})`); g.addColorStop(1, `rgb(${l - 60},${l - 115},${l - 170})`); c.fillStyle = g; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 4); c.fill();
+    c.strokeStyle = "rgba(80,40,15,.45)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-w / 2, 0); c.lineTo(w / 2, 0); const off = (k % 2) * w / 4; for(let xx = -w / 2 + w / 4 + off; xx < w / 2; xx += w / 2){ c.moveTo(xx, -h / 2); c.lineTo(xx, 0); } for(let xx = -w / 2 + off; xx < w / 2; xx += w / 2){ if(xx > -w / 2) { c.moveTo(xx, 0); c.lineTo(xx, h / 2); } } c.stroke();
+    c.fillStyle = "rgba(255,240,210,.25)"; c.fillRect(-w / 2 + 3, -h / 2 + 2, w - 6, 2.5); c.restore();
+  }
+  function quadro(dt){
+    const c = ctx, W = S.W, H = S.H, n = torre.length - 1;
+    /* gancho balançando; na confusão das línguas ele fica imprevisível */
+    if(confusao > 0){ confusao -= dt; velG += (Math.random() - .5) * 8 * dt; velG = Math.max(.8, Math.min(4.2, velG)); } else velG += ((1.6 + n * .05) - velG) * Math.min(1, dt * 2);
+    fase += velG * dt; vento = Math.sin(B.t * .7) * Math.min(1, n / 25);
+    if(caindo){ caindo.vy += 1600 * dt; caindo.y += caindo.vy * dt; caindo.x += caindo.vx * dt;
+      if(caindo.y + BH() >= topoY()){ const topo = torre[torre.length - 1], d = caindo.x - topo.x;
+        if(Math.abs(d) > BW() * .9){ desaba = .01; fim = .01; mjSom("dano"); B.texto(W / 2, H * .3, "O tijolo caiu!", "#ff8a8a", true); torre.push({ x: caindo.x, solto: 1 }); caindo = null; }
+        else { let g = 1; if(Math.abs(d) < 5 * e()){ caindo.x = topo.x; combo++; perfeitos++; g = 3 + Math.min(4, combo - 1); B.texto(caindo.x, topoY() - cam - 20, "Perfeito +" + g, "#FFE27A"); mjSom("pega2"); } else { combo = 0; B.texto(caindo.x, topoY() - cam - 20, "+1", "#fff"); mjSom("pega"); }
+          pontos += g; torre.push({ x: caindo.x }); caindo = null; mjVibra(10); oscil = Math.min(1, Math.abs(d) / BW() * 2);
+          const q = estavel(); if(q >= 0){ desaba = .01; fim = .01; mjSom("dano"); B.texto(W / 2, H * .3, "A torre desabou!", "#ff8a8a", true); }
+          if(n + 1 >= proxConf && !fim){ confusao = 6; proxConf += 12; B.texto(W / 2, H * .22, "Confusão das línguas!", "#FFE27A", true); mjSom("fase"); for(let i = 0; i < 6; i++) falas.push({ x: W * (.15 + Math.random() * .7), y: H * (.3 + Math.random() * .5), t: 0, s: LINGUAS[Math.floor(Math.random() * LINGUAS.length)] }); } } } }
+    oscil = Math.max(0, oscil - dt * .8);
+    const alvoCam = Math.min(0, topoY() - H * .55); cam += (alvoCam - cam) * Math.min(1, dt * 3);
+    falas.forEach(f => f.t += dt); falas = falas.filter(f => f.t < 2.4);
+    if(confusao > 0 && Math.random() < dt * 3) falas.push({ x: W * (.15 + Math.random() * .7), y: H * (.3 + Math.random() * .5), t: 0, s: LINGUAS[Math.floor(Math.random() * LINGUAS.length)] });
+    /* cenário: planície de Sinear */
+    const alt = Math.min(1, -cam / (H * 4));
+    const ceu = c.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, `rgb(${Math.round(70 - 40 * alt)},${Math.round(130 - 70 * alt)},${Math.round(210 - 60 * alt)})`); ceu.addColorStop(1, "#F6D8A8"); c.fillStyle = ceu; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,255,255,.5)"; for(let i = 0; i < 5; i++){ const x = ((i * 173 + B.t * 8) % (W + 160)) - 80, y = (i * 97 % (H * .5)) - cam * .2 % H; c.beginPath(); c.ellipse(x, y, 50 * e(), 10 * e(), 0, 0, 7); c.fill(); }
+    c.save(); c.translate(0, -cam);
+    c.fillStyle = "#C8A878"; c.beginPath(); c.moveTo(0, chao() - 30 * e()); c.quadraticCurveTo(W * .3, chao() - 50 * e(), W * .55, chao() - 26 * e()); c.quadraticCurveTo(W * .8, chao() - 10 * e(), W, chao() - 34 * e()); c.lineTo(W, chao() + 400); c.lineTo(0, chao() + 400); c.fill();
+    c.fillStyle = "rgba(90,150,200,.7)"; c.beginPath(); c.ellipse(W * .8, chao() - 14 * e(), W * .3, 6 * e(), -.05, 0, 7); c.fill();
+    c.fillStyle = "#D9B884"; c.fillRect(0, chao(), W, 400);
+    /* trabalhadores e fornos de tijolo */
+    for(let i = 0; i < 6; i++){ const x = W * (.08 + i * .17), y = chao() + 22 * e(); if(i === 2 || i === 4) continue; c.fillStyle = ["#8A5A2E", "#5A6A9A", "#9A3A2A"][i % 3]; c.beginPath(); c.roundRect(x - 6, y - 20, 12, 18, 4); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(x, y - 24, 5, 0, 7); c.fill(); tijolo(c, x + 12, y - 30 + Math.sin(B.t * 3 + i) * 2, 16 * e(), 7 * e(), i, 0); }
+    c.fillStyle = "#8A5A3A"; c.beginPath(); c.arc(W * .44, chao() + 18 * e(), 16 * e(), Math.PI, 0); c.fill(); mjChama(c, W * .44, chao() + 10 * e(), 8 * e(), B.t, .6);
+    /* a torre (balança um pouco quando o tijolo fica torto) */
+    const inc = desaba ? Math.min(1.2, desaba * desaba * .9) * Math.sign((torre[torre.length - 1].x - torre[0].x) || 1) : Math.sin(B.t * 6) * oscil * .02;
+    c.save(); c.translate(torre[0].x, chao()); c.rotate(inc); c.translate(-torre[0].x, -chao());
+    torre.forEach((t, i) => { if(i === 0){ c.fillStyle = "#9A7A50"; c.beginPath(); c.roundRect(t.x - BW() * .8, chao() - BH() * .5, BW() * 1.6, BH() * .5, 4); c.fill(); return; } tijolo(c, t.x, chao() - i * BH(), BW(), BH(), i, t.solto ? .8 : 0); });
+    c.restore();
+    /* guindaste de madeira com o gancho */
+    const gy = ganchoY(), gx = ganchoX();
+    c.strokeStyle = "#6B4423"; c.lineWidth = 6 * e(); c.beginPath(); c.moveTo(0, gy - 40 * e()); c.lineTo(W, gy - 40 * e()); c.stroke();
+    c.strokeStyle = "#3A2412"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(W / 2, gy - 40 * e()); c.lineTo(gx, gy + 20 * e()); c.stroke();
+    if(!caindo && !fim) tijolo(c, gx, gy + 20 * e(), BW(), BH(), torre.length, 0);
+    c.fillStyle = "#3A2412"; c.beginPath(); c.arc(gx, gy + 20 * e(), 3, 0, 7); c.fill();
+    if(caindo) tijolo(c, caindo.x, caindo.y, BW(), BH(), torre.length, 0);
+    c.restore();
+    /* falas em várias línguas */
+    falas.forEach(f => { const a = Math.min(1, f.t * 4, (2.4 - f.t) * 2); c.globalAlpha = a; c.fillStyle = "#fff"; c.font = `800 ${13 * e()}px Barlow`; const w = c.measureText(f.s).width + 16; c.beginPath(); c.roundRect(f.x - w / 2, f.y - 16 - f.t * 10, w, 22, 11); c.fill(); c.fillStyle = "#3A2A5A"; c.textAlign = "center"; c.fillText(f.s, f.x, f.y - f.t * 10); c.globalAlpha = 1; });
+    if(confusao > 0){ c.fillStyle = `rgba(180,120,255,${.08 + Math.sin(B.t * 10) * .04})`; c.fillRect(0, 0, W, H); }
+    if(desaba) desaba += dt;
+    B.efeitos(dt);
+    B.dica("Toque para soltar o tijolo em cima da torre", 4);
+    hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
+    if(fim){ fim += dt; if(fim > 1.6){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(n > 10 ? "missao" : "errado"); B.faixa("A torre caiu", `${Math.max(0, torre.length - 2)} tijolos de altura`); api.fim(pontos, `Sua torre chegou a ${Math.max(0, torre.length - 2)} tijolos (${perfeitos} perfeitos).`); } }
+  }
+  hud(); B.loop(quadro);
+  return { _dbg: () => ({ torre, caindo, pontos, gx: ganchoX(), confusao }), _soltar: soltar, parar: B.parar };
+}
+
+/* ============ 🎣 A REDE DE PEDRO (Lucas 5 / João 21) — jogo deitado ============ */
+function jogoRede(palco, api){
+  const B = mjBase(palco), { ctx, S, cv } = B;
+  const DUR = 75, CAP = 32;
+  let pontos = 0, redes = 3, peixes = [], tempo = DUR, fim = 0, alvoX = 0, dedo = false, rede = 0, puxando = 0, pegos = [], proxCard = .5, direita = 0, totalPeixes = 0, rasgou = 0;
+  const e = () => Math.min(1.4, S.H / 360), sup = () => S.H * .34, fundo = () => S.H * .97;
+  const barco = { x: 0 }; barco.x = alvoX = S.W / 2;
+  const TIPOS = [{ k: "peq", peso: 1, pts: 1, s: .55, cor: ["#9FB4C8", "#5A7088"] }, { k: "med", peso: 3, pts: 3, s: .85, cor: ["#B8C4A8", "#6A7A5A"] }, { k: "gra", peso: 6, pts: 8, s: 1.25, cor: ["#C8B898", "#7A6A48"] }, { k: "ouro", peso: 2, pts: 15, s: .8, cor: ["#FFE48A", "#D9A02A"] }];
+  function cardume(lado){ const prof = Math.random(), tipo = prof < .4 ? 0 : prof < .78 ? 1 : 2, n = tipo === 0 ? 5 + Math.floor(Math.random() * 4) : tipo === 1 ? 3 + Math.floor(Math.random() * 3) : 1 + Math.floor(Math.random() * 2);
+    const y = sup() + 30 * e() + (fundo() - sup() - 60 * e()) * (tipo === 0 ? .1 + Math.random() * .4 : tipo === 1 ? .3 + Math.random() * .4 : .6 + Math.random() * .35), dir = lado || (Math.random() < .5 ? 1 : -1), v = (40 + Math.random() * 40) * e() * (1 + (DUR - tempo) / DUR * .6);
+    for(let i = 0; i < n; i++){ const t = Math.random() < .05 ? 3 : tipo; peixes.push({ t, x: dir > 0 ? -30 - i * 26 * e() : S.W + 30 + i * 26 * e(), y: y + (Math.random() - .5) * 26 * e(), v: v * dir, f: Math.random() * 6 }); } }
+  const ponto = ev => mjPonto(cv, ev);
+  B.on(cv, "pointerdown", ev => { ev.preventDefault(); if(fim || puxando) return; dedo = true; alvoX = ponto(ev).x; try{ cv.setPointerCapture(ev.pointerId); }catch(x){} });
+  B.on(cv, "pointermove", ev => { if(dedo) alvoX = ponto(ev).x; });
+  const soltar = () => { if(!dedo) return; dedo = false; if(rede > 20 * e()) puxar(); else rede = 0; };
+  B.on(cv, "pointerup", soltar); B.on(cv, "pointercancel", soltar);
+  const netW = () => 120 * e();
+  function puxar(){
+    puxando = .01; const x0 = barco.x - netW() / 2, x1 = barco.x + netW() / 2, y1 = sup() + rede;
+    pegos = peixes.filter(p => p.x > x0 && p.x < x1 && p.y > sup() && p.y < y1); peixes = peixes.filter(p => !pegos.includes(p));
+    const peso = pegos.reduce((s, p) => s + TIPOS[p.t].peso, 0);
+    if(peso > CAP){ rasgou = 1; redes--; B.flash = 1; B.tremor = 1; mjSom("dano"); mjVibra(80); B.texto(S.W / 2, S.H * .2, `A rede rasgou! (${peso} kg)`, "#ff8a8a", true); pegos.forEach(p => { p.v = (Math.random() < .5 ? -1 : 1) * 120 * e(); peixes.push(p); }); pegos = []; if(redes <= 0) fim = .01; }
+    else if(pegos.length){ const g = pegos.reduce((s, p) => s + TIPOS[p.t].pts, 0) + (pegos.length >= 6 ? 5 : 0); pontos += g; totalPeixes += pegos.length; B.texto(barco.x, sup() - 60 * e(), `${pegos.length} peixe${pegos.length > 1 ? "s" : ""} +${g}`, "#FFE27A", true); mjSom(g >= 10 ? "ouro" : "pega2"); }
+    else { B.texto(barco.x, sup() - 60 * e(), "Nada…", "#fff"); mjSom("ruim"); }
+  }
+  B.on(window, "keydown", ev => { if(ev.key === "ArrowLeft") alvoX -= 40; if(ev.key === "ArrowRight") alvoX += 40; if(ev.key === " " && !ev.repeat && !puxando){ ev.preventDefault(); dedo = true; } });
+  B.on(window, "keyup", ev => { if(ev.key === " ") soltar(); });
+  function hud(){ const peso = dedo ? peixes.filter(p => p.x > barco.x - netW() / 2 && p.x < barco.x + netW() / 2 && p.y > sup() && p.y < sup() + rede).reduce((s, p) => s + TIPOS[p.t].peso, 0) : 0;
+    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🕸️ ${redes}</span>${dedo ? `<span style="color:${peso > CAP ? "#FF8A8A" : peso > CAP * .75 ? "#FFE27A" : "#fff"}">${peso}/${CAP} kg</span>` : ""}${mjTempoHud(tempo, DUR)}`); }
+  let hudT = 0;
+  function peixe(c, p){
+    const T = TIPOS[p.t], s = T.s * e(), d = Math.sign(p.v) || 1, cauda = Math.sin(B.t * 10 + p.f) * .35;
+    c.save(); c.translate(p.x, p.y); c.scale(d * s, s);
+    if(p.t === 3){ const gl = c.createRadialGradient(0, 0, 0, 0, 0, 30); gl.addColorStop(0, "rgba(255,226,122,.5)"); gl.addColorStop(1, "rgba(255,226,122,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); }
+    c.fillStyle = T.cor[1]; c.save(); c.translate(-18, 0); c.rotate(cauda); c.beginPath(); c.moveTo(0, 0); c.lineTo(-12, -9); c.lineTo(-10, 0); c.lineTo(-12, 9); c.closePath(); c.fill(); c.restore();
+    const g = c.createLinearGradient(0, -10, 0, 10); g.addColorStop(0, T.cor[1]); g.addColorStop(.5, T.cor[0]); g.addColorStop(1, "#F0F2F0"); c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, 20, 10, 0, 0, 7); c.fill();
+    c.fillStyle = T.cor[1]; c.beginPath(); c.moveTo(-8, -9); c.quadraticCurveTo(0, -17, 8, -9); c.fill();
+    c.strokeStyle = "rgba(40,50,60,.3)"; c.lineWidth = 1; for(let k = 0; k < 3; k++){ c.beginPath(); c.moveTo(-8 + k * 6, -7); c.lineTo(-8 + k * 6, 7); c.stroke(); }
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(12, -2, 2.6, 0, 7); c.fill(); c.fillStyle = "#111"; c.beginPath(); c.arc(12.6, -2, 1.4, 0, 7); c.fill();
+    c.restore();
+  }
+  function quadro(dt){
+    const c = ctx, W = S.W, H = S.H;
+    if(!fim){ tempo -= dt; if(tempo <= 0){ tempo = 0; fim = .01; } }
+    barco.x += (Math.max(netW() / 2, Math.min(W - netW() / 2, alvoX)) - barco.x) * Math.min(1, dt * 5);
+    if(dedo && !puxando) rede = Math.min(fundo() - sup() - 6, rede + 170 * e() * dt);
+    if(puxando){ puxando += dt; rede = Math.max(0, rede - 420 * e() * dt); pegos.forEach(p => { p.y = Math.min(p.y, sup() + rede - 6); p.x += (barco.x - p.x) * Math.min(1, dt * 3); }); if(rede <= 0){ puxando = 0; pegos = []; rasgou = 0; } }
+    proxCard -= dt; if(proxCard <= 0 && !fim){ cardume(); proxCard = 1.1 + Math.random() * .9; }
+    direita -= dt; if(direita <= 0 && !fim && tempo < DUR - 8){ direita = 18 + Math.random() * 8; B.texto(W / 2, H * .16, "“Lancem a rede do lado direito!”", "#FFE27A", true); mjSom("fase"); for(let i = 0; i < 3; i++) setTimeout(() => { if(!B.acabou) cardume(-1); }, i * 300); }
+    peixes.forEach(p => { p.x += p.v * dt; p.y += Math.sin(B.t * 2 + p.f) * 8 * dt; }); peixes = peixes.filter(p => p.x > -80 && p.x < W + 80);
+    /* cenário: mar da Galileia ao amanhecer */
+    c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 10 * B.tremor, 0);
+    const ceu = c.createLinearGradient(0, 0, 0, sup()); ceu.addColorStop(0, "#5A6AB0"); ceu.addColorStop(.6, "#F2A27A"); ceu.addColorStop(1, "#FFD8A0"); c.fillStyle = ceu; c.fillRect(0, 0, W, sup() + 2);
+    const sg = c.createRadialGradient(W * .78, sup(), 0, W * .78, sup(), 90 * e()); sg.addColorStop(0, "rgba(255,240,200,.95)"); sg.addColorStop(1, "rgba(255,220,160,0)"); c.fillStyle = sg; c.beginPath(); c.arc(W * .78, sup(), 90 * e(), 0, 7); c.fill();
+    c.fillStyle = "#7A6A80"; c.beginPath(); c.moveTo(0, sup()); c.quadraticCurveTo(W * .2, sup() - 40 * e(), W * .4, sup() - 8 * e()); c.quadraticCurveTo(W * .55, sup() - 26 * e(), W * .66, sup() - 4); c.lineTo(W * .66, sup() + 1); c.lineTo(0, sup() + 1); c.fill();
+    const agua = c.createLinearGradient(0, sup(), 0, H); agua.addColorStop(0, "#4A8AC0"); agua.addColorStop(.4, "#2A5E92"); agua.addColorStop(1, "#123058"); c.fillStyle = agua; c.fillRect(0, sup(), W, H - sup());
+    c.globalCompositeOperation = "lighter"; for(let i = 0; i < 5; i++){ const x = ((i * .23 + B.t * .01) % 1.2) * W; c.fillStyle = "rgba(180,220,255,.05)"; c.beginPath(); c.moveTo(x, sup()); c.lineTo(x + 40, sup()); c.lineTo(x - 50, H); c.lineTo(x - 120, H); c.fill(); } c.globalCompositeOperation = "source-over";
+    c.fillStyle = "#3A3428"; c.beginPath(); c.moveTo(0, H); for(let x = 0; x <= W; x += 12) c.lineTo(x, fundo() + Math.sin(x / 30) * 3); c.lineTo(W, H); c.fill();
+    peixes.forEach(p => peixe(c, p));
+    /* a rede descendo do barco */
+    const x0 = barco.x - netW() / 2, x1 = barco.x + netW() / 2, y0 = sup(), y1 = sup() + rede;
+    if(rede > 2){ c.fillStyle = rasgou ? "rgba(255,120,120,.08)" : "rgba(230,220,190,.08)"; c.fillRect(x0, y0, netW(), rede); c.strokeStyle = rasgou ? "rgba(255,140,140,.7)" : "rgba(235,225,195,.65)"; c.lineWidth = 1;
+      for(let xx = x0; xx <= x1 + .1; xx += netW() / 8){ c.beginPath(); c.moveTo(xx, y0); c.lineTo(xx + Math.sin(B.t * 2 + xx) * 3, y1); c.stroke(); }
+      for(let yy = y0; yy <= y1; yy += 12 * e()){ c.beginPath(); c.moveTo(x0, yy); c.quadraticCurveTo(barco.x, yy + 4, x1, yy); c.stroke(); }
+      c.strokeStyle = "#C9A46A"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x0, y1); c.quadraticCurveTo(barco.x, y1 + 8, x1, y1); c.stroke();
+      c.fillStyle = "#8A8A8A"; for(let k = 0; k <= 4; k++){ c.beginPath(); c.arc(x0 + k * netW() / 4, y1 + 3, 3, 0, 7); c.fill(); } }
+    pegos.forEach(p => peixe(c, p));
+    /* ondas na superfície e o barco */
+    c.strokeStyle = "rgba(230,240,255,.45)"; c.lineWidth = 2; c.beginPath(); for(let x = 0; x <= W; x += 8) c.lineTo(x, sup() + Math.sin(x / 24 + B.t * 2) * 2.5); c.stroke();
+    c.save(); c.translate(barco.x, sup() + Math.sin(B.t * 1.6) * 2); c.rotate(Math.sin(B.t * 1.2) * .03); const s = e();
+    c.fillStyle = "#6A3E1E"; c.beginPath(); c.moveTo(-80 * s, -14 * s); c.quadraticCurveTo(-72 * s, 10 * s, -40 * s, 12 * s); c.lineTo(40 * s, 12 * s); c.quadraticCurveTo(74 * s, 10 * s, 84 * s, -18 * s); c.lineTo(70 * s, -12 * s); c.lineTo(-68 * s, -12 * s); c.closePath(); c.fill();
+    c.fillStyle = "#8A5A2E"; c.fillRect(-70 * s, -16 * s, 140 * s, 5 * s); c.strokeStyle = "#4A2E16"; c.lineWidth = 3 * s; c.beginPath(); c.moveTo(-10 * s, -14 * s); c.lineTo(-8 * s, -96 * s); c.stroke();
+    c.fillStyle = "#F2E8D0"; c.beginPath(); c.moveTo(-6 * s, -92 * s); c.quadraticCurveTo(30 * s, -60 * s, -4 * s, -22 * s); c.closePath(); c.fill();
+    [[-46, "#3A6AB0"], [30, "#A8502E"], [52, "#6A6A3A"]].forEach(([dx, cor], i) => { const pux = dedo || puxando ? Math.sin(B.t * 6 + i) * 3 : 0; c.fillStyle = cor; c.beginPath(); c.roundRect((dx - 7) * s, (-40 + pux) * s, 14 * s, 26 * s, 5); c.fill(); c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(dx * s, (-46 + pux) * s, 6.5 * s, 0, 7); c.fill(); c.fillStyle = "#3A2412"; c.beginPath(); c.arc(dx * s, (-48 + pux) * s, 6.5 * s, Math.PI, 0); c.fill(); });
+    c.restore();
+    B.efeitos(dt); c.restore();
+    B.dica("Segure para descer a rede, arraste para mover o barco, solte para puxar", 5);
+    hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
+    if(fim){ fim += dt; if(fim > .8){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(totalPeixes ? "missao" : "errado"); B.faixa(redes <= 0 ? "Acabaram as redes" : "Fim da pescaria", `${totalPeixes} peixes no barco`); api.fim(pontos, `Vocês pescaram ${totalPeixes} peixes.`); } }
+  }
+  hud(); B.loop(quadro);
+  return { _dbg: () => ({ peixes, barco, rede, redes, pontos, tempo }), _segurar(v, x){ if(x != null) alvoX = x; if(v){ dedo = true; } else soltar(); }, parar: B.parar };
+}
+
+/* ============ 🕵️ QUEM É O PERSONAGEM? ============ */
+function jogoQuem(palco, api){
+  const B = mjBase(palco), { ctx, S, cv } = B;
+  const COLS = 4, LINS = 5;
+  let pontos = 0, vidas = 3, rodada = 0, atual = null, img = null, cobertos = [], proxTile = 0, estado = "carregando", espera = 0, opcoes = [], escolha = null, usados = [], acertos = 0, inicioR = 0;
+  const e = () => Math.min(1.3, B.e());
+  const caixa = () => { const w = Math.min(S.W * .72, 260 * e()), h = w * 1.2; return { x: S.W / 2 - w / 2, y: S.H * .16, w, h }; };
+  const botoes = () => { const k = caixa(), y0 = k.y + k.h + 18 * e(), bw = (S.W - 36 * e()) / 2, bh = 46 * e(); return opcoes.map((o, i) => ({ o, x: 12 * e() + (i % 2) * (bw + 12 * e()), y: y0 + Math.floor(i / 2) * (bh + 10 * e()), w: bw, h: bh })); };
+  async function novaRodada(){
+    rodada++; estado = "carregando"; escolha = null; espera = 0;
+    const pool = PROFETAS.filter(p => !usados.includes(p.id)); if(pool.length < 4) usados = [];
+    const lista = PROFETAS.filter(p => !usados.includes(p.id)); atual = lista[Math.floor(Math.random() * lista.length)]; usados.push(atual.id);
+    const outros = PROFETAS.filter(p => p.id !== atual.id).sort(() => Math.random() - .5).slice(0, 3);
+    opcoes = [atual, ...outros].sort(() => Math.random() - .5);
+    img = null; try{ const sp = await spriteMelhor(atual); img = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = sp.url; }); }catch(x){ img = null; }
+    if(B.acabou) return;
+    cobertos = Array.from({ length: COLS * LINS }, (_, i) => i).sort(() => Math.random() - .5); proxTile = .6; estado = "jogo"; inicioR = B.t;
+  }
+  const intervalo = () => Math.max(.22, .62 - rodada * .03);
+  B.on(cv, "pointerdown", ev => { if(estado !== "jogo") return; const p = mjToque(cv, ev); const b = botoes().find(b => p.x > b.x && p.x < b.x + b.w && p.y > b.y && p.y < b.y + b.h); if(!b) return;
+    escolha = b.o; estado = "resposta"; espera = 2.6;
+    if(b.o.id === atual.id){ const g = 5 + cobertos.length; pontos += g; acertos++; B.texto(S.W / 2, caixa().y + caixa().h * .5, `${atual.nome}! +${g}`, "#FFE27A", true); mjSom("ouro"); mjVibra([20, 30, 40]); }
+    else { vidas--; B.flash = .8; B.texto(S.W / 2, caixa().y + caixa().h * .5, `Era ${atual.nome}`, "#ff8a8a", true); mjSom("erro"); }
+    cobertos = []; });
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>Rodada ${rodada}</span>`); }
+  let hudT = 0;
+  function quadro(dt){
+    const c = ctx, W = S.W, H = S.H, k = caixa();
+    if(estado === "jogo"){ proxTile -= dt; if(proxTile <= 0 && cobertos.length){ cobertos.pop(); proxTile = intervalo(); }
+      if(!cobertos.length && B.t - inicioR > 1){ if(!escolha){ espera = (espera || 0) + dt; if(espera > 2.2){ vidas--; estado = "resposta"; espera = 2.4; escolha = { id: "-" }; B.texto(W / 2, k.y + k.h * .5, `Era ${atual.nome}`, "#ff8a8a", true); mjSom("erro"); } } } }
+    else if(estado === "resposta"){ espera -= dt; if(espera <= 0){ if(vidas <= 0){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(acertos ? "missao" : "errado"); B.faixa("Fim do jogo", `${acertos} personagens descobertos`); api.fim(pontos, `Você descobriu ${acertos} ${acertos === 1 ? "personagem" : "personagens"}.`); return; } espera = 0; novaRodada(); } }
+    /* fundo: pergaminho e estrelas */
+    const fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, "#2E1E5A"); fg.addColorStop(1, "#5A2E6E"); c.fillStyle = fg; c.fillRect(0, 0, W, H);
+    for(let i = 0; i < 30; i++){ c.fillStyle = `rgba(255,240,200,${.2 + Math.sin(B.t * 2 + i) * .15})`; c.beginPath(); c.arc((i * 97) % W, (i * 53) % H, 1 + (i % 3) * .5, 0, 7); c.fill(); }
+    /* moldura e personagem */
+    c.fillStyle = "#E8C25A"; c.beginPath(); c.roundRect(k.x - 8, k.y - 8, k.w + 16, k.h + 16, 18); c.fill();
+    c.fillStyle = atual ? atual.bg : "#7B6CF0"; c.beginPath(); c.roundRect(k.x, k.y, k.w, k.h, 12); c.fill();
+    if(img){ const r = Math.min(k.w * .92 / img.width, k.h * .92 / img.height), iw = img.width * r, ih = img.height * r; c.save(); c.beginPath(); c.roundRect(k.x, k.y, k.w, k.h, 12); c.clip(); c.drawImage(img, k.x + (k.w - iw) / 2, k.y + k.h - ih - 4, iw, ih); c.restore(); }
+    const tw = k.w / COLS, th = k.h / LINS;
+    cobertos.forEach(i => { const cx = k.x + (i % COLS) * tw, cy = k.y + Math.floor(i / COLS) * th; const g = c.createLinearGradient(cx, cy, cx + tw, cy + th); g.addColorStop(0, "#5A3E9A"); g.addColorStop(1, "#3A2470"); c.fillStyle = g; c.fillRect(cx - .5, cy - .5, tw + 1, th + 1); c.strokeStyle = "rgba(255,226,122,.35)"; c.lineWidth = 1; c.strokeRect(cx + 1, cy + 1, tw - 2, th - 2); c.fillStyle = "rgba(255,226,122,.5)"; c.font = `900 ${th * .4}px Barlow`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", cx + tw / 2, cy + th / 2); c.textBaseline = "alphabetic"; });
+    if(estado === "resposta" && atual){ c.fillStyle = "rgba(20,10,40,.72)"; c.beginPath(); c.roundRect(k.x - 4, k.y + k.h - 64 * e(), k.w + 8, 64 * e(), 10); c.fill(); c.fillStyle = "#fff"; c.font = `700 ${11 * e()}px Barlow`; c.textAlign = "center";
+      const pal = String(atual.fala || "").split(" "); let l = "", ys = k.y + k.h - 46 * e(), linhas = 0; pal.forEach(w => { if(c.measureText(l + w).width > k.w - 10 && linhas < 2){ c.fillText(l, W / 2, ys); ys += 14 * e(); l = ""; linhas++; } l += w + " "; }); if(linhas < 3) c.fillText(l.length > 60 ? l.slice(0, 58) + "…" : l, W / 2, ys); c.fillStyle = "#FFE27A"; c.fillText(atual.ref || "", W / 2, k.y + k.h - 6 * e()); }
+    /* botões de resposta */
+    botoes().forEach(b => { const certo = estado === "resposta" && b.o.id === atual.id, errado = estado === "resposta" && escolha && b.o.id === escolha.id && !certo;
+      c.fillStyle = certo ? "#FFFFFF" : errado ? "#E8505D" : "#3E4FC9"; c.beginPath(); c.roundRect(b.x, b.y, b.w, b.h, 14); c.fill(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke();
+      c.fillStyle = certo ? "#2B2580" : "#fff"; c.font = `800 ${15 * e()}px Barlow`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b.o.nome, b.x + b.w / 2, b.y + b.h / 2); c.textBaseline = "alphabetic"; });
+    c.fillStyle = "#fff"; c.font = `800 ${15 * e()}px Barlow`; c.textAlign = "center"; c.fillText("Quem é o personagem?", W / 2, k.y - 18 * e());
+    B.efeitos(dt);
+    hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
+  }
+  novaRodada(); hud(); B.loop(quadro);
+  return { _dbg: () => ({ atual, opcoes, estado, vidas, pontos, cobertos: cobertos.length, botoes: botoes() }), parar: B.parar };
+}
+
+/* ============ 🫏 O BOM SAMARITANO (Lucas 10) ============ */
+function jogoSamaritano(palco, api){
+  const B = mjBase(palco), { ctx, S, cv } = B;
+  let pontos = 0, vidas = 3, dist = 0, etapa = 0, ang = 0, w = 0, fim = 0, cai = 0, obst = [], itens = [], proxO = 2.5, proxI = 3, pulo = 0, vpulo = 0, chegou = 0, dedoX = null, t0 = null, teclas = 0, cuidou = 0;
+  const G = mjGiro(B), e = () => Math.min(1.3, B.e()), chao = () => S.H * .74, DX = () => S.W * .34;
+  const META = () => 320 + etapa * 120, vel = () => (70 + etapa * 12) * e();
+  B.on(cv, "pointerdown", ev => { ev.preventDefault(); const p = mjToque(cv, ev); t0 = { x: p.x, t: B.t }; dedoX = p.x; });
+  B.on(cv, "pointermove", ev => { if(t0) dedoX = mjToque(cv, ev).x; });
+  B.on(window, "pointerup", () => { if(t0 && B.t - t0.t < .22 && Math.abs((dedoX || t0.x) - t0.x) < 14) passo(); t0 = null; dedoX = null; });
+  B.on(window, "keydown", ev => { if(ev.key === "ArrowLeft") teclas = -1; if(ev.key === "ArrowRight") teclas = 1; if((ev.key === " " || ev.key === "ArrowUp") && !ev.repeat){ ev.preventDefault(); passo(); } });
+  B.on(window, "keyup", ev => { if(ev.key === "ArrowLeft" || ev.key === "ArrowRight") teclas = 0; });
+  function passo(){ if(fim || cai || pulo > 0) return; vpulo = 300 * e(); pulo = .01; mjSom("vira"); }
+  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>🏠 ${Math.max(0, Math.ceil((META() - dist) / 10))} m</span>`); }
+  let hudT = 0;
+  function quadro(dt){
+    const c = ctx, W = S.W, H = S.H;
+    /* controle do equilíbrio: inclinação do celular, dedo arrastado ou setas */
+    let u = 0; const gv = G.vel(1); if(t0 && dedoX != null && Math.abs(dedoX - t0.x) > 10) u = Math.max(-1, Math.min(1, (dedoX - t0.x) / (90 * e()))); else if(gv != null) u = gv; else if(teclas) u = teclas;
+    if(!fim && !cai && !chegou){
+      dist += vel() * dt / 8;
+      const instab = 1.5 + etapa * .25, sopro = Math.sin(B.t * .9) * .25 + Math.sin(B.t * 2.3) * .12;
+      w += (instab * ang + sopro * (1 + etapa * .15) - 3.4 * u) * dt; w *= Math.pow(.35, dt); ang += w * dt;
+      if(Math.abs(ang) > .95){ cai = .01; vidas--; B.flash = 1; mjSom("dano"); mjVibra(70); B.texto(W / 2, H * .3, vidas ? "Ele caiu! Ajude-o a subir" : "Ele caiu!", "#ff8a8a", true); if(vidas <= 0) fim = .01; }
+      proxO -= dt; if(proxO <= 0){ obst.push({ x: W + 30, t: Math.random() < .5 ? "pedra" : "buraco", bateu: 0 }); proxO = Math.max(1.1, 2.6 - etapa * .2) * (.7 + Math.random() * .6); }
+      proxI -= dt; if(proxI <= 0){ itens.push({ x: W + 30, t: Math.random() < .5 ? "oleo" : "moeda", y: Math.random() < .4 ? 1 : 0 }); proxI = 2.2 + Math.random() * 2; }
+      if(dist >= META()){ chegou = .01; cuidou++; const g = 20 + etapa * 5; pontos += g; B.texto(W / 2, H * .25, `Chegou à hospedaria! +${g}`, "#FFE27A", true); mjSom("ouro"); }
+    }
+    if(cai){ cai += dt; ang += (Math.sign(ang) * 1.6 - ang) * Math.min(1, dt * 4); if(cai > 1.4 && !fim){ cai = 0; ang = 0; w = 0; } }
+    if(chegou){ chegou += dt; if(chegou > 2.4){ chegou = 0; etapa++; dist = 0; obst = []; itens = []; ang = 0; w = 0; B.texto(W / 2, H * .3, `Próximo ferido · Etapa ${etapa + 1}`, "#fff", true); mjSom("fase"); } }
+    if(pulo > 0){ vpulo -= 1100 * e() * dt; pulo += vpulo * dt; if(pulo <= 0){ pulo = 0; vpulo = 0; } }
+    const v = (fim || cai || chegou) ? 0 : vel();
+    obst.forEach(o => { o.x -= v * dt; if(!o.bateu && Math.abs(o.x - DX()) < 26 * e()){ o.bateu = 1; if(pulo < 8 * e()){ w += (Math.random() < .5 ? -1 : 1) * (1.6 + etapa * .2); B.tremor = .6; mjSom("ruim"); B.texto(DX(), chao() - 120 * e(), o.t === "pedra" ? "Pedra!" : "Buraco!", "#ff8a8a"); } else { pontos += 1; } } });
+    itens.forEach(it => { it.x -= v * dt; if(!it.pego && Math.abs(it.x - DX()) < 30 * e() && (it.y ? pulo > 10 * e() : true)){ it.pego = 1; const g = it.t === "oleo" ? 5 : 3; pontos += g; B.texto(DX(), chao() - 140 * e(), (it.t === "oleo" ? "Óleo e vinho" : "Denário") + " +" + g, "#FFE27A"); mjSom("pega"); } });
+    obst = obst.filter(o => o.x > -40); itens = itens.filter(it => it.x > -40 && !it.pego);
+    const off = dist * 8;
+    /* cenário: a descida de Jerusalém a Jericó */
+    c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 8 * B.tremor, 0);
+    const ceu = c.createLinearGradient(0, 0, 0, chao()); ceu.addColorStop(0, "#5B9BE0"); ceu.addColorStop(1, "#F6DDB0"); c.fillStyle = ceu; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,246,220,.95)"; c.beginPath(); c.arc(W * .82, H * .14, 22 * e(), 0, 7); c.fill();
+    const camada = (y0, amp, cor, par, f) => { c.fillStyle = cor; c.beginPath(); c.moveTo(0, H); for(let x = 0; x <= W; x += 6){ const xx = x + off * par; c.lineTo(x, y0 - Math.abs(Math.sin(xx / 140 + f)) * amp - Math.sin(xx / 37 + f) * amp * .15); } c.lineTo(W, H); c.fill(); };
+    camada(chao() - 70 * e(), 60 * e(), "#C9A88A", .15, 1); camada(chao() - 30 * e(), 46 * e(), "#B88E6A", .35, 3);
+    const est = c.createLinearGradient(0, chao(), 0, H); est.addColorStop(0, "#D9B884"); est.addColorStop(1, "#A88454"); c.fillStyle = est; c.fillRect(0, chao(), W, H - chao());
+    c.fillStyle = "rgba(120,80,40,.25)"; for(let i = 0; i < 14; i++){ const x = ((i * 67 - off) % (W + 40) + W + 40) % (W + 40) - 20; c.beginPath(); c.ellipse(x, chao() + 18 + (i % 3) * 14, 6, 2, 0, 0, 7); c.fill(); }
+    /* hospedaria aparecendo no fim da etapa */
+    const falta = META() - dist; if(falta < 70){ const hx = DX() + falta * 8 + 60 * e(); c.fillStyle = "#E8D2B0"; c.fillRect(hx, chao() - 90 * e(), 110 * e(), 90 * e()); c.fillStyle = "#B88E68"; c.fillRect(hx - 6, chao() - 98 * e(), 122 * e(), 10 * e()); c.fillStyle = "#6A4A2A"; c.beginPath(); c.roundRect(hx + 40 * e(), chao() - 46 * e(), 26 * e(), 46 * e(), [12, 12, 0, 0]); c.fill(); c.fillStyle = "#FFD27A"; c.fillRect(hx + 12 * e(), chao() - 70 * e(), 16 * e(), 14 * e()); c.fillRect(hx + 80 * e(), chao() - 70 * e(), 16 * e(), 14 * e()); c.fillStyle = "#4A2A10"; c.font = `800 ${11 * e()}px Barlow`; c.textAlign = "center"; c.fillText("HOSPEDARIA", hx + 55 * e(), chao() - 102 * e()); }
+    obst.forEach(o => { if(o.t === "pedra"){ const g = c.createRadialGradient(o.x - 4, chao() - 10, 2, o.x, chao() - 6, 18 * e()); g.addColorStop(0, "#D9CFC0"); g.addColorStop(1, "#7E7468"); c.fillStyle = g; c.beginPath(); c.ellipse(o.x, chao() - 6 * e(), 18 * e(), 12 * e(), 0, Math.PI, 0); c.fill(); } else { c.fillStyle = "#6A4A2A"; c.beginPath(); c.ellipse(o.x, chao() + 3, 22 * e(), 6 * e(), 0, 0, 7); c.fill(); } });
+    itens.forEach(it => { const y = chao() - 20 * e() - (it.y ? 70 * e() : 0) + Math.sin(B.t * 3 + it.x) * 3; if(it.t === "oleo"){ c.fillStyle = "#C8A040"; c.beginPath(); c.moveTo(it.x - 7, y + 10); c.quadraticCurveTo(it.x - 10, y - 4, it.x - 3, y - 8); c.lineTo(it.x + 3, y - 8); c.quadraticCurveTo(it.x + 10, y - 4, it.x + 7, y + 10); c.fill(); c.fillStyle = "#7A3A2A"; c.fillRect(it.x - 3, y - 12, 6, 5); } else { c.fillStyle = "#E8C25A"; c.beginPath(); c.arc(it.x, y, 8 * e(), 0, 7); c.fill(); c.strokeStyle = "#9A6A10"; c.lineWidth = 1.5; c.stroke(); } });
+    /* o samaritano, a jumentinha e o homem ferido */
+    const x = DX(), y = chao() - pulo, anda = v ? Math.sin(B.t * 9) : 0, s = e();
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(x, chao() + 2, 46 * s, 7 * s, 0, 0, 7); c.fill();
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = "#77737E"; [[-26, 1], [-14, -1], [16, 1], [28, -1]].forEach(([px, k]) => { c.save(); c.translate(px, -26); c.rotate(anda * .35 * k); c.fillRect(-3.5, 0, 7, 26); c.fillStyle = "#2E2A34"; c.fillRect(-4, 22, 8, 5); c.restore(); });
+    const dg = c.createLinearGradient(0, -52, 0, -22); dg.addColorStop(0, "#A8A4AE"); dg.addColorStop(1, "#6E6A76"); c.fillStyle = dg; c.beginPath(); c.ellipse(0, -36, 36, 15, 0, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(28, -44); c.quadraticCurveTo(40, -60, 50, -64); c.lineTo(58, -56); c.quadraticCurveTo(48, -46, 36, -32); c.fill(); c.fillStyle = "#5E5A66"; c.beginPath(); c.ellipse(52, -66, 4, 11, .5, 0, 7); c.ellipse(46, -68, 4, 11, .2, 0, 7); c.fill(); c.fillStyle = "#111"; c.beginPath(); c.arc(54, -58, 1.6, 0, 7); c.fill();
+    c.strokeStyle = "#4A4650"; c.lineWidth = 3; c.beginPath(); c.moveTo(-34, -40); c.quadraticCurveTo(-44, -34 + anda * 4, -42, -22); c.stroke();
+    c.fillStyle = "#C2342B"; c.beginPath(); c.roundRect(-22, -52, 44, 10, 3); c.fill();
+    /* o ferido, deitado sobre a jumentinha, balançando */
+    c.save(); c.translate(0, -50); c.rotate(ang * .9);
+    c.fillStyle = "#E8DCC4"; c.beginPath(); c.roundRect(-34, -14, 60, 16, 7); c.fill();
+    c.strokeStyle = "#FFFFFF"; c.lineWidth = 3; c.beginPath(); c.moveTo(-14, -14); c.lineTo(-10, 2); c.moveTo(4, -14); c.lineTo(8, 2); c.stroke();
+    c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(30, -8, 8, 0, 7); c.fill(); c.fillStyle = "#fff"; c.fillRect(24, -15, 13, 4); c.fillStyle = "#3A2412"; c.beginPath(); c.arc(30, -12, 8, Math.PI * 1.1, Math.PI * 1.9); c.fill();
+    c.fillStyle = "#C98B5A"; c.fillRect(-40, -8, 8, 5);
+    c.restore();
+    c.restore();
+    /* o samaritano andando ao lado, segurando a corda */
+    c.save(); c.translate(x - 66 * s, chao()); c.scale(s, s); const jb = v ? Math.abs(Math.sin(B.t * 9)) * 3 : 0;
+    c.fillStyle = "#3A2412"; c.fillRect(-7, -14, 6, 14); c.fillRect(2, -14 + jb * .3, 6, 14);
+    c.fillStyle = "#2E7A8A"; c.beginPath(); c.moveTo(-12, -12 - jb); c.lineTo(-9, -66 - jb); c.lineTo(9, -66 - jb); c.lineTo(12, -12 - jb); c.fill(); c.fillStyle = "#E8C25A"; c.fillRect(-10, -40 - jb, 20, 4);
+    c.fillStyle = "#C98B5A"; c.beginPath(); c.arc(0, -74 - jb, 9, 0, 7); c.fill(); c.fillStyle = "#F2E8D0"; c.beginPath(); c.arc(0, -76 - jb, 10, Math.PI * 1.05, Math.PI * 1.95); c.fill(); c.fillRect(-10, -78 - jb, 4, 16);
+    c.strokeStyle = "#C98B5A"; c.lineWidth = 4; c.lineCap = "round"; c.beginPath(); c.moveTo(6, -56 - jb); c.lineTo(22, -48); c.stroke();
+    c.strokeStyle = "#8A6A3A"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(22, -48); c.quadraticCurveTo(70, -40, 110, -58); c.stroke();
+    c.restore();
+    /* medidor de equilíbrio */
+    const mx = W / 2, my = H * .9, mr = 56 * e(); c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 10 * e(); c.beginPath(); c.arc(mx, my, mr, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+    c.strokeStyle = "rgba(255,120,100,.7)"; c.beginPath(); c.arc(mx, my, mr, Math.PI * 1.15, Math.PI * 1.25); c.stroke(); c.beginPath(); c.arc(mx, my, mr, Math.PI * 1.75, Math.PI * 1.85); c.stroke();
+    const a = Math.PI * 1.5 + Math.max(-1, Math.min(1, ang / .95)) * Math.PI * .35; c.fillStyle = Math.abs(ang) > .7 ? "#FF6A5A" : "#FFE27A"; c.beginPath(); c.arc(mx + Math.cos(a) * mr, my + Math.sin(a) * mr, 8 * e(), 0, 7); c.fill();
+    B.efeitos(dt); c.restore();
+    B.dica(G.g != null ? "Incline o celular para equilibrar · toque para passar por cima" : "Arraste o dedo (ou incline) para equilibrar · toque rápido para passar por cima", 5);
+    hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
+    if(fim){ fim += dt; if(fim > 1.2){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(cuidou ? "missao" : "errado"); B.faixa("Fim da viagem", `${cuidou} ferido${cuidou === 1 ? "" : "s"} levado${cuidou === 1 ? "" : "s"} à hospedaria`); api.fim(pontos, `Você levou ${cuidou} ${cuidou === 1 ? "ferido" : "feridos"} até a hospedaria.`); } }
+  }
+  hud(); B.loop(quadro);
+  return { _dbg: () => ({ ang, w, dist, vidas, pontos, etapa, obst }), _incl(v){ teclas = v; }, _passo: passo, parar: B.parar };
+}
+
 /* ============ A TELA DE JOGO (por cima de tudo) ============ */
 let MJ_ATUAL = null;
 function fecharMiniJogo(){
@@ -23112,7 +23554,7 @@ function mjComecar(J){
     hud(h){ hud.innerHTML = h; },
     fim(pts, resumo){ if(!$("mjTela") || api.acabou) return; api.acabou = true; try{ MJ_ATUAL && MJ_ATUAL.parar && MJ_ATUAL.parar(); }catch(e){} MJ_ATUAL = null; setTimeout(() => mjResultado(J, pts, resumo), 650); }
   };
-  const f = { mana: jogoMana, ovelhas: jogoOvelhas, palavra: jogoPalavra, salve: jogoSalve, memoria: jogoMemoria, versiculo: jogoVersiculo, funda: jogoFunda, jerico: jogoJerico, arca: jogoArca, pedro: jogoPedro, gideao: jogoGideao, elias: jogoElias, jonas: jogoJonas, neemias: jogoNeemias, zaqueu: jogoZaqueu, lampadas: jogoLampadas, daniel: jogoDaniel, sansao: jogoSansao, codornizes: jogoCodornizes, egito: jogoEgito, harpa: jogoHarpa, perdida: jogoPerdida }[J.id];
+  const f = { mana: jogoMana, ovelhas: jogoOvelhas, palavra: jogoPalavra, salve: jogoSalve, memoria: jogoMemoria, versiculo: jogoVersiculo, funda: jogoFunda, jerico: jogoJerico, arca: jogoArca, pedro: jogoPedro, gideao: jogoGideao, elias: jogoElias, jonas: jogoJonas, neemias: jogoNeemias, zaqueu: jogoZaqueu, lampadas: jogoLampadas, daniel: jogoDaniel, sansao: jogoSansao, codornizes: jogoCodornizes, egito: jogoEgito, harpa: jogoHarpa, perdida: jogoPerdida, josue: jogoJosue, babel: jogoBabel, rede: jogoRede, quem: jogoQuem, samaritano: jogoSamaritano }[J.id];
   MJ_ATUAL = f(palco, api);
 }
 function mjResultado(J, pts, resumo){
