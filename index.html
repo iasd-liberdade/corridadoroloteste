@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.114345">
+<meta name="versao" content="20261217.115005">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22307,7 +22307,7 @@ function jogoZaqueu(palco, api){
   B.on(window, "pointerup", () => { dedo = null; });
   /* sensor de inclinação: virar o celular para os lados move Zaqueu */
   B.on(window, "deviceorientation", ev => { if(ev.gamma == null) return; const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-    let g = ang === 90 ? ev.beta : ang === -90 || ang === 270 ? -ev.beta : ang === 180 ? -ev.gamma : ev.gamma; g = Math.max(-45, Math.min(45, g || 0)); giro = g; });
+    let g = mjInclinacao(ev, ang); g = Math.max(-45, Math.min(45, g || 0)); giro = g; });
   B.on(window, "keydown", ev => { if(ev.key === "ArrowLeft") teclas = -1; if(ev.key === "ArrowRight") teclas = 1; }); B.on(window, "keyup", ev => { if(ev.key === "ArrowLeft" || ev.key === "ArrowRight") teclas = 0; });
   function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🌳 ${Math.floor(alturaMax / 10)} m</span><span>🟣 ${figosPegos}</span>`); }
   let hudT = 0;
@@ -22434,11 +22434,19 @@ function mjPonto(cv, ev){
   if(tela && tela.classList.contains("mjg-deitado") && matchMedia("(orientation: portrait)").matches){ const r = tela.getBoundingClientRect(); let ox = 0, oy = 0, el = cv; while(el && el !== tela){ ox += el.offsetLeft; oy += el.offsetTop; el = el.offsetParent; } return { x: ev.clientY - r.top - ox, y: r.right - ev.clientX - oy }; }
   const r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top };
 }
+/* inclinação para os lados, em graus: fica certa mesmo com o celular passando da vertical ou deitado por cima
+   do rosto (β > 90°), quando o γ sozinho troca de sinal e o movimento ficava invertido */
+function mjInclinacao(ev, ang){
+  const b = ev.beta || 0, g = ev.gamma || 0, invertido = Math.cos(b * Math.PI / 180) < 0;          // celular passou da vertical (tela virada para baixo/para o rosto): o γ troca de sinal
+  const a = ((ang || 0) % 360 + 360) % 360;
+  if(a === 90) return b; if(a === 270) return -b;
+  const v = invertido ? -g : g; return a === 180 ? -v : v;
+}
 /* sensor de inclinação (mesma regra do Zaqueu: zona morta e curva suave) */
 function mjGiro(B){
   const G = { g: null };
   B.on(window, "deviceorientation", ev => { if(ev.gamma == null) return; const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-    let g = ang === 90 ? ev.beta : ang === -90 || ang === 270 ? -ev.beta : ang === 180 ? -ev.gamma : ev.gamma; G.g = Math.max(-45, Math.min(45, g || 0)); });
+    let g = mjInclinacao(ev, ang); G.g = Math.max(-45, Math.min(45, g || 0)); });
   G.vel = max => { if(G.g == null) return null; const ab = Math.max(0, Math.abs(G.g) - 4), n = Math.min(1, ab / 30); return Math.sign(G.g) * Math.pow(n, 1.6) * max; };
   return G;
 }
