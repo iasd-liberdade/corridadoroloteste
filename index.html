@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.195659">
+<meta name="versao" content="20261217.204314">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21096,7 +21096,7 @@ neemias: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <g transform="translate(140 66) rotate(30)"><path d="M-6 -8 L6 -8 L0 4z" fill="#C9CED6"/><rect x="-1.2" y="3" width="2.4" height="10" rx="1" fill="#6B4423"/></g>
 </svg>`,
 
-zaqueu: `<span class="mjcapa-foto"><img src="img/zaqueu/capa.webp?v=1" alt="" decoding="async"></span>`,
+zaqueu: `<span class="mjcapa-foto"><img src="img/zaqueu/capa.webp?v=2" alt="" decoding="async"></span>`,
 
 lampadas: `<svg viewBox="0 0 160 96" class="mjcapa"><defs>
 <linearGradient id="clC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0E2A"/><stop offset="1" stop-color="#3A2E4E"/></linearGradient>
@@ -22420,11 +22420,11 @@ function jogoNeemias(palco, api){
 }
 
 /* ============ 🌳 ZAQUEU NA FIGUEIRA (Lucas 19) ============ */
-const ZQ_IMGS = ["ceu", "tronco", "galho1", "galho2", "seco", "figo", "folhagem", "multidao", "pomba", "zq_pula", "zq_cai", "pomba_asas"];
+const ZQ_IMGS = ["ceu", "ceu2", "tronco", "galho1", "galho2", "seco", "seco_quebra", "figo", "folhagem", "multidao", "pomba", "pomba_asas", "zq_pe", "zq_agacha", "zq_pula", "zq_topo", "zq_cai", "zq_pousa"];
 let _zqImg = null;
 function zqImagens(){
   if(_zqImg) return _zqImg; const o = { ok: 0 };
-  o.pronto = Promise.all(ZQ_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/zaqueu/" + n + ".webp?v=1"; }))).then(() => { o.ok = 1; return o; });
+  o.pronto = Promise.all(ZQ_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/zaqueu/" + n + ".webp?v=2"; }))).then(() => { o.ok = 1; return o; });
   return (_zqImg = o);
 }
 function jogoZaqueu(palco, api){
@@ -22472,8 +22472,10 @@ function jogoZaqueu(palco, api){
       const im = IM.ceu, k = Math.max(W / im.width, H / im.height), iw = im.width * k, ih = im.height * k, desce = Math.min(ih * .55, -cam * .12), iy = H - ih + desce;
       const alt = Math.min(1, alturaMax / (6000 * e())), topo = c.createLinearGradient(0, 0, 0, Math.max(1, iy + ih * .2));
       topo.addColorStop(0, `rgb(${Math.round(110 - alt * 60)},${Math.round(160 - alt * 55)},${Math.round(212 - alt * 25)})`); topo.addColorStop(1, "rgb(158,189,212)");
-      c.fillStyle = topo; c.fillRect(0, 0, W, H); c.drawImage(im, (W - iw) / 2, iy, iw, ih);
-      if(iy > -80){ const em = c.createLinearGradient(0, iy, 0, iy + 90); em.addColorStop(0, "rgb(158,189,212)"); em.addColorStop(1, "rgba(158,189,212,0)"); c.fillStyle = em; c.fillRect(0, iy - 1, W, 91); }
+      c.fillStyle = topo; c.fillRect(0, 0, W, H);
+      if(IM.ceu2 && iy > 0){ /* céu aberto com nuvens, repetindo para cima */ const c2 = IM.ceu2, th = W * c2.height / c2.width; for(let y = iy - th; y > -th; y -= th - 1) c.drawImage(c2, 0, y, W, th); }
+      c.drawImage(im, (W - iw) / 2, iy, iw, ih);
+      if(iy > -80){ const cor = IM.ceu2 ? "121,214,246" : "158,189,212", em = c.createLinearGradient(0, iy, 0, iy + 140); em.addColorStop(0, `rgb(${cor})`); em.addColorStop(1, `rgba(${cor},0)`); c.fillStyle = em; c.fillRect(0, iy - 1, W, 141); }
       if(alt > 0){ c.fillStyle = `rgba(40,60,130,${alt * .35})`; c.fillRect(0, 0, W, H); }
     } else { const ceu = c.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, "rgb(70,140,220)"); ceu.addColorStop(1, "#F8E7C2"); c.fillStyle = ceu; c.fillRect(0, 0, W, H); }
     /* pombas passando ao longe */
@@ -22503,9 +22505,10 @@ function jogoZaqueu(palco, api){
     /* galhos pintados: a ponta grossa fica sempre virada para o tronco */
     galhos.forEach(g => { if(g.chao) return; const im = g.seco ? IM.seco : IM["galho" + (g.v || 1)];
       if(!im){ c.save(); c.translate(g.x, g.y + (g.quebra ? g.quebra * g.quebra * 400 : 0)); if(g.quebra) c.rotate(g.quebra * 2); c.fillStyle = g.seco ? "#9C8A6A" : "#6B4423"; c.fillRect(-g.w / 2, 0, g.w, 8); c.restore(); return; }
-      const w = g.w * 1.55, h = w * im.height / im.width, topo = (g.seco ? .4 : .44) * h, vira = g.x < W / 2 ? -1 : 1;
+      const w = g.w * (g.seco ? 1.45 : 1.55), h = w * im.height / im.width, topo = (g.seco ? .3 : .435) * h, vira = g.x < W / 2 ? -1 : 1;
       if(g.quebra){ /* o galho seco racha no meio e as duas metades caem girando */
-        const q = g.quebra, cai = q * q * 420; [[-1, 0], [1, im.width / 2]].forEach(([lado, sx]) => { const sw = im.width / 2; c.save(); c.globalAlpha = Math.max(0, 1 - q); c.translate(g.x + lado * q * 30, g.y + cai); c.rotate(lado * q * 1.6); c.scale(vira, 1); c.drawImage(im, sx, 0, sw, im.height, -w / 2 + (sx / im.width) * w, -topo, w / 2, h); c.restore(); });
+        const q = g.quebra, cai = q * q * 420, qi = IM.seco_quebra || im; if(q < .12){ c.save(); c.translate(g.x, g.y); c.scale(vira, 1); c.drawImage(qi, -w / 2, -topo, w, h); c.restore(); return; }
+        [[-1, 0], [1, qi.width / 2]].forEach(([lado, sx]) => { const sw = qi.width / 2, im = qi; c.save(); c.globalAlpha = Math.max(0, 1 - q); c.translate(g.x + lado * q * 30, g.y + cai); c.rotate(lado * q * 1.6); c.scale(vira, 1); c.drawImage(im, sx, 0, sw, im.height, -w / 2 + (sx / im.width) * w, -topo, w / 2, h); c.restore(); });
         return; }
       c.save(); c.translate(g.x, g.y); c.scale(vira, 1); c.drawImage(im, -w / 2, -topo, w, h); c.restore();
       if(g.move){ c.fillStyle = "rgba(255,255,255,.8)"; c.font = `bold ${Math.round(13 * e())}px Barlow`; c.textAlign = "center"; c.fillText("⇆", g.x, g.y + h * .5); } });
@@ -22513,8 +22516,8 @@ function jogoZaqueu(palco, api){
       if(IM.figo){ const h = 24 * e(), w = h * IM.figo.width / IM.figo.height; c.save(); c.shadowColor = "rgba(255,230,140,.8)"; c.shadowBlur = 10 + Math.sin(B.t * 4 + f.x) * 4; c.drawImage(IM.figo, f.x - w / 2, y - h / 2, w, h); c.restore(); }
       else { c.fillStyle = "#5E2A78"; c.beginPath(); c.ellipse(f.x, y, 8 * e(), 10 * e(), 0, 0, 7); c.fill(); } });
     /* Zaqueu: braços para cima quando sobe, braços abertos quando desce */
-    const am = P.amassa, zq = P.vy < 60 ? IM.zq_pula : IM.zq_cai; c.save(); c.translate(P.x, P.y); c.scale(1 + am * .15, 1 - am * .15);
-    if(zq){ const h = 76 * e(), iw = h * zq.width / zq.height; if(P.vx < -20) c.scale(-1, 1); c.rotate(Math.max(-.15, Math.min(.15, Math.abs(P.vx) / 3000))); c.drawImage(zq, -iw / 2, -h, iw, h); }
+    const am = P.amassa, zq = am > .45 && IM.zq_agacha ? IM.zq_agacha : am > .12 && IM.zq_pousa ? IM.zq_pousa : P.vy < -380 ? IM.zq_pula : P.vy < 160 && IM.zq_topo ? IM.zq_topo : P.vy < 60 ? IM.zq_pula : IM.zq_cai; c.save(); c.translate(P.x, P.y); c.scale(1 + am * .15, 1 - am * .15);
+    if(zq){ const h = (IM.zq_topo ? 84 : 76) * e(), iw = h * zq.width / zq.height; if(P.vx < -20) c.scale(-1, 1); c.rotate(Math.max(-.15, Math.min(.15, Math.abs(P.vx) / 3000))); c.drawImage(zq, -iw / 2, -h, iw, h); }
     else if(boneco && boneco.img){ const h = 64 * e(), im = boneco.img, iw = h * im.width / im.height; if(P.vx < -20) c.scale(-1, 1); c.drawImage(im, -iw / 2, -h, iw, h); }
     else { const h = 64 * e(); c.fillStyle = "#7B5CE0"; c.beginPath(); c.roundRect(-14, -h, 28, h, 10); c.fill(); }
     c.restore();
