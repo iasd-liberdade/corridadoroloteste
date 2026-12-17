@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.132053">
+<meta name="versao" content="20261217.132408">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22292,7 +22292,10 @@ function jogoZaqueu(palco, api){
   const pBon = mjBoneco().then(b => { boneco = b; });
   function galho(y){ const w = (70 + Math.random() * 40) * e(); const alt = -y / e(); const seco = alt > 800 && Math.random() < Math.min(.3, alt / 8000); const move = alt > 1500 && !seco && Math.random() < Math.min(.35, alt / 9000);
     const g = { x: w / 2 + Math.random() * (S.W - w), y, w, seco, move, vx: move ? (Math.random() < .5 ? -1 : 1) * 70 * e() : 0, quebra: 0 }; galhos.push(g);
-    if(!seco && Math.random() < .22) figos.push({ x: g.x + (Math.random() - .5) * w * .5, y: y - 26 * e() }); }
+    if(!seco && Math.random() < .22) figos.push({ x: g.x + (Math.random() - .5) * w * .5, y: y - 26 * e() });
+    /* todo galho seco ganha um galho firme na mesma altura, do outro lado: sempre existe caminho para subir */
+    if(seco){ const w2 = (70 + Math.random() * 30) * e(), lado = g.x < S.W / 2 ? 1 : -1; const x2 = Math.max(w2 / 2, Math.min(S.W - w2 / 2, g.x + lado * (S.W * .3 + Math.random() * S.W * .25)));
+      galhos.push({ x: x2, y: y + (Math.random() * 16 - 8) * e(), w: w2, seco: false, move: false, vx: 0, quebra: 0 }); } }
   function iniciar(){ galhos = []; figos = []; const base = S.H * .9; galhos.push({ x: S.W / 2, y: base, w: S.W * 1.2, chao: 1, quebra: 0 }); P.x = S.W / 2; P.y = base; P.vy = PULO(); topoGerado = base;
     while(topoGerado > -S.H){ topoGerado -= (60 + Math.random() * 50) * e(); galho(topoGerado); } }
   iniciar();
