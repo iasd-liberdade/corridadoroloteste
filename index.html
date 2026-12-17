@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.123743">
+<meta name="versao" content="20261217.125714">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -4004,6 +4004,7 @@ svg.mjcapa *{transform-box:fill-box}
 .cr-rede{transform-origin:50% 0;animation:crR 2.4s ease-in-out infinite}@keyframes crR{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}.cr-p1{animation:cdL1 2s ease-in-out infinite}.cr-p2{animation:cnBal 3s ease-in-out infinite}
 .cq-tiles rect{animation:cqT 3s ease-in-out infinite}.cq-tiles .t2{animation-delay:-1s}.cq-tiles .t3{animation-delay:-2s}@keyframes cqT{0%,60%{opacity:1}75%,95%{opacity:0}100%{opacity:1}}.cq-int{animation:ceFeixe 1.4s ease-in-out infinite}
 .cs-ferido{transform-origin:50% 100%;animation:csF 1.4s ease-in-out infinite alternate}@keyframes csF{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.cs-bal{animation:csB 1.4s ease-in-out infinite alternate}@keyframes csB{from{transform:translateX(-10px)}to{transform:translateX(10px)}}.cs-burro{animation:cpPedro .6s ease-in-out infinite}
+.rd-missao img{height:18px;width:auto;vertical-align:-4px;margin-right:4px}
 .mjg-h-oracao::before{content:"Oração"!important}.mjg-h-oracao i{background:linear-gradient(90deg,#FFE9A0,#FFB547)!important}
 .mjg-h-pedras{letter-spacing:1px;color:#D9D9D9}.mjg-h-pedras i{font-style:normal;opacity:.25}
 .mjg-h-fe{width:74px;height:20px;padding:0!important;overflow:hidden;position:relative}.mjg-h-fe::before{content:"Fé";position:absolute;left:8px;top:2px;font-size:11px;z-index:1}
@@ -23275,7 +23276,7 @@ function jogoBabel(palco, api){
 
 /* ============ 🎣 A REDE DE PEDRO (Lucas 5 · João 21) — jogo deitado ============ */
 /* imagens pintadas do jogo (img/rede/): céu, fundo do lago, barco, os 4 pescadores (2 poses), os peixes e a gaivota */
-const RD_IMGS = ["ceu", "lago", "barco", "gaivota", "peixe_tilapia", "peixe_sardinha", "peixe_barbo", "peixe_dourado", "pedro_a", "pedro_b", "andre_a", "andre_b", "tiago_a", "tiago_b", "joao_a", "joao_b"];
+const RD_IMGS = ["ceu", "lago", "barco", "gaivota", "gaivota_asas", "peixe_tilapia", "peixe_sardinha", "peixe_barbo", "peixe_dourado", "pedro_a", "pedro_b", "andre_a", "andre_b", "tiago_a", "tiago_b", "joao_a", "joao_b"];
 let _rdImg = null;
 function rdImagens(){
   if(_rdImg) return _rdImg; const o = { ok: 0 };
@@ -23351,7 +23352,7 @@ function jogoRede(palco, api){
     const y = sup() + 24 * e() + (fundo() - sup() - 70 * e()) * prof, dir = lado || (Math.random() < .5 ? 1 : -1), v = T.vel * e() * (1 + (DUR - tempo) / DUR * .7) * (.85 + Math.random() * .3);
     for(let i = 0; i < n; i++){ peixes.push({ k, x: dir > 0 ? -40 - i * (k === "sard" ? 14 : 30) * e() - Math.random() * 10 : S.W + 40 + i * (k === "sard" ? 14 : 30) * e() + Math.random() * 10, y: y + (Math.random() - .5) * (k === "sard" ? 34 : 24) * e(), v: v * dir, base: v * dir, f: Math.random() * 6, susto: 0, dy: 0 }); }
   }
-  function novaMissao(){ const ks = ["sard", "tila", "barb"], k = ks[Math.floor(Math.random() * ks.length)], n = k === "sard" ? 8 + Math.floor(Math.random() * 5) : k === "tila" ? 4 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 2); missao = { k, n, tem: 0 }; }
+  function novaMissao(){ const ks = ["sard", "tila", "barb"], k = ks[Math.floor(Math.random() * ks.length)], n = k === "sard" ? 8 + Math.floor(Math.random() * 5) : k === "tila" ? 4 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 2); missao = { k, n, tem: 0, t0: B.t }; }
   novaMissao();
   /* ---------- controles ---------- */
   B.on(cv, "pointerdown", ev => { ev.preventDefault(); if(fim || puxando) return; dedo = true; alvoX = mjPonto(cv, ev).x; try{ cv.setPointerCapture(ev.pointerId); }catch(x){} });
@@ -23375,7 +23376,7 @@ function jogoRede(palco, api){
   }
   function hud(){
     const peso = dedo && !puxando ? peixes.filter(naRede).reduce((s, p) => s + TIPOS[p.k].peso, 0) : 0;
-    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🕸️ ${redes}</span>${dedo ? `<span style="color:${peso > CAP ? "#FF8A8A" : peso > CAP * .75 ? "#FFE27A" : "#fff"}">${peso.toFixed(1).replace(".0", "")}/${CAP} kg</span>` : missao ? `<span>🎯 ${missao.tem}/${missao.n} ${TIPOS[missao.k].nome}</span>` : ""}${mjTempoHud(tempo, DUR)}`);
+    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🕸️ ${redes}</span>${dedo ? `<span style="color:${peso > CAP ? "#FF8A8A" : peso > CAP * .75 ? "#FFE27A" : "#fff"}">${peso.toFixed(1).replace(".0", "")}/${CAP} kg</span>` : missao ? `<span class="rd-missao"><img src="img/rede/${RD_PX[missao.k][0]}.webp?v=1" alt="" onerror="this.remove()">${missao.tem}/${missao.n} ${TIPOS[missao.k].nome}</span>` : ""}${mjTempoHud(tempo, DUR)}`);
   }
   let hudT = 0;
   /* ---------- desenhos dos peixes ---------- */
@@ -23500,9 +23501,13 @@ function jogoRede(palco, api){
     c.globalCompositeOperation = "source-over"; if(!pint){ c.fillStyle = "#FFF4D8"; c.beginPath(); c.arc(sx, sy, 15 * e(), 0, 7); c.fill(); }
     if(tp > 0){ c.fillStyle = `rgba(30,36,60,${tp * .55})`; c.fillRect(0, 0, W, sp + 4); }
     /* gaivotas */
-    gaivotas.forEach(g => { if(IM.gaivota){ g.x += g.v * dt; if(g.x > W + 40) g.x = -40; /* planando, como as gaivotas fazem: sobe e desce devagar no vento e inclina o corpo na direção do movimento (sem esticar a imagem) */
-        const w = 34 * e(), h = w * IM.gaivota.height / IM.gaivota.width, t = B.t * .9 + g.f, dy = Math.sin(t) * 7 * e() + Math.sin(t * 2.3) * 2 * e(), vy = Math.cos(t) * 7 * e() * .9;
-        c.save(); c.translate(g.x, g.y + dy); c.rotate(Math.atan2(vy, g.v) * .9 + Math.sin(t * .5) * .05); c.drawImage(IM.gaivota, -w / 2, -h / 2, w, h); c.restore(); return; }
+    gaivotas.forEach(g => { if(IM.gaivota_asas || IM.gaivota){ g.x += g.v * dt; if(g.x > W + 40) g.x = -40;
+        /* bate as asas umas vezes e depois plana, como uma gaivota de verdade */
+        const t = B.t * .9 + g.f, dy = Math.sin(t) * 6 * e() + Math.sin(t * 2.3) * 2 * e(), vy = Math.cos(t) * 6 * e() * .9, ciclo = (B.t + g.f * 2) % 3.4, batendo = ciclo < 1.3;
+        c.save(); c.translate(g.x, g.y + dy - (batendo ? Math.sin(ciclo / 1.3 * Math.PI) * 4 * e() : 0)); c.rotate(Math.atan2(vy, g.v) * .9 + Math.sin(t * .5) * .05);
+        if(IM.gaivota_asas){ const im = IM.gaivota_asas, fw = im.width / 3, w = 40 * e(), h = w * im.height / fw, q = batendo ? [0, 1, 2, 1][Math.floor(ciclo * 11) % 4] : 1; c.drawImage(im, q * fw, 0, fw, im.height, -w / 2, -h / 2, w, h); }
+        else { const w = 34 * e(), h = w * IM.gaivota.height / IM.gaivota.width; c.drawImage(IM.gaivota, -w / 2, -h / 2, w, h); }
+        c.restore(); return; }
       g.x += g.v * dt; if(g.x > W + 30) g.x = -30; const asa = Math.sin(B.t * 6 + g.f) * 4 * e(); c.strokeStyle = "rgba(40,30,50,.7)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.x - 9 * e(), g.y - asa); c.quadraticCurveTo(g.x - 4 * e(), g.y - 3 * e(), g.x, g.y); c.quadraticCurveTo(g.x + 4 * e(), g.y - 3 * e(), g.x + 9 * e(), g.y - asa); c.stroke(); });
     /* debaixo d'água */
     c.drawImage(fundoCv, 0, Math.round(sp * S.dpr), fundoCv.width, fundoCv.height - Math.round(sp * S.dpr), 0, sp, W, H - sp);
@@ -23540,6 +23545,13 @@ function jogoRede(palco, api){
     barcoDesenho(c);
     if(tp > 0){ c.strokeStyle = `rgba(200,215,255,${tp * .4})`; c.lineWidth = 1; c.beginPath(); chuva.forEach(r => { r.y += r.v * dt; r.x -= dt * .3; if(r.y > 1){ r.y = 0; r.x = Math.random() * 1.2; } c.moveTo(r.x * W, r.y * H); c.lineTo(r.x * W - 6, r.y * H + 14); }); c.stroke(); }
     const vg = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .7); vg.addColorStop(0, "rgba(0,10,30,0)"); vg.addColorStop(1, "rgba(0,10,30,.35)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    /* cartão do pedido, com a figura do peixe */
+    if(missao){ const pim = IM[RD_PX[missao.k][0]], novo = Math.max(0, 1 - (B.t - (missao.t0 || 0)) / 1.2), esc = 1 + novo * .25, cw = 128 * e(), ch = 40 * e(), cx = 10 * e(), cy = 10 * e();
+      c.save(); c.translate(cx + cw / 2, cy + ch / 2); c.scale(esc, esc); c.translate(-cw / 2, -ch / 2);
+      c.fillStyle = "rgba(20,30,60,.62)"; c.beginPath(); c.roundRect(0, 0, cw, ch, ch / 2); c.fill(); c.strokeStyle = novo > 0 ? `rgba(255,226,122,${.5 + novo * .5})` : "rgba(255,255,255,.25)"; c.lineWidth = 1.5; c.stroke();
+      if(pim){ const w = 46 * e(), h = w * pim.height / pim.width; rdPeixeImg(c, pim, 8 * e() + w / 2, ch / 2, w, 1, B.t * 6, 1.4 * e()); }
+      c.fillStyle = "#FFE27A"; c.font = `900 ${15 * e()}px Barlow`; c.textAlign = "left"; c.fillText(`${missao.tem}/${missao.n}`, 60 * e(), ch * .52); c.fillStyle = "#fff"; c.font = `700 ${10 * e()}px Barlow`; c.fillText(TIPOS[missao.k].nome, 60 * e(), ch * .82);
+      c.fillStyle = "#FFE27A"; c.font = `900 ${12 * e()}px Barlow`; c.fillText("🎯", cw - 20 * e(), ch * .62); c.restore(); }
     B.efeitos(dt); c.restore();
     B.dica("Segure para descer a rede · arraste para mover o barco · solte para puxar", 5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
