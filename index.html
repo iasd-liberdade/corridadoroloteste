@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.234916">
+<meta name="versao" content="20261217.002932">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -3993,7 +3993,7 @@ svg.mjcapa *{transform-box:fill-box}
 .cs-pedra{animation:cjCai 1.4s ease-in infinite}
 .cq-a1{animation:cqC 1.8s linear infinite}.cq-a2{animation:cqC 1.8s linear -.6s infinite}.cq-a3{animation:cqC 1.8s linear -1.2s infinite}.cq-p{animation:cqC 2.2s linear -.3s infinite}@keyframes cqC{from{transform:translateY(-26px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(40px);opacity:0}}
 .cq-cesto{animation:cqCe 2.4s ease-in-out infinite}@keyframes cqCe{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
-.ce-fam{animation:cpPedro .5s ease-in-out infinite}.ce-sold{transform-origin:50% 100%;animation:ceSold 2s ease-in infinite}@keyframes ceSold{from{transform:scale(.6) translate(-6px,-8px);opacity:0}20%{opacity:1}to{transform:scale(1.6) translate(10px,14px);opacity:0}}
+.cf-fam{animation:cpPedro .5s ease-in-out infinite}.ce-sold{transform-origin:50% 100%;animation:ceSold 2s ease-in infinite}@keyframes ceSold{from{transform:scale(.6) translate(-6px,-8px);opacity:0}20%{opacity:1}to{transform:scale(1.6) translate(10px,14px);opacity:0}}
 .ch-n1{animation:chN 1.8s linear infinite}.ch-n2{animation:chN 1.8s linear -.6s infinite}.ch-n3{animation:chN 1.8s linear -1.2s infinite}@keyframes chN{from{transform:translateY(-24px);opacity:0}20%{opacity:1}80%{opacity:1}to{transform:translateY(24px);opacity:0}}
 .ch-cordas path{animation:chCo .25s linear infinite alternate}.ch-cordas path:nth-child(2){animation-delay:.1s}@keyframes chCo{from{transform:translateX(-.6px)}to{transform:translateX(.6px)}}
 .cv-lupa{animation:cvL 3s ease-in-out infinite}@keyframes cvL{0%,100%{transform:translate(-40px,-6px)}45%,70%{transform:translate(0,0)}}
@@ -20812,8 +20812,8 @@ const MJ_JOGOS = [
     como: ["O jogo é deitado: vire o celular.", "Toque no lado ESQUERDO e no DIREITO da tela, alternando, o mais rápido que puder. Cada toque certo vale 1 ponto.", "Tocar duas vezes no mesmo lado tira força. A força também cai sozinha se você parar.", "Encha a barra 3 vezes e o templo cai: +20 e +6 segundos. Cada templo novo é mais pesado."], deitado: true, dur: "30 s" },
   { id: "codornizes", nome: "As Codornizes", aba: "Codornizes", ic: "🐦", sub: "Pegue as aves no cesto", ref: "Números 11", cor: ["#E09A4A", "#8A4A1E"], meta: 50, max: 3000,
     como: ["Incline o celular para os lados para mover o cesto (sem sensor, arraste o dedo; no computador, ← →).", "Cada codorniz vale 1. A dourada vale 5.", "Fuja das pedras: cada uma tira um ❤️.", "A cada 20 segundos caem mais coisas, e mais rápido."], giro: true, dur: "3 vidas" },
-  { id: "egito", nome: "Fuga para o Egito", aba: "Egito", ic: "🐴", sub: "Leve Maria, José e o bebê em segurança", ref: "Mateus 2", cor: ["#E8B850", "#B5651E"], meta: 80, max: 5000,
-    como: ["Deslize o dedo (ou toque no lado) para trocar de caminho: são 3 caminhos.", "Desvie dos soldados de Herodes, das pedras e dos cactos. Cada batida tira um ❤️.", "Pegue as estrelas: +5.", "A viagem não acaba e fica cada vez mais rápida."], dur: "3 vidas" },
+  { id: "egito", nome: "Fuga para o Egito", aba: "Egito", ic: "🐴", sub: "Leve Maria, José e o bebê em segurança", ref: "Mateus 2:13-15", cor: ["#E8B850", "#B5651E"], meta: 150, max: 20000,
+    como: ["Deslize para os lados para trocar de caminho (são 3). Deslize para CIMA para pular e para BAIXO para abaixar. Também dá para tocar: em cima pula, embaixo à esquerda/direita troca de caminho.", "Desvie dos soldados de Herodes (alguns andam de um caminho para o outro), da carroça que ocupa dois caminhos e do carro de guerra que vem correndo (o ! vermelho avisa).", "Pule pedras, troncos e poças. Abaixe-se nas faixas baixas.", "Pegue estrelas (seguidas valem mais), os presentes dos magos (+15), o cântaro de água (+❤), o anjo (protege por 7 s) e a estrela-guia (atrai as estrelas).", "A viagem passa por Belém, deserto, oásis, Egito e chega ao Nilo, do amanhecer à noite. A cada etapa fica mais rápido e os pontos multiplicam."], dur: "3 vidas" },
   { id: "harpa", nome: "A Harpa de Davi", aba: "Harpa", ic: "🎵", sub: "Toque para acalmar o rei Saul", ref: "1 Samuel 16", cor: ["#9B5CFF", "#4A1E8A"], meta: 80, max: 3000,
     como: ["As notas descem pelas cordas da harpa. Toque na corda quando a nota chegar no círculo.", "No tempo certo é Perfeito (+3). Acertos seguidos valem mais.", "Errar ou deixar passar deixa Saul nervoso (a barra no alto). Se encher, ele atira a lança e acaba.", "A música fica cada vez mais rápida, e às vezes vêm duas notas juntas."], dur: "sem fim" },
   { id: "perdida", nome: "A Ovelha Perdida", aba: "Perdida", ic: "🔍", sub: "Ache a ovelha escondida", ref: "Lucas 15", cor: ["#4C9BD4", "#2A4F9A"], meta: 60, max: 2000,
@@ -22599,101 +22599,323 @@ function jogoCodornizes(palco, api){
   return { _dbg: () => ({ itens, vidas, pontos, P }), parar: B.parar };
 }
 
-/* ============ 🐴 FUGA PARA O EGITO (Mateus 2) ============ */
+/* ============ 🐴 FUGA PARA O EGITO (Mateus 2:13-15) — corrida em 3D ============ */
 function jogoEgito(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
-  let pontos = 0, vidas = 3, dist = 0, obst = [], prox = 1.2, fim = 0, estrelas = 0, inv = 0, faixas = 0, palmas = [], toque0 = null, nivel = 1;
-  const P = { lane: 0, x: 0, pulo: 0 };
-  const e = () => Math.min(1.3, B.e()), hor = () => S.H * .34, base = () => S.H * 1.02, ZL = 16;
-  const vel = () => 5 + B.t * .06;
-  const proj = (lane, z) => { const s = 1 / z, y = hor() + (base() - hor()) * s; return { x: S.W / 2 + lane * S.W * .34 * s, y, s }; };
-  for(let i = 0; i < 10; i++) palmas.push({ lado: i % 2 ? 1 : -1, z: 1 + i * 1.5 });
+  /* ---------- estado ---------- */
+  const PZ = 1.35, ZL = 18, LANE = .42;
+  let pontos = 0, bonus = 0, vidas = 3, dist = 0, estrelas = 0, presentes = 0, fim = 0, inv = 0, nivelAnt = -1, faixa0 = 0, combo = 0, comboT = 0;
+  let batidas = [], objs = [], props = [], proxSeg = 0, proxProp = 0, escudo = 0, ima = 0, aviso = [], camX = 0, banner = null, poeiraT = 0;
+  const P = { lane: 0, x: 0, alt: 0, va: 0, agacha: 0, bob: 0 };
+  const e = () => Math.min(1.35, B.e()), hor = () => S.H * .37, base = () => S.H * 1.05;
+  const vel = () => 6 + Math.sqrt(dist) * .12;
+  const mult = () => 1 + Math.floor(dist / 600);
+  const ETAPAS = [
+    { nome: "Saindo de Belém", ceu: ["#2B2F6E", "#F2A07A", "#FFD9A8"], chao: ["#E3C490", "#C9A06A"] },
+    { nome: "Deserto da Judeia", ceu: ["#3C7CD0", "#9CC8EE", "#F6E2B8"], chao: ["#E8C890", "#CDA066"] },
+    { nome: "Oásis no caminho", ceu: ["#3A88D8", "#A6D2F0", "#F4E6C0"], chao: ["#E0C48A", "#BF9A62"] },
+    { nome: "Estrada do Sul", ceu: ["#4A6AB8", "#F0B070", "#FFDCA0"], chao: ["#E4B880", "#C48E58"] },
+    { nome: "Terra do Egito", ceu: ["#3A2E6E", "#D9708A", "#F8B878"], chao: ["#D9AA70", "#B07C48"] },
+    { nome: "Às margens do Nilo", ceu: ["#0C1236", "#283A7A", "#6A6AA0"], chao: ["#9C8A6A", "#6A5A40"] }
+  ];
+  const ETAPA_M = 550;
+  const etapa = () => Math.floor(dist / ETAPA_M), frac = () => (dist % ETAPA_M) / ETAPA_M;
+  const et = i => ETAPAS[i % ETAPAS.length];
+  /* ---------- projeção ---------- */
+  const proj = (x, z, alt) => { const s = 1 / z, y = hor() + (base() - hor()) * s; return { x: S.W / 2 + camX * S.W * s + x * S.W * LANE * s, y: y - (alt || 0) * s * PZ * e(), s: s * PZ * e() }; };
+  /* ---------- controles: deslizar (←→ trocam de caminho, ↑ pula, ↓ abaixa) e toques ---------- */
+  let t0 = null;
   function mudar(d){ if(fim) return; const n = Math.max(-1, Math.min(1, P.lane + d)); if(n !== P.lane){ P.lane = n; mjSom("vira"); } }
-  B.on(cv, "pointerdown", ev => { toque0 = mjToque(cv, ev); });
-  B.on(cv, "pointerup", ev => { if(!toque0) return; const p = mjToque(cv, ev), dx = p.x - toque0.x; if(Math.abs(dx) > 28) mudar(dx > 0 ? 1 : -1); else mudar(p.x < S.W / 2 ? -1 : 1); toque0 = null; });
-  B.on(window, "keydown", ev => { if(ev.key === "ArrowLeft"){ ev.preventDefault(); mudar(-1); } if(ev.key === "ArrowRight"){ ev.preventDefault(); mudar(1); } });
-  function linha(){ const livres = [-1, 0, 1].sort(() => Math.random() - .5), n = B.t > 25 && Math.random() < .45 ? 2 : 1;
-    for(let i = 0; i < n; i++) obst.push({ lane: livres[i], z: ZL, tipo: Math.random() < Math.min(.55, .3 + B.t / 200) ? "soldado" : Math.random() < .5 ? "pedra" : "cacto" });
-    if(Math.random() < .5) obst.push({ lane: livres[2], z: ZL + .01, tipo: "estrela" }); }
-  function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>${Math.floor(dist)} m</span>`); }
+  function pular(){ if(fim || P.alt > 1) return; P.va = 620; P.agacha = 0; mjSom("pega"); for(let i = 0; i < 6; i++) poeira(); }
+  function abaixar(){ if(fim) return; if(P.alt > 1) P.va = -700; P.agacha = .7; mjSom("ruim"); }
+  B.on(cv, "pointerdown", ev => { ev.preventDefault(); t0 = Object.assign(mjToque(cv, ev), { t: performance.now() }); });
+  B.on(cv, "pointerup", ev => { if(!t0) return; const p = mjToque(cv, ev), dx = p.x - t0.x, dy = p.y - t0.y; t0 = null;
+    if(Math.max(Math.abs(dx), Math.abs(dy)) > 26){ if(Math.abs(dx) > Math.abs(dy)) mudar(dx > 0 ? 1 : -1); else if(dy < 0) pular(); else abaixar(); }
+    else { if(p.y < S.H * .45) pular(); else mudar(p.x < S.W / 2 ? -1 : 1); } });
+  B.on(window, "keydown", ev => { const k = ev.key; if(k === "ArrowLeft" || k === "a"){ ev.preventDefault(); mudar(-1); } if(k === "ArrowRight" || k === "d"){ ev.preventDefault(); mudar(1); } if(k === "ArrowUp" || k === " " || k === "w"){ ev.preventDefault(); pular(); } if(k === "ArrowDown" || k === "s"){ ev.preventDefault(); abaixar(); } });
+  /* ---------- geração do caminho (sempre há uma saída) ---------- */
+  const add = o => objs.push(Object.assign({ z: ZL, x: o.lane, vx: 0, pego: 0, f: Math.random() * 6 }, o));
+  function fileiraEstrelas(lane, n, arco, z0){ for(let i = 0; i < n; i++) add({ tipo: "estrela", lane, z: (z0 || ZL) + i * .55, alt: arco ? Math.sin(i / (n - 1) * Math.PI) * 110 : 26 }); }
+  function segmento(){
+    const nv = etapa(), r = Math.random(), lanes = [-1, 0, 1].sort(() => Math.random() - .5);
+    const podeBiga = nv >= 2, podeMarcha = nv >= 1, podeCarroca = nv >= 1, podeGalho = nv >= 1;
+    if(r < .16){                       /* pedras/troncos em todas: tem que pular */
+      const t = Math.random() < .5 ? "pedras" : "tronco"; [-1, 0, 1].forEach(l => add({ tipo: t, lane: l, baixo: 1 })); fileiraEstrelas(lanes[0], 5, true, ZL - 1.1);
+    } else if(r < .26 && podeGalho){  /* galho/faixa baixa: tem que abaixar ou trocar */
+      add({ tipo: "galho", lane: lanes[0], alto: 1 }); add({ tipo: "galho", lane: lanes[1], alto: 1 }); fileiraEstrelas(lanes[2], 5, false);
+    } else if(r < .4 && podeCarroca){  /* carroça ocupa dois caminhos */
+      const l = Math.random() < .5 ? -1 : 0; add({ tipo: "carroca", lane: l + .5, largo: 1 }); fileiraEstrelas(l === -1 ? 1 : -1, 6, false);
+    } else if(r < .52 && podeBiga){    /* carro de guerra vem correndo */
+      add({ tipo: "biga", lane: lanes[0], extra: 5 + nv * .6 }); aviso.push({ lane: lanes[0], t: 1.6 }); fileiraEstrelas(lanes[1], 5, false);
+    } else if(r < .66 && podeMarcha){  /* soldado que troca de caminho */
+      add({ tipo: "soldado", lane: lanes[0], vx: (lanes[0] === 1 ? -1 : lanes[0] === -1 ? 1 : (Math.random() < .5 ? -1 : 1)) * (.45 + nv * .05), marcha: 1 }); fileiraEstrelas(lanes[2], 4, false);
+    } else {                            /* soldados parados e obstáculos baixos */
+      add({ tipo: "soldado", lane: lanes[0] }); if(Math.random() < .5 + nv * .06) add({ tipo: Math.random() < .5 ? "pedras" : "poca", lane: lanes[1], baixo: 1 });
+      fileiraEstrelas(lanes[2], 5, false);
+    }
+    /* coisas boas, de vez em quando */
+    const q = Math.random();
+    if(q < .07) add({ tipo: "presente", lane: lanes[2], z: ZL + 3, alt: 30, k: Math.floor(Math.random() * 3) });
+    else if(q < .11 && vidas < 3) add({ tipo: "cantaro", lane: lanes[2], z: ZL + 3, alt: 24 });
+    else if(q < .15) add({ tipo: "anjo", lane: lanes[2], z: ZL + 3, alt: 40 });
+    else if(q < .19) add({ tipo: "cometa", lane: lanes[2], z: ZL + 3, alt: 40 });
+  }
+  function novoProp(z){
+    const nv = etapa() % ETAPAS.length, lado = Math.random() < .5 ? -1 : 1, x = lado * (2.1 + Math.random() * 1.6);
+    const tabela = [["casa", "casa", "oliveira", "pedra"], ["pedra", "acacia", "pedra", "arbusto"], ["palmeira", "palmeira", "arbusto", "camelo"], ["acacia", "pedra", "placa", "camelo"], ["palmeira", "obelisco", "pedra", "estatua"], ["junco", "palmeira", "junco", "barco"]][nv];
+    props.push({ tipo: tabela[Math.floor(Math.random() * tabela.length)], x, z: z || ZL, lado, f: Math.random() * 6 });
+  }
+  for(let z = 2; z < ZL; z += .9) novoProp(z);
+  function hud(){ const pw = (escudo > 0 ? `<span>😇 ${Math.ceil(escudo)}</span>` : "") + (ima > 0 ? `<span>⭐ ${Math.ceil(ima)}</span>` : "");
+    api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span>${mjCoracoes(vidas, 3)}<span>${Math.floor(dist)} m</span>${pw}${mult() > 1 ? `<span class="mjg-h-combo">×${mult()}</span>` : ""}`); }
   let hudT = 0;
-  function soldado(c, x, y, s){
-    c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 0, 26, 6, 0, 0, 7); c.fill();
-    c.fillStyle = "#4A2E18"; c.fillRect(-10, -26, 7, 26); c.fillRect(3, -26, 7, 26);
-    const tg = c.createLinearGradient(0, -70, 0, -20); tg.addColorStop(0, "#C2342B"); tg.addColorStop(1, "#7A1A14"); c.fillStyle = tg; c.beginPath(); c.roundRect(-16, -72, 32, 50, 8); c.fill();
-    c.fillStyle = "#D9A274"; c.beginPath(); c.arc(0, -84, 12, 0, 7); c.fill();
-    const hg = c.createLinearGradient(0, -100, 0, -84); hg.addColorStop(0, "#F2CF7A"); hg.addColorStop(1, "#9A6A24"); c.fillStyle = hg; c.beginPath(); c.arc(0, -86, 13, Math.PI, 0); c.fill(); c.fillStyle = "#C2342B"; c.beginPath(); c.ellipse(0, -102, 14, 5, 0, Math.PI, 0); c.fill();
-    c.fillStyle = "#2A1A10"; c.beginPath(); c.arc(-4, -83, 1.8, 0, 7); c.arc(4, -83, 1.8, 0, 7); c.fill();
-    c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(22, 0); c.lineTo(22, -120); c.stroke(); c.fillStyle = "#C9CED6"; c.beginPath(); c.moveTo(17, -118); c.lineTo(22, -134); c.lineTo(27, -118); c.fill();
-    const sg = c.createRadialGradient(-6, -52, 2, -4, -48, 20); sg.addColorStop(0, "#F2CF7A"); sg.addColorStop(1, "#8A5A1A"); c.fillStyle = sg; c.beginPath(); c.arc(-14, -48, 17, 0, 7); c.fill(); c.strokeStyle = "#5A3A10"; c.lineWidth = 2; c.stroke();
+  function poeira(){ const q = proj(P.x, PZ, 0); B.parts.push({ x: q.x + (Math.random() - .5) * 40 * e(), y: q.y, vx: (Math.random() - .5) * 60, vy: -20 - Math.random() * 40, r: (3 + Math.random() * 4) * e(), cor: "rgba(230,205,160,.55)", t: 0, vida: .7, g: -10 }); }
+  /* ======================= DESENHOS ======================= */
+  const lerpCor = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), Bc = p(b); return `rgb(${A.map((v, i) => Math.round(v + (Bc[i] - v) * t)).join(",")})`; };
+  function ceu(c, W){
+    const i = etapa(), f = frac(), m = Math.max(0, (f - .8) / .2), a = et(i), b = et(i + 1), h = hor();
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, lerpCor(a.ceu[0], b.ceu[0], m)); g.addColorStop(.6, lerpCor(a.ceu[1], b.ceu[1], m)); g.addColorStop(1, lerpCor(a.ceu[2], b.ceu[2], m)); c.fillStyle = g; c.fillRect(0, 0, W, h + 2);
+    const noite = (i % 6 === 5 ? 1 - Math.max(0, (f - .8) / .2) * 0 : 0) + (i % 6 === 4 ? m : 0);
+    if(noite > .05){ c.fillStyle = "#fff"; for(let k = 0; k < 50; k++){ c.globalAlpha = noite * (.4 + Math.sin(B.t * 2 + k) * .3); c.beginPath(); c.arc((k * 97.3) % W, (k * 37.7) % (h * .9), .6 + (k % 3) * .4, 0, 7); c.fill(); } c.globalAlpha = 1;
+      c.fillStyle = `rgba(250,246,230,${noite})`; c.beginPath(); c.arc(W * .78, h * .3, 16 * e(), 0, 7); c.fill(); }
+    /* sol que desce ao longo do dia */
+    const sp = ((i % 6) + f) / 5.2, sy = h * (.2 + sp * .9), sx = W * (.2 + sp * .6);
+    if(i % 6 < 5){ const sg = c.createRadialGradient(sx, sy, 0, sx, sy, 70 * e()); sg.addColorStop(0, "rgba(255,244,210,.95)"); sg.addColorStop(.25, "rgba(255,226,160,.5)"); sg.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 70 * e(), 0, 7); c.fill(); c.fillStyle = "#FFF6DC"; c.beginPath(); c.arc(sx, sy, 15 * e(), 0, 7); c.fill(); }
+    /* nuvens */
+    for(let k = 0; k < 4; k++){ const x = ((k * 211 + B.t * (6 + k * 3)) % (W + 200)) - 100, y = h * (.15 + k * .14); c.fillStyle = `rgba(255,255,255,${.35 - k * .05})`; c.beginPath(); c.ellipse(x, y, 46 * e(), 9 * e(), 0, 0, 7); c.ellipse(x + 26 * e(), y - 5 * e(), 26 * e(), 9 * e(), 0, 0, 7); c.fill(); }
+  }
+  /* o que se vê no horizonte em cada etapa */
+  function horizonte(c, W, i, alfa){
+    if(alfa <= 0) return; c.save(); c.globalAlpha = alfa; const h = hor(), px = -camX * W * .05, k = i % 6;
+    const serra = (y0, amp, cor, f) => { c.fillStyle = cor; c.beginPath(); c.moveTo(0, h + 2); for(let x = 0; x <= W; x += 6) c.lineTo(x, y0 - Math.max(0, Math.sin((x + px) / W * 4 + f)) * amp - Math.sin((x + px) / 17 + f) * 2); c.lineTo(W, h + 2); c.fill(); };
+    if(k === 0){ serra(h, 26 * e(), "#B98E7A", .5); c.fillStyle = "#E8D2B0"; for(let n = 0; n < 9; n++){ const x = W * (.08 + n * .06) + px, w = (14 + (n * 7 % 10)) * e(), hh = (10 + (n * 5 % 9)) * e(), y = h - 12 * e() - Math.sin(n) * 6 * e(); c.fillRect(x, y - hh, w, hh); c.fillStyle = "#C9AE88"; c.fillRect(x + w * .6, y - hh, w * .4, hh); c.fillStyle = "#6A4A3A"; c.fillRect(x + w * .3, y - hh * .5, 3, 4); c.fillStyle = "#E8D2B0"; } }
+    else if(k === 1){ serra(h, 34 * e(), "#C9A27A", 1.2); serra(h, 18 * e(), "#D9B48A", 3); }
+    else if(k === 2){ serra(h, 10 * e(), "#D9BC8A", .2); for(let n = 0; n < 12; n++){ const x = W * (.05 + n * .085) + px, y = h - 4; c.strokeStyle = "#6B4A2A"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 3, y - 14 * e(), x + 1, y - 22 * e()); c.stroke(); c.fillStyle = "#6E7A34"; for(let a = 0; a < 5; a++){ const ang = -Math.PI / 2 + (a - 2) * .6; c.beginPath(); c.ellipse(x + 1 + Math.cos(ang) * 7 * e(), y - 22 * e() + Math.sin(ang) * 4 * e(), 7 * e(), 2.2 * e(), ang, 0, 7); c.fill(); } } c.fillStyle = "rgba(120,180,220,.7)"; c.beginPath(); c.ellipse(W * .5 + px, h - 1, 60 * e(), 4 * e(), 0, 0, 7); c.fill(); }
+    else if(k === 3){ serra(h, 22 * e(), "#E0A870", 2.2); serra(h, 12 * e(), "#E8B884", 5); }
+    else { const pir = (x, s, cor, sombra) => { c.fillStyle = cor; c.beginPath(); c.moveTo(x - s, h); c.lineTo(x, h - s * .95); c.lineTo(x + s, h); c.fill(); c.fillStyle = sombra; c.beginPath(); c.moveTo(x, h - s * .95); c.lineTo(x + s, h); c.lineTo(x + s * .25, h); c.fill(); };
+      const cor = k === 5 ? "#4A4A6A" : "#E0B078", som = k === 5 ? "#34344E" : "#B88050"; pir(W * .22 + px, 62 * e(), cor, som); pir(W * .38 + px, 44 * e(), cor, som); pir(W * .82 + px, 54 * e(), cor, som);
+      c.fillStyle = som; c.beginPath(); c.ellipse(W * .6 + px, h - 6 * e(), 22 * e(), 6 * e(), 0, Math.PI, 0); c.fill(); c.beginPath(); c.roundRect(W * .6 + px + 12 * e(), h - 20 * e(), 10 * e(), 16 * e(), 3); c.fill();
+      if(k === 5){ c.fillStyle = "rgba(90,120,190,.8)"; c.fillRect(0, h - 5, W, 6); c.fillStyle = "rgba(230,240,255,.6)"; for(let n = 0; n < 14; n++){ c.fillRect(((n * 53 + B.t * 20) % W), h - 3, 8, 1.2); } } }
     c.restore();
   }
-  function familia(c, x, y, s){
-    const b = Math.sin(B.t * 10) * 2.5;
+  function chao(c, W, H){
+    const i = etapa(), m = Math.max(0, (frac() - .8) / .2), a = et(i), b = et(i + 1), h = hor();
+    const c1 = lerpCor(a.chao[0], b.chao[0], m), c2 = lerpCor(a.chao[1], b.chao[1], m);
+    const g = c.createLinearGradient(0, h, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2); c.fillStyle = g; c.fillRect(0, h, W, H - h);
+    /* faixas do chão passando: dá a sensação de velocidade */
+    for(let k = 0; k < 24; k++){ const z0 = 1 + k * .8 - faixa0 * .8; if(z0 < .9) continue; const y0 = proj(0, z0).y, y1 = proj(0, z0 + .4).y; c.fillStyle = "rgba(120,80,30,.07)"; c.fillRect(0, y1, W, y0 - y1); }
+    /* a estrada */
+    const ql = z => proj(-1.62, z), qr = z => proj(1.62, z);
+    const zA = ZL, zB = .9; const road = c.createLinearGradient(0, h, 0, H); road.addColorStop(0, "#E8D2A6"); road.addColorStop(1, "#C8A472"); c.fillStyle = road;
+    c.beginPath(); c.moveTo(ql(zA).x, ql(zA).y); c.lineTo(qr(zA).x, qr(zA).y); c.lineTo(qr(zB).x, qr(zB).y); c.lineTo(ql(zB).x, ql(zB).y); c.closePath(); c.fill();
+    /* pedrinhas nas bordas */
+    [-1.62, 1.62].forEach(lx => { for(let k = 0; k < 30; k++){ const z = 1 + k * .55 - (faixa0 * .55) % .55; if(z < .95) continue; const q = proj(lx, z), r = 4 * q.s; c.fillStyle = k % 2 ? "#B89870" : "#9E8058"; c.beginPath(); c.ellipse(q.x, q.y, r * 1.6, r, 0, 0, 7); c.fill(); } });
+    /* marcas das rodas/pegadas no meio de cada caminho e divisórias */
+    [-.5, .5].forEach(lx => { for(let k = 0; k < 18; k++){ const z0 = 1 + k * 1 - faixa0; if(z0 < .95) continue; const p0 = proj(lx, z0), p1 = proj(lx, z0 + .5); c.strokeStyle = "rgba(150,110,60,.35)"; c.lineWidth = Math.max(1, 3.5 * p0.s); c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.stroke(); } });
+    /* névoa quente no horizonte */
+    const nv = c.createLinearGradient(0, h, 0, h + 40 * e()); nv.addColorStop(0, "rgba(255,240,215,.55)"); nv.addColorStop(1, "rgba(255,240,215,0)"); c.fillStyle = nv; c.fillRect(0, h, W, 40 * e());
+  }
+  /* ---------- personagens e objetos (origem no chão, escala s) ---------- */
+  function soldado(c, x, y, s, f, marcha){
+    const t = B.t * (marcha ? 10 : 2) + f, pe = Math.sin(t) * (marcha ? 5 : 0);
     c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 4, 34, 8, 0, 0, 7); c.fill();
-    /* jumentinha vista de trás */
-    c.fillStyle = "#7E7A84"; [[-14, 1], [14, -1]].forEach(([px, k]) => { c.save(); c.translate(px, -18); c.rotate(Math.sin(B.t * 10) * .2 * k); c.fillRect(-4.5, 0, 9, 22); c.fillStyle = "#3A3640"; c.fillRect(-5, 18, 10, 5); c.restore(); c.fillStyle = "#7E7A84"; });
-    const dg = c.createRadialGradient(-6, -40 + b, 4, 0, -34 + b, 30); dg.addColorStop(0, "#A8A4AE"); dg.addColorStop(1, "#5E5A66"); c.fillStyle = dg; c.beginPath(); c.ellipse(0, -34 + b, 26, 22, 0, 0, 7); c.fill();
-    c.strokeStyle = "#4A4650"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(0, -18 + b); c.quadraticCurveTo(Math.sin(B.t * 6) * 6, -6, Math.sin(B.t * 6) * 4, 0); c.stroke();
-    /* orelhas aparecendo na frente */
-    c.fillStyle = "#6E6A74"; c.beginPath(); c.ellipse(-10, -78 + b, 4, 12, -.3, 0, 7); c.ellipse(10, -78 + b, 4, 12, .3, 0, 7); c.fill();
-    /* Maria com o bebê, de manto azul */
-    const mg = c.createLinearGradient(0, -100, 0, -40); mg.addColorStop(0, "#3E6FC4"); mg.addColorStop(1, "#22408A"); c.fillStyle = mg; c.beginPath(); c.moveTo(-20, -44 + b); c.quadraticCurveTo(-18, -84 + b, 0, -96 + b); c.quadraticCurveTo(18, -84 + b, 20, -44 + b); c.closePath(); c.fill();
-    c.fillStyle = "#F4EEE2"; c.beginPath(); c.ellipse(10, -70 + b, 7, 5, .4, 0, 7); c.fill();
-    c.fillStyle = "#E8DCC4"; c.beginPath(); c.arc(0, -96 + b, 9, 0, 7); c.fill();
-    c.restore();
-    /* José caminhando ao lado, com o cajado */
-    c.save(); c.translate(x - 46 * s, y); c.scale(s * .9, s * .9); const jb = Math.abs(Math.sin(B.t * 10)) * 3;
-    c.fillStyle = "#8A5A2E"; c.beginPath(); c.roundRect(-11, -70 - jb, 22, 60, 8); c.fill(); c.fillStyle = "#C9A46A"; c.fillRect(-11, -50 - jb, 22, 6);
-    c.fillStyle = "#5A3A22"; c.beginPath(); c.arc(0, -78 - jb, 10, 0, 7); c.fill(); c.fillStyle = "#E8DCC4"; c.beginPath(); c.arc(0, -80 - jb, 10, Math.PI * 1.05, Math.PI * 1.95); c.fill();
-    c.strokeStyle = "#6B4423"; c.lineWidth = 3; c.beginPath(); c.moveTo(-14, 0); c.lineTo(-16, -92); c.quadraticCurveTo(-16, -100, -10, -98); c.stroke();
-    c.fillStyle = "#3A2412"; c.fillRect(-9, -12 - jb * .3, 7, 12); c.fillRect(2, -12, 7, 12);
+    c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(0, 0, 28, 6, 0, 0, 7); c.fill();
+    c.fillStyle = "#5A3A22"; c.fillRect(-10, -28 + Math.max(0, pe), 7, 28 - Math.max(0, pe)); c.fillRect(3, -28 + Math.max(0, -pe), 7, 28 - Math.max(0, -pe));
+    c.fillStyle = "#3A2412"; c.fillRect(-11, -4, 9, 4); c.fillRect(2, -4, 9, 4);
+    const tg = c.createLinearGradient(0, -78, 0, -26); tg.addColorStop(0, "#D23A30"); tg.addColorStop(1, "#86201A"); c.fillStyle = tg; c.beginPath(); c.moveTo(-17, -74); c.lineTo(17, -74); c.lineTo(20, -26); c.lineTo(-20, -26); c.closePath(); c.fill();
+    const ar = c.createLinearGradient(-15, 0, 15, 0); ar.addColorStop(0, "#9A6A24"); ar.addColorStop(.5, "#F2CF7A"); ar.addColorStop(1, "#8A5A1A"); c.fillStyle = ar; c.beginPath(); c.roundRect(-15, -74, 30, 26, 6); c.fill();
+    c.strokeStyle = "rgba(90,50,10,.5)"; c.lineWidth = 1; for(let k = 0; k < 3; k++){ c.beginPath(); c.moveTo(-14, -66 + k * 7); c.lineTo(14, -66 + k * 7); c.stroke(); }
+    c.fillStyle = "#5A3A22"; for(let k = 0; k < 6; k++) c.fillRect(-17 + k * 6, -38, 4, 12);
+    c.fillStyle = "#D9A274"; c.beginPath(); c.arc(0, -86, 11, 0, 7); c.fill();
+    c.fillStyle = "#2A1A10"; c.beginPath(); c.arc(-4, -86, 1.7, 0, 7); c.arc(4, -86, 1.7, 0, 7); c.fill(); c.strokeStyle = "#2A1A10"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-7, -91); c.lineTo(-2, -89); c.moveTo(7, -91); c.lineTo(2, -89); c.stroke();
+    const hg = c.createLinearGradient(0, -104, 0, -84); hg.addColorStop(0, "#FFE08A"); hg.addColorStop(1, "#9A6A24"); c.fillStyle = hg; c.beginPath(); c.arc(0, -88, 12.5, Math.PI, 0); c.lineTo(13, -84); c.lineTo(9, -84); c.lineTo(9, -88); c.lineTo(-9, -88); c.lineTo(-9, -84); c.lineTo(-13, -84); c.closePath(); c.fill();
+    c.fillStyle = "#D23A30"; c.beginPath(); c.moveTo(-13, -100); c.quadraticCurveTo(0, -116, 13, -100); c.quadraticCurveTo(0, -106, -13, -100); c.fill();
+    c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(24, 0); c.lineTo(24, -128); c.stroke(); c.fillStyle = "#D7DCE4"; c.beginPath(); c.moveTo(19, -126); c.lineTo(24, -144); c.lineTo(29, -126); c.fill();
+    const sg = c.createLinearGradient(-32, 0, -6, 0); sg.addColorStop(0, "#8E1E18"); sg.addColorStop(1, "#C8322A"); c.fillStyle = sg; c.beginPath(); c.roundRect(-34, -72, 26, 42, 5); c.fill(); c.strokeStyle = "#E8C25A"; c.lineWidth = 2; c.stroke(); c.fillStyle = "#E8C25A"; c.beginPath(); c.arc(-21, -51, 5, 0, 7); c.fill();
+    if(marcha){ c.fillStyle = "#FFE27A"; c.font = "900 22px Barlow"; c.textAlign = "center"; c.fillText(Math.sign(marcha) > 0 ? "»" : "»", 0, -150); }
     c.restore();
   }
+  function biga(c, x, y, s){
+    const t = B.t * 16; c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 0, 50, 9, 0, 0, 7); c.fill();
+    /* carro atrás */
+    c.fillStyle = "#6A3A1A"; c.beginPath(); c.arc(-34, -18, 18, 0, 7); c.arc(34, -18, 18, 0, 7); c.fill(); c.strokeStyle = "#C9973F"; c.lineWidth = 3; c.beginPath(); c.arc(-34, -18, 15, 0, 7); c.arc(34, -18, 15, 0, 7); c.stroke();
+    c.fillStyle = "#A8501E"; c.beginPath(); c.roundRect(-30, -66, 60, 40, 8); c.fill(); c.fillStyle = "#E8C25A"; c.fillRect(-30, -66, 60, 6);
+    c.fillStyle = "#D9A274"; c.beginPath(); c.arc(0, -78, 9, 0, 7); c.fill(); c.fillStyle = "#F2CF7A"; c.beginPath(); c.arc(0, -80, 10, Math.PI, 0); c.fill(); c.fillStyle = "#D23A30"; c.beginPath(); c.ellipse(0, -92, 10, 4, 0, Math.PI, 0); c.fill();
+    /* dois cavalos de frente */
+    [-16, 16].forEach((dx, i) => { const p = Math.sin(t + i * 1.5) * 6; c.save(); c.translate(dx, 0);
+      c.fillStyle = "#4A2A16"; c.fillRect(-7, -30 + Math.max(0, p), 5, 30); c.fillRect(2, -30 + Math.max(0, -p), 5, 30);
+      const cg = c.createLinearGradient(0, -60, 0, -26); cg.addColorStop(0, "#7A4A2A"); cg.addColorStop(1, "#4A2814"); c.fillStyle = cg; c.beginPath(); c.ellipse(0, -40, 11, 16, 0, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(-6, -52); c.lineTo(-7, -76); c.quadraticCurveTo(0, -84, 7, -76); c.lineTo(6, -52); c.fill(); c.fillStyle = "#2A1408"; c.beginPath(); c.moveTo(-3, -84); c.lineTo(0, -60); c.lineTo(3, -84); c.fill();
+      c.fillStyle = "#7A4A2A"; c.beginPath(); c.moveTo(-6, -82); c.lineTo(-4, -90); c.lineTo(-2, -82); c.moveTo(2, -82); c.lineTo(4, -90); c.lineTo(6, -82); c.fill();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(-3.5, -74, 1.4, 0, 7); c.arc(3.5, -74, 1.4, 0, 7); c.fill(); c.fillStyle = "#D23A30"; c.fillRect(-7, -66, 14, 3); c.restore(); });
+    c.restore();
+  }
+  function carroca(c, x, y, s){
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 0, 120, 10, 0, 0, 7); c.fill();
+    c.fillStyle = "#5A3418"; c.beginPath(); c.arc(-80, -22, 22, 0, 7); c.arc(80, -22, 22, 0, 7); c.fill(); c.strokeStyle = "#8A5A2A"; c.lineWidth = 3; for(let k = 0; k < 4; k++){ const a = k / 4 * Math.PI + B.t * 3; [-80, 80].forEach(cx => { c.beginPath(); c.moveTo(cx + Math.cos(a) * 20, -22 + Math.sin(a) * 20); c.lineTo(cx - Math.cos(a) * 20, -22 - Math.sin(a) * 20); c.stroke(); }); }
+    const mg = c.createLinearGradient(0, -80, 0, -30); mg.addColorStop(0, "#A86A34"); mg.addColorStop(1, "#6E4020"); c.fillStyle = mg; c.beginPath(); c.roundRect(-104, -78, 208, 50, 6); c.fill();
+    c.strokeStyle = "rgba(60,30,10,.5)"; c.lineWidth = 2; for(let k = 1; k < 4; k++){ c.beginPath(); c.moveTo(-104, -78 + k * 12.5); c.lineTo(104, -78 + k * 12.5); c.stroke(); }
+    const fg = c.createLinearGradient(0, -130, 0, -78); fg.addColorStop(0, "#F2D27A"); fg.addColorStop(1, "#C8982E"); c.fillStyle = fg; c.beginPath(); c.moveTo(-100, -78); c.quadraticCurveTo(-90, -128, -30, -122); c.quadraticCurveTo(10, -138, 50, -120); c.quadraticCurveTo(98, -124, 100, -78); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(140,100,20,.5)"; c.lineWidth = 1.2; for(let k = 0; k < 22; k++){ const xx = -92 + k * 8.5; c.beginPath(); c.moveTo(xx, -80); c.lineTo(xx + 4, -110 - (k % 3) * 6); c.stroke(); }
+    c.restore();
+  }
+  function pedras(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 0, 44, 7, 0, 0, 7); c.fill();
+    [[-18, -10, 18, 14], [14, -12, 20, 16], [-2, -24, 16, 13]].forEach(([px, py, rx, ry]) => { const g = c.createRadialGradient(px - rx * .3, py - ry * .4, 2, px, py, rx); g.addColorStop(0, "#D9CFC0"); g.addColorStop(1, "#7E7468"); c.fillStyle = g; c.beginPath(); c.ellipse(px, py, rx, ry, 0, 0, 7); c.fill(); }); c.restore(); }
+  function tronco(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 0, 52, 7, 0, 0, 7); c.fill();
+    const g = c.createLinearGradient(0, -30, 0, 0); g.addColorStop(0, "#9A6A3A"); g.addColorStop(1, "#5A3618"); c.fillStyle = g; c.beginPath(); c.roundRect(-50, -26, 100, 24, 12); c.fill(); c.fillStyle = "#C8955A"; c.beginPath(); c.ellipse(-50, -14, 6, 12, 0, 0, 7); c.fill(); c.strokeStyle = "#8A5A2A"; c.beginPath(); c.ellipse(-50, -14, 3, 7, 0, 0, 7); c.stroke(); c.strokeStyle = "rgba(60,30,10,.4)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-36, -20); c.lineTo(30, -20); c.moveTo(-30, -10); c.lineTo(40, -10); c.stroke(); c.restore(); }
+  function poca(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); const g = c.createRadialGradient(-8, -4, 2, 0, 0, 46); g.addColorStop(0, "#9AD0F0"); g.addColorStop(1, "#3A78B0"); c.fillStyle = g; c.beginPath(); c.ellipse(0, -2, 46, 11, 0, 0, 7); c.fill(); c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, -2, 20 + Math.sin(B.t * 3) * 6, 4, 0, 0, 7); c.stroke(); c.fillStyle = "#6A5A3A"; c.beginPath(); c.ellipse(0, -2, 48, 12, 0, 0, Math.PI); c.lineTo(46, -2); c.globalAlpha = .3; c.fill(); c.restore(); }
+  function galho(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = "#6B4423"; c.fillRect(-46, -110, 8, 110); c.fillRect(38, -110, 8, 110);
+    c.fillStyle = "#8A6A3A"; c.beginPath(); c.roundRect(-50, -118, 100, 14, 6); c.fill();
+    c.fillStyle = "#C2342B"; for(let k = 0; k < 5; k++){ const xx = -36 + k * 18; c.beginPath(); c.moveTo(xx, -104); c.lineTo(xx + 8, -104); c.lineTo(xx + 4, -88 + Math.sin(B.t * 4 + k) * 2); c.fill(); }
+    c.fillStyle = "#FFE27A"; c.font = "900 18px Barlow"; c.textAlign = "center"; c.fillText("▼", 0, -126); c.restore(); }
+  function estrela(c, x, y, s, f){ const r = 13 * s, rot = B.t * 2.5 + f, esp = Math.abs(Math.cos(rot)) * .7 + .3;
+    const gl = c.createRadialGradient(x, y, 0, x, y, r * 2.2); gl.addColorStop(0, "rgba(255,226,122,.55)"); gl.addColorStop(1, "rgba(255,226,122,0)"); c.fillStyle = gl; c.beginPath(); c.arc(x, y, r * 2.2, 0, 7); c.fill();
+    c.save(); c.translate(x, y); c.scale(esp, 1); const g = c.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#FFF6C0"); g.addColorStop(1, "#F2B830"); c.fillStyle = g; c.beginPath(); for(let k = 0; k < 10; k++){ const rr = k % 2 ? r * .45 : r, a = k / 10 * Math.PI * 2 - Math.PI / 2; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.strokeStyle = "#C88A10"; c.lineWidth = 1; c.stroke(); c.restore(); }
+  function presente(c, x, y, s, k){ c.save(); c.translate(x, y + Math.sin(B.t * 3) * 4 * s); c.scale(s, s);
+    const gl = c.createRadialGradient(0, -14, 0, 0, -14, 40); gl.addColorStop(0, "rgba(255,240,180,.7)"); gl.addColorStop(1, "rgba(255,240,180,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, -14, 40, 0, 7); c.fill();
+    if(k === 0){ const g = c.createLinearGradient(0, -30, 0, 0); g.addColorStop(0, "#FFE08A"); g.addColorStop(1, "#B8861A"); c.fillStyle = g; c.beginPath(); c.roundRect(-16, -24, 32, 22, 3); c.fill(); c.beginPath(); c.moveTo(-16, -24); c.quadraticCurveTo(0, -38, 16, -24); c.fill(); c.fillStyle = "#8A5A10"; c.fillRect(-2, -26, 4, 24); }
+    else if(k === 1){ c.fillStyle = "#C8A6E0"; c.beginPath(); c.moveTo(-12, -2); c.quadraticCurveTo(-16, -20, -6, -26); c.lineTo(6, -26); c.quadraticCurveTo(16, -20, 12, -2); c.fill(); c.fillStyle = "#8A5AB0"; c.fillRect(-8, -30, 16, 5); c.fillStyle = "rgba(240,240,255,.7)"; for(let n = 0; n < 3; n++){ c.beginPath(); c.arc(Math.sin(B.t * 2 + n) * 4, -36 - n * 7 - (B.t * 8 % 7), 3 + n, 0, 7); c.fill(); } }
+    else { c.fillStyle = "#9A3A2A"; c.beginPath(); c.moveTo(-10, -2); c.quadraticCurveTo(-18, -16, -6, -24); c.lineTo(-4, -30); c.lineTo(4, -30); c.lineTo(6, -24); c.quadraticCurveTo(18, -16, 10, -2); c.fill(); c.fillStyle = "#E8C25A"; c.fillRect(-8, -18, 16, 3); }
+    c.restore(); }
+  function cantaro(c, x, y, s){ c.save(); c.translate(x, y + Math.sin(B.t * 3) * 4 * s); c.scale(s, s); const gl = c.createRadialGradient(0, -14, 0, 0, -14, 36); gl.addColorStop(0, "rgba(255,150,170,.6)"); gl.addColorStop(1, "rgba(255,150,170,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, -14, 36, 0, 7); c.fill();
+    const g = c.createLinearGradient(-14, 0, 14, 0); g.addColorStop(0, "#7A3818"); g.addColorStop(.4, "#D07A40"); g.addColorStop(1, "#6A2E12"); c.fillStyle = g; c.beginPath(); c.moveTo(-6, -28); c.quadraticCurveTo(-16, -16, -12, -4); c.quadraticCurveTo(0, 2, 12, -4); c.quadraticCurveTo(16, -16, 6, -28); c.fill(); c.fillStyle = "#4A8AD0"; c.beginPath(); c.ellipse(0, -28, 6, 2, 0, 0, 7); c.fill();
+    c.fillStyle = "#FF5A7A"; c.font = "900 14px Barlow"; c.textAlign = "center"; c.fillText("+❤", 0, -36); c.restore(); }
+  function anjo(c, x, y, s){ c.save(); c.translate(x, y + Math.sin(B.t * 3) * 5 * s); c.scale(s, s); const gl = c.createRadialGradient(0, -20, 0, 0, -20, 46); gl.addColorStop(0, "rgba(255,250,220,.9)"); gl.addColorStop(1, "rgba(255,250,220,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, -20, 46, 0, 7); c.fill();
+    const asa = Math.sin(B.t * 8) * .2; c.fillStyle = "#FFFFFF"; [-1, 1].forEach(d => { c.save(); c.translate(d * 6, -24); c.rotate(d * (.3 + asa)); c.beginPath(); c.ellipse(d * 14, 0, 16, 7, 0, 0, 7); c.fill(); c.restore(); });
+    c.fillStyle = "#F4EEE2"; c.beginPath(); c.moveTo(-8, -26); c.lineTo(8, -26); c.lineTo(11, 0); c.lineTo(-11, 0); c.fill(); c.fillStyle = "#E8C49A"; c.beginPath(); c.arc(0, -32, 6, 0, 7); c.fill(); c.strokeStyle = "#FFD54A"; c.lineWidth = 2; c.beginPath(); c.ellipse(0, -42, 7, 2.4, 0, 0, 7); c.stroke(); c.restore(); }
+  function cometa(c, x, y, s){ c.save(); c.translate(x, y + Math.sin(B.t * 3) * 5 * s); c.scale(s, s); const gl = c.createRadialGradient(0, -20, 0, 0, -20, 44); gl.addColorStop(0, "rgba(160,210,255,.8)"); gl.addColorStop(1, "rgba(160,210,255,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, -20, 44, 0, 7); c.fill();
+    const cg = c.createLinearGradient(0, -20, 40, -50); cg.addColorStop(0, "rgba(255,255,255,.9)"); cg.addColorStop(1, "rgba(160,210,255,0)"); c.fillStyle = cg; c.beginPath(); c.moveTo(-4, -24); c.lineTo(40, -52); c.lineTo(4, -16); c.fill();
+    c.save(); c.translate(0, -20); c.rotate(B.t * 2); c.fillStyle = "#fff"; c.beginPath(); for(let k = 0; k < 8; k++){ const rr = k % 2 ? 5 : 15, a = k / 8 * Math.PI * 2; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.fill(); c.restore(); c.restore(); }
+  function seta(x, y, s){ if(s < .35) return; ctx.fillStyle = `rgba(255,226,122,${.6 + Math.sin(B.t * 8) * .3})`; ctx.font = `900 ${18 * s}px Barlow`; ctx.textAlign = "center"; ctx.fillText("▲", x, y + Math.sin(B.t * 8) * 3 * s); }
+  /* ---------- paisagem ao lado da estrada ---------- */
+  function prop(c, p){
+    const q = proj(p.x, p.z); if(q.y < hor() - 2) return; const s = q.s * .9; c.save(); c.translate(q.x, q.y); c.scale(s, s);
+    const sombra = w => { c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(0, 0, w, w * .18, 0, 0, 7); c.fill(); };
+    switch(p.tipo){
+      case "palmeira": { sombra(40); c.strokeStyle = "#7A5230"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-p.lado * 14, -70, -p.lado * 6, -150); c.stroke(); c.strokeStyle = "rgba(60,30,10,.4)"; c.lineWidth = 2; for(let k = 1; k < 9; k++){ const yy = -k * 16; c.beginPath(); c.moveTo(-6 - p.lado * k * .9, yy); c.lineTo(6 - p.lado * k * .9, yy - 3); c.stroke(); }
+        const tx = -p.lado * 6, ty = -150; for(let k = 0; k < 7; k++){ const a = -Math.PI / 2 + (k - 3) * .5 + Math.sin(B.t * 1.5 + p.f + k) * .05; c.fillStyle = k % 2 ? "#5E7030" : "#7A8A3A"; c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo(tx + Math.cos(a) * 40, ty + Math.sin(a) * 40 - 10, tx + Math.cos(a) * 70, ty + Math.sin(a) * 40 + 26); c.quadraticCurveTo(tx + Math.cos(a) * 36, ty + Math.sin(a) * 22, tx, ty); c.fill(); }
+        c.fillStyle = "#6A3A14"; c.beginPath(); c.arc(tx - 4, ty + 6, 5, 0, 7); c.arc(tx + 5, ty + 7, 5, 0, 7); c.fill(); break; }
+      case "acacia": { sombra(46); c.strokeStyle = "#5A3A1E"; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -50); c.moveTo(0, -40); c.lineTo(-22, -70); c.moveTo(0, -46); c.lineTo(20, -74); c.stroke(); c.fillStyle = "#6E7A34"; c.beginPath(); c.ellipse(0, -82, 56, 14, 0, 0, 7); c.fill(); c.fillStyle = "#8A9446"; c.beginPath(); c.ellipse(-8, -88, 40, 8, 0, 0, 7); c.fill(); break; }
+      case "oliveira": { sombra(36); c.fillStyle = "#5E4128"; c.beginPath(); c.moveTo(-5, 0); c.quadraticCurveTo(-10, -30, -2, -50); c.lineTo(5, -50); c.quadraticCurveTo(4, -26, 7, 0); c.fill(); [[-18, -62, 20, "#77703F"], [14, -66, 22, "#6F6A3A"], [-2, -82, 22, "#837C48"]].forEach(([a, b, r, cor]) => { c.fillStyle = cor; c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); }); break; }
+      case "pedra": { sombra(36); const g = c.createRadialGradient(-8, -22, 4, 0, -14, 40); g.addColorStop(0, "#D8C6A8"); g.addColorStop(1, "#8E7658"); c.fillStyle = g; c.beginPath(); c.moveTo(-36, 0); c.quadraticCurveTo(-34, -30, -10, -38); c.quadraticCurveTo(20, -44, 32, -18); c.quadraticCurveTo(38, -4, 36, 0); c.fill(); break; }
+      case "arbusto": { sombra(26); [[-12, -12, 14], [8, -14, 15], [-2, -24, 13]].forEach(([a, b, r], k) => { c.fillStyle = k % 2 ? "#8A8A44" : "#9C9A50"; c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); }); break; }
+      case "casa": { sombra(50); const g = c.createLinearGradient(-40, 0, 40, 0); g.addColorStop(0, "#F2E2C4"); g.addColorStop(1, "#C8B08A"); c.fillStyle = g; c.fillRect(-40, -60, 80, 60); c.fillStyle = "#D9C49E"; c.fillRect(-44, -66, 88, 8); c.fillStyle = "#6A4A2A"; c.beginPath(); c.roundRect(-10, -36, 20, 36, [10, 10, 0, 0]); c.fill(); c.fillStyle = "#3A2A1A"; c.fillRect(18, -46, 12, 10); c.fillRect(-30, -46, 12, 10); c.fillStyle = "#B07A4A"; c.fillRect(-36, -76, 14, 10); break; }
+      case "camelo": { sombra(44); c.scale(p.lado, 1); c.fillStyle = "#C8955A"; c.beginPath(); c.ellipse(0, -16, 34, 14, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(-6, -30, 14, 12, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(26, -20); c.quadraticCurveTo(44, -30, 40, -52); c.lineTo(48, -54); c.quadraticCurveTo(54, -50, 48, -46); c.quadraticCurveTo(48, -28, 30, -12); c.fill(); c.fillStyle = "#2A1A0A"; c.beginPath(); c.arc(47, -51, 1.4, 0, 7); c.fill(); c.fillStyle = "#A8743A"; c.fillRect(-26, -6, 8, 6); c.fillRect(14, -6, 8, 6); c.fillStyle = "#C2342B"; c.fillRect(-16, -42, 20, 6); break; }
+      case "placa": { c.fillStyle = "#6B4423"; c.fillRect(-3, -60, 6, 60); c.fillStyle = "#C9A46A"; c.beginPath(); c.moveTo(-34, -72); c.lineTo(26, -72); c.lineTo(36, -62); c.lineTo(26, -52); c.lineTo(-34, -52); c.fill(); c.fillStyle = "#4A2A10"; c.font = "800 11px Barlow"; c.textAlign = "center"; c.fillText("EGITO →", -2, -58); break; }
+      case "obelisco": { sombra(20); const g = c.createLinearGradient(-12, 0, 12, 0); g.addColorStop(0, "#F2D4A0"); g.addColorStop(1, "#B88A50"); c.fillStyle = g; c.beginPath(); c.moveTo(-12, 0); c.lineTo(-8, -140); c.lineTo(0, -154); c.lineTo(8, -140); c.lineTo(12, 0); c.fill(); c.strokeStyle = "rgba(90,60,20,.5)"; c.lineWidth = 1.5; for(let k = 0; k < 6; k++){ c.beginPath(); c.moveTo(-4, -20 - k * 20); c.lineTo(4, -20 - k * 20); c.stroke(); } break; }
+      case "estatua": { sombra(40); c.fillStyle = "#D9B07A"; c.fillRect(-30, -20, 60, 20); c.fillStyle = "#E8C08A"; c.beginPath(); c.ellipse(4, -34, 24, 14, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(-22, -40); c.lineTo(-30, -74); c.lineTo(-10, -78); c.lineTo(-6, -40); c.fill(); c.fillStyle = "#3A5AA0"; c.beginPath(); c.moveTo(-32, -72); c.lineTo(-8, -80); c.lineTo(-4, -60); c.lineTo(-30, -56); c.fill(); break; }
+      case "junco": { for(let k = 0; k < 7; k++){ const xx = -20 + k * 7, hh = 40 + (k * 13 % 24); c.strokeStyle = "#7A8A3A"; c.lineWidth = 2; c.beginPath(); c.moveTo(xx, 0); c.quadraticCurveTo(xx + Math.sin(B.t * 2 + k) * 4, -hh / 2, xx + Math.sin(B.t * 2 + k) * 8, -hh); c.stroke(); c.fillStyle = "#6A4A2A"; c.beginPath(); c.ellipse(xx + Math.sin(B.t * 2 + k) * 8, -hh - 6, 2.4, 7, 0, 0, 7); c.fill(); } c.fillStyle = "rgba(90,140,200,.5)"; c.beginPath(); c.ellipse(0, 2, 40, 6, 0, 0, 7); c.fill(); break; }
+      case "barco": { c.fillStyle = "rgba(90,140,200,.6)"; c.beginPath(); c.ellipse(0, 0, 60, 8, 0, 0, 7); c.fill(); c.fillStyle = "#8A5A2A"; c.beginPath(); c.moveTo(-50, -10); c.quadraticCurveTo(0, 6, 50, -10); c.lineTo(40, -2); c.lineTo(-40, -2); c.fill(); c.strokeStyle = "#5A3A1A"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -6); c.lineTo(0, -60); c.stroke(); c.fillStyle = "#F2E8D0"; c.beginPath(); c.moveTo(2, -58); c.lineTo(30, -12); c.lineTo(2, -12); c.fill(); break; }
+    }
+    c.restore();
+  }
+  /* ---------- a família: jumentinha (de trás), Maria com o bebê e José ---------- */
+  function familia(c){
+    const q = proj(P.x, PZ, P.alt), s = q.s, x = q.x, y = q.y, trote = Math.sin(B.t * 12), ag = P.agacha > 0 ? .25 : 0;
+    const qs = proj(P.x, PZ, 0); c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(qs.x, qs.y, 40 * s * (1 - P.alt / 400), 9 * s, 0, 0, 7); c.fill();
+    c.save(); c.translate(x, y); c.scale(s, s * (1 - ag));
+    if(escudo > 0){ const a = .35 + Math.sin(B.t * 6) * .15; const gl = c.createRadialGradient(0, -60, 10, 0, -60, 90); gl.addColorStop(0, `rgba(255,250,220,${a})`); gl.addColorStop(.7, `rgba(255,230,150,${a * .5})`); gl.addColorStop(1, "rgba(255,230,150,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, -60, 90, 0, 7); c.fill(); c.strokeStyle = `rgba(255,236,170,${a + .3})`; c.lineWidth = 2.5; c.beginPath(); c.arc(0, -60, 78, 0, 7); c.stroke(); }
+    const b = P.alt > 1 ? 0 : Math.abs(trote) * 3;
+    /* patas de trás com cascos */
+    c.fillStyle = "#77737E"; [[-13, 1], [13, -1]].forEach(([px, k]) => { const lev = P.alt > 1 ? 8 : Math.max(0, trote * k) * 7; c.fillRect(px - 4.5, -24, 9, 24 - lev); c.fillStyle = "#2E2A34"; c.fillRect(px - 5, -4 - lev, 10, 5); c.fillStyle = "#77737E"; });
+    /* corpo e bagagem */
+    const dg = c.createRadialGradient(-8, -46 - b, 4, 0, -38 - b, 34); dg.addColorStop(0, "#B4B0BA"); dg.addColorStop(1, "#5E5A66"); c.fillStyle = dg; c.beginPath(); c.ellipse(0, -38 - b, 27, 22, 0, 0, 7); c.fill();
+    c.fillStyle = "#A8743A"; c.beginPath(); c.roundRect(-34, -50 - b, 12, 22, 4); c.roundRect(22, -50 - b, 12, 22, 4); c.fill(); c.strokeStyle = "#6A4214"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-34, -42 - b); c.lineTo(-22, -42 - b); c.moveTo(22, -42 - b); c.lineTo(34, -42 - b); c.stroke();
+    c.fillStyle = "#C2342B"; c.beginPath(); c.roundRect(-20, -58 - b, 40, 10, 4); c.fill(); c.fillStyle = "#E8C25A"; for(let k = 0; k < 5; k++) c.fillRect(-18 + k * 8, -50 - b, 3, 4);
+    c.strokeStyle = "#4A4650"; c.lineWidth = 3.5; c.lineCap = "round"; c.beginPath(); c.moveTo(0, -20 - b); c.quadraticCurveTo(Math.sin(B.t * 7) * 7, -8, Math.sin(B.t * 7) * 5, 0); c.stroke(); c.fillStyle = "#2E2A34"; c.beginPath(); c.arc(Math.sin(B.t * 7) * 5, 1, 3.5, 0, 7); c.fill();
+    /* orelhas aparecendo na frente, mexendo */
+    c.fillStyle = "#6E6A74"; c.save(); c.translate(-9, -82 - b); c.rotate(-.3 + Math.sin(B.t * 3) * .12); c.beginPath(); c.ellipse(0, 0, 4.5, 13, 0, 0, 7); c.fill(); c.restore(); c.save(); c.translate(9, -82 - b); c.rotate(.3 - Math.sin(B.t * 3 + 1) * .12); c.beginPath(); c.ellipse(0, 0, 4.5, 13, 0, 0, 7); c.fill(); c.restore();
+    /* Maria: manto azul, véu, e o menino no colo */
+    const mg = c.createLinearGradient(0, -110, 0, -46); mg.addColorStop(0, "#4A7AD0"); mg.addColorStop(1, "#22408A"); c.fillStyle = mg; c.beginPath(); c.moveTo(-22, -50 - b); c.quadraticCurveTo(-21, -92 - b, 0, -104 - b); c.quadraticCurveTo(21, -92 - b, 22, -50 - b); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, -92 - b); c.quadraticCurveTo(-16, -70 - b, -14, -52 - b); c.stroke();
+    c.fillStyle = "#F4EEE2"; c.beginPath(); c.ellipse(12, -74 - b, 8, 6, .4, 0, 7); c.fill(); c.fillStyle = "#E8C49A"; c.beginPath(); c.arc(17, -77 - b, 3.4, 0, 7); c.fill();
+    c.fillStyle = "#E8DCC4"; c.beginPath(); c.arc(0, -106 - b, 10, Math.PI * .9, Math.PI * 2.1); c.lineTo(10, -98 - b); c.quadraticCurveTo(0, -94 - b, -10, -98 - b); c.fill();
+    c.fillStyle = "#3E6FC4"; c.beginPath(); c.arc(0, -106 - b, 11, Math.PI * 1.05, Math.PI * 1.95); c.fill();
+    c.restore();
+    /* José ao lado, com cajado e trouxa (não pula junto) */
+    const qj = proj(P.x - .55, PZ + .08, 0), sj = qj.s * .92, jb = P.alt > 1 ? 0 : Math.abs(Math.sin(B.t * 12 + 1)) * 3;
+    c.save(); c.translate(qj.x, qj.y); c.scale(sj, sj);
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 0, 18, 5, 0, 0, 7); c.fill();
+    c.fillStyle = "#3A2412"; c.fillRect(-9, -14 - jb * .3, 7, 14); c.fillRect(2, -14, 7, 14);
+    const jg = c.createLinearGradient(0, -80, 0, -12); jg.addColorStop(0, "#9A6A3A"); jg.addColorStop(1, "#6A4220"); c.fillStyle = jg; c.beginPath(); c.moveTo(-14, -12 - jb); c.lineTo(-11, -72 - jb); c.lineTo(11, -72 - jb); c.lineTo(14, -12 - jb); c.fill(); c.fillStyle = "#D9C29A"; c.fillRect(-12, -48 - jb, 24, 5);
+    c.fillStyle = "#B8956A"; c.beginPath(); c.ellipse(10, -64 - jb, 9, 11, .3, 0, 7); c.fill();
+    c.fillStyle = "#5A3A22"; c.beginPath(); c.arc(0, -80 - jb, 10, 0, 7); c.fill(); c.fillStyle = "#E8DCC4"; c.beginPath(); c.arc(0, -82 - jb, 10.5, Math.PI * 1.02, Math.PI * 1.98); c.fill(); c.fillStyle = "#C2342B"; c.fillRect(-10, -84 - jb, 20, 2.5);
+    c.strokeStyle = "#6B4423"; c.lineWidth = 3.4; c.lineCap = "round"; c.beginPath(); c.moveTo(-16, 0); c.lineTo(-18, -96 - jb); c.quadraticCurveTo(-18, -106 - jb, -11, -103 - jb); c.stroke();
+    c.restore();
+  }
+  /* ======================= LAÇO ======================= */
   function quadro(dt){
-    const c = ctx, W = S.W, H = S.H, v = fim ? 0 : vel();
-    P.x += (P.lane - P.x) * Math.min(1, dt * 14);
-    if(!fim){ dist += v * dt * 2; prox -= dt; if(prox <= 0){ linha(); prox = Math.max(.42, 1.5 / (1 + B.t / 40)); }
-      const nv = Math.floor(B.t / 20) + 1; if(nv > nivel){ nivel = nv; B.texto(W / 2, H * .2, `Nível ${nv}: mais rápido!`, "#FFE27A", true); mjSom("fase"); } }
-    pontos = Math.floor(dist / 5) + estrelas * 5;
-    inv = Math.max(0, inv - dt);
-    obst.forEach(o => { o.z -= v * dt; });
-    obst.forEach(o => { if(o.pego || o.z > 1.35 || o.z < .8) return; if(Math.abs(o.lane - P.x) < .45){ o.pego = 1;
-      if(o.tipo === "estrela"){ estrelas++; B.texto(W / 2 + o.lane * W * .3, H * .6, "+5", "#FFE27A"); mjSom("ouro"); }
-      else if(inv <= 0){ vidas--; inv = 1.2; B.flash = 1; B.tremor = 1; mjSom("dano"); mjVibra(70); B.texto(W / 2, H * .5, o.tipo === "soldado" ? "Um soldado de Herodes!" : "Bateu!", "#ff8a8a", true); if(vidas <= 0) fim = .01; } } });
-    obst = obst.filter(o => o.z > .3 && !(o.pego && o.tipo === "estrela"));
-    palmas.forEach(p => { p.z -= v * dt; if(p.z < .5) p.z += 15; });
-    faixas = (faixas + v * dt * .5) % 1;
-    /* céu, sol e as pirâmides ao longe */
-    c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 10 * B.tremor, 0);
-    const ceu = c.createLinearGradient(0, 0, 0, hor()); ceu.addColorStop(0, "#5B8FD4"); ceu.addColorStop(1, "#F8D9A0"); c.fillStyle = ceu; c.fillRect(0, 0, W, hor() + 2);
-    c.fillStyle = "rgba(255,240,200,.95)"; c.beginPath(); c.arc(W * .72, hor() * .5, 22 * e(), 0, 7); c.fill();
-    [[W * .2, 46], [W * .32, 30], [W * .85, 38]].forEach(([x, h]) => { h *= e(); c.fillStyle = "#D9B27A"; c.beginPath(); c.moveTo(x - h, hor()); c.lineTo(x, hor() - h); c.lineTo(x + h, hor()); c.fill(); c.fillStyle = "#B88E58"; c.beginPath(); c.moveTo(x, hor() - h); c.lineTo(x + h, hor()); c.lineTo(x + h * .2, hor()); c.fill(); });
-    const ar = c.createLinearGradient(0, hor(), 0, H); ar.addColorStop(0, "#E8C890"); ar.addColorStop(1, "#C99A5E"); c.fillStyle = ar; c.fillRect(0, hor(), W, H - hor());
-    /* o caminho */
-    const pt = (l, z) => proj(l, z); const a1 = pt(-1.6, ZL), a2 = pt(1.6, ZL), b1 = pt(-1.6, .55), b2 = pt(1.6, .55);
-    c.fillStyle = "#D6B27A"; c.beginPath(); c.moveTo(a1.x, a1.y); c.lineTo(a2.x, a2.y); c.lineTo(b2.x, b2.y); c.lineTo(b1.x, b1.y); c.closePath(); c.fill();
-    c.strokeStyle = "rgba(255,245,220,.6)"; c.lineWidth = 2; [-.5, .5].forEach(l => { for(let k = 0; k < 16; k++){ const z0 = .6 + k + faixas * -1 + 1, z1 = z0 + .45; if(z0 < .6) continue; const p0 = pt(l, z0), p1 = pt(l, z1); c.lineWidth = 3 * p0.s * e() + .5; c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.stroke(); } });
-    /* palmeiras dos lados */
-    const desenhaPalma = p => { const q = proj(p.lado * 2.4, p.z), s = q.s * 1.6 * e(); if(q.y < hor()) return; c.save(); c.translate(q.x, q.y); c.scale(s, s); c.strokeStyle = "#7A5230"; c.lineWidth = 8; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(p.lado * -8, -50, p.lado * -4, -100); c.stroke();
-      c.fillStyle = "#6E7A34"; for(let i = 0; i < 6; i++){ const a = -Math.PI / 2 + (i - 2.5) * .55; c.beginPath(); c.moveTo(p.lado * -4, -100); c.quadraticCurveTo(p.lado * -4 + Math.cos(a) * 30, -100 + Math.sin(a) * 30 - 8, p.lado * -4 + Math.cos(a) * 50, -100 + Math.sin(a) * 40 + 12); c.quadraticCurveTo(p.lado * -4 + Math.cos(a) * 26, -100 + Math.sin(a) * 18, p.lado * -4, -100); c.fill(); } c.restore(); };
-    /* objetos de longe para perto */
-    const tudo = obst.map(o => ({ z: o.z, f: () => { const q = proj(o.lane, o.z); if(q.y < hor()) return; const s = q.s * 1.15 * e();
-      if(o.tipo === "soldado") soldado(c, q.x, q.y, s * .95);
-      else { const k = o.tipo === "estrela" ? "estrela" : o.tipo, px = (o.tipo === "estrela" ? 64 : o.tipo === "cacto" ? 96 : 84) * s, im = mjArte(k, Math.max(8, px)); if(o.tipo === "estrela"){ const gl = c.createRadialGradient(q.x, q.y - px * .7, 0, q.x, q.y - px * .7, px); gl.addColorStop(0, "rgba(255,226,122,.7)"); gl.addColorStop(1, "rgba(255,226,122,0)"); c.fillStyle = gl; c.beginPath(); c.arc(q.x, q.y - px * .7, px, 0, 7); c.fill(); }
-        if(im) c.drawImage(im, q.x - px / 2, q.y - px * (o.tipo === "estrela" ? 1.2 + Math.sin(B.t * 4) * .1 : .95), px, px); } } }))
-      .concat(palmas.map(p => ({ z: p.z, f: () => desenhaPalma(p) }))).sort((a, b) => b.z - a.z);
-    tudo.forEach(t => t.f());
-    const q = proj(P.x, 1); if(!(inv > 0 && Math.floor(B.t * 12) % 2)) familia(c, q.x + 10 * e(), H * .93, .95 * e());
+    const c = ctx, W = S.W, H = S.H, v = fim ? vel() * Math.max(0, 1 - fim * 2) : vel(), dz = v * dt;
+    if(!fim){ dist += dz * 2.2; }
+    faixa0 = (faixa0 + dz) % 1;
+    P.x += (P.lane - P.x) * Math.min(1, dt * 13); camX += (-P.x * .12 - camX) * Math.min(1, dt * 4);
+    if(P.alt > 0 || P.va > 0){ P.va -= 1550 * dt; P.alt = Math.max(0, P.alt + P.va * dt); if(P.alt === 0){ P.va = 0; for(let k = 0; k < 5; k++) poeira(); } }
+    P.agacha = Math.max(0, P.agacha - dt);
+    inv = Math.max(0, inv - dt); escudo = Math.max(0, escudo - dt); ima = Math.max(0, ima - dt); comboT -= dt; if(comboT <= 0) combo = 0;
+    poeiraT -= dt; if(poeiraT <= 0 && P.alt === 0 && !fim){ poeira(); poeiraT = .08; }
+    /* etapas */
+    const nv = etapa(); if(nv !== nivelAnt){ nivelAnt = nv; banner = { t: 0, txt: et(nv).nome, sub: nv ? `Etapa ${nv + 1} · ×${mult()} pontos` : "Mateus 2:14" }; if(nv) mjSom("fase"); }
+    if(banner){ banner.t += dt; if(banner.t > 2.8) banner = null; }
+    /* criar caminho */
+    if(!fim){ proxSeg -= dz; if(proxSeg <= 0){ segmento(); proxSeg = Math.max(2.6, 6.2 - nv * .45 - Math.sqrt(dist) * .03); } proxProp -= dz; if(proxProp <= 0){ novoProp(); if(Math.random() < .6) novoProp(); proxProp = .9; } }
+    aviso.forEach(a => a.t -= dt); aviso = aviso.filter(a => a.t > 0);
+    /* mover objetos */
+    objs.forEach(o => { o.z -= dz + (o.tipo === "biga" ? o.extra * dt : 0); if(o.vx){ o.x += o.vx * dt; if(o.x > 1){ o.x = 1; o.vx *= -1; } if(o.x < -1){ o.x = -1; o.vx *= -1; } }
+      if(ima > 0 && o.tipo === "estrela" && o.z < 5 && !o.pego){ o.x += (P.x - o.x) * Math.min(1, dt * 6); o.alt += (P.alt + 26 - o.alt) * Math.min(1, dt * 4); } });
+    props.forEach(p => p.z -= dz); props = props.filter(p => p.z > .6);
+    /* colisões */
+    objs.forEach(o => { if(o.pego || o.z > PZ + .22 || o.z < PZ - .3) return; const larg = o.largo ? 1 : .5; if(Math.abs(o.x - P.x) > larg) return;
+      const bom = ["estrela", "presente", "cantaro", "anjo", "cometa"].includes(o.tipo);
+      if(bom){ if(o.tipo === "estrela" && Math.abs((o.alt || 0) - (P.alt + 26)) > 70) return; o.pego = 1; const q = proj(o.x, o.z, o.alt);
+        if(o.tipo === "estrela"){ estrelas++; combo++; comboT = 1.2; bonus += mult(); if(combo % 10 === 0){ bonus += 5 * mult(); B.texto(W / 2, H * .3, `${combo} estrelas seguidas! +${5 * mult()}`, "#FFE27A", true); mjSom("pega2"); } else mjSom("pega"); B.estoura(q.x, q.y, "#FFE27A", 5, .4); }
+        else if(o.tipo === "presente"){ presentes++; bonus += 15 * mult(); B.texto(q.x, q.y - 30, `${["Ouro", "Incenso", "Mirra"][o.k]}! +${15 * mult()}`, "#FFE27A", true); mjSom("ouro"); B.estoura(q.x, q.y, "#FFE27A", 18, .8); }
+        else if(o.tipo === "cantaro"){ vidas = Math.min(3, vidas + 1); B.texto(q.x, q.y - 30, "Água fresca! +❤", "#FF9EB4", true); mjSom("fase"); }
+        else if(o.tipo === "anjo"){ escudo = 7; B.texto(W / 2, H * .3, "O anjo protege a família!", "#FFF6D0", true); mjSom("ouro"); }
+        else if(o.tipo === "cometa"){ ima = 8; B.texto(W / 2, H * .3, "Estrela-guia: atrai as estrelas!", "#B8E0FF", true); mjSom("ouro"); }
+        return; }
+      if(o.baixo && (P.alt > 18 || Math.abs(o.z - PZ) > .14)) return;          /* pulou por cima */
+      if(o.alto && (P.agacha > 0 || Math.abs(o.z - PZ) > .14)) return;       /* abaixou */
+      o.pego = 1;
+      if(escudo > 0){ B.texto(W / 2, H * .45, "Protegidos!", "#FFF6D0"); mjSom("pega2"); const q = proj(o.x, o.z); B.estoura(q.x, q.y - 40, "#FFF6D0", 14, .8); return; }
+      if(inv > 0) return;
+      batidas.push(o.tipo + '@' + o.x.toFixed(1) + '/' + P.x.toFixed(1) + (o.baixo ? ' baixo alt=' + Math.round(P.alt) : '') + (o.alto ? ' alto' : ''));
+      vidas--; inv = 1.4; combo = 0; B.flash = 1; B.tremor = 1.2; mjSom("dano"); mjVibra(80);
+      B.texto(W / 2, H * .45, { soldado: "Um soldado de Herodes!", biga: "O carro de guerra!", carroca: "Bateu na carroça!", galho: "Abaixe-se!", pedras: "Pule as pedras!", tronco: "Pule o tronco!", poca: "Pule a poça!" }[o.tipo] || "Cuidado!", "#ff8a8a", true);
+      if(vidas <= 0) fim = .01; });
+    objs = objs.filter(o => o.z > .5 && !(o.pego && ["estrela", "presente", "cantaro", "anjo", "cometa"].includes(o.tipo)));
+    pontos = Math.floor(dist / 5) + bonus;
+    /* ---------- desenho ---------- */
+    c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 12 * B.tremor, (Math.random() - .5) * 8 * B.tremor);
+    ceu(c, W);
+    const i = etapa(), m = Math.max(0, (frac() - .8) / .2); horizonte(c, W, i, 1 - m); horizonte(c, W, i + 1, m);
+    chao(c, W, H);
+    /* avisos de carro de guerra vindo */
+    aviso.forEach(a => { const q = proj(a.lane, ZL - 2); c.globalAlpha = Math.min(1, a.t * 2) * (Math.floor(B.t * 8) % 2 ? 1 : .5); c.fillStyle = "#C2342B"; c.beginPath(); c.arc(q.x, q.y - 26 * e(), 14 * e(), 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = `900 ${18 * e()}px Barlow`; c.textAlign = "center"; c.fillText("!", q.x, q.y - 20 * e()); c.globalAlpha = 1; });
+    /* tudo de longe para perto */
+    const lista = objs.map(o => ({ z: o.z, f: () => { const q = proj(o.x, o.z, o.alt || 0); if(q.y < hor() - 30) return; const s = q.s;
+        switch(o.tipo){ case "soldado": soldado(c, q.x, q.y, s * .85, o.f, o.vx); break; case "biga": biga(c, q.x, q.y, s * .9); break; case "carroca": carroca(c, q.x, q.y, s * .95); break;
+          case "pedras": pedras(c, q.x, q.y, s); seta(q.x, q.y - 52 * s, s); break; case "tronco": tronco(c, q.x, q.y, s); seta(q.x, q.y - 44 * s, s); break; case "poca": poca(c, q.x, q.y, s); seta(q.x, q.y - 30 * s, s); break; case "galho": galho(c, q.x, q.y, s); break;
+          case "estrela": estrela(c, q.x, q.y, s, o.f); break; case "presente": presente(c, q.x, q.y, s, o.k); break; case "cantaro": cantaro(c, q.x, q.y, s); break; case "anjo": anjo(c, q.x, q.y, s); break; case "cometa": cometa(c, q.x, q.y, s); break; } } }))
+      .concat(props.map(p => ({ z: p.z, f: () => prop(c, p) }))).concat([{ z: PZ, f: () => { if(!(inv > 0 && Math.floor(B.t * 12) % 2)) familia(c); } }]).sort((a, b) => b.z - a.z);
+    lista.forEach(o => o.f());
+    /* luz do fim do dia e da noite sobre a cena */
+    { const k = i % 6, nt = k === 5 ? 1 - (frac() > .8 ? (frac() - .8) / .2 : 0) : k === 4 ? m : 0, tarde = k === 3 ? m * .5 : k === 4 ? .5 * (1 - m) : 0;
+      if(tarde > 0){ c.fillStyle = `rgba(255,120,60,${tarde * .18})`; c.fillRect(0, hor(), W, H); }
+      if(nt > 0){ c.fillStyle = `rgba(14,20,60,${nt * .42})`; c.fillRect(0, hor(), W, H); const lua = c.createRadialGradient(W / 2, H * .9, 10, W / 2, H * .9, H * .5); lua.addColorStop(0, `rgba(200,210,255,${nt * .12})`); lua.addColorStop(1, "rgba(200,210,255,0)"); c.fillStyle = lua; c.fillRect(0, hor(), W, H); } }
+    /* calor/brilho nas bordas e vinheta */
+    const vg = c.createRadialGradient(W / 2, H * .6, H * .3, W / 2, H * .6, H * .9); vg.addColorStop(0, "rgba(40,20,0,0)"); vg.addColorStop(1, `rgba(40,20,0,${i % 6 === 5 ? .5 : .28})`); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    if(combo >= 3){ c.fillStyle = "rgba(30,20,60,.55)"; c.beginPath(); c.roundRect(W - 92 * e(), H * .12, 80 * e(), 24 * e(), 12); c.fill(); c.fillStyle = "#FFE27A"; c.font = `800 ${13 * e()}px Barlow`; c.textAlign = "center"; c.fillText(`⭐ ×${combo}`, W - 52 * e(), H * .12 + 17 * e()); }
+    if(banner){ const a = Math.min(1, banner.t * 3, (2.8 - banner.t) * 2); c.globalAlpha = Math.max(0, a); c.fillStyle = "rgba(30,18,50,.6)"; c.beginPath(); c.roundRect(W / 2 - 130 * e(), H * .17, 260 * e(), 52 * e(), 14); c.fill(); c.fillStyle = "#FFE9B0"; c.textAlign = "center"; c.font = `900 ${20 * e()}px Barlow`; c.fillText(banner.txt, W / 2, H * .17 + 24 * e()); c.fillStyle = "#fff"; c.font = `700 ${12 * e()}px Barlow`; c.fillText(banner.sub, W / 2, H * .17 + 42 * e()); c.globalAlpha = 1; }
     B.efeitos(dt); c.restore();
-    B.dica("Deslize ou toque nos lados para trocar de caminho", 4);
+    if(B.t < 6 && !banner) B.dica("← → troca de caminho · ↑ pula · ↓ abaixa", 6);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
-    if(fim){ fim += dt; if(fim > .7){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("errado"); B.faixa("Pararam a viagem", `${Math.floor(dist)} metros rumo ao Egito`); api.fim(pontos, `Vocês andaram ${Math.floor(dist)} metros e pegaram ${estrelas} estrelas.`); } }
+    if(fim){ fim += dt; if(fim > .9){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("errado"); B.faixa("Pararam a viagem", `${Math.floor(dist)} m · ${estrelas} estrelas · ${presentes} presentes`); api.fim(pontos, `Vocês andaram ${Math.floor(dist)} metros rumo ao Egito, com ${estrelas} estrelas e ${presentes} presentes dos magos.`); } }
   }
   mjPreCarregar().then(() => { if(B.acabou) return; hud(); B.loop(quadro); });
-  return { _dbg: () => ({ obst, vidas, pontos, P, dist }), _mudar: mudar, parar: B.parar };
+  return { _dbg: () => ({ objs, vidas, pontos, P, dist, escudo, ima, batidas }), _mudar: mudar, _pular: pular, _abaixar: abaixar, _dist(d){ dist = d; }, parar: B.parar };
 }
 
 /* ============ 🎵 A HARPA DE DAVI (1 Samuel 16) ============ */
