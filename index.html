@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.150424">
+<meta name="versao" content="20261217.152948">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21296,7 +21296,7 @@ function mjBase(palco){
 const mjCoracoes = (n, max) => `<span class="mjg-h-vidas">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "foi"}">❤️</i>`).join("")}</span>`;
 
 /* ============ 🎯 FUNDA DE DAVI (1 Samuel 17) — jogo deitado ============ */
-const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "gol_cai", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "gw_d", "ge_a", "ge_b", "ge_c", "ge_d", "gq_1", "gq_2", "gq_3", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4"];
+const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "gol_cai", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "gw_d", "ge_a", "ge_b", "ge_c", "ge_d", "gq_1", "gq_2", "gq_3", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4", "dv_5", "gw_e", "gq_5"];
 let _fdImg = null;
 function fdImagens(){
   if(_fdImg) return _fdImg; const o = { ok: 0 };
@@ -21339,9 +21339,9 @@ function jogoFunda(palco, api){
     const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
   }
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
-  const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.47867],"gq_fim":[22.5,405.0,0.47867],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248]};
+  const FR = {"gw_c":[224.7,801.5,0.34286],"gw_d":[221.8,802.2,0.34286],"ge_a":[230.5,788.2,0.36686],"ge_b":[235.0,794.5,0.36686],"ge_c":[231.2,788.2,0.36686],"ge_d":[234.8,793.8,0.36686],"gq_1":[248.2,586.5,0.47867],"gq_2":[270.0,582.0,0.47867],"gq_3":[441.0,592.5,0.47867],"gq_4":[291.0,584.2,0.47867],"gq_chao":[22.5,405.0,0.47867],"gq_fim":[22.5,405.0,0.47867],"dv_1":[145.8,584.7,0.23634],"dv_2":[145.8,619.9,0.23634],"dv_3":[203.5,581.9,0.23634],"dv_4":[191.4,518.7,0.23634],"gol_pe":[224,803.6,0.34286],"gol_anda":[224,784,0.34286],"gol_escudo":[224,803.6,0.34286],"davi_gira":[192.5,584.1,0.248],"davi_solta":[199.1,500.5,0.248],"davi_viva":[181.5,598.4,0.248],"gw_e":[221.4,802.9,0.34286],"gq_5":[180.0,574.5,0.47867],"dv_5":[145.8,518.7,0.23634]};
   function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
-  const ANDA = ["gol_anda", "gw_c", "gol_pe", "gw_d"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4"];
+  const ANDA = ["gol_anda", "gw_e", "gw_c", "gol_pe"], ANDA_ESC = ["ge_a", "ge_b", "ge_c", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
   /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
   const quedaX = () => { const pe = Math.min(gol.x - 40, VW - 370); return { pe, meio: pe + 160 }; };
   function goliasPintado(c){
@@ -21353,7 +21353,8 @@ function jogoFunda(palco, api){
       c.globalAlpha = t > 1.4 ? Math.max(0, 1 - (t - 1.4) * 2.5) : 1;
       const p0 = gol.x + 25;          // pé de trás, que fica firme enquanto ele tomba
       if(t < .4){ /* o impacto: a cabeça vai para trás e ele perde o equilíbrio */ const n = ["gq_1", "gq_2", "gq_3", "gq_4"][Math.min(3, Math.floor(t / .1))]; if(!quadroImg(c, n, p0, CHAO)) quadroImg(c, "gol_pe", gol.x, CHAO); }
-      else if(t < .62){ /* tomba de costas, girando sobre os pés */ const u = (t - .4) / .22, e2 = u * u; quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
+      else if(t < .62){ /* tomba de costas: o quadro do meio da queda, inclinando até o chão */ const u = (t - .4) / .22, e2 = u * u;
+        if(IM.gq_5) quadroImg(c, "gq_5", p0 - 40 + (q.pe + 10 - (p0 - 40)) * u, CHAO + e2 * 6, e2 * .55); else quadroImg(c, "gq_4", p0 + (q.pe + 40 - p0) * e2, CHAO, e2 * 1.2); }
       else { /* bate no chão, quica um pouco e fica desacordado */ const u = Math.min(1, (t - .62) / .18), pulo = Math.sin(u * Math.PI) * 10 * (1 - u); quadroImg(c, t < .8 ? "gq_chao" : "gq_fim", q.pe, CHAO - pulo) || quadroImg(c, "gol_cai", q.meio, CHAO); }
       c.globalAlpha = 1;
       if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 300 + k2 * 160, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
@@ -21377,8 +21378,8 @@ function jogoFunda(palco, api){
     const fimV = fimT && acertos > 0, n = davi.viva > 0 || fimV ? "davi_viva" : davi.solta > 0 || (fimT && !acertos) || (!pedras && !voando) ? "davi_solta" : "gira";
     if(n === "gira"){
       /* a funda dá a volta por cima da cabeça; puxando mais forte, gira mais rápido */
-      const f = mira ? Math.min(1, Math.hypot(mira.dx, mira.dy) / 110) : 0; giroF += B.dtUlt * (9 + f * 9);
-      if(!quadroImg(c, IM.dv_1 ? GIRO[Math.floor(giroF) % 4] : "davi_gira", x, CHAO)) quadroImg(c, "davi_gira", x, CHAO);
+      const f = mira ? Math.min(1, Math.hypot(mira.dx, mira.dy) / 110) : 0; giroF += B.dtUlt * (11 + f * 11);
+      if(!quadroImg(c, IM.dv_1 ? GIRO[Math.floor(giroF) % (IM.dv_5 ? 5 : 4)] : "davi_gira", x, CHAO)) quadroImg(c, "davi_gira", x, CHAO);
       if(mira){ const m = mao(), g = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, 16 + f * 12); g.addColorStop(0, `rgba(255,230,140,${.3 + f * .4})`); g.addColorStop(1, "rgba(255,230,140,0)"); c.fillStyle = g; c.beginPath(); c.arc(m.x, m.y, 28, 0, 7); c.fill(); }
     } else { const pulo = n === "davi_viva" ? Math.abs(Math.sin(B.t * 7)) * 6 : 0; quadroImg(c, n, x, CHAO - pulo); }
   }
