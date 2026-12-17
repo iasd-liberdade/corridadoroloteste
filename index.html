@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.115005">
+<meta name="versao" content="20261217.123019">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -23274,12 +23274,29 @@ function jogoBabel(palco, api){
 }
 
 /* ============ 🎣 A REDE DE PEDRO (Lucas 5 · João 21) — jogo deitado ============ */
+/* imagens pintadas do jogo (img/rede/): céu, fundo do lago, barco, os 4 pescadores (2 poses), os peixes e a gaivota */
+const RD_IMGS = ["ceu", "lago", "barco", "gaivota", "peixe_tilapia", "peixe_sardinha", "peixe_barbo", "peixe_dourado", "pedro_a", "pedro_b", "andre_a", "andre_b", "tiago_a", "tiago_b", "joao_a", "joao_b"];
+let _rdImg = null;
+function rdImagens(){
+  if(_rdImg) return _rdImg; const o = { ok: 0 };
+  o.pronto = Promise.all(RD_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/rede/" + n + ".webp?v=1"; }))).then(() => { o.ok = 1; return o; });
+  return (_rdImg = o);
+}
+/* peixe nadando de verdade: a imagem é cortada em fatias e o corpo ondula, mais forte no rabo */
+function rdPeixeImg(c, im, x, y, w, dir, fase, amp){
+  const h = w * im.height / im.width, N = 16, sw = im.width / N, dw = w / N;
+  c.save(); c.translate(x, y); c.scale(dir, 1);
+  for(let i = 0; i < N; i++){ const t = i / (N - 1), k = Math.pow(1 - t, 1.7), off = Math.sin(fase - t * 3.4) * amp * k + Math.sin(fase * .5) * amp * .15;
+    c.drawImage(im, i * sw, 0, sw + .8, im.height, -w / 2 + i * dw, -h / 2 + off, dw + .7, h); }
+  c.restore();
+}
 function jogoRede(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
   const DUR = 80, CAP = 20;
   let pontos = 0, redes = 3, peixes = [], tempo = DUR, fim = 0, alvoX = 0, dedo = false, rede = 0, puxando = 0, pegos = [], proxCard = .3, direita = 14, total = 0, rasgou = 0;
   let ceuCv = null, fundoCv = null, pedras = [], algas = [], gaivotas = [], bolhas = [], chuva = [], tempest = 0, proxTemp = 34, missao = null, feitos = 0, cont = {}, onda = 0, balanco = 0, sardT = 0;
-  const e = () => Math.min(1.5, S.H / 360), sup = () => S.H * .37, fundo = () => S.H * .95, netW = () => 112 * e();
+  const IM = rdImagens(); IM.pronto.then(() => { if(!B.acabou) preparar(); });
+  const e = () => Math.min(1.5, S.H / 360), sup = () => S.H * .4, fundo = () => S.H * .95, netW = () => 112 * e();
   const barco = { x: 0, vx: 0 }; barco.x = alvoX = S.W / 2;
   const TIPOS = {
     sard: { nome: "sardinhas", peso: .5, pts: 1, s: .5, vel: 95 },
@@ -23301,9 +23318,18 @@ function jogoRede(palco, api){
     monte(sp - 4, 42 * e(), "#9A7A9A", "#C49AA8", .4); monte(sp, 26 * e(), "#6E5A7E", "#8E7090", 2.2);
     for(let i = 0; i < 16; i++){ const x = W * .04 + i * 9 * e(), w = (6 + (i * 7 % 5)) * e(), h = (5 + (i * 5 % 6)) * e(), y = sp - 3; g.fillStyle = "#E8C8B0"; g.fillRect(x, y - h, w, h); g.fillStyle = "#B89088"; g.fillRect(x + w * .6, y - h, w * .4, h); if(i % 3 === 0){ g.fillStyle = "rgba(255,210,120,.9)"; g.fillRect(x + 1.5, y - h * .6, 1.6, 1.6); } }
     g.strokeStyle = "#5A4A5E"; g.lineWidth = 1; for(let i = 0; i < 6; i++){ const x = W * .2 + i * 14 * e(); g.beginPath(); g.moveTo(x, sp - 2); g.quadraticCurveTo(x + 2, sp - 14 * e(), x, sp - 20 * e()); g.stroke(); g.fillStyle = "#5A6A3A"; for(let k = 0; k < 5; k++){ const a = -Math.PI / 2 + (k - 2) * .6; g.beginPath(); g.ellipse(x + Math.cos(a) * 5 * e(), sp - 20 * e() + Math.sin(a) * 2.5 * e(), 5 * e(), 1.6 * e(), a, 0, 7); g.fill(); } }
+    /* céu pintado: o horizonte da pintura fica na linha d'água do jogo */
+    if(IM.ceu){ const im = IM.ceu, k = W * 1.12 / im.width; g.drawImage(im, -W * .06, sp - im.height * .91 * k, im.width * k, im.height * k); ceuCv.solX = -W * .06 + im.width * .796 * k; ceuCv.solY = sp - (im.height * .91 - im.height * .7) * k; }
     /* o fundo do lago: areia, pedras e uma ânfora antiga */
     fundoCv = document.createElement("canvas"); fundoCv.width = Math.round(W * S.dpr); fundoCv.height = Math.round(H * S.dpr); g = fundoCv.getContext("2d"); g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     const ag = g.createLinearGradient(0, sp, 0, H); ag.addColorStop(0, "#3C8AB0"); ag.addColorStop(.35, "#1F5E8A"); ag.addColorStop(.75, "#0F3560"); ag.addColorStop(1, "#08203E"); g.fillStyle = ag; g.fillRect(0, sp, W, H - sp);
+    if(IM.lago){ const im = IM.lago, dw = W * 1.04, dh = dw * im.height / im.width, dx = -W * .02, dy = H - dh;
+      g.drawImage(im, dx, dy, dw, dh);
+      /* pedras e ânfora da pintura onde a rede enrosca: [início, fim, topo] em frações da imagem */
+      pedras = [[.15, .29, .2], [.335, .4, .38], [.68, .775, .34], [.79, .875, .47]].map(([a, b, t]) => ({ x: dx + (a + b) / 2 * dw, w: (b - a) * dw, topo: dy + t * dh }));
+      algas = []; gaivotas = Array.from({ length: 3 }, () => ({ x: Math.random() * W, y: sp * (.12 + Math.random() * .35), v: (16 + Math.random() * 16) * e(), f: Math.random() * 6 }));
+      bolhas = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: .02 + Math.random() * .05 })); chuva = Array.from({ length: 80 }, () => ({ x: Math.random() * 1.2, y: Math.random(), v: .9 + Math.random() * .5 }));
+      return; }
     const fd = fundo(); const ar = g.createLinearGradient(0, fd - 20, 0, H); ar.addColorStop(0, "#6A5A44"); ar.addColorStop(1, "#2E2618"); g.fillStyle = ar; g.beginPath(); g.moveTo(0, H); for(let x = 0; x <= W; x += 8) g.lineTo(x, fd - 6 * e() + Math.sin(x / 40) * 4 * e() + Math.sin(x / 13) * 1.5); g.lineTo(W, H); g.fill();
     for(let i = 0; i < 50; i++){ const x = Math.random() * W, y = fd + Math.random() * (H - fd); g.fillStyle = Math.random() < .5 ? "rgba(140,120,90,.5)" : "rgba(30,24,16,.5)"; g.beginPath(); g.ellipse(x, y, 2 + Math.random() * 3, 1 + Math.random() * 1.5, 0, 0, 7); g.fill(); }
     /* ânfora caída */
@@ -23353,7 +23379,13 @@ function jogoRede(palco, api){
   }
   let hudT = 0;
   /* ---------- desenhos dos peixes ---------- */
+  const RD_PX = { sard: ["peixe_sardinha", 50], tila: ["peixe_tilapia", 66], barb: ["peixe_barbo", 92], ouro: ["peixe_dourado", 64] };
   function peixe(c, p, preso){
+    const pim = IM[RD_PX[p.k][0]];
+    if(pim){ const w = RD_PX[p.k][1] * e(), d = Math.sign(p.v) || 1, fase = B.t * (preso ? 22 : 7 + Math.abs(p.v) / 25) + p.f;
+      if(p.k === "ouro"){ const gl = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, w * .8); gl.addColorStop(0, "rgba(255,226,122,.5)"); gl.addColorStop(1, "rgba(255,226,122,0)"); c.fillStyle = gl; c.beginPath(); c.arc(p.x, p.y, w * .8, 0, 7); c.fill(); }
+      c.save(); c.translate(p.x, p.y); if(preso) c.rotate(Math.sin(fase * .7) * .35);
+      rdPeixeImg(c, pim, 0, 0, w, d, fase, (preso ? 5 : 2.4) * e() * (w / 60)); c.restore(); return; }
     const T = TIPOS[p.k], s = T.s * e(), d = Math.sign(p.v) || 1, bate = Math.sin(B.t * (preso ? 26 : 10 + Math.abs(p.v) / 20) + p.f), cauda = bate * (preso ? .6 : .32);
     c.save(); c.translate(p.x, p.y); c.scale(d * s, s); if(preso) c.rotate(bate * .25);
     if(p.k === "ouro"){ const gl = c.createRadialGradient(0, 0, 0, 0, 0, 34); gl.addColorStop(0, "rgba(255,226,122,.55)"); gl.addColorStop(1, "rgba(255,226,122,0)"); c.fillStyle = gl; c.beginPath(); c.arc(0, 0, 34, 0, 7); c.fill(); }
@@ -23385,7 +23417,26 @@ function jogoRede(palco, api){
     c.restore();
   }
   /* ---------- o barco com os discípulos ---------- */
+  function barcoPintado(c){
+    const im = IM.barco, bw = 250 * e(), bh = bw * im.height / im.width, x = barco.x + balanco, y = sup() + Math.sin(B.t * 1.6) * 2 * (1 + (tempest ? 2 : 0));
+    const inc = Math.max(-.14, Math.min(.14, Math.sin(B.t * 1.2) * .03 * (1 + (tempest ? 2.5 : 0)) + barco.vx * .00025));
+    const linhaAgua = .83, borda = .7;          // frações da altura da imagem: linha d'água e borda de cima do casco
+    /* reflexo */
+    c.save(); c.beginPath(); c.rect(x - bw, sup() + 1, bw * 2, 22 * e()); c.clip(); c.globalAlpha = .16; c.translate(x, y); c.scale(1, -.55); c.drawImage(im, -bw / 2, -bh * linhaAgua, bw, bh); c.restore();
+    c.save(); c.translate(x, y); c.rotate(inc);
+    /* os quatro pescadores atrás da borda: alternam as poses quando puxam a rede */
+    const gente = [["joao", .2], ["tiago", .38], ["andre", .64], ["pedro", .8]], hp = 70 * e(), puxa = dedo || puxando;
+    const maos = [];
+    gente.forEach(([n, fx], i) => { const pose = puxa && Math.floor(B.t * (puxando ? 5 : 2) + i * .5) % 2 ? "_b" : "_a", sp2 = IM[n + pose] || IM[n + "_a"]; if(!sp2) return;
+      const w = hp * sp2.width / sp2.height, px = -bw / 2 + fx * bw - w / 2, py = -bh * linhaAgua + bh * borda - hp * .78 + Math.sin(B.t * 3 + i) * 1.2 * e() + (pose === "_b" ? 2 * e() : 0);
+      c.drawImage(sp2, px, py, w, hp); maos.push([px + w * .2, py + hp * .76]); });
+    c.drawImage(im, -bw / 2, -bh * linhaAgua, bw, bh);
+    c.restore();
+    /* cordas das mãos até a rede */
+    if(rede > 4){ const ca = Math.cos(inc), sa = Math.sin(inc); c.strokeStyle = "#B8955A"; c.lineWidth = 1.6 * e(); maos.forEach(([mx, my], i) => { const wx = x + mx * ca - my * sa, wy = y + mx * sa + my * ca, nx = barco.x + balanco + (i - 1.5) * netW() / 3.2; c.beginPath(); c.moveTo(wx, wy); c.quadraticCurveTo((wx + nx) / 2, (wy + sup()) / 2 + 6, nx, sup() + 3); c.stroke(); }); }
+  }
   function barcoDesenho(c){
+    if(IM.barco){ barcoPintado(c); return; }
     const s = e(), x = barco.x + balanco, y = sup() + Math.sin(B.t * 1.6) * 2 * (1 + (tempest ? 2 : 0)), inc = Math.max(-.14, Math.min(.14, Math.sin(B.t * 1.2) * .03 * (1 + (tempest ? 2.5 : 0)) + barco.vx * .00025));
     /* reflexo do barco na água */
     c.save(); c.globalAlpha = .18; c.translate(x, y + 2); c.scale(1, -.5); c.fillStyle = "#3A2210"; c.beginPath(); c.moveTo(-84 * s, -14 * s); c.quadraticCurveTo(-74 * s, 12 * s, -40 * s, 14 * s); c.lineTo(42 * s, 14 * s); c.quadraticCurveTo(78 * s, 12 * s, 88 * s, -20 * s); c.fill(); c.restore();
@@ -23443,13 +23494,14 @@ function jogoRede(palco, api){
     c.save(); if(B.tremor > 0) c.translate((Math.random() - .5) * 10 * B.tremor, (Math.random() - .5) * 6 * B.tremor);
     c.drawImage(ceuCv, 0, 0, W, sp + 4);
     /* o sol subindo com o tempo */
-    const sol = 1 - tempo / DUR, sx = W * .8, sy = sp - sol * sp * .55 + 6;
+    const sol = 1 - tempo / DUR, pint = !!(ceuCv && ceuCv.solX != null), sx = pint ? ceuCv.solX : W * .8, sy = pint ? ceuCv.solY : sp - sol * sp * .55 + 6;
     c.globalCompositeOperation = "lighter"; const sg = c.createRadialGradient(sx, sy, 0, sx, sy, 110 * e()); sg.addColorStop(0, "rgba(255,246,210,.95)"); sg.addColorStop(.2, "rgba(255,210,150,.5)"); sg.addColorStop(1, "rgba(255,180,120,0)"); c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 110 * e(), 0, 7); c.fill();
     for(let i = 0; i < 9; i++){ const a = -Math.PI / 2 + (i - 4) * .22 + Math.sin(B.t * .3 + i) * .02; c.fillStyle = "rgba(255,230,180,.05)"; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a - .05) * W, sy + Math.sin(a - .05) * W); c.lineTo(sx + Math.cos(a + .05) * W, sy + Math.sin(a + .05) * W); c.fill(); }
-    c.globalCompositeOperation = "source-over"; c.fillStyle = "#FFF4D8"; c.beginPath(); c.arc(sx, sy, 15 * e(), 0, 7); c.fill();
+    c.globalCompositeOperation = "source-over"; if(!pint){ c.fillStyle = "#FFF4D8"; c.beginPath(); c.arc(sx, sy, 15 * e(), 0, 7); c.fill(); }
     if(tp > 0){ c.fillStyle = `rgba(30,36,60,${tp * .55})`; c.fillRect(0, 0, W, sp + 4); }
     /* gaivotas */
-    gaivotas.forEach(g => { g.x += g.v * dt; if(g.x > W + 30) g.x = -30; const asa = Math.sin(B.t * 6 + g.f) * 4 * e(); c.strokeStyle = "rgba(40,30,50,.7)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.x - 9 * e(), g.y - asa); c.quadraticCurveTo(g.x - 4 * e(), g.y - 3 * e(), g.x, g.y); c.quadraticCurveTo(g.x + 4 * e(), g.y - 3 * e(), g.x + 9 * e(), g.y - asa); c.stroke(); });
+    gaivotas.forEach(g => { if(IM.gaivota){ g.x += g.v * dt; if(g.x > W + 40) g.x = -40; const w = 34 * e(), h = w * IM.gaivota.height / IM.gaivota.width, bate = Math.sin(B.t * 5 + g.f); c.save(); c.translate(g.x, g.y + bate * 2); c.scale(1, .75 + bate * .25); c.drawImage(IM.gaivota, -w / 2, -h / 2, w, h); c.restore(); return; }
+      g.x += g.v * dt; if(g.x > W + 30) g.x = -30; const asa = Math.sin(B.t * 6 + g.f) * 4 * e(); c.strokeStyle = "rgba(40,30,50,.7)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.x - 9 * e(), g.y - asa); c.quadraticCurveTo(g.x - 4 * e(), g.y - 3 * e(), g.x, g.y); c.quadraticCurveTo(g.x + 4 * e(), g.y - 3 * e(), g.x + 9 * e(), g.y - asa); c.stroke(); });
     /* debaixo d'água */
     c.drawImage(fundoCv, 0, Math.round(sp * S.dpr), fundoCv.width, fundoCv.height - Math.round(sp * S.dpr), 0, sp, W, H - sp);
     if(tp > 0){ c.fillStyle = `rgba(10,20,40,${tp * .35})`; c.fillRect(0, sp, W, H - sp); }
