@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.110344">
+<meta name="versao" content="20261218.111745">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21310,7 +21310,7 @@ function mjBase(palco){
 const mjCoracoes = (n, max) => `<span class="mjg-h-vidas">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "foi"}">❤️</i>`).join("")}</span>`;
 
 /* ============ 🎯 FUNDA DE DAVI (1 Samuel 17) — jogo deitado ============ */
-const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "ge_a", "ge_d", "gq_1", "gq_2", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
+const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "ge_a", "ge_d", "gq_1", "gq_2", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4", "dv_5", "gol_abaixa"];
 let _fdImg = null;
 function fdImagens(){
   if(_fdImg) return _fdImg; const o = { ok: 0 };
@@ -21343,10 +21343,10 @@ function jogoFunda(palco, api){
   const davi = { solta: 0, viva: 0 };
   const AB_Y = .24, AB_X = .06, abY = () => 1 - AB_Y * (gol.ab || 0), abX = () => 1 + AB_X * (gol.ab || 0);          // quanto ele encolhe ao se abaixar
   const geo = {
-    rosto: () => ({ x: gol.x + 18 * GS * abX(), y: CHAO - 841 * GS * abY(), r: 58 * GS }),
-    escudo: () => { const e = gol.escudo; return { x: gol.x + (272 + (-138 - 272) * e) * GS * abX(), y: CHAO + (-187 + (-768 + 187) * e) * GS * abY(), r: (130 - 12 * e) * GS }; },
-    elmo: () => ({ x: gol.x + 28 * GS * abX(), y: CHAO - 911 * GS * abY(), r: 60 * GS }),
-    corpo: p => p.x > gol.x - 110 * GS && p.x < gol.x + 240 * GS && p.y > CHAO - 760 * GS * abY() && p.y < CHAO
+    rosto: () => { const a = gol.ab || 0; return IM.gol_abaixa ? { x: gol.x + 4.5 + (-10 - 4.5) * a, y: CHAO - 210.25 + (210.25 - 171) * a, r: 58 * GS } : { x: gol.x + 18 * GS * abX(), y: CHAO - 841 * GS * abY(), r: 58 * GS }; },
+    escudo: () => { const e = gol.escudo, sx = IM.gol_abaixa ? 1 : abX(), sy = IM.gol_abaixa ? 1 : abY(); return { x: gol.x + (272 + (-138 - 272) * e) * GS * sx, y: CHAO + (-187 + (-768 + 187) * e) * GS * sy, r: (130 - 12 * e) * GS }; },
+    elmo: () => { const a = gol.ab || 0; return IM.gol_abaixa ? { x: gol.x + 7 + (-10 - 7) * a, y: CHAO - 227.75 + (227.75 - 190) * a, r: 60 * GS } : { x: gol.x + 28 * GS * abX(), y: CHAO - 911 * GS * abY(), r: 60 * GS }; },
+    corpo: p => p.x > gol.x - 110 * GS && p.x < gol.x + 240 * GS && p.y > CHAO - 760 * GS * (IM.gol_abaixa ? 1 - .04 * (gol.ab || 0) : abY()) && p.y < CHAO
   };
   /* desenha uma imagem pela âncora (pé no chão), na escala do mundo */
   function img(c, im, ancora, esc, x, y, vira){ const [ax, ay, f] = ancora, s = esc / f; c.save(); c.translate(x, y); if(vira) c.scale(-1, 1); c.drawImage(im, -ax * f * s, -ay * f * s, im.width * s, im.height * s); c.restore(); }
@@ -21358,7 +21358,7 @@ function jogoFunda(palco, api){
     const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
   }
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
-  const FR = {"gol_pe":[217.8,680.4,0.41667],"gol_anda":[217.8,680.4,0.41667],"gw_c":[218.4,681.0,0.41667],"gw_e":[218.4,680.4,0.41667],"gol_escudo":[218.4,681.0,0.41667],"ge_a":[218.4,680.4,0.41667],"ge_b":[218.4,681.0,0.41667],"ge_c":[217.8,680.4,0.41667],"ge_d":[218.4,685.2,0.41667],"dv_1":[165.9,384.3,0.37952],"dv_2":[99.5,435.5,0.37952],"dv_3":[99.5,401.5,0.37952],"dv_4":[99.5,336.8,0.37952],"dv_5":[134.0,336.8,0.37952],"davi_solta":[128.9,336.0,0.37952],"davi_viva":[146.6,345.7,0.37952],"davi_gira":[165.9,384.3,0.37952],"gq_1":[147.9,457.2,0.62167],"gq_2":[143.4,457.2,0.62167],"gq_4":[610.3,438.6,0.485],"gq_chao":[634.7,385.8,0.43],"gq_fim":[634.7,408.6,0.43]};
+  const FR = {"gol_abaixa":[211.2,626.4,0.41667],"gol_pe":[217.8,680.4,0.41667],"gol_anda":[217.8,680.4,0.41667],"gw_c":[218.4,681.0,0.41667],"gw_e":[218.4,680.4,0.41667],"gol_escudo":[218.4,681.0,0.41667],"ge_a":[218.4,680.4,0.41667],"ge_b":[218.4,681.0,0.41667],"ge_c":[217.8,680.4,0.41667],"ge_d":[218.4,685.2,0.41667],"dv_1":[165.9,384.3,0.37952],"dv_2":[99.5,435.5,0.37952],"dv_3":[99.5,401.5,0.37952],"dv_4":[99.5,336.8,0.37952],"dv_5":[134.0,336.8,0.37952],"davi_solta":[128.9,336.0,0.37952],"davi_viva":[146.6,345.7,0.37952],"davi_gira":[165.9,384.3,0.37952],"gq_1":[147.9,457.2,0.62167],"gq_2":[143.4,457.2,0.62167],"gq_4":[610.3,438.6,0.485],"gq_chao":[634.7,385.8,0.43],"gq_fim":[634.7,408.6,0.43]};
   function quadroImg(c, n, x, y, rot){ const im = IM[n], f = FR[n]; if(!im || !f) return false; c.save(); c.translate(x, y); if(rot) c.rotate(rot); c.drawImage(im, -f[0] * f[2], -f[1] * f[2], im.width * f[2], im.height * f[2]); c.restore(); return true; }
   const ANDA = ["gol_anda", "gw_c", "gol_anda", "gw_c"], ANDA_ESC = ["ge_a", "ge_d", "ge_a", "ge_d"], GIRO = ["dv_1", "dv_2", "dv_3", "dv_4", "dv_5"];
   /* onde ele fica deitado: cai de costas para a direita, sem sair da tela */
@@ -21379,11 +21379,13 @@ function jogoFunda(palco, api){
       if(t >= .62 && IM.poeira){ const k2 = t - .62, a = Math.max(0, 1 - k2 / 1), w = 250 + k2 * 140, h = w * IM.poeira.height / IM.poeira.width; c.globalAlpha = a; c.drawImage(IM.poeira, q.meio - w / 2, CHAO + 14 - h, w, h); c.globalAlpha = 1; }
       c.restore(); return; }
     c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(gol.x, CHAO + 2, 75, 9, 0, 0, 7); c.fill();
-    if(gol.ab > .01){ c.translate(gol.x, CHAO); c.scale(abX(), abY()); c.translate(-gol.x, -CHAO); }
+    if(gol.ab > .01 && !IM.gol_abaixa){ c.translate(gol.x, CHAO); c.scale(abX(), abY()); c.translate(-gol.x, -CHAO); }
+    const ab = IM.gol_abaixa ? Math.min(1, gol.ab || 0) : 0;
     const e = gol.escudo, passo = B.t * (gol.entra ? 7 : 4), fase = Math.floor(passo) % 4, resp = anda ? -Math.abs(Math.sin(passo * Math.PI)) * 3 : Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
     const normal = anda ? ANDA[fase] : "gol_pe", comEsc = anda && IM.ge_a ? ANDA_ESC[fase] : "gol_escudo";
-    if(e < .98){ c.globalAlpha = 1 - (IM.gol_escudo ? e : 0); quadroImg(c, normal, gol.x, y) || quadroImg(c, "gol_pe", gol.x, y); }
-    if(e > .02 && IM.gol_escudo){ c.globalAlpha = e; quadroImg(c, comEsc, gol.x, y) || quadroImg(c, "gol_escudo", gol.x, y); }
+    if(e < .98 && ab < .98){ c.globalAlpha = (1 - (IM.gol_escudo ? e : 0)) * (1 - ab); quadroImg(c, normal, gol.x, y) || quadroImg(c, "gol_pe", gol.x, y); }
+    if(e > .02 && IM.gol_escudo && ab < .98){ c.globalAlpha = e * (1 - ab); quadroImg(c, comEsc, gol.x, y) || quadroImg(c, "gol_escudo", gol.x, y); }
+    if(ab > .02){ c.globalAlpha = ab; quadroImg(c, "gol_abaixa", gol.x, CHAO); }          // agachado (a partir do 7º acerto)
     c.globalAlpha = 1;
     if(gol.aviso > 0 && gol.escudo < .2){ c.fillStyle = "#FFE27A"; c.strokeStyle = "rgba(60,20,0,.6)"; c.lineWidth = 4; c.font = "900 46px Barlow, sans-serif"; c.textAlign = "center"; const ax = gol.x + 70, ay = CHAO - 1080 * GS + Math.sin(B.t * 30) * 3; c.strokeText("!", ax, ay); c.fillText("!", ax, ay); }
     c.restore();
@@ -21607,15 +21609,16 @@ function jogoFunda(palco, api){
     else if(gol.entra){ gol.v = 240; gol.x -= gol.v * dt; if(gol.x <= gol.alvo){ gol.x = gol.alvo; gol.entra = 0; } }
     else {
       gol.v = parado ? 0 : acertos >= DIFICIL ? Math.min(135, (14 + acertos * 9) * 1.35) : Math.min(95, acertos ? 14 + acertos * 9 : 0);          // a partir do 5º acerto ele anda mais depressa
+      if(gol.abAlvo || gol.ab > .05) gol.v = 0;          // agachado ele fica parado
       if(gol.v){ if(Math.abs(gol.x - gol.alvo) < 3) gol.alvo = lo + Math.random() * (hi - lo); gol.x += Math.sign(gol.alvo - gol.x) * Math.min(gol.v * dt, Math.abs(gol.alvo - gol.x)); }
-      if(acertos >= 2 && !parado){ gol.escT -= dt;
+      if(acertos >= 2 && !parado && !gol.abAlvo && gol.ab < .05){ gol.escT -= dt;
         if(gol.escT <= 0){ if(gol.escudo < .5 && gol.aviso <= 0) gol.aviso = .55; else if(gol.escudo >= .5){ gol.escAlvo = 0; gol.escT = (acertos >= PROTEGE ? Math.max(1, 2.4 - (acertos - PROTEGE) * .12) : Math.max(1.6, 4.2 - acertos * .25)) * (.7 + Math.random() * .6); } }
         if(gol.aviso > 0){ gol.aviso -= dt; if(gol.aviso <= 0){ gol.escAlvo = 1; gol.escT = 1.1 + Math.min(1, acertos * .1); } } }
     }
     gol.escudo += ((gol.escAlvo || 0) - gol.escudo) * Math.min(1, dt * 10);
     /* a partir do 7º acerto: de vez em quando Golias se abaixa (a testa desce) */
     if(acertos >= ABAIXA && !parado && !gol.cai && !gol.entra){ gol.abT = (gol.abT == null ? 2 : gol.abT) - dt;
-      if(gol.abT <= 0){ if(gol.abAlvo){ gol.abAlvo = 0; gol.abT = 2.5 + Math.random() * 3; } else { gol.abAlvo = 1; gol.abT = .9 + Math.random() * .8; } } }
+      if(gol.abT <= 0){ if(gol.abAlvo){ gol.abAlvo = 0; gol.abT = 2.5 + Math.random() * 3; } else if(gol.escudo > .1 || gol.aviso > 0 || (gol.escAlvo || 0) > 0){ gol.abT = .5; } else { gol.abAlvo = 1; gol.abT = .9 + Math.random() * .8; } } }
     else gol.abAlvo = 0;
     gol.ab = (gol.ab || 0) + ((gol.abAlvo || 0) - (gol.ab || 0)) * Math.min(1, dt * 8); if(gol.cai) gol.ab = 0;
     /* tempo para atirar: conta a partir do momento em que a mira é acionada */
