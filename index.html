@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261217.205849">
+<meta name="versao" content="20261218.014622">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -22427,15 +22427,25 @@ function zqImagens(){
   o.pronto = Promise.all(ZQ_IMGS.map(n => new Promise(ok => { const i = new Image(); i.onload = () => { o[n] = i; ok(); }; i.onerror = () => ok(); i.src = "img/zaqueu/" + n + ".webp?v=2"; }))).then(() => { o.ok = 1; return o; });
   return (_zqImg = o);
 }
+/* cenário das fases altas (carrega em segundo plano: o jogo começa sem esperar) */
+const ZQ_EXTRAS = ["lua", "terra", "saturno", "jupiter", "marte", "netuno", "anjo", "nova_jerusalem"];
+function zqExtras(){ if(zqExtras.o) return zqExtras.o; const o = zqExtras.o = {};
+  ZQ_EXTRAS.forEach(n => { const i = new Image(); i.onload = () => { o[n] = i; }; i.src = "img/zaqueu/" + n + ".webp?v=1"; }); return o; }
 function jogoZaqueu(palco, api){
   const B = mjBase(palco), { ctx, S, cv } = B;
   let pontos = 0, galhos = [], figos = [], boneco = null, cam = 0, fim = 0, alturaMax = 0, dedo = null, teclas = 0, topoGerado = 0, figosPegos = 0, giro = null, giroZero = null;
   const e = () => Math.min(1.3, B.e()), GR = () => 1500 * e(), PULO = () => -760 * e();
   const P = { x: 0, y: 0, vx: 0, vy: 0, amassa: 0 };
-  const IM = zqImagens(); let pombas = [], troncoCv = null;
+  const IM = zqImagens(), EX = zqExtras(); let pombas = [], troncoCv = null;
+  /* FASES: a cada 1000 pontos o céu muda e o jogo fica um pouco mais difícil
+     1000 entardecer · 2000 noite com lua · 3000 espaço com a Terra · 4000 sistema solar · 5000 Nova Jerusalém */
+  let fase = 0, avisoFase = null, anjos = []; const refFase = [0, 0, 0, 0, 0, 0];
+  const FASES = [null, ["Entardecer", "O sol está se pondo…"], ["Noite estrelada", "A lua apareceu!"], ["No espaço!", "Olha a Terra lá embaixo"], ["Sistema Solar", "Os planetas vieram ver você subir"], ["Nova Jerusalém", "“Eis que faço novas todas as coisas” · Ap 21:5"]];
+  const rampa = (a, b) => Math.max(0, Math.min(1, (pontos - a) / (b - a)));
+  const estrelas = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.5, f: Math.random() * 6, cor: Math.random() < .15 ? "255,226,160" : Math.random() < .3 ? "190,215,255" : "255,255,255" }));
   const pBon = Promise.all([mjBoneco().then(b => { boneco = b; }), IM.pronto]);
-  function galho(y){ const w = (70 + Math.random() * 40) * e(); const alt = -y / e(); const seco = alt > 800 && Math.random() < Math.min(.3, alt / 8000); const move = alt > 1500 && !seco && Math.random() < Math.min(.35, alt / 9000);
-    const g = { v: Math.random() < .5 ? 1 : 2, x: w / 2 + Math.random() * (S.W - w), y, w, seco, move, vx: move ? (Math.random() < .5 ? -1 : 1) * 70 * e() : 0, quebra: 0 }; galhos.push(g);
+  function galho(y){ const w = (70 + Math.random() * 40) * e() * (1 - Math.min(.25, fase * .05)); const alt = -y / e(); const seco = alt > 800 && Math.random() < Math.min(.3 + fase * .03, alt / 8000); const move = alt > 1500 && !seco && Math.random() < Math.min(.35 + fase * .06, alt / 9000);
+    const g = { v: Math.random() < .5 ? 1 : 2, x: w / 2 + Math.random() * (S.W - w), y, w, seco, move, vx: move ? (Math.random() < .5 ? -1 : 1) * 70 * (1 + fase * .2) * e() : 0, quebra: 0 }; galhos.push(g);
     if(!seco && Math.random() < .22) figos.push({ x: g.x + (Math.random() - .5) * w * .5, y: y - 26 * e() });
     /* todo galho seco ganha um galho firme na mesma altura, do outro lado: sempre existe caminho para subir */
     if(seco){ const w2 = (70 + Math.random() * 30) * e(), lado = g.x < S.W / 2 ? 1 : -1; const x2 = Math.max(w2 / 2, Math.min(S.W - w2 / 2, g.x + lado * (S.W * .3 + Math.random() * S.W * .25)));
@@ -22450,6 +22460,44 @@ function jogoZaqueu(palco, api){
     let g = mjInclinacao(ev, ang); g = Math.max(-45, Math.min(45, g || 0)); giro = g; });
   B.on(window, "keydown", ev => { if(ev.key === "ArrowLeft") teclas = -1; if(ev.key === "ArrowRight") teclas = 1; }); B.on(window, "keyup", ev => { if(ev.key === "ArrowLeft" || ev.key === "ArrowRight") teclas = 0; });
   function hud(){ api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span>🌳 ${Math.floor(alturaMax / 10)} m</span><span>🟣 ${figosPegos}</span>`); }
+  function bola(im, x, y, w, a, brilho){ if(!im || a <= 0) return; const h = w * im.height / im.width; c0.save(); c0.globalAlpha = a;
+    if(brilho){ const g = c0.createRadialGradient(x, y, w * .3, x, y, w * .75); g.addColorStop(0, `rgba(${brilho},.35)`); g.addColorStop(1, `rgba(${brilho},0)`); c0.fillStyle = g; c0.fillRect(x - w, y - w, w * 2, w * 2); }
+    c0.drawImage(im, x - w / 2, y - h / 2, w, h); c0.restore(); }
+  const c0 = ctx;
+  function ceuDasFases(c, W, H, dt){
+    const tA = rampa(1000, 1400), tN = rampa(2000, 2400), tE = rampa(3000, 3400), tS = rampa(4000, 4400), tJ = rampa(5000, 5400), sobe = -cam, M = Math.min(W, H);
+    if(!tA) return;
+    /* 1000: entardecer — o céu fica laranja e rosa e o sol vai descendo atrás da árvore */
+    if(tN < 1){ const a = tA * (1 - tN), pr = rampa(1000, 2150);
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(120,70,150,${a * (.35 + pr * .3)})`); g.addColorStop(.45, `rgba(255,130,90,${a * .5})`); g.addColorStop(1, `rgba(255,190,90,${a * .6})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const sx = W * .74, sy = H * (.26 + pr * .8), sr = M * .1, gl = c.createRadialGradient(sx, sy, sr * .5, sx, sy, sr * 4.5);
+      gl.addColorStop(0, `rgba(255,220,130,${a * .8})`); gl.addColorStop(1, "rgba(255,150,80,0)"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
+      c.save(); c.globalAlpha = a; const sd = c.createRadialGradient(sx - sr * .3, sy - sr * .3, sr * .1, sx, sy, sr); sd.addColorStop(0, "#FFF6C8"); sd.addColorStop(.6, "#FFC94A"); sd.addColorStop(1, "#FF8A3A"); c.fillStyle = sd; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill(); c.restore();
+      if(pr > 0){ c.fillStyle = `rgba(40,20,70,${a * pr * .3})`; c.fillRect(0, 0, W, H); } }
+    /* 2000: noite — azul-escuro, estrelas piscando e a lua subindo */
+    if(tN > 0){ const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(8,12,48,${tN * .95})`); g.addColorStop(1, `rgba(40,44,110,${tN * .9})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const ae = tN * (1 - tJ * .7), alto = H * 1.4; estrelas.forEach((s, i) => { if(i > 80 + tE * 70) return; const y = ((s.y * alto + (sobe - refFase[2]) * .02) % alto + alto) % alto - H * .2, pis = .55 + .45 * Math.sin(B.t * 2.2 + s.f);
+        c.fillStyle = `rgba(${s.cor},${ae * pis})`; c.beginPath(); c.arc(s.x * W, y, s.r * (1 + tE * .3), 0, 7); c.fill(); });
+      const subida = rampa(2000, 2700), ly = H * (.7 - subida * .48) + Math.max(0, sobe - refFase[2] - 6000) * .01; bola(EX.lua, W * .24, ly, M * .26, tN * (1 - tE * .6) * (1 - tJ), "255,240,190"); }
+    /* 3000: espaço — fundo quase preto e a Terra aparecendo lá embaixo */
+    if(tE > 0){ c.fillStyle = `rgba(3,4,20,${tE * .9})`; c.fillRect(0, 0, W, H);
+      const alto = H * 1.4; estrelas.forEach(s => { const y = ((s.y * alto + (sobe - refFase[2]) * .02) % alto + alto) % alto - H * .2, pis = .55 + .45 * Math.sin(B.t * 2.2 + s.f); c.fillStyle = `rgba(${s.cor},${tE * (1 - tJ * .8) * pis})`; c.beginPath(); c.arc(s.x * W, y, s.r * 1.2, 0, 7); c.fill(); });
+      const tw = Math.max(W * 1.05, M * 1.1), ty = H + tw * .18 - tE * tw * .42 + Math.max(0, sobe - refFase[3]) * .025; bola(EX.terra, W * .5, ty, tw, tE * (1 - tJ), "120,190,255"); }
+    /* 4000: os planetas vão aparecendo e passando devagar, formando o sistema solar */
+    if(tS > 0){ const ciclo = H * 1.45; [["saturno", .74, .02, .5], ["jupiter", .24, .38, .44], ["marte", .78, .72, .24], ["netuno", .22, 1.05, .3]].forEach(([n, fx, fy, fw], i) => {
+        const a = rampa(4000 + i * 180, 4400 + i * 180) * (1 - tJ * .85), y = ((fy * ciclo + (sobe - refFase[4]) * .045) % ciclo + ciclo) % ciclo - H * .35; bola(EX[n], fx * W, y, M * fw, a, n === "netuno" ? "120,160,255" : "255,210,150"); }); }
+    /* 5000: Nova Jerusalém — luz dourada, arco-íris, a cidade santa e anjos */
+    if(tJ > 0){ const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(255,246,214,${tJ * .95})`); g.addColorStop(.55, `rgba(255,220,160,${tJ * .9})`); g.addColorStop(1, `rgba(214,190,255,${tJ * .85})`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save(); c.globalAlpha = tJ * .35; c.translate(W / 2, H * .12); c.rotate(B.t * .05); for(let i = 0; i < 16; i++){ c.rotate(Math.PI / 8); c.fillStyle = i % 2 ? "rgba(255,255,255,.55)" : "rgba(255,230,150,.45)"; c.beginPath(); c.moveTo(0, 0); c.lineTo(-M * .09, H * 1.3); c.lineTo(M * .09, H * 1.3); c.fill(); } c.restore();
+      const cores = ["#FF5A5A", "#FF9F40", "#FFE15A", "#6FD36F", "#4FB3FF", "#5A6BFF", "#B06BFF"], rr = W * .78, bw = Math.max(5, W * .028);
+      c.save(); c.globalAlpha = tJ * .55; c.lineWidth = bw; cores.forEach((cor, i) => { c.strokeStyle = cor; c.beginPath(); c.arc(W / 2, H * .98, rr - i * bw, Math.PI, 0); c.stroke(); }); c.restore();
+      if(EX.nova_jerusalem){ const im = EX.nova_jerusalem, w = Math.min(W * 1.1, 520 * Math.min(1.3, B.e())), h = w * im.height / im.width, y = H * .03 - (1 - tJ) * h * .8 + Math.sin(B.t * .8) * 4;
+        const gl = c.createRadialGradient(W / 2, y + h * .4, h * .1, W / 2, y + h * .4, w * .7); gl.addColorStop(0, `rgba(255,240,180,${tJ * .8})`); gl.addColorStop(1, "rgba(255,240,180,0)"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
+        c.save(); c.globalAlpha = tJ; c.drawImage(im, W / 2 - w / 2, y, w, h); c.restore(); }
+      if(EX.anjo && tJ > .3 && anjos.length < 3 && Math.random() < dt * .5){ const d = Math.random() < .5 ? 1 : -1; anjos.push({ x: d > 0 ? -90 : W + 90, y: H * (.32 + Math.random() * .45), d, v: (45 + Math.random() * 35) * Math.min(1.3, B.e()), s: .75 + Math.random() * .4, f: Math.random() * 6 }); }
+      anjos.forEach(an => { an.x += an.d * an.v * dt; an.f += dt; const im = EX.anjo, w = M * .24 * an.s, h = w * im.height / im.width; c.save(); c.globalAlpha = tJ; c.translate(an.x, an.y + Math.sin(an.f * 1.8) * 10); if(an.d < 0) c.scale(-1, 1); c.scale(1, 1 + Math.sin(an.f * 7) * .04); c.drawImage(im, -w / 2, -h / 2, w, h); c.restore(); });
+      anjos = anjos.filter(an => an.x > -120 && an.x < W + 120); }
+  }
   let hudT = 0;
   function quadro(dt){
     const c = ctx, W = S.W, H = S.H;
@@ -22461,7 +22509,8 @@ function jogoZaqueu(palco, api){
       figos.forEach(f => { if(!f.pego && Math.hypot(f.x - P.x, f.y - (P.y - 30 * e())) < 30 * e()){ f.pego = 1; figosPegos++; pontos += 5; B.estoura(f.x, f.y - cam, "#8E4AA8", 10, .6); B.texto(f.x, f.y - cam - 20, "+5", "#FFE27A"); mjSom("ouro"); } });
       const subiu = (S.H * .9 - P.y); if(subiu > alturaMax){ const antes = Math.floor(alturaMax / 10); alturaMax = subiu; const agora = Math.floor(alturaMax / 10); if(agora > antes) pontos += agora - antes; }
       cam = Math.min(cam, P.y - H * .42);
-      while(topoGerado > cam - H * .3){ topoGerado -= Math.min(150, 60 + Math.random() * 50 + (-topoGerado / e()) / 120) * e(); galho(topoGerado); }
+      const nf = Math.min(5, Math.floor(pontos / 1000)); if(nf > fase){ fase = nf; refFase[fase] = -cam; avisoFase = { t: 0, f: fase }; mjSom("ouro"); B.flash = .5; }
+      while(topoGerado > cam - H * .3){ topoGerado -= Math.min(150 + fase * 4, 60 + Math.random() * 50 + (-topoGerado / e()) / 120) * e(); galho(topoGerado); }
       galhos.forEach(g => { if(g.move){ g.x += g.vx * dt; if(g.x < g.w / 2 || g.x > W - g.w / 2) g.vx *= -1; } if(g.quebra) g.quebra += dt; });
       galhos = galhos.filter(g => g.y < cam + H + 60 && g.quebra < 1); figos = figos.filter(f => f.y < cam + H + 60 && !f.pego);
       if(P.y > cam + H + 40){ fim = .01; mjSom("dano"); }
@@ -22478,14 +22527,15 @@ function jogoZaqueu(palco, api){
       if(iy > -80){ const cor = IM.ceu2 ? "121,214,246" : "158,189,212", em = c.createLinearGradient(0, iy, 0, iy + 140); em.addColorStop(0, `rgb(${cor})`); em.addColorStop(1, `rgba(${cor},0)`); c.fillStyle = em; c.fillRect(0, iy - 1, W, 141); }
       if(alt > 0){ c.fillStyle = `rgba(40,60,130,${alt * .35})`; c.fillRect(0, 0, W, H); }
     } else { const ceu = c.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, "rgb(70,140,220)"); ceu.addColorStop(1, "#F8E7C2"); c.fillStyle = ceu; c.fillRect(0, 0, W, H); }
-    /* pombas passando ao longe */
-    if(IM.pomba){ if(pombas.length < 2 && Math.random() < dt * .25){ const d = Math.random() < .5 ? 1 : -1; pombas.push({ x: d > 0 ? -60 : W + 60, y: H * (.12 + Math.random() * .4), d, v: (40 + Math.random() * 30) * e(), s: (.55 + Math.random() * .35) * e(), f: Math.random() * 6 }); }
+    ceuDasFases(c, W, H, dt);
+    /* pombas passando ao longe (só de dia) */
+    if(IM.pomba){ if(pombas.length < 2 && pontos < 1900 && Math.random() < dt * .25){ const d = Math.random() < .5 ? 1 : -1; pombas.push({ x: d > 0 ? -60 : W + 60, y: H * (.12 + Math.random() * .4), d, v: (40 + Math.random() * 30) * e(), s: (.55 + Math.random() * .35) * e(), f: Math.random() * 6 }); }
       pombas.forEach(p => { p.x += p.d * p.v * dt; p.f += dt; c.save(); c.globalAlpha = .92; c.translate(p.x, p.y + Math.sin(p.f * 2) * 6); if(p.d < 0) c.scale(-1, 1);
         if(IM.pomba_asas){ /* bate as asas um tempo (cima, meio, baixo, meio) e depois plana com as asas abertas, igual à gaivota da Rede */
           const im = IM.pomba_asas, fw = im.width / 3, w = 50 * p.s, h = w * im.height / fw, ciclo = p.f % 3.4, q = ciclo < 1.3 ? [0, 1, 2, 1][Math.floor(ciclo * 11) % 4] : 1; c.drawImage(im, q * fw, 0, fw, im.height, -w / 2, -h / 2, w, h); }
         else { const w = 46 * p.s, h = w * IM.pomba.height / IM.pomba.width; c.drawImage(IM.pomba, -w / 2, -h / 2, w, h); }
         c.restore(); });
-      pombas = pombas.filter(p => p.x > -80 && p.x < W + 80); }
+      pombas = pombas.filter(p => p.x > -80 && p.x < W + 80 && pontos < 2150); }
     /* tronco do sicômoro no fundo, repetindo a textura pintada */
     if(IM.tronco){ if(!troncoCv){ /* o tronco fica um pouco mais escuro e sombreado nas bordas: está atrás dos galhos */
         const t = IM.tronco; troncoCv = document.createElement("canvas"); troncoCv.width = t.width; troncoCv.height = t.height; const q = troncoCv.getContext("2d"); q.drawImage(t, 0, 0); q.globalCompositeOperation = "source-atop";
@@ -22497,6 +22547,9 @@ function jogoZaqueu(palco, api){
     if(IM.folhagem){ const f = IM.folhagem; c.save(); c.globalAlpha = .55; const ciclo = H * 1.3, sh = (-cam * .7) % ciclo;
       [[.08, .1, .9, 1], [.86, .45, 1, -1], [.18, .8, .75, -1], [.92, 1.1, .8, 1]].forEach(([fx, fy, sc, vira]) => { const w = 170 * sc * e(), h = w * f.height / f.width; let y = fy * ciclo + sh; y = ((y % ciclo) + ciclo) % ciclo - h; c.save(); c.translate(fx * W, y); c.scale(vira, 1); c.drawImage(f, -w / 2, 0, w, h); c.restore(); });
       c.restore(); }
+    /* a árvore do fundo acompanha a luz: escurece de noite e fica dourada na Nova Jerusalém */
+    { const tA = rampa(1000, 1400), tN = rampa(2000, 2400), tJ = rampa(5000, 5400), esc = Math.max(tA * .12, tN * .32) * (1 - tJ);
+      if(esc > 0){ c.fillStyle = `rgba(12,10,40,${esc})`; c.fillRect(0, 0, W, H); } if(tJ > 0){ c.fillStyle = `rgba(255,214,140,${tJ * .12})`; c.fillRect(0, 0, W, H); } }
     c.save(); c.translate(0, -cam);
     /* a multidão lá embaixo, esperando Jesus passar */
     const base = S.H * .9; c.fillStyle = "#9C7A4E"; c.fillRect(0, base, W, 400);
@@ -22523,12 +22576,18 @@ function jogoZaqueu(palco, api){
     c.restore();
     c.restore();
     B.efeitos(dt);
+    if(avisoFase){ avisoFase.t += dt; const t = avisoFase.t, a = Math.min(1, t * 3, (3.4 - t) * 2); if(t > 3.4) avisoFase = null; else if(a > 0){ const [tit, sub] = FASES[avisoFase.f], es = Math.min(1.25, B.e()), y = H * .2 - (1 - Math.min(1, t * 4)) * 20;
+      c.save(); c.globalAlpha = a; c.textAlign = "center"; c.font = `900 ${15 * es}px Barlow, sans-serif`; const lw = Math.min(W * .92, Math.max(c.measureText(sub).width, 180 * es) + 40 * es);
+      c.fillStyle = "rgba(30,24,90,.78)"; c.beginPath(); c.roundRect(W / 2 - lw / 2, y - 34 * es, lw, 70 * es, 18 * es); c.fill(); c.strokeStyle = "rgba(255,226,122,.9)"; c.lineWidth = 2; c.stroke();
+      c.fillStyle = "#FFE27A"; c.font = `800 ${12 * es}px Barlow, sans-serif`; c.fillText(`FASE ${avisoFase.f + 1}`, W / 2, y - 16 * es);
+      c.fillStyle = "#fff"; c.font = `900 ${23 * es}px Barlow, sans-serif`; c.fillText(tit, W / 2, y + 8 * es);
+      c.font = `700 ${12.5 * es}px Barlow, sans-serif`; c.fillStyle = "rgba(255,255,255,.9)"; c.fillText(sub, W / 2, y + 26 * es); c.restore(); } }
     B.dica(giro != null ? "Incline o celular para os lados. Pegue os figos!" : "Incline o celular (ou arraste o dedo) para os lados", 5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
     if(fim){ fim += dt; if(fim > .6){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar("missao"); B.faixa("“Zaqueu, desce depressa!”", `Você subiu ${Math.floor(alturaMax / 10)} metros`); api.fim(pontos, `Você subiu ${Math.floor(alturaMax / 10)} metros e pegou ${figosPegos} ${figosPegos === 1 ? "figo" : "figos"}.`); } }
   }
   pBon.then(() => { if(B.acabou) return; hud(); B.loop(quadro); });
-  return { _dbg: () => ({ P, galhos, pontos, alturaMax, cam }), parar: B.parar };
+  return { _dbg: () => ({ P, galhos, pontos, alturaMax, cam, fase }), _pontos: v => { pontos = v; }, parar: B.parar };
 }
 
 /* ============ 🪔 AS LÂMPADAS DAS VIRGENS (Mateus 25) ============ */
