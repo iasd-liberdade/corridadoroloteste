@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.023202">
+<meta name="versao" content="20261218.023428">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21295,8 +21295,8 @@ function jogoFunda(palco, api){
   const VH = 420, CHAO = 350, G = 470;
   let k = 1, VW = 800, fundo = null, boneco = null, parado = false;
   let pontos = 0, pedras = 5, acertos = 0, combo = 0, vento = 0, voando = null, mira = null, fimT = 0, espera = 0, girar = 0;
-  /* depois da 5ª pedrada certa: vento em rajadas, escudo com finta e tempo para atirar */
-  const DIFICIL = 5, TEMPO_TIRO = 6; let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
+  /* desde o início: 5 s para soltar depois de acionar a mira · depois da 5ª pedrada certa: vento em rajadas e escudo com finta */
+  const DIFICIL = 5, TEMPO_TIRO = 5; let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
   const dificil = () => acertos >= DIFICIL && !parado;
   const gol = { x: 0, alvo: 0, dir: -1, v: 0, cai: 0, entra: 0, escudo: 0, escT: 3, aviso: 0, grita: 0, gritaT: 5, poeira: 0 };
   const rajadas = Array.from({ length: 34 }, () => ({ x: Math.random(), y: 40 + Math.random() * 250, l: 20 + Math.random() * 50, a: .15 + Math.random() * .25 }));
@@ -21587,7 +21587,7 @@ function jogoFunda(palco, api){
         if(vira){ B.texto(VW * .44, CHAO - 130, "O vento virou!", "#fff"); mjSom("vira"); } }
       ventoBase += (ventoAlvo - ventoBase) * Math.min(1, dt * 1.6); vento = ventoBase + Math.sin(B.t * 1.9) * ventoMax() * .1; }
     /* tempo para atirar: conta a partir do momento em que a mira é acionada */
-    if(mira && dificil() && !fimT){ mira.t += dt; if(mira.t >= TEMPO_TIRO){ mira = null; pedras = Math.max(0, pedras - 1); combo = 0; davi.solta = .5;
+    if(mira && !parado && !fimT){ mira.t += dt; if(mira.t >= TEMPO_TIRO){ mira = null; pedras = Math.max(0, pedras - 1); combo = 0; davi.solta = .5;
       avanco = Math.min(180, avanco + 45); if(!gol.cai && !gol.entra){ gol.x = Math.max(DX() + 250, gol.x - 45); gol.alvo = gol.x; } B.texto(VW / 2, 150, "Demorou! Golias avançou", "#FFB547", true); mjSom("erro"); mjVibra(40); espera = .4; } }
     gol.gritaT -= dt; if(gol.gritaT <= 0 && !gol.cai){ gol.grita = 1.4; gol.gritaT = 6 + Math.random() * 5; } gol.grita = Math.max(0, gol.grita - dt);
     espera = Math.max(0, espera - dt); davi.solta = Math.max(0, davi.solta - dt); davi.viva = Math.max(0, davi.viva - dt);
@@ -21601,7 +21601,7 @@ function jogoFunda(palco, api){
         voando = null; acertos++; combo++; const bonus = Math.round(Math.abs(vento) / 40), ganho = 10 + (combo - 1) * 5 + bonus; pontos += ganho; pedras = Math.min(5, pedras + 1); gol.cai = .01; gol.grita = 0; B.tremor = 1; davi.viva = 1.5; davi.solta = 0;
         B.estoura(f.x, f.y, "#FFE27A", 26, 1); B.texto(f.x, f.y - 34, `+${ganho}${combo > 1 ? " ×" + combo : ""}`, "#FFE27A", true); if(bonus >= 3) B.texto(f.x, f.y - 6, "Contra o vento!", "#fff"); mjSom("ouro"); mjVibra([30, 30, 60]);
         if(acertos === 1) B.texto(VW / 2, 130, "Golias caiu!", "#fff", true); if(acertos === 2) B.texto(VW / 2, 160, "Cuidado: agora ele usa o escudo!", "#FFE27A");
-        if(acertos === DIFICIL){ B.texto(VW / 2, 160, "Agora o vento muda a toda hora!", "#FFE27A", true); B.texto(VW / 2, 190, `Mirou? Você tem ${TEMPO_TIRO} segundos para soltar`, "#fff"); }
+        if(acertos === DIFICIL){ B.texto(VW / 2, 160, "Agora o vento muda a toda hora!", "#FFE27A", true); }
       } else if(!gol.cai && (pint ? Math.hypot(p.x - geo.elmo().x, p.y - geo.elmo().y) < geo.elmo().r : Math.hypot(p.x - (gol.x - 2 * s), p.y - (CHAO - 340 * s)) < 36 * s)){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#F3DB94", 10, .6); B.texto(p.x, p.y - 20, "No elmo +1", "#F3DB94"); mjSom("ruim"); }
       else if(!gol.cai && (pint ? geo.corpo(p) : Math.abs(p.x - gol.x) < 58 * s && p.y > CHAO - 262 * s && p.y < CHAO)){ voando = null; combo = 0; pontos += 1; B.estoura(p.x, p.y, "#D9AE58", 10, .6); B.texto(p.x, p.y - 20, "Na armadura +1", "#F3DB94"); mjSom("ruim"); }
       else if(p.y > CHAO + 4 || p.x > VW + 60 || p.x < -60 || p.y < -400){ voando = null; combo = 0; const x = Math.max(20, Math.min(VW - 20, p.x)); B.estoura(x, Math.min(p.y, CHAO), "#C9A46A", 10, .5); B.texto(x, CHAO - 26, "Errou", "#fff"); mjSom("erro"); }
@@ -21625,7 +21625,7 @@ function jogoFunda(palco, api){
     /* mira: mostra só o começo do caminho e NÃO conta o vento */
     if(mira && Math.hypot(mira.dx, mira.dy) > 12){ const v = velTiro(mira), m = mao(); let x = m.x, y = m.y, vx = v.vx, vy = v.vy;
       for(let i = 0; i < 6; i++){ for(let q = 0; q < 4; q++){ vy += G * .011; x += vx * .011; y += vy * .011; } c.fillStyle = `rgba(255,255,255,${.95 - i * .13})`; c.beginPath(); c.arc(x, y, 4.2 - i * .45, 0, 7); c.fill(); }
-      if(dificil()){ const resta = Math.max(0, TEMPO_TIRO - mira.t), fr = resta / TEMPO_TIRO, cx = m.x, cy = m.y - 160, urg = resta < 2.5;
+      if(!parado){ const resta = Math.max(0, TEMPO_TIRO - mira.t), fr = resta / TEMPO_TIRO, cx = m.x, cy = m.y - 160, urg = resta < 2.5;
         c.fillStyle = "rgba(20,10,50,.6)"; c.beginPath(); c.arc(cx, cy, 17, 0, 7); c.fill();
         c.strokeStyle = urg ? (Math.floor(B.t * 6) % 2 ? "#FF5A4A" : "#FFB547") : "#FFE27A"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 14, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); c.stroke();
         c.fillStyle = "#fff"; c.font = "900 14px Barlow, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(Math.ceil(resta), cx, cy + 1); c.textBaseline = "alphabetic"; }
@@ -21633,7 +21633,7 @@ function jogoFunda(palco, api){
     if(voando){ const p = voando; p.rastro.forEach(([x, y], i) => { c.globalAlpha = i / p.rastro.length * .45; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, 1 + i / p.rastro.length * 2.5, 0, 7); c.fill(); }); c.globalAlpha = 1;
       c.save(); c.translate(p.x, p.y); c.rotate(p.rot); if(IM.pedra){ const w = 13, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, -w / 2, -h / 2, w, h); c.restore(); } else { const pg = c.createRadialGradient(-1.5, -1.5, .5, 0, 0, 5.5); pg.addColorStop(0, "#F4F1EA"); pg.addColorStop(1, "#7E786E"); c.fillStyle = pg; c.beginPath(); c.ellipse(0, 0, 5.5, 4.4, 0, 0, 7); c.fill(); c.restore(); } }
     B.efeitos(dt); c.restore();
-    B.dica("Puxe para trás e solte. Olhe o vento: a mira não mostra ele!", 4.5);
+    B.dica(`Puxe para trás e solte em até ${TEMPO_TIRO} s. Olhe o vento: a mira não mostra ele!`, 4.5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
     if(fimT){ fimT += dt; if(fimT > .8){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(acertos ? "missao" : "errado"); B.faixa("Acabaram as pedras", `${acertos} acerto${acertos === 1 ? "" : "s"} na testa`); api.fim(pontos, `Você derrubou Golias ${acertos} ${acertos === 1 ? "vez" : "vezes"}.`); } }
   }
