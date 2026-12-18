@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.145049">
+<meta name="versao" content="20261218.151201">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21328,7 +21328,7 @@ function jogoFunda(palco, api){
   /* desde o início: 10 s para jogar cada pedra — se demorar, Golias avança com o escudo e joga Davi longe (perde)
      voltar o dedo ao ✕ cancela a mira (o tempo continua correndo)
      5º acerto: Golias anda mais depressa · 7º: de vez em quando se abaixa · 9º: se protege com o escudo mais vezes */
-  const DIFICIL = 5, ABAIXA = 7, PROTEGE = 9, TEMPO_TIRO = 10; let vez = 0, investe = null, dvVoa = null, perdeu = false;          // vez: segundos esperando o tiro let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
+  const DIFICIL = 5, ABAIXA = 7, PROTEGE = 9, ENTRA_ANDANDO = 7, ENTRA_AGACHA = 12, ENTRA_VARIA = 13, TEMPO_TIRO = 10; let ultPadrao = ""; let vez = 0, investe = null, dvVoa = null, perdeu = false;          // vez: segundos esperando o tiro let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
   const dificil = () => acertos >= DIFICIL && !parado;
   const gol = { x: 0, alvo: 0, dir: -1, v: 0, cai: 0, entra: 0, escudo: 0, escT: 3, aviso: 0, grita: 0, gritaT: 5, poeira: 0 };
   const rajadas = Array.from({ length: 34 }, () => ({ x: Math.random(), y: 40 + Math.random() * 250, l: 20 + Math.random() * 50, a: .15 + Math.random() * .25 }));
@@ -21485,6 +21485,22 @@ function jogoFunda(palco, api){
 
   /* ---------- vento: fica mais forte a cada acerto ---------- */
   const ventoMax = () => Math.min(340, 95 + acertos * 40);
+  /* jeito de o Golias voltar depois de cair:
+     até o 6º acerto: entra com o escudo, para um instante, baixa e anda
+     7º a 11º: entra com o escudo e já vai andando com ele no rosto; depois baixa sem parar de andar
+     12º: igual, e logo depois de baixar o escudo se agacha bem rápido
+     13º em diante: sorteia (sem repetir o anterior): baixa e agacha rápido · agacha e levanta várias vezes rápido · tira e põe o escudo rápido */
+  function padraoEntrada(){
+    if(acertos < ENTRA_ANDANDO) return "parado";
+    if(acertos < ENTRA_AGACHA) return "anda";
+    if(acertos < ENTRA_VARIA) return (ultPadrao = "agacha");
+    const op = ["agacha", "pisca", "escudo"].filter(p => p !== ultPadrao); return (ultPadrao = op[Math.floor(Math.random() * op.length)]);
+  }
+  function fimGuarda(){ gol.guarda = 0; gol.escAlvo = 0; const p = gol.padrao; gol.padrao = "";
+    if(p === "agacha"){ gol.abRap = 1; gol.abAlvo = 0; gol.abT = .2; gol.escT = 2.5 + Math.random(); }
+    else if(p === "pisca"){ gol.abRap = 3; gol.abAlvo = 0; gol.abT = .2; gol.escT = 3 + Math.random(); }
+    else if(p === "escudo"){ gol.escRap = 2; gol.escT = .3 + Math.random() * .2; gol.abAlvo = 0; gol.abT = 3 + Math.random(); }          // não agacha no meio do tira-e-põe
+    else { gol.escT = 1.6 + Math.random() * 1.2; gol.abT = Math.max(gol.abT || 0, 1.5); } }
   function novoVento(){ if(parado){ vento = ventoBase = ventoAlvo = 0; return; } const lado = Math.random() < .5 ? -1 : 1; vento = lado * ventoMax() * (acertos === 0 ? .5 + Math.random() * .3 : .5 + Math.random() * .5); ventoBase = ventoAlvo = vento; ventoT = 2 + Math.random() * 2.5; }
   const forca = () => { const a = Math.abs(vento); return a < 25 ? 0 : a < 90 ? 1 : a < 170 ? 2 : 3; };
 
@@ -21611,23 +21627,24 @@ function jogoFunda(palco, api){
     const [lo, hi] = faixaG();
     /* Golias: entra, anda, provoca e (depois de 2 acertos) levanta o escudo */
     if(gol.cai > 0){ gol.cai += dt * 1.25; if(gol.cai >= (temImg() ? .62 : 1) && !gol.poeira){ gol.poeira = 1; B.tremor = 1.4; for(let i = 0; i < 26; i++) B.parts.push({ x: temImg() ? quedaX().meio - 150 + Math.random() * 300 : gol.x - 120 * GSC + Math.random() * 200 * GSC, y: CHAO, vx: (Math.random() - .5) * 160, vy: -Math.random() * 90, r: 4 + Math.random() * 6, cor: "rgba(214,190,140,.8)", t: 0, vida: .9, g: 60 }); mjVibra(80); }
-      if(gol.cai > 1.9){ gol.cai = 0; gol.poeira = 0; gol.escudo = 1; gol.escAlvo = 1; gol.guarda = .8 + Math.random() * .5; gol.aviso = 0; gol.ab = 0; gol.abAlvo = 0; gol.x = VW + 90;          /* volta já com o escudo no rosto: não dá para acertar enquanto entra */ gol.alvo = lo + Math.random() * (hi - lo); gol.entra = 1; novoVento(); } }
+      if(gol.cai > 1.9){ gol.cai = 0; gol.poeira = 0; gol.escudo = 1; gol.escAlvo = 1; gol.padrao = padraoEntrada(); gol.guarda = gol.padrao === "parado" ? .8 + Math.random() * .5 : 1.1 + Math.random() * .9; gol.aviso = 0; gol.ab = 0; gol.abAlvo = 0; gol.abRap = 0; gol.escRap = 0; gol.x = VW + 90;          /* volta já com o escudo no rosto: não dá para acertar enquanto entra */ gol.alvo = lo + Math.random() * (hi - lo); gol.entra = 1; novoVento(); } }
     else if(gol.entra){ gol.v = 240; gol.x -= gol.v * dt; if(gol.x <= gol.alvo){ gol.x = gol.alvo; gol.entra = 0; } }
-    else if(gol.guarda > 0){ gol.guarda -= dt; gol.v = 0; gol.escAlvo = 1; if(gol.guarda <= 0){ gol.guarda = 0; gol.escAlvo = 0; gol.escT = 1.6 + Math.random() * 1.2; } }          // chegou: segura o escudo um instante, depois baixa e começa a andar
+    else if(gol.guarda > 0 && gol.padrao === "parado"){ gol.guarda -= dt; gol.v = 0; gol.escAlvo = 1; if(gol.guarda <= 0) fimGuarda(); }          // chegou: segura o escudo um instante, depois baixa e começa a andar
     else {
       gol.v = parado ? 0 : acertos >= DIFICIL ? Math.min(135, (14 + acertos * 9) * 1.35) : Math.min(95, acertos ? 14 + acertos * 9 : 0);          // a partir do 5º acerto ele anda mais depressa
       if(gol.abAlvo || gol.ab > .05) gol.v = 0;          // agachado ele fica parado
       if(gol.v){ if(Math.abs(gol.x - gol.alvo) < 3) gol.alvo = lo + Math.random() * (hi - lo); gol.x += Math.sign(gol.alvo - gol.x) * Math.min(gol.v * dt, Math.abs(gol.alvo - gol.x)); }
-      if(acertos >= 2 && !parado && !gol.abAlvo && gol.ab < .05){ gol.escT -= dt;
-        if(gol.escT <= 0){ if(gol.escudo < .5 && gol.aviso <= 0) gol.aviso = .55; else if(gol.escudo >= .5){ gol.escAlvo = 0; gol.escT = (acertos >= PROTEGE ? Math.max(1, 2.4 - (acertos - PROTEGE) * .12) : Math.max(1.6, 4.2 - acertos * .25)) * (.7 + Math.random() * .6); } }
-        if(gol.aviso > 0){ gol.aviso -= dt; if(gol.aviso <= 0){ gol.escAlvo = 1; gol.escT = 1.1 + Math.min(1, acertos * .1); } } }
+      if(gol.guarda > 0){ gol.guarda -= dt; gol.escAlvo = 1; if(gol.guarda <= 0) fimGuarda(); }
+      else if(acertos >= 2 && !parado && !gol.abAlvo && gol.ab < .05){ gol.escT -= dt;
+        if(gol.escT <= 0){ if(gol.escudo < .5 && gol.aviso <= 0) gol.aviso = gol.escRap ? .2 : .55; else if(gol.escudo >= .5){ gol.escAlvo = 0; if(gol.escRap){ gol.escRap--; gol.escT = .3 + Math.random() * .25; } else gol.escT = (acertos >= PROTEGE ? Math.max(1, 2.4 - (acertos - PROTEGE) * .12) : Math.max(1.6, 4.2 - acertos * .25)) * (.7 + Math.random() * .6); } }
+        if(gol.aviso > 0){ gol.aviso -= dt; if(gol.aviso <= 0){ gol.escAlvo = 1; gol.escT = gol.escRap ? .45 + Math.random() * .3 : 1.1 + Math.min(1, acertos * .1); } } }
     }
     gol.escudo += ((gol.escAlvo || 0) - gol.escudo) * Math.min(1, dt * 10);
     /* a partir do 7º acerto: de vez em quando Golias se abaixa (a testa desce) */
     if(acertos >= ABAIXA && !parado && !gol.cai && !gol.entra && !gol.guarda){ gol.abT = (gol.abT == null ? 2 : gol.abT) - dt;
-      if(gol.abT <= 0){ if(gol.abAlvo){ gol.abAlvo = 0; gol.abT = 2.5 + Math.random() * 3; } else if(gol.escudo > .1 || gol.aviso > 0 || (gol.escAlvo || 0) > 0){ gol.abT = .5; } else { gol.abAlvo = 1; gol.abT = .9 + Math.random() * .8; } } }
+      if(gol.abT <= 0){ if(gol.abAlvo){ gol.abAlvo = 0; if(gol.abRap > 0){ gol.abRap--; gol.abT = gol.abRap ? .25 + Math.random() * .25 : 2.2 + Math.random() * 2.5; } else gol.abT = 2.5 + Math.random() * 3; } else if(gol.escudo > .1 || gol.aviso > 0 || (gol.escAlvo || 0) > 0){ gol.abT = gol.abRap ? .12 : .5; } else { gol.abAlvo = 1; gol.abT = gol.abRap ? .35 + Math.random() * .25 : .9 + Math.random() * .8; } } }
     else gol.abAlvo = 0;
-    gol.ab = (gol.ab || 0) + ((gol.abAlvo || 0) - (gol.ab || 0)) * Math.min(1, dt * 8); if(gol.cai) gol.ab = 0;
+    gol.ab = (gol.ab || 0) + ((gol.abAlvo || 0) - (gol.ab || 0)) * Math.min(1, dt * (gol.abRap ? 16 : 8)); if(gol.cai) gol.ab = 0;
     /* tempo para jogar: conta enquanto Davi está pronto e o Golias já está no lugar */
     const pronto = !voando && !fimT && !investe && pedras > 0 && !gol.cai && !gol.entra && !gol.guarda && espera <= 0 && !parado;
     if(pronto){ vez += dt; if(vez >= TEMPO_TIRO){ vez = 0; mira = null; investe = { t: 0, bateu: 0 }; gol.escAlvo = 1; gol.ab = gol.abAlvo = 0; gol.aviso = 0; B.texto(GW / 2, 150, "Demorou! Golias avançou!", "#FFB547", true); mjSom("erro"); mjVibra(40); } }
@@ -21694,7 +21711,7 @@ function jogoFunda(palco, api){
   }
   ajustar(); novoVento();
   Promise.all([mjPreCarregar(), pBoneco, IM.pronto]).then(() => { if(B.acabou) return; ajustar(); hud(); B.loop(quadro); });
-  return { _dbg: () => ({ gol, pedras, pontos, acertos, rosto: rosto(), vento, k, VW, mira }), _acertos(n){ acertos = n; }, _congela(){ parado = true; vento = 0; },
+  return { _dbg: () => ({ gol, pedras, pontos, acertos, rosto: rosto(), vento, k, VW, mira }), _acertos(n){ acertos = n; }, _vez(){ vez = 0; }, _congela(){ parado = true; vento = 0; },
     _sim(dx, dy){ const v = velTiro({ dx, dy }), m = mao(), f = rosto(); let x = m.x, y = m.y, vx = v.vx, vy = v.vy, d = 1e9; for(let i = 0; i < 600; i++){ vx += vento / 120; vy += G / 120; x += vx / 120; y += vy / 120; d = Math.min(d, Math.hypot(x - f.x, y - f.y) - f.r); if(y > CHAO) break; } return d; },
     _k: () => k, parar: B.parar };
 }
