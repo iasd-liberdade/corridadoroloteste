@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.014622">
+<meta name="versao" content="20261218.015238">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20870,7 +20870,7 @@ let _mjSalvar = 0;
 function mjSalvar(){ clearTimeout(_mjSalvar); _mjSalvar = setTimeout(() => { if(usuario && perfil) DB.salvarUsuario(usuario.uid, { minis: perfil.minis }).catch(e => console.warn("minis", e)); }, 300); }
 /* registra o fim de uma partida e devolve o que ganhou */
 function mjRegistrar(id, pts){
-  const J = mjJogo(id), m = mjDados(), L = mjLicao(); pts = Math.max(0, Math.min(J.max, Math.round(pts)));
+  const J = mjJogo(id), m = mjDados(), L = mjLicao(); pts = Math.max(0, Math.min(999999, Math.round(pts))); /* sem teto por jogo: vale o resultado real da partida */
   const recAntes = +m.rec[id] || 0, recorde = pts > recAntes;
   if(recorde) m.rec[id] = pts;
   if(L){ const s = m.sem[L.id] = m.sem[L.id] || {}; if(pts > (+s[id] || 0)) s[id] = pts; }
