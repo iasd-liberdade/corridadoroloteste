@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.141712">
+<meta name="versao" content="20261218.143344">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -21310,7 +21310,7 @@ function mjBase(palco){
 const mjCoracoes = (n, max) => `<span class="mjg-h-vidas">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "" : "foi"}">❤️</i>`).join("")}</span>`;
 
 /* ============ 🎯 FUNDA DE DAVI (1 Samuel 17) — jogo deitado ============ */
-const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "ge_a", "ge_d", "gq_1", "gq_2", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4", "dv_5", "gol_abaixa"];
+const FD_IMGS = ["cenario", "riacho", "gol_pe", "gol_anda", "gol_escudo", "davi_gira", "davi_solta", "davi_viva", "pedra", "poeira", "band_mastro", "band_pano", "gw_c", "ge_a", "ge_d", "gq_1", "gq_2", "gq_4", "gq_chao", "gq_fim", "dv_1", "dv_2", "dv_3", "dv_4", "dv_5", "gol_abaixa", "gc_a", "gc_b"];
 let _fdImg = null;
 function fdImagens(){
   if(_fdImg) return _fdImg; const o = { ok: 0 };
@@ -21322,18 +21322,20 @@ function jogoFunda(palco, api){
   B.e = () => 1;          // aqui tudo é desenhado no "mundo" (420 de altura), já escalado
   const tela = palco.closest(".mjg-tela");
   const VH = 420, CHAO = 350, G = 470;
-  let k = 1, VW = 800, fundo = null, boneco = null, parado = false;
+  let k = 1, VW = 800, OY = 0, fundo = null, boneco = null, parado = false;
+  const GW = 980;          // largura do campo de jogo: Davi e Golias ficam sempre à mesma distância (celular, tablet ou computador)
   let pontos = 0, pedras = 5, acertos = 0, combo = 0, vento = 0, voando = null, mira = null, fimT = 0, espera = 0, girar = 0;
-  /* desde o início: 5 s para soltar depois de acionar a mira (voltar o dedo perto do Davi cancela)
+  /* desde o início: 10 s para jogar cada pedra — se demorar, Golias avança com o escudo e joga Davi longe (perde)
+     voltar o dedo ao ✕ cancela a mira (o tempo continua correndo)
      5º acerto: Golias anda mais depressa · 7º: de vez em quando se abaixa · 9º: se protege com o escudo mais vezes */
-  const DIFICIL = 5, ABAIXA = 7, PROTEGE = 9, TEMPO_TIRO = 5; let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
+  const DIFICIL = 5, ABAIXA = 7, PROTEGE = 9, TEMPO_TIRO = 10; let vez = 0, investe = null, dvVoa = null, perdeu = false;          // vez: segundos esperando o tiro let avanco = 0, ventoBase = 0, ventoAlvo = 0, ventoT = 3;
   const dificil = () => acertos >= DIFICIL && !parado;
   const gol = { x: 0, alvo: 0, dir: -1, v: 0, cai: 0, entra: 0, escudo: 0, escT: 3, aviso: 0, grita: 0, gritaT: 5, poeira: 0 };
   const rajadas = Array.from({ length: 34 }, () => ({ x: Math.random(), y: 40 + Math.random() * 250, l: 20 + Math.random() * 50, a: .15 + Math.random() * .25 }));
   const pBoneco = mjBoneco().then(b => { boneco = b; });
-  const DX = () => Math.max(95, VW * .13);          // onde Davi fica
+  const DX = () => GW * .13;          // onde Davi fica
   const GSC = .66;          // tamanho de Golias (o desenho tem ~370 de altura)
-  const faixaG = () => { const lv = Math.min(1, acertos / 8), lo0 = Math.max(DX() + 300, VW * (.56 + lv * .14)), hi0 = VW - (temImg() ? 170 : 70), a = typeof avanco === "number" ? avanco : 0; /* a cada demora Golias avança um passo e fica mais perto */ const hi = Math.max(DX() + 300, hi0 - a), lo = Math.max(DX() + 250, Math.min(lo0, hi0 - 40) - a); return [Math.min(lo, hi - 40), hi]; };
+  const faixaG = () => { const lv = Math.min(1, acertos / 8), lo0 = Math.max(DX() + 300, GW * (.56 + lv * .14)), hi0 = GW - (temImg() ? 170 : 70), a = typeof avanco === "number" ? avanco : 0; /* a cada demora Golias avança um passo e fica mais perto */ const hi = Math.max(DX() + 300, hi0 - a), lo = Math.max(DX() + 250, Math.min(lo0, hi0 - 40) - a); return [Math.min(lo, hi - 40), hi]; };
   /* ---------- imagens pintadas (geradas no Gemini e recortadas) ---------- */
   const IM = fdImagens(), temImg = () => !!(IM.gol_pe && IM.davi_gira && IM.cenario);
   /* medidas tiradas das imagens originais (em pixels da imagem original) */
@@ -21351,11 +21353,11 @@ function jogoFunda(palco, api){
   /* desenha uma imagem pela âncora (pé no chão), na escala do mundo */
   function img(c, im, ancora, esc, x, y, vira){ const [ax, ay, f] = ancora, s = esc / f; c.save(); c.translate(x, y); if(vira) c.scale(-1, 1); c.drawImage(im, -ax * f * s, -ay * f * s, im.width * s, im.height * s); c.restore(); }
   function fundoPintado(g, W){
-    const im = IM.cenario, s = Math.max(W / im.width, VH / im.height), iw = im.width * s, ih = im.height * s;
-    let oy = CHAO - im.height * .79 * s; oy = Math.min(0, Math.max(VH - ih, oy)); g.drawImage(im, (W - iw) / 2, oy, iw, ih);
+    const im = IM.cenario, s = Math.max(W / im.width, (VH + OY) / im.height), iw = im.width * s, ih = im.height * s;
+    let oy = CHAO - im.height * .79 * s; oy = Math.min(-OY, Math.max(VH - ih, oy)); g.drawImage(im, (W - iw) / 2, oy, iw, ih);
     /* faixa do riacho com as pedras lisas na frente (1 Sm 17:40) */
     if(IM.riacho){ const r = IM.riacho, h = 60, w = h * r.width / r.height; for(let x = -w * .15; x < W; x += w - 2) g.drawImage(r, x, VH - h + 6, w, h); }
-    const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, 0, W, VH);
+    const vg = g.createRadialGradient(W / 2, VH * .55, VH * .4, W / 2, VH * .55, W * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(40,20,0,.25)"); g.fillStyle = vg; g.fillRect(0, -OY, W, VH + OY);
   }
   /* cada quadro: [x da âncora, y da âncora (pé no chão), tamanho no mundo por pixel do arquivo] */
   const FR = {"gol_abaixa":[211.2,626.4,0.41667],"gol_pe":[217.8,680.4,0.41667],"gol_anda":[217.8,680.4,0.41667],"gw_c":[218.4,681.0,0.41667],"gw_e":[218.4,680.4,0.41667],"gol_escudo":[218.4,681.0,0.41667],"ge_a":[218.4,680.4,0.41667],"ge_b":[218.4,681.0,0.41667],"ge_c":[217.8,680.4,0.41667],"ge_d":[218.4,685.2,0.41667],"dv_1":[165.9,384.3,0.37952],"dv_2":[99.5,435.5,0.37952],"dv_3":[99.5,401.5,0.37952],"dv_4":[99.5,336.8,0.37952],"dv_5":[134.0,336.8,0.37952],"davi_solta":[128.9,336.0,0.37952],"davi_viva":[146.6,345.7,0.37952],"davi_gira":[165.9,384.3,0.37952],"gq_1":[147.9,457.2,0.62167],"gq_2":[143.4,457.2,0.62167],"gq_4":[610.3,438.6,0.485],"gq_chao":[634.7,385.8,0.43],"gq_fim":[634.7,408.6,0.43]};
@@ -21365,7 +21367,7 @@ function jogoFunda(palco, api){
   /* cai de costas para a direita: a cabeça (crista) termina em hx; o corpo deitado ocupa uns 270 para a esquerda */
   const quedaX = () => { const hx = Math.min(gol.x + 243, VW - 45); return { hx, pe: hx - 273, meio: hx - 140 }; };
   function goliasPintado(c){
-    const anda = gol.v > 1 || gol.entra > 0, t = gol.cai;
+    const anda = gol.v > 1 || gol.entra > 0 || !!investe, t = gol.cai;
     c.save();
     if(t > 0){
       const q = quedaX(), deitado = t >= .62, sx = deitado ? q.meio : gol.x;
@@ -21382,6 +21384,8 @@ function jogoFunda(palco, api){
     if(gol.ab > .01 && !IM.gol_abaixa){ c.translate(gol.x, CHAO); c.scale(abX(), abY()); c.translate(-gol.x, -CHAO); }
     const ab = IM.gol_abaixa ? Math.min(1, gol.ab || 0) : 0;
     const e = gol.escudo, passo = B.t * (gol.entra ? 7 : 4), fase = Math.floor(passo) % 4, resp = anda ? -Math.abs(Math.sin(passo * Math.PI)) * 3 : Math.sin(B.t * 2.2) * .6, y = CHAO + resp;
+    if(investe && !investe.bateu || investe && investe.bateu < .35){ const f2 = Math.floor(B.t * 9) % 2, n2 = IM.gc_a && IM.gc_b ? (f2 ? "gc_a" : "gc_b") : ANDA_ESC[Math.floor(B.t * 9) % 4];
+      c.save(); if(!IM.gc_a){ c.translate(gol.x, CHAO); c.rotate(-.16); c.translate(-gol.x, -CHAO); } quadroImg(c, n2, gol.x, CHAO - Math.abs(Math.sin(B.t * 9 * Math.PI)) * 4) || quadroImg(c, "gol_escudo", gol.x, CHAO); c.restore(); c.restore(); return; }          // investida: corre curvado com o escudo na frente
     const normal = anda ? ANDA[fase] : "gol_pe", comEsc = anda && IM.ge_a ? ANDA_ESC[fase] : "gol_escudo";
     if(e < .98 && ab < .98){ c.globalAlpha = (1 - (IM.gol_escudo ? e : 0)) * (1 - ab); quadroImg(c, normal, gol.x, y) || quadroImg(c, "gol_pe", gol.x, y); }
     if(e > .02 && IM.gol_escudo && ab < .98){ c.globalAlpha = e * (1 - ab); quadroImg(c, comEsc, gol.x, y) || quadroImg(c, "gol_escudo", gol.x, y); }
@@ -21395,6 +21399,8 @@ function jogoFunda(palco, api){
   let giroF = 0;
   function daviPintado(c){
     const x = DX();
+    if(dvVoa){ for(let i = 0; i < pedras; i++){ const px = x - 46 - (i % 3) * 11, py = CHAO - 3 - Math.floor(i / 3) * 7; if(IM.pedra){ const w = 12, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, px - w / 2, py - h / 2, w, h); } }
+      c.save(); c.translate(dvVoa.x, dvVoa.y - 60); c.rotate(dvVoa.r); quadroImg(c, "davi_solta", 0, 60); c.restore(); return; }
     c.fillStyle = "rgba(60,35,10,.3)"; c.beginPath(); c.ellipse(x, CHAO + 2, 38, 6, 0, 0, 7); c.fill();
     for(let i = 0; i < pedras; i++){ const px = x - 46 - (i % 3) * 11, py = CHAO - 3 - Math.floor(i / 3) * 7; if(IM.pedra){ const w = 12, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, px - w / 2, py - h / 2, w, h); } }
     const fimV = fimT && acertos > 0, n = davi.viva > 0 || fimV ? "davi_viva" : davi.solta > 0 || (fimT && !acertos) || (!pedras && !voando) ? "davi_solta" : "gira";
@@ -21407,7 +21413,7 @@ function jogoFunda(palco, api){
   }
   /* bandeira no meio do vale: o pano ondula e mostra a força e o lado do vento */
   function bandeiraPintada(c, vs){
-    const M = IM.band_mastro, P = IM.band_pano, s = .1 / .5, bx = VW * .44, by = CHAO - 2;
+    const M = IM.band_mastro, P = IM.band_pano, s = .1 / .5, bx = GW * .44, by = CHAO - 2;
     const mw = M.width * s, mh = M.height * s, topo = by - mh + 4, mx = bx - 34 * .5 * s;          // 34 = meio do mastro na imagem original
     const fv = Math.min(1, Math.abs(vs) / 260), dir = vs < 0 ? -1 : 1, caida = (1 - fv) * 1.15;
     const px = 49 * .5 * s, py = 267 * .5 * s, pw = P.width * s, ph = P.height * s, ay = 135 * .5 * s;
@@ -21420,12 +21426,12 @@ function jogoFunda(palco, api){
   /* número "fixo" para o cenário sair sempre igual */
   let sem = 7; const rnd = () => { sem = (sem * 16807) % 2147483647; return (sem - 1) / 2147483646; };
 
-  function escala(){ k = S.H / VH; VW = S.W / k; }
+  function escala(){ k = Math.min(S.H / VH, S.W / GW); VW = S.W / k; OY = Math.max(0, S.H / k - VH); }          // tela mais "quadrada" (notebook): diminui um pouco e sobra céu em cima
   /* ---------- cenário: o vale de Elá, com os dois exércitos nos montes ---------- */
   function prepararFundo(){
     escala(); sem = 7;
     fundo = document.createElement("canvas"); fundo.width = Math.round(S.W * S.dpr); fundo.height = Math.round(S.H * S.dpr);
-    const g = fundo.getContext("2d"); g.setTransform(S.dpr * k, 0, 0, S.dpr * k, 0, 0); const W = VW;
+    const g = fundo.getContext("2d"); g.setTransform(S.dpr * k, 0, 0, S.dpr * k, 0, S.dpr * k * OY); const W = VW;
     if(temImg()){ fundoPintado(g, W); return; }
     const ceu = g.createLinearGradient(0, 0, 0, CHAO); ceu.addColorStop(0, "#4F8FDB"); ceu.addColorStop(.55, "#A9CDEE"); ceu.addColorStop(1, "#F5DFB6"); g.fillStyle = ceu; g.fillRect(0, 0, W, VH);
     /* sol */
@@ -21587,15 +21593,15 @@ function jogoFunda(palco, api){
   const velTiro = m => { const f = Math.min(1, Math.hypot(m.dx, m.dy) / 110), a = Math.atan2(-m.dy, -m.dx), v = 300 + f * 560; return { vx: Math.cos(a) * v, vy: Math.sin(a) * v, f }; };
   const deitado = () => tela && tela.classList.contains("mjg-deitado") && matchMedia("(orientation: portrait)").matches;
   const ponto = e => {
-    if(deitado()){ const r = tela.getBoundingClientRect(); let ox = 0, oy = 0, el = cv; while(el && el !== tela){ ox += el.offsetLeft; oy += el.offsetTop; el = el.offsetParent; } return { x: (e.clientY - r.top - ox) / k, y: (r.right - e.clientX - oy) / k }; }
-    const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+    if(deitado()){ const r = tela.getBoundingClientRect(); let ox = 0, oy = 0, el = cv; while(el && el !== tela){ ox += el.offsetLeft; oy += el.offsetTop; el = el.offsetParent; } return { x: (e.clientY - r.top - ox) / k, y: (r.right - e.clientX - oy) / k - OY }; }
+    const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k - OY };
   };
-  B.on(cv, "pointerdown", e => { if(voando || pedras <= 0 || fimT || espera > 0) return; try{ cv.setPointerCapture(e.pointerId); }catch(x){} const p = ponto(e); mira = { x0: p.x, y0: p.y, dx: 0, dy: 0, t: 0 }; });
+  B.on(cv, "pointerdown", e => { if(voando || pedras <= 0 || fimT || espera > 0 || investe) return; try{ cv.setPointerCapture(e.pointerId); }catch(x){} const p = ponto(e); mira = { x0: p.x, y0: p.y, dx: 0, dy: 0, t: 0 }; });
   B.on(cv, "pointermove", e => { if(!mira) return; const p = ponto(e); mira.dx = p.x - mira.x0; mira.dy = p.y - mira.y0; if(Math.hypot(mira.dx, mira.dy) > CANCELA + 25) mira.longe = true; });
   const CANCELA = 30, cancelando = m => Math.hypot(m.dx, m.dy) < CANCELA;          // voltou o dedo para onde começou: cancela
   const tirou = m => m.longe;          // só mostra "Cancelado" se chegou a puxar
-  const soltar = () => { if(!mira) return; const m = mira; mira = null; if(cancelando(m)){ if(tirou(m)){ B.texto(mao().x + 30, mao().y - 70, "Cancelado", "#fff"); mjSom("toque"); } return; } const v = velTiro(m), h = mao();
-    voando = { x: h.x, y: h.y, vx: v.vx, vy: v.vy, rot: 0, rastro: [] }; pedras--; davi.solta = .5; mjSom("vira"); mjVibra(15); };
+  const soltar = () => { if(!mira || investe) return; const m = mira; mira = null; if(cancelando(m)){ if(tirou(m)){ B.texto(mao().x + 30, mao().y - 70, "Cancelado", "#fff"); mjSom("toque"); } return; } const v = velTiro(m), h = mao();
+    voando = { x: h.x, y: h.y, vx: v.vx, vy: v.vy, rot: 0, rastro: [] }; vez = 0; pedras--; davi.solta = .5; mjSom("vira"); mjVibra(15); };
   B.on(cv, "pointerup", soltar); B.on(cv, "pointercancel", () => { mira = null; });
   /* ---------- HUD ---------- */
   function hud(){ const f = forca(), seta = vento < 0 ? "←" : "→"; api.hud(`<span class="mjg-h-pts"><b>${pontos}</b><small>pts</small></span><span class="mjg-h-pedras" title="Pedras">${"●".repeat(pedras)}<i>${"●".repeat(Math.max(0, 5 - pedras))}</i></span><span class="mjg-h-vento">${f === 0 ? "Sem vento" : `Vento ${seta.repeat(f)} ${["", "fraco", "médio", "forte"][f]}`}</span>`); }
@@ -21622,9 +21628,13 @@ function jogoFunda(palco, api){
       if(gol.abT <= 0){ if(gol.abAlvo){ gol.abAlvo = 0; gol.abT = 2.5 + Math.random() * 3; } else if(gol.escudo > .1 || gol.aviso > 0 || (gol.escAlvo || 0) > 0){ gol.abT = .5; } else { gol.abAlvo = 1; gol.abT = .9 + Math.random() * .8; } } }
     else gol.abAlvo = 0;
     gol.ab = (gol.ab || 0) + ((gol.abAlvo || 0) - (gol.ab || 0)) * Math.min(1, dt * 8); if(gol.cai) gol.ab = 0;
-    /* tempo para atirar: conta a partir do momento em que a mira é acionada */
-    if(mira && !parado && !fimT){ mira.t += dt; if(mira.t >= TEMPO_TIRO){ mira = null; pedras = Math.max(0, pedras - 1); combo = 0; davi.solta = .5;
-      avanco = Math.min(180, avanco + 45); if(!gol.cai && !gol.entra){ gol.x = Math.max(DX() + 250, gol.x - 45); gol.alvo = gol.x; } B.texto(VW / 2, 150, "Demorou! Golias avançou", "#FFB547", true); mjSom("erro"); mjVibra(40); espera = .4; } }
+    /* tempo para jogar: conta enquanto Davi está pronto e o Golias já está no lugar */
+    const pronto = !voando && !fimT && !investe && pedras > 0 && !gol.cai && !gol.entra && !gol.guarda && espera <= 0 && !parado;
+    if(pronto){ vez += dt; if(vez >= TEMPO_TIRO){ vez = 0; mira = null; investe = { t: 0, bateu: 0 }; gol.escAlvo = 1; gol.ab = gol.abAlvo = 0; gol.aviso = 0; B.texto(GW / 2, 150, "Demorou! Golias avançou!", "#FFB547", true); mjSom("erro"); mjVibra(40); } }
+    if(investe){ investe.t += dt; gol.escudo = 1; gol.escAlvo = 1;
+      if(!investe.bateu){ gol.x -= (300 + Math.min(1, investe.t) * 260) * dt; if(gol.x - 120 <= DX() + 40){ investe.bateu = 1; dvVoa = { x: DX(), y: CHAO, vx: -430, vy: -560, r: 0 }; B.tremor = 1.3; mjSom("dano"); mjVibra(90); B.estoura(DX() + 20, CHAO - 60, "#E8D3A0", 18, .8); } }
+      else { investe.bateu += dt; gol.x -= Math.max(0, 120 - investe.bateu * 300) * dt; } }
+    if(dvVoa){ dvVoa.vy += 900 * dt; dvVoa.x += dvVoa.vx * dt; dvVoa.y += dvVoa.vy * dt; dvVoa.r -= 7 * dt; if((dvVoa.x < -140 || dvVoa.y > VH + 200) && !fimT){ perdeu = true; fimT = .01; } }
     gol.gritaT -= dt; if(gol.gritaT <= 0 && !gol.cai){ gol.grita = 1.4; gol.gritaT = 6 + Math.random() * 5; } gol.grita = Math.max(0, gol.grita - dt);
     espera = Math.max(0, espera - dt); davi.solta = Math.max(0, davi.solta - dt); davi.viva = Math.max(0, davi.viva - dt);
     /* a pedra voando: o vento empurra durante todo o voo */
@@ -21647,37 +21657,40 @@ function jogoFunda(palco, api){
     }
     if(!voando && pedras <= 0 && !fimT && !gol.cai) fimT = .01;
     /* ---------- desenho ---------- */
-    c.save(); c.scale(k, k); if(B.tremor > 0) c.translate((Math.random() - .5) * 8 * B.tremor, (Math.random() - .5) * 6 * B.tremor);
-    c.drawImage(fundo, 0, 0, VW, VH);
+    c.drawImage(fundo, 0, 0, S.W, S.H);
+    c.save(); c.scale(k, k); c.translate(0, OY); if(B.tremor > 0) c.translate((Math.random() - .5) * 8 * B.tremor, (Math.random() - .5) * 6 * B.tremor);
     /* rajadas de vento no céu */
     const vs = vento; c.lineCap = "round";
     rajadas.forEach(r => { r.x += (vs * .9 + (vs >= 0 ? 12 : -12)) * dt / VW; if(r.x > 1.1) r.x = -.1; if(r.x < -.1) r.x = 1.1; const a = Math.min(1, Math.abs(vs) / 160) * r.a; if(a < .02) return; c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = 2; const x = r.x * VW, y = r.y + Math.sin(B.t * 2 + r.l) * 4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - Math.sign(vs) * r.l * .5, y - 3, x - Math.sign(vs) * r.l, y); c.stroke(); });
     c.lineCap = "butt";
     /* biruta no meio do vale */
-    if(IM.band_mastro && IM.band_pano) bandeiraPintada(c, vs); else { const bx = VW * .44, by = CHAO - 4; c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - 86); c.stroke();
+    if(IM.band_mastro && IM.band_pano) bandeiraPintada(c, vs); else { const bx = GW * .44, by = CHAO - 4; c.strokeStyle = "#5A3A1A"; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - 86); c.stroke();
     const fv = Math.min(1, Math.abs(vs) / 260), dir = vs < 0 ? -1 : 1, caida = (1 - fv) * 1.2;
     for(let i = 0; i < 4; i++){ const t0 = i / 4, t1 = (i + 1) / 4, L = 54, ang = dir > 0 ? caida : Math.PI - caida, onda = Math.sin(B.t * (6 + fv * 10) + i) * (2 + fv * 2);
       const p0x = bx + Math.cos(ang) * L * t0, p0y = by - 82 + Math.sin(ang) * L * t0 + (i ? onda : 0), p1x = bx + Math.cos(ang) * L * t1, p1y = by - 82 + Math.sin(ang) * L * t1 + onda, w0 = 9 - i * 1.6, w1 = 9 - (i + 1) * 1.6;
       const nx = -Math.sin(ang), ny = Math.cos(ang); c.fillStyle = i % 2 ? "#FFFFFF" : "#E2483F"; c.beginPath(); c.moveTo(p0x + nx * w0, p0y + ny * w0); c.lineTo(p1x + nx * w1, p1y + ny * w1); c.lineTo(p1x - nx * w1, p1y - ny * w1); c.lineTo(p0x - nx * w0, p0y - ny * w0); c.closePath(); c.fill(); } }
     desenharGolias(c); desenharDavi(c);
     /* mira: mostra só o começo do caminho e NÃO conta o vento */
+    /* relógio dos 10 s, acima do Davi */
+    if(!parado && !fimT && !investe && pedras > 0 && (vez > 0 || mira)){ const resta = Math.max(0, TEMPO_TIRO - vez), fr = resta / TEMPO_TIRO, cx = DX() - 6, cy = CHAO - 205, urg = resta < 3;
+      c.fillStyle = "rgba(20,10,50,.6)"; c.beginPath(); c.arc(cx, cy, 17, 0, 7); c.fill();
+      c.strokeStyle = urg ? (Math.floor(B.t * 6) % 2 ? "#FF5A4A" : "#FFB547") : "#FFE27A"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 14, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); c.stroke();
+      c.fillStyle = "#fff"; c.font = "900 14px Barlow, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(Math.ceil(resta), cx, cy + 1); c.textBaseline = "alphabetic"; }
     /* onde o dedo começou: voltar até aqui e soltar cancela o tiro */
     if(mira && mira.longe){ const dentro = cancelando(mira); c.save(); c.globalAlpha = dentro ? 1 : .75; c.fillStyle = dentro ? "rgba(255,90,74,.85)" : "rgba(20,10,50,.45)"; c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.beginPath(); c.arc(mira.x0, mira.y0, CANCELA - 6, 0, 7); c.fill(); c.stroke();
       c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(mira.x0 - 7, mira.y0 - 7); c.lineTo(mira.x0 + 7, mira.y0 + 7); c.moveTo(mira.x0 + 7, mira.y0 - 7); c.lineTo(mira.x0 - 7, mira.y0 + 7); c.stroke(); c.restore(); }
     if(mira && mira.longe && cancelando(mira)){ const m = mao(); c.fillStyle = "rgba(20,10,50,.75)"; c.beginPath(); c.roundRect(m.x - 62, m.y - 150, 124, 26, 13); c.fill(); c.fillStyle = "#fff"; c.font = "800 13px Barlow, sans-serif"; c.textAlign = "center"; c.fillText("Solte para cancelar", m.x, m.y - 132); }
     else if(mira && Math.hypot(mira.dx, mira.dy) > 12){ const v = velTiro(mira), m = mao(); let x = m.x, y = m.y, vx = v.vx, vy = v.vy;
       for(let i = 0; i < 6; i++){ for(let q = 0; q < 4; q++){ vy += G * .011; x += vx * .011; y += vy * .011; } c.fillStyle = `rgba(255,255,255,${.95 - i * .13})`; c.beginPath(); c.arc(x, y, 4.2 - i * .45, 0, 7); c.fill(); }
-      if(!parado){ const resta = Math.max(0, TEMPO_TIRO - mira.t), fr = resta / TEMPO_TIRO, cx = m.x, cy = m.y - 160, urg = resta < 2.5;
-        c.fillStyle = "rgba(20,10,50,.6)"; c.beginPath(); c.arc(cx, cy, 17, 0, 7); c.fill();
-        c.strokeStyle = urg ? (Math.floor(B.t * 6) % 2 ? "#FF5A4A" : "#FFB547") : "#FFE27A"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 14, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); c.stroke();
-        c.fillStyle = "#fff"; c.font = "900 14px Barlow, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(Math.ceil(resta), cx, cy + 1); c.textBaseline = "alphabetic"; }
+
       c.fillStyle = "rgba(20,10,50,.55)"; c.beginPath(); c.roundRect(m.x - 30, m.y - 132, 60, 10, 5); c.fill(); c.fillStyle = v.f > .85 ? "#FFB547" : "#FFE27A"; c.beginPath(); c.roundRect(m.x - 30, m.y - 132, 60 * v.f, 10, 5); c.fill(); }
     if(voando){ const p = voando; p.rastro.forEach(([x, y], i) => { c.globalAlpha = i / p.rastro.length * .45; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, 1 + i / p.rastro.length * 2.5, 0, 7); c.fill(); }); c.globalAlpha = 1;
       c.save(); c.translate(p.x, p.y); c.rotate(p.rot); if(IM.pedra){ const w = 13, h = w * IM.pedra.height / IM.pedra.width; c.drawImage(IM.pedra, -w / 2, -h / 2, w, h); c.restore(); } else { const pg = c.createRadialGradient(-1.5, -1.5, .5, 0, 0, 5.5); pg.addColorStop(0, "#F4F1EA"); pg.addColorStop(1, "#7E786E"); c.fillStyle = pg; c.beginPath(); c.ellipse(0, 0, 5.5, 4.4, 0, 0, 7); c.fill(); c.restore(); } }
     B.efeitos(dt); c.restore();
-    B.dica(`Puxe para trás e solte em até ${TEMPO_TIRO} s. Desistiu? Volte o dedo ao ✕ e solte.`, 4.5);
+    B.dica(`Você tem ${TEMPO_TIRO} s para jogar cada pedra, senão Golias avança! Puxe para trás e solte.`, 4.5);
     hudT -= dt; if(hudT <= 0){ hud(); hudT = .1; }
-    if(fimT){ fimT += dt; if(fimT > .8){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(acertos ? "missao" : "errado"); B.faixa("Acabaram as pedras", `${acertos} acerto${acertos === 1 ? "" : "s"} na testa`); api.fim(pontos, `Você derrubou Golias ${acertos} ${acertos === 1 ? "vez" : "vezes"}.`); } }
+    if(fimT){ fimT += dt; if(fimT > .8){ B.acabou = true; cancelAnimationFrame(B.raf); hud(); tocar(acertos ? "missao" : "errado"); if(perdeu){ B.faixa("Golias te alcançou!", `Demorou mais de ${TEMPO_TIRO} s · ${acertos} acerto${acertos === 1 ? "" : "s"}`); api.fim(pontos, `Golias avançou e jogou Davi longe. Você o derrubou ${acertos} ${acertos === 1 ? "vez" : "vezes"}.`); }
+      else { B.faixa("Acabaram as pedras", `${acertos} acerto${acertos === 1 ? "" : "s"} na testa`); api.fim(pontos, `Você derrubou Golias ${acertos} ${acertos === 1 ? "vez" : "vezes"}.`); } } }
   }
   ajustar(); novoVento();
   Promise.all([mjPreCarregar(), pBoneco, IM.pronto]).then(() => { if(B.acabou) return; ajustar(); hud(); B.loop(quadro); });
