@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.023428">
+<meta name="versao" content="20261218.104915">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7555,6 +7555,7 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 
 @media (prefers-reduced-motion:reduce){#natalFx .nv,#natalFx .nv-v,#natalFx .treno-in,#natalFx .rn{animation:none}#natalFx .treno{display:none}}
 </style>
+<style>.mjg-zerar{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(43,37,128,.18);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.mjg-zerar .btn{color:#B3261E;border-color:rgba(179,38,30,.35)}.mjg-zerar small{font-size:11px;opacity:.7}</style>
 </head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -20841,7 +20842,35 @@ const MJ_JOGOS = [
 ];
 const mjJogo = id => MJ_JOGOS.find(j => j.id === id);
 /* ---------- dados do jogador ---------- */
-function mjDados(){ if(!perfil) return { rec: {}, sem: {}, dia: {}, ganho: {} }; const m = perfil.minis || (perfil.minis = {}); ["rec", "sem", "dia", "ganho"].forEach(k => { m[k] = m[k] || {}; }); return m; }
+function mjDados(){ if(!perfil) return { rec: {}, sem: {}, dia: {}, ganho: {} }; const m = perfil.minis || (perfil.minis = {}); ["rec", "sem", "dia", "ganho"].forEach(k => { m[k] = m[k] || {}; }); mjConferirZerados(m); return m; }
+/* recordes zerados pelo master: aplica uma vez em cada aparelho (a marca fica em config/geral.minisZerado) */
+let _mjZChk = null;
+function mjConferirZerados(m){ const z = (typeof CONFIG === "object" && CONFIG && CONFIG.minisZerado) || null; if(!z || _mjZChk === z) return; _mjZChk = z;
+  const feito = m.zerado || (m.zerado = {}); let mudou = false;
+  Object.keys(z).forEach(j => { const t = +z[j] || 0; if(!t || (+feito[j] || 0) >= t) return;
+    if(m.rec[j]) m.rec[j] = 0; Object.keys(m.sem).forEach(l => { if(m.sem[l] && m.sem[l][j]) m.sem[l][j] = 0; }); feito[j] = t; mudou = true; });
+  if(mudou) setTimeout(() => { try{ mjSalvar(); }catch(e){} }, 0); }
+async function mjZerarRecordes(J){
+  if(!ehMaster()) return;
+  const ok = await confirmar("Zerar recordes do " + J.nome + "?", "O recorde do " + J.nome + " de TODOS os jogadores volta a zero, no ranking Geral e no da semana. As moedas que já ganharam continuam. Não dá para desfazer.", "Zerar recordes");
+  if(!ok) return;
+  const btn = $("mjZerar"); ocupado(btn, true);
+  try{
+    const t = Date.now(), j = J.id;
+    await DB.salvarConfig({ minisZerado: { [j]: t } }); CONFIG.minisZerado = Object.assign({}, CONFIG.minisZerado || {}, { [j]: t });
+    const us = await DB.listarUsuarios(); let n = 0;
+    for(const u of us){ const mi = u.minis || {}, rec = mi.rec || {}, sem = mi.sem || {};
+      const temRec = +rec[j] > 0, semC = Object.keys(sem).filter(l => sem[l] && +sem[l][j] > 0); if(!temRec && !semC.length) continue;
+      const novo = JSON.parse(JSON.stringify(mi)); novo.rec = novo.rec || {}; novo.sem = novo.sem || {}; novo.zerado = Object.assign({}, novo.zerado || {}, { [j]: t });
+      if(temRec) novo.rec[j] = 0; semC.forEach(l => { novo.sem[l][j] = 0; });
+      await DB.salvarUsuario(u.id, { minis: novo }); n++; }
+    _mjZChk = null; mjDados(); _mjMembros = { k: "", t: 0, l: [] };
+    aviso(n ? `Recordes do ${J.nome} zerados (${n} jogador${n === 1 ? "" : "es"}).` : `Ninguém tinha recorde no ${J.nome}.`); tocar("toque");
+    const el = $("mjRankL"); if(el) el.innerHTML = `<li class="vazio">Carregando…</li>`; mjPintarRanking();
+    document.querySelectorAll(".mjg-intro-info b").forEach((b, i) => { if(i === 0) b.textContent = fmt(+mjDados().rec[j] || 0); });
+  }catch(e){ console.warn("zerar", e); aviso("Não deu para zerar agora. Tente de novo."); }
+  ocupado(btn, false);
+}
 function moedasDeJogos(){ try{ const g = (perfil && perfil.minis && perfil.minis.ganho) || {}; return Object.keys(g).reduce((s, k) => s + (+g[k] || 0), 0); }catch(e){ return 0; } }
 moedasGanhasBase = (f => function(){ return f() + moedasDeJogos(); })(moedasGanhasBase);
 /* comentário numa reflexão do mural: +1 moeda (no máximo COM_MOEDAS_DIA por dia, uma vez por reflexão, e não vale na própria reflexão) */
@@ -23976,9 +24005,10 @@ const mjHtmlRanking = J => `<section class="mjg-rank mjg-rank-jogo"><div class="
     <div class="mjg-rk-per" role="tablist" aria-label="Período do ranking"><button type="button" role="tab" data-mjrk="semana" aria-selected="true">Da semana</button><button type="button" role="tab" data-mjrk="geral" aria-selected="false">Geral</button></div>
     <ol class="mjg-rank-l" id="mjRankL"><li class="vazio">Carregando…</li></ol>
     <p class="mjg-rank-nota">No sábado, o 1º lugar do ${esc(J.nome)} na sala ganha +${MJ_PREMIO.topo} moedas. Empatou? Todos ganham.</p>
-    <p class="mjg-rank-nota mjg-rank-nota-geral" hidden>Ranking geral: o recorde de cada um da sala, de todos os tempos.</p></section>`;
+    <p class="mjg-rank-nota mjg-rank-nota-geral" hidden>Ranking geral: o recorde de cada um da sala, de todos os tempos.</p>
+    ${ehMaster() ? `<div class="mjg-zerar"><button type="button" class="btn btn-ghost btn-sm" id="mjZerar" data-jogo="${esc(J.id)}">Zerar recordes deste jogo</button><small>Só o master vê. Zera o recorde de todos os jogadores.</small></div>` : ""}</section>`;
 /* liga os botões Da semana / Geral do ranking que estiver na tela */
-function mjLigarRankPer(){ document.querySelectorAll("[data-mjrk]").forEach(b => b.onclick = () => { const g = b.dataset.mjrk === "geral"; if(g === mjRankGeral) return; mjRankGeral = g; tocar("toque"); const el = $("mjRankL"); if(el) el.innerHTML = `<li class="vazio">Carregando…</li>`; mjPintarRanking(); }); }
+function mjLigarRankPer(){ const zr = $("mjZerar"); if(zr) zr.onclick = () => { tocar("toque"); mjZerarRecordes(mjJogo(zr.dataset.jogo)); }; document.querySelectorAll("[data-mjrk]").forEach(b => b.onclick = () => { const g = b.dataset.mjrk === "geral"; if(g === mjRankGeral) return; mjRankGeral = g; tocar("toque"); const el = $("mjRankL"); if(el) el.innerHTML = `<li class="vazio">Carregando…</li>`; mjPintarRanking(); }); }
 function mjIntro(J){
   const m = mjDados(), pego = m.dia[hoje() + "|" + J.id], c = $("mjCamada"); $("mjHud").innerHTML = ""; $("mjPalco").innerHTML = `<div class="mjg-fundo-intro"></div>`;
   c.innerHTML = `<div class="mjg-cartao mjg-intro"><div class="mjg-intro-arte">${mjArteCartao(J.id)}</div><h2>${esc(J.nome)}</h2><p class="mjg-intro-sub">${esc(J.sub)} · <em>${esc(J.ref)}</em></p>
