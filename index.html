@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261218.151201">
+<meta name="versao" content="20261222.201855">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7556,7 +7556,7 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 @media (prefers-reduced-motion:reduce){#natalFx .nv,#natalFx .nv-v,#natalFx .treno-in,#natalFx .rn{animation:none}#natalFx .treno{display:none}}
 </style>
 <style>.mjg-zerar{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(43,37,128,.18);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.mjg-zerar .btn{color:#B3261E;border-color:rgba(179,38,30,.35)}.mjg-zerar small{font-size:11px;opacity:.7}</style>
-</head>
+<style>.jg-mjfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.jg-mjfil button{padding:6px 11px;border-radius:99px;border:1px solid rgba(43,37,128,.2);background:transparent;color:inherit;font:700 12.5px Barlow,sans-serif;cursor:pointer}.jg-mjfil button[aria-pressed="true"]{background:#2B2580;color:#fff;border-color:#2B2580}.jg-lista li.jg-mjrec b{color:#B8860B}.jg-mjsem .jg-li-rot{grid-column:1/-1}</style></head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
@@ -13951,7 +13951,7 @@ function ligarDinheiroAdm(){
 }
 
 /* ---------- ficha de um jogador ---------- */
-const JG_ABAS = [["resumo", "🧾", "Resumo"], ["moedas", "🪙", "Moedas"], ["album", "🎴", "Álbum"], ["colecao", "🛍️", "Coleção"], ["missoes", "🗺️", "Missões"], ["trocas", "🔁", "Trocas"], ["quizzes", "📝", "Quizzes"]];
+const JG_ABAS = [["resumo", "🧾", "Resumo"], ["moedas", "🪙", "Moedas"], ["album", "🎴", "Álbum"], ["colecao", "🛍️", "Coleção"], ["missoes", "🗺️", "Missões"], ["trocas", "🔁", "Trocas"], ["quizzes", "📝", "Quizzes"], ["jogos", "🎮", "Jogos"]];
 function fichaJogador(uid){
   const c = $("admC"), u = JG.us.find(x => x.id === uid); if(!u){ jgSel = ""; return admJogadores(); }
   const k = calcJogador(u), total = ALBUM_CARTAS.length, priv = JG.priv[uid] || {};
@@ -13978,9 +13978,10 @@ function fichaJogador(uid){
 }
 function corpoFicha(u, k, priv, minhasTr){
   const el = $("jgCorpo"); if(!el) return;
-  const f = { resumo: fichaResumo, moedas: fichaMoedas, album: fichaAlbum, colecao: fichaColecao, missoes: fichaMissoes, trocas: fichaTrocas, quizzes: fichaQuizzes }[jgAba] || fichaResumo;
+  const f = { resumo: fichaResumo, moedas: fichaMoedas, album: fichaAlbum, colecao: fichaColecao, missoes: fichaMissoes, trocas: fichaTrocas, quizzes: fichaQuizzes, jogos: fichaJogos }[jgAba] || fichaResumo;
   el.innerHTML = (jgAba === "quizzes" ? painelSeparar(u) : "") + f(u, k, priv, minhasTr);
   if(jgAba === "quizzes") ligarSeparar(u, () => corpoFicha(u, k, priv, minhasTr));
+  el.querySelectorAll("[data-jgmj]").forEach(b => b.onclick = () => { jgMjFiltro = b.dataset.jgmj; corpoFicha(u, k, priv, minhasTr); });
   el.querySelectorAll("[data-jgalb]").forEach(b => b.onclick = () => { jgAlbFiltro = b.dataset.jgalb; corpoFicha(u, k, priv, minhasTr); });
   el.querySelectorAll("[data-jgquiz]").forEach(b => b.onclick = b.onkeydown = e => { if(e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; if(e.type === "keydown") e.preventDefault(); const [lid, dt] = b.dataset.jgquiz.split("|"), r = (JG.res[u.id] || []).find(x => x.licaoId === lid && x.data === dt); if(r) quizDetalhe(r, u.nome || "O jogador"); });
   el.querySelectorAll("[data-jgfig]").forEach(b => b.onclick = () => modalFigJogador(b.dataset.jgfig, k.inv[b.dataset.jgfig] || 0, u.nome || "O jogador"));
@@ -14002,6 +14003,43 @@ function jgItemVisual(tipo, id, k){
   if(tipo === "c") return `<span class="jg-festa">${(typeof FESTA_ICONE !== "undefined" && FESTA_ICONE[id]) || "🎉"}</span>`;
   return "";
 }
+let jgMjFiltro = "";
+function fichaJogos(u){
+  const mi = u.minis || {}, rec = mi.rec || {}, sem = mi.sem || {}, zer = mi.zerado || {}, ganho = mi.ganho || {};
+  const hist = (Array.isArray(mi.hist) ? mi.hist : []).slice().reverse();          /* grava em ordem: a mais recente fica no fim */
+  const jogo = id => { try{ const J = mjJogo(id); if(J) return J; }catch(e){} return { id, nome: id, ic: "🎮" }; };
+  const ids = [...new Set(MJ_JOGOS.map(J => J.id).concat(Object.keys(rec)).concat(hist.map(h => h.j)))];
+  const licao = id => { const L = (LICOES || []).find(x => x.id === id); return L ? (L.numero || L.titulo || id) : (id || "—"); };
+  const dh = t => { try{ return new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }); }catch(e){ return ""; } };
+  const dt = d => { const p = String(d).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0].slice(2) : d; };
+  const Latual = (() => { try{ return LICOES[indiceLicaoAtual()]; }catch(e){ return null; } })(), semAtual = (Latual && sem[Latual.id]) || {};
+  const jogados = ids.filter(id => +rec[id] > 0 || +semAtual[id] > 0 || zer[id] || hist.some(h => h.j === id) || Object.values(sem).some(x => +(x || {})[id] > 0));
+  const recs = jogados.map(id => { const J = jogo(id), r = +rec[id] || 0, s = +semAtual[id] || 0;
+    return `<li><span class="jg-li-ic" aria-hidden="true">${J.ic}</span><span class="jg-li-rot">${esc(J.nome)}<small class="jg-qd">esta semana: ${s ? fmt(s) : "—"}${zer[id] ? ` · zerado pelo master em ${dh(+zer[id])}` : ""}</small></span><b>${r ? fmt(r) : '<span class="jg-nada">0</span>'}</b></li>`; }).join("");
+  const lics = Object.keys(sem).filter(l => Object.values(sem[l] || {}).some(v => +v > 0)).sort().reverse();
+  const semanas = lics.map(l => `<li class="jg-mjsem"><span class="jg-li-rot"><b>${esc(licao(l))}</b><small class="jg-qd">${ids.filter(id => +(sem[l] || {})[id] > 0).map(id => `${jogo(id).ic} ${esc(jogo(id).nome)}: <b>${fmt(+sem[l][id])}</b>`).join(" · ")}</small></span></li>`).join("");
+  const comHist = [...new Set(hist.map(h => h.j))], filtro = comHist.includes(jgMjFiltro) ? jgMjFiltro : "";
+  const lista = hist.filter(h => !filtro || h.j === filtro);
+  const partidas = lista.slice(0, 150).map(h => { const J = jogo(h.j);
+    return `<li${h.r ? ' class="jg-mjrec"' : ""}><span class="jg-li-ic" aria-hidden="true">${J.ic}</span><span class="jg-li-rot">${esc(J.nome)}<small class="jg-qd">${dh(h.t)} · ${esc(licao(h.l))}${h.r ? ` · 🏆 novo recorde${h.a ? ` (antes ${fmt(h.a)})` : ""}` : ""}</small></span><b>${fmt(+h.p || 0)}</b></li>`; }).join("");
+  const dias = Object.keys(ganho).filter(x => /^\d{4}-\d{2}-\d{2}\|/.test(x)).sort().reverse().slice(0, 120)
+    .map(x => { const [d, id] = x.split("|"), J = jogo(id); return `<li><span class="jg-li-ic" aria-hidden="true">${J.ic}</span><span class="jg-li-rot">${esc(J.nome)}<small class="jg-qd">${dt(d)}</small></span><b>+${+ganho[x] || 0} 🪙</b></li>`; }).join("");
+  return `<div class="jg-cols">
+    <section class="panel"><h3 class="h3">Recordes</h3>
+      ${recs ? `<ul class="jg-lista">${recs}</ul>` : `<p class="vazio">Ainda não tem recorde em nenhum jogo.</p>`}
+      <p class="muted small">O número grande é o recorde de todos os tempos (ranking Geral). "Esta semana" é o melhor da lição atual (ranking da Semana).</p>
+      <h3 class="h3 jg-h3b">Melhor de cada semana</h3>
+      ${semanas ? `<ul class="jg-lista">${semanas}</ul>` : `<p class="vazio">Ainda não jogou nenhum minijogo.</p>`}
+    </section>
+    <section class="panel"><h3 class="h3">Histórico de partidas</h3>
+      ${comHist.length > 1 ? `<div class="jg-mjfil"><button type="button" data-jgmj="" aria-pressed="${!filtro}">Todos</button>${comHist.map(id => `<button type="button" data-jgmj="${esc(id)}" aria-pressed="${filtro === id}">${jogo(id).ic} ${esc(jogo(id).nome)}</button>`).join("")}</div>` : ""}
+      ${partidas ? `<ul class="jg-lista">${partidas}</ul>${lista.length > 150 ? `<p class="muted small">Mostrando as 150 mais recentes de ${lista.length}.</p>` : ""}` : `<p class="vazio">Nenhuma partida registrada ainda. O histórico começa a contar a partir desta versão do app.</p>`}
+    </section>
+    <section class="panel"><h3 class="h3">Dias em que jogou valendo moedas</h3>
+      ${dias ? `<ul class="jg-lista">${dias}</ul>` : `<p class="vazio">Nenhum registro nos últimos 60 dias.</p>`}
+      <p class="muted small">A primeira partida de cada jogo no dia vale moedas. Fica guardado só dos últimos 60 dias.</p>
+    </section></div>`;
+}
 function fichaResumo(u, k, priv){
   const nv = k.nivel, b = k.boneco || PROFETA_PADRAO, pr = acharProfeta(String(b).split("~")[0]);
   const nomeLoja = (t, id) => { if(!id) return ""; const it = itemDaLoja(t + ":" + id); return it ? it.nome : id; };
@@ -14019,7 +14057,7 @@ function fichaResumo(u, k, priv){
       <div class="jg-ajudas">${Object.keys(AJUDAS).map(t => `<div class="jg-aj"><span aria-hidden="true">${AJUDAS[t].ic}</span><b>${k.ajudas[t]}</b><small>${esc(AJUDAS[t].nome)}</small><em>ganhou ${k.ajudasG[t]} · usou ${k.ajudasU[t] || 0}</em></div>`).join("")}</div>
       <p class="muted small">As ajudas são prêmios das missões. ${nv >= NIVEL_PULAR ? "" : `"Pular" só vale a partir do nível ${NIVEL_PULAR}.`}</p>
       <h3 class="h3 jg-h3b">Desafios e super quiz</h3>
-      <ul class="jg-lista">${linha("⚔️", "Desafios ganhos", String(dGanhos))}${linha("🏳️", "Desafios perdidos", String(dPerdidos))}${linha("🪙", "Moedas presas em desafios", String(k.emJogo))}${linha("🏁", "Super quiz da última sexta", sq ? (sq.fim ? `feito: ${sq.acertos} acertos` : `parou na ${sq.q + 1}ª de ${sq.n}`) : (j && j.aberto ? "ainda não fez" : "fechado agora"))}</ul>
+      <ul class="jg-lista">${linha("⚔️", "Desafios ganhos", String(dGanhos))}${linha("🏳️", "Desafios perdidos", String(dPerdidos))}${linha("🪙", "Moedas presas em desafios", String(k.emJogo))}${linha("🏁", "Super quiz da última sexta", sq ? (sq.fim ? `feito: ${sq.acertos} acertos` : `parou na ${sq.q + 1}ª de ${sq.n}`) : "não fez")}</ul>
     </section>
     <section class="panel"><h3 class="h3">Conquistas</h3>
       ${GRUPOS_CQ.map(g => { const l = k.cqs.filter(c => c.g === g.id), n = l.filter(c => c.on).length; return `<div class="jg-cq"><div class="jg-cq-cab"><b>${g.ic} ${g.nome}</b><small>${n}/${l.length}${n === l.length ? ` · ✓ +${g.premio} moedas` : ""}</small></div><div class="jg-cq-l">${l.map(c => `<span class="${c.on ? "on" : ""}" title="${esc(c.t)}: ${esc(c.d)}">${c.ic}</span>`).join("")}</div></div>`; }).join("")}
@@ -20913,6 +20951,7 @@ function mjRegistrar(id, pts){
     /* guarda só os últimos 60 dias de marcações */
     const corte = somarDias(hoje(), -60); Object.keys(m.dia).forEach(k => { if(k < corte) delete m.dia[k]; });
   }
+  try{ const h = Array.isArray(m.hist) ? m.hist : (m.hist = []); h.push({ j: id, p: pts, t: Date.now(), l: L ? L.id : "", r: recorde ? 1 : 0, a: recAntes }); if(h.length > 400) h.splice(0, h.length - 400); }catch(e){}
   mjSalvar(); if(typeof atualizarCasca === "function") atualizarCasca();
   return { pts, recorde, recAntes, primeira, moedas, itens };
 }
