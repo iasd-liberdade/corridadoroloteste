@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261222.202904">
+<meta name="versao" content="20261222.224701">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7556,7 +7556,27 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 @media (prefers-reduced-motion:reduce){#natalFx .nv,#natalFx .nv-v,#natalFx .treno-in,#natalFx .rn{animation:none}#natalFx .treno{display:none}}
 </style>
 <style>.mjg-zerar{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(43,37,128,.18);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.mjg-zerar .btn{color:#B3261E;border-color:rgba(179,38,30,.35)}.mjg-zerar small{font-size:11px;opacity:.7}</style>
-<style>.jg-mjfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.jg-mjfil button{padding:6px 11px;border-radius:99px;border:1px solid rgba(43,37,128,.2);background:transparent;color:inherit;font:700 12.5px Barlow,sans-serif;cursor:pointer}.jg-mjfil button[aria-pressed="true"]{background:#2B2580;color:#fff;border-color:#2B2580}.jg-lista li.jg-mjrec b{color:#B8860B}.jg-mjsem .jg-li-rot{grid-column:1/-1}</style></head>
+<style>.jg-mjfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.jg-mjfil button{padding:6px 11px;border-radius:99px;border:1px solid rgba(43,37,128,.2);background:transparent;color:inherit;font:700 12.5px Barlow,sans-serif;cursor:pointer}.jg-mjfil button[aria-pressed="true"]{background:#2B2580;color:#fff;border-color:#2B2580}.jg-lista li.jg-mjrec b{color:#B8860B}.jg-mjsem .jg-li-rot{grid-column:1/-1}</style><style>
+.trc{margin:12px 0 4px;padding:12px;border-radius:16px;background:rgba(43,37,128,.06)}
+.trc-tit{margin:0 0 8px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trc-nova{background:#E0475B;color:#fff;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800}
+.trc-l{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.trc .trc-l>li.trc-m{max-width:82%;align-self:flex-start;background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0;display:block}
+.trc-m p{margin:0;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#1d1b4a;font-size:14.5px;line-height:1.35;box-shadow:0 1px 2px rgba(20,16,70,.12);overflow-wrap:anywhere}
+.trc .trc-m small{display:block;font-size:11.5px;font-weight:600;color:#6B6890 !important;opacity:1;margin:3px 6px 0}
+.trc .trc-l>li.trc-m.eu{align-self:flex-end;text-align:right}
+.trc-m.eu p{background:#2B2580;color:#fff;border-radius:16px 16px 4px 16px;text-align:left}
+.trc-m.nova p{box-shadow:0 0 0 2px #E0475B}
+.trc .trc-vazio{margin:0 0 8px;font-size:13px;color:#6B6890 !important}
+.trc form.trc-f{display:flex;gap:8px;align-items:stretch;margin:0}
+.trc form.trc-f input{flex:1 1 auto;width:auto;min-width:0;height:auto;margin:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(43,37,128,.25);font:500 15px Barlow,sans-serif;background:#fff;color:#1d1b4a}
+.trc form.trc-f .btn{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:10px 16px}
+.trc.fechada{margin-top:10px;background:rgba(43,37,128,.05)}
+.trc-recado{display:block;margin:12px 0 4px}
+.trc-recado>span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.trc-recado small{font-weight:600;opacity:.7}
+label.trc-recado input{width:100%;height:auto;margin:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(43,37,128,.25);font:500 15px Barlow,sans-serif;background:#fff;color:#1d1b4a}
+</style></head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
@@ -8079,6 +8099,7 @@ function dbFirebase(){
     async responderTroca(id, status){ await col("trocas").doc(id).update({ status, respondido: Date.now() }); },
     async cancelarTroca(id){ await col("trocas").doc(id).delete(); },
     async trocaCancelada(id, motivo){ await col("trocas").doc(id).update({ status: "cancelado", respondido: Date.now(), motivo }); },
+    async msgTroca(id, m){ await col("trocas").doc(id).update({ msgs: firebase.firestore.FieldValue.arrayUnion(m), msgEm: m.t }); },
     async getConfig(){ const d = await col("config").doc("geral").get(); return d.exists ? d.data() : {}; },
     async salvarConfig(c){ await col("config").doc("geral").set(c, {merge:true}); },
     // Salas (turmas) e seus membros. Membro: id = salaId_uid, status "ativo" | "pendente"
@@ -8308,6 +8329,7 @@ function dbLocal(){
     async minhasTrocas(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].de === uid || d[k].para === uid).map(k => Object.assign({id:k}, d[k])); },
     async responderTroca(id, status){ const d = ler(); if(d.trocas && d.trocas[id]){ Object.assign(d.trocas[id], { status, respondido: Date.now() }); gravar(d); } },
     async cancelarTroca(id){ const d = ler(); if(d.trocas){ delete d.trocas[id]; gravar(d); } },
+    async msgTroca(id, m){ const d = ler(); if(d.trocas && d.trocas[id]){ const t = d.trocas[id]; t.msgs = (t.msgs || []).concat([m]); t.msgEm = m.t; gravar(d); } },
     async trocaCancelada(id, motivo){ const d = ler(); if(d.trocas && d.trocas[id] && d.trocas[id].status === "pendente"){ Object.assign(d.trocas[id], { status: "cancelado", respondido: Date.now(), motivo }); gravar(d); } },
     async getConfig(){ return ler().config || {}; },
     async salvarConfig(c){ const d = ler(); d.config = Object.assign(d.config||{}, c); gravar(d); },
@@ -9007,7 +9029,7 @@ $("chipConta").onclick = ()=>{
   if(!AREA_DA_CONTA.includes(tabAtual)) antesDaConta = { tab: tabAtual, y: window.scrollY || 0 };
   nav("conta");
 };
-$("sino").onclick = ()=>{ const nd = typeof desafiosParaResponder === "function" ? desafiosParaResponder().length : 0, ntr = typeof trocasParaMim === "function" ? trocasParaMim().length : 0;
+$("sino").onclick = ()=>{ const nd = typeof desafiosParaResponder === "function" ? desafiosParaResponder().length : 0, ntr = typeof trocasParaMim === "function" ? trocasParaMim().length + (typeof trConversasNovas === "function" ? trConversasNovas() : 0) : 0;
   if(ntr && !nd && !(NOTIF.total > 0)) nav("album"); else if(nd && !ntr && !(NOTIF.total > 0)) modalDesafios(); else modalNotificacoes(); };
 $("brandIc").innerHTML = logoIcone();
 $("brand").onclick = ()=>{ if(usuario && perfil && (perfil.aprovado || perfil.admin) && perfil.profeta) nav("inicio"); };
@@ -16575,7 +16597,7 @@ async function carregarNotificacoes(forcar){
 function atualizarSino(){
   const b = $("sino"); if(!b) return;
   const nd = typeof desafiosParaResponder === "function" && usuario && perfil ? desafiosParaResponder().length : 0;
-  const ntr = typeof trocasParaMim === "function" && usuario && perfil ? trocasParaMim().length : 0, tot = (NOTIF.total || 0) + nd + ntr;
+  const ntr = typeof trocasParaMim === "function" && usuario && perfil ? trocasParaMim().length + (typeof trConversasNovas === "function" ? trConversasNovas() : 0) : 0, tot = (NOTIF.total || 0) + nd + ntr;
   const na = $("navAlbumN"); if(na){ let n = ntr; try{ if(usuario && perfil && typeof pacotesFechados === "function") n += pacotesFechados().length; }catch(e){} na.hidden = !(n > 0); na.textContent = n > 9 ? "9+" : String(n); }
   b.hidden = $("topbar").hidden || !(tot > 0);
   $("sinoN").textContent = tot > 99 ? "99+" : String(tot);
@@ -16600,7 +16622,7 @@ async function modalNotificacoes(){
   const itens = NOTIF.itens.slice(0, 30).map(x => Object.assign({}, x));
   await nomesDeQuemReagiu(itens);
   const icones = x => { const ks = [...new Set(x.rs.map(r => r[0]))]; return REACOES.filter(([k]) => ks.includes(k)).slice(0, 3).map(r => r[1]).join(""); };
-  const ntr = typeof trocasParaMim === "function" ? trocasParaMim().length : 0;
+  const ntr = typeof trocasParaMim === "function" ? trocasParaMim().length + (typeof trConversasNovas === "function" ? trConversasNovas() : 0) : 0;
   const linhaTr = ntr ? `<div class="nt-lista" style="margin-bottom:8px"><button type="button" class="nt-item nova troca" id="ntTroca"><span class="nt-ic" aria-hidden="true"><span class="pct">${FIG_PACOTE}</span></span><span class="nt-tx"><b>${ntr} ${ntr === 1 ? "proposta de troca" : "propostas de troca"}</b> de figurinha<small>Abra o álbum para aceitar ou recusar.</small></span><span class="seta" aria-hidden="true">›</span></button></div>` : "";
   modal("Notificações", linhaTr + (itens.length ? `<div class="nt-lista">${itens.map((x, i) => { const s = SALAS.find(y => y.id === x.p.salaId);
       return `<button type="button" class="nt-item ${x.novas > 0 ? "nova" : ""}" data-nt="${i}"><span class="nt-ic" aria-hidden="true">${icones(x)}</span><span class="nt-tx">${textoQuemReagiu(x)}<small>${esc(x.p.titulo || "")}${s ? " · " + esc(s.nome) + seloSala(s) : ""}</small></span>${x.novas > 0 ? `<span class="nt-n" aria-label="${x.novas} ${x.novas === 1 ? "nova" : "novas"}">+${x.novas}</span>` : ""}<span class="seta" aria-hidden="true">›</span></button>`; }).join("")}</div>
@@ -19994,6 +20016,36 @@ async function responderTroca(id, aceitar){
   if(tabAtual === "album") telaAlbum();
 }
 async function cancelarTroca(id){ try{ await DB.cancelarTroca(id); TROCAS = TROCAS.filter(t => t.id !== id); aviso("Proposta cancelada."); }catch(e){ aviso(erroMsg(e)); } if(tabAtual === "album") telaAlbum(); }
+/* ---------- conversa da troca ---------- */
+const TR_MSG_MAX = 300, TR_MSGS_MAX = 40;
+const trMsgs = t => (Array.isArray(t && t.msgs) ? t.msgs : []).filter(m => m && m.x).slice().sort((a, b) => (a.t || 0) - (b.t || 0));
+const trVistas = id => +(lsGet(KEY + ":trmsg:" + (usuario ? usuario.uid : "") + ":" + id, 0) || 0);
+function trMsgsNovas(t){ const eu = usuario && usuario.uid, v = trVistas(t.id); return trMsgs(t).filter(m => m.u !== eu && (m.t || 0) > v).length; }
+function trMarcarVistas(lista){ (lista || []).forEach(t => { const l = trMsgs(t); if(l.length) lsSet(KEY + ":trmsg:" + usuario.uid + ":" + t.id, l[l.length - 1].t || 0); }); }
+/* para o sino: propostas que eu mandei e ainda estão abertas, com mensagem nova do outro */
+function trConversasNovas(){ try{ return usuario ? TROCAS.filter(t => t.status === "pendente" && t.de === usuario.uid && trMsgsNovas(t) > 0).length : 0; }catch(e){ return 0; } }
+function trConversa(t, aberta){
+  const eu = usuario.uid, l = trMsgs(t), v = trVistas(t.id), outro = t.de === eu ? (t.paraNome || "?") : (t.deNome || "?");
+  if(!aberta && !l.length) return "";
+  const bal = m => `<li class="trc-m ${m.u === eu ? "eu" : "ele"}${m.u !== eu && (m.t || 0) > v ? " nova" : ""}"><p>${esc(m.x)}</p><small>${m.u === eu ? "Você" : esc(m.n || outro)}${m.t && typeof haQuanto === "function" ? " · " + haQuanto(m.t) : ""}</small></li>`;
+  const novas = l.filter(m => m.u !== eu && (m.t || 0) > v).length;
+  return `<div class="trc${aberta ? "" : " fechada"}"><p class="trc-tit">💬 Conversa${novas ? ` <span class="trc-nova">${novas === 1 ? "nova mensagem" : novas + " mensagens novas"}</span>` : ""}</p>
+    ${l.length ? `<ol class="trc-l">${l.map(bal).join("")}</ol>` : `<p class="trc-vazio">Combine a troca com ${esc(outro)}: escreva uma mensagem.</p>`}
+    ${aberta ? (l.length >= TR_MSGS_MAX ? `<p class="trc-vazio">Esta conversa chegou ao limite de ${TR_MSGS_MAX} mensagens.</p>`
+      : `<form class="trc-f" data-tr-msg="${esc(t.id)}"><input type="text" maxlength="${TR_MSG_MAX}" placeholder="Mensagem para ${esc(outro)}…" aria-label="Mensagem para ${esc(outro)}" autocomplete="off"><button type="submit" class="btn btn-main">Enviar</button></form>`) : ""}</div>`;
+}
+async function trEnviarMsg(f, depois){
+  const id = f.dataset.trMsg, inp = f.querySelector("input"), bt = f.querySelector("button"), x = (inp.value || "").trim().slice(0, TR_MSG_MAX);
+  if(!x) { inp.focus(); return; }
+  const t = TROCAS.find(o => o.id === id); if(!t) return;
+  const m = { u: usuario.uid, n: perfil.nome || "", t: Date.now(), x };
+  ocupado(bt, true);
+  try{ await DB.msgTroca(id, m); t.msgs = trMsgs(t).concat([m]); t.msgEm = m.t; tocar("toque"); depois && depois(); }
+  catch(e){ ocupado(bt, false); aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "As mensagens nas trocas ainda não foram liberadas: falta publicar as regras novas do Firestore." : "Não deu para mandar a mensagem: " + erroMsg(e)); }
+}
+function trLigarConversas(raiz, depois){
+  raiz.querySelectorAll("form[data-tr-msg]").forEach(f => f.onsubmit = ev => { ev.preventDefault(); trEnviarMsg(f, depois); });
+}
 /* ---------- a tela das propostas: cada proposta num cartão, com as figurinhas maiores; tocar numa abre a carta inteira ---------- */
 let albumTrocasAberta = false;
 function htmlProposta(t){
@@ -20014,6 +20066,7 @@ function htmlProposta(t){
       ${(() => { const semReal = sem.filter(c => !((inv[c.id] || 0) > 0)); return semReal.length ? `<p class="trp-nota ruim">Você não tem mais: ${lista(semReal)}. Não dá para aceitar esta troca.</p>` : unicas2.length ? `<p class="trp-nota">Atenção: você só tem uma de ${lista(unicas2)}. Se aceitar, ${unicas2.length === 1 ? "ela sai" : "elas saem"} do seu álbum.</p>` : ""; })()}
       ${recebo.some(c => (inv[c.id] || 0) > 0) ? `<p class="trp-nota">Você já tem ${lista(recebo.filter(c => (inv[c.id] || 0) > 0))}: ${recebo.filter(c => (inv[c.id] || 0) > 0).length === 1 ? "ela vai" : "elas vão"} ficar repetida${recebo.filter(c => (inv[c.id] || 0) > 0).length === 1 ? "" : "s"}.</p>` : ""}
       ${brigas.length ? `<p class="trp-nota briga"><b>Mesma figurinha em outra proposta:</b> ${brigas.map(trTxtConflito).join("; ")}. Se uma for aceita, a outra é cancelada sozinha.</p>` : ""}
+      ${trConversa(t, true)}
       <div class="btn-row ${minha ? "uma" : ""}">${minha ? `<button type="button" class="btn btn-ghost" data-tr-cancelar="${esc(t.id)}">Cancelar a proposta</button>`
         : `<button type="button" class="btn btn-main" data-tr-aceitar="${esc(t.id)}" ${sem.some(c => !((inv[c.id] || 0) > 0)) ? "disabled" : ""}>Aceitar</button><button type="button" class="btn btn-ghost" data-tr-recusar="${esc(t.id)}">Recusar</button>`}</div></section>`;
 }
@@ -20088,6 +20141,7 @@ async function modalTrocar(op){
         <div class="tr-meio" aria-hidden="true">${iconeSVG("troca")}</div>
         <section class="tr-bloco"><p class="tr-tit"><span class="tr-n">2</span><span>Você dá em troca</span><em id="trDn">0</em></p>
           <p class="tr-dica">São as suas repetidas livres. <b class="tr-leg nova">${primeiro} não tem</b> = mais chance de ${primeiro} aceitar.</p>${grade(dar, "data-dou", c => !(dele[c.id] > 0))}</section>
+        <label class="trc-recado"><span>💬 Recado para ${esc(primeiro)} <small>(opcional)</small></span><input type="text" id="trRecado" maxlength="${TR_MSG_MAX}" placeholder="Ex.: aceita essa, que na próxima eu te dou outra!" autocomplete="off"></label>
         <p class="erro" id="trErro"></p>
         <div class="tr-rodape"><div class="tr-alertas" id="trAlertas" aria-live="polite"></div><p id="trResumo">Escolha as figurinhas dos dois lados.</p><button type="button" class="btn btn-main" id="trPropor" disabled>Propor a troca</button></div>`;
       desenharFigurinhas(el);
@@ -20116,6 +20170,7 @@ async function modalTrocar(op){
         const agora = await resumoNovo(outro.uid), saiu = quero.filter(id => !(+agora[ALBUM_CARTAS.findIndex(c => c.id === id)] > 1));
         if(saiu.length){ ocupado(bt, false); erro.textContent = `${outro.nome || "Essa pessoa"} não tem mais ${saiu.length === 1 ? "esta figurinha repetida" : "estas figurinhas repetidas"}: ${saiu.map(id => ALBUM_IDX[id].nome).join(", ")}. Volte e escolha de novo.`; return; }
         try{ const d = { de: usuario.uid, deNome: perfil.nome || "", para: outro.uid, paraNome: outro.nome || "", dou: dou.slice(), quero: quero.slice(), status: "pendente", salaId: sala.id, criado: Date.now() };
+          const _rec = ((el.querySelector("#trRecado") || {}).value || "").trim().slice(0, TR_MSG_MAX); if(_rec){ d.msgs = [{ u: usuario.uid, n: perfil.nome || "", t: d.criado, x: _rec }]; d.msgEm = d.criado; }
           d.id = await DB.criarTroca(d); TROCAS.unshift(d); tocar("ajuda"); fechar(); aviso(`Proposta enviada para ${outro.nome || "seu amigo"}.`); if(tabAtual === "album") telaAlbum(); }
         catch(e){ ocupado(bt, false); if(/permission|insufficient/i.test(String(e && (e.code || e.message)))){ trocasOk = false; erro.textContent = "As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore."; } else erro.textContent = erroMsg(e); }
       };
@@ -25809,7 +25864,7 @@ function telaTrocas(){
   const quando = t => { const ts = t.respondido || t.criado; return ts && typeof haQuanto === "function" ? haQuanto(ts) : ""; };
   const itemHist = t => { const l = lados(t), s = ST[t.status] || ["cancelada", t.status]; return `<li class="tc-it ${s[0]}">
       <div class="tc-it-cab"><span class="tc-ini" style="--h:${cor(l.outro)}">${ini(l.outro)}</span><div class="tc-it-tx"><b>${t.status === "aceito" ? `Você e ${esc(l.outro)} trocaram` : l.minha ? `Sua proposta para ${esc(l.outro)}` : `Proposta de ${esc(l.outro)}`}</b><small>${quando(t)}${tcMotivo(t) ? " · " + esc(tcMotivo(t)) : ""}</small></div><span class="tc-st">${s[1]}</span></div>
-      <div class="tc-it-troca"><div class="tc-lado"><em>${t.status === "aceito" ? "Recebeu" : "Receberia"}</em><div class="tc-figs">${mini(l.recebi)}</div></div><span class="tc-seta" aria-hidden="true">${iconeSVG("troca")}</span><div class="tc-lado"><em>${t.status === "aceito" ? "Deu" : "Daria"}</em><div class="tc-figs">${mini(l.dei)}</div></div></div></li>`; };
+      <div class="tc-it-troca"><div class="tc-lado"><em>${t.status === "aceito" ? "Recebeu" : "Receberia"}</em><div class="tc-figs">${mini(l.recebi)}</div></div><span class="tc-seta" aria-hidden="true">${iconeSVG("troca")}</span><div class="tc-lado"><em>${t.status === "aceito" ? "Deu" : "Daria"}</em><div class="tc-figs">${mini(l.dei)}</div></div></div>${trConversa(t, false)}</li>`; };
   app.innerHTML = `<div class="estudo-area alb tc">
       <div class="lv-topo"><button type="button" class="pg-voltar" id="trpVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Trocas</b></div></div>
       <section class="tc-hero">
@@ -25836,6 +25891,8 @@ function telaTrocas(){
   app.querySelectorAll("[data-tr-aceitar]").forEach(b => b.onclick = () => responderTroca(b.dataset.trAceitar, true));
   app.querySelectorAll("[data-tr-recusar]").forEach(b => b.onclick = () => responderTroca(b.dataset.trRecusar, false));
   app.querySelectorAll("[data-tr-cancelar]").forEach(b => b.onclick = () => cancelarTroca(b.dataset.trCancelar));
+  trLigarConversas(app, () => { const y = window.scrollY; telaTrocas(); window.scrollTo(0, y); });
+  setTimeout(() => { trMarcarVistas(TROCAS); if(typeof atualizarSino === "function") atualizarSino(); }, 400);
   if(Date.now() - trocasEm > 60000){ const a = TROCAS.length + "|" + trocasParaMim().length;
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== TROCAS.length + "|" + trocasParaMim().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
