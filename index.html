@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.192112">
+<meta name="versao" content="20261223.195941">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7627,6 +7627,30 @@ html body .trm .tr-cel.sel::after{content:"✓";top:20px;left:-6px;width:26px;he
 html body .trm .tr-cel .fig-x{font-size:11px;padding:2px 7px;background:#FFE27A;color:#2E2000}
 html body .modal.gm-auto .trm .tr-tag.nova,html body .modal.gm-auto .trm .tr-leg.nova,html body .trm .tr-tag.nova{text-shadow:none !important;background:#0E8A52 !important;border-color:#0E8A52 !important;color:#fff !important}
 html body .modal.gm-auto .trm .tr-tag.tem,html body .modal.gm-auto .trm .tr-leg.tem,html body .trm .tr-tag.tem{background:#E4D3B0 !important;border-color:#CDB384 !important;color:#3B2E14 !important}
+</style><style>
+.trb-passos{display:flex;gap:6px;margin:0 0 12px}
+.trb-passos div{flex:1;text-align:center;font:800 11.5px/1.2 "Barlow",sans-serif;color:#6B5A3A}
+.trb-passos i{display:block;height:7px;border-radius:9px;background:#DCC9A3;margin-bottom:5px}
+.trb-passos .on{color:#2E2A7A}.trb-passos .on i{background:#4A46B8}
+.trb-passos .ok{color:#0B7044}.trb-passos .ok i{background:#16A862}
+.trb-cab{margin:0 0 8px}
+.trb-tit{margin:0 0 2px;font:900 17px/1.2 "Barlow",sans-serif;color:#221E5C}
+.trb-dica{margin:0;font:600 13px/1.3 "Barlow",sans-serif;color:#4A4270}
+.trb .tr-bloco>.tr-dica{display:none}
+.trb-lado{background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;box-shadow:0 3px 0 #DCC9A3}
+html body .trb .trb-lado h4{margin:0 0 8px;font:900 14px/1.2 "Barlow",sans-serif}
+html body .trb .trb-lado.rec h4{color:#0B7044 !important}html body .trb .trb-lado.dou h4{color:#A63306 !important}
+.trb-figs{display:flex;gap:8px;flex-wrap:wrap}
+.trb-fig{width:84px}.trb-fig .fig{width:100%}
+.trb-notas{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.trb-notas li{background:#E3F6EC;color:#0B5A37;border-radius:10px;padding:8px 10px;font:700 12.5px/1.3 "Barlow",sans-serif}
+.trb-notas li.am{background:#FFF0CC;color:#6E4500}
+.trb-notas li b{color:inherit}
+html body .trb .tr-rodape{flex-wrap:wrap}
+.trb-nav{display:flex;gap:8px;align-items:center;margin-left:auto}
+html body .trb .trb-volta{border:0;background:transparent;color:#fff !important;font:800 14px/1 "Barlow",sans-serif;padding:10px 6px;box-shadow:none;min-height:0;margin:0}
+html body .trb .trb-prox{border:0;border-radius:13px;padding:12px 18px;font:900 15px/1 "Barlow",sans-serif;background:linear-gradient(180deg,#6CF2B8,#25C483);color:#04281a !important;box-shadow:0 3px 0 #14855a;min-height:0;margin:0}
+html body .trb .trb-prox:disabled{opacity:.45;box-shadow:none}
 </style></head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -20240,6 +20264,67 @@ function telaTrocas(){
   if(Date.now() - trocasEm > 60000){ const a = trocasParaMim().length + "|" + trocasMinhasAbertas().length;
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== trocasParaMim().length + "|" + trocasMinhasAbertas().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
+/* ---------- proposta passo a passo (Modelo B) ---------- */
+function trPassos(el, o){
+  const blocos = el.querySelectorAll(".tr-bloco"); if(blocos.length < 2) return;
+  const [b1, b2] = blocos, meio = el.querySelector(".tr-meio"); if(meio) meio.remove();
+  el.classList.add("trm", "trb");
+  const recado = el.querySelector(".trc-recado"), rod = el.querySelector(".tr-rodape"), bt = el.querySelector("#trPropor"), res = el.querySelector("#trResumo"), alert = el.querySelector("#trAlertas");
+  const barra = document.createElement("div"); barra.className = "trb-passos";
+  barra.innerHTML = ["O que você quer", "O que você dá", "Conferir"].map((t, i) => `<div data-p="${i + 1}"><i></i>${i + 1}. ${t}</div>`).join("");
+  b1.before(barra);
+  const cab = (b, t, d) => { const h = document.createElement("div"); h.className = "trb-cab"; h.innerHTML = `<p class="trb-tit">${t}</p><p class="trb-dica">${d}</p>`; b.prepend(h); };
+  cab(b1, `Quais figurinhas da ${o.primeiro} você quer?`, `A bolinha amarela mostra quantas ${o.primeiro} tem.`);
+  cab(b2, `O que você dá para ${o.primeiro}?`, `São as suas repetidas livres. A bolinha amarela mostra quantas você tem.`);
+  /* filtro vira botões */
+  const cb = el.querySelector("#trSoFalta"), lab = cb && cb.closest(".tr-filtro");
+  if(lab){ const ch = document.createElement("div"); ch.className = "trm-chips";
+    ch.innerHTML = `<button type="button" data-f="1" ${o.nFalta ? "" : "disabled"}>Só as que me faltam (${o.nFalta})</button><button type="button" data-f="0" class="on">Todas</button>`;
+    lab.after(ch); lab.hidden = true;
+    ch.querySelectorAll("button").forEach(b => b.onclick = () => { const q = b.dataset.f === "1"; if(cb.checked !== q){ cb.checked = q; cb.onchange && cb.onchange(); }
+      ch.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); tocar("toque"); }); }
+  /* passo 3: conferir */
+  const conf = document.createElement("section"); conf.className = "tr-bloco trb-conf";
+  b2.after(conf); if(recado) conf.after(recado);
+  /* rodapé: voltar / próximo */
+  const nav = document.createElement("div"); nav.className = "trb-nav";
+  nav.innerHTML = `<button type="button" class="trb-volta">‹ Voltar</button><button type="button" class="trb-prox">Próximo ›</button>`;
+  rod.appendChild(nav); nav.appendChild(bt); bt.textContent = "Enviar proposta"; if(alert) alert.hidden = true;
+  const volta = nav.querySelector(".trb-volta"), prox = nav.querySelector(".trb-prox");
+  let passo = 1;
+  const figs = l => `<div class="trb-figs">${l.map(id => `<div class="trb-fig">${htmlFigurinha(ALBUM_IDX[id], 1, { cls: "mini", attr: `data-ver2="${esc(id)}"`, semConta: true })}</div>`).join("")}</div>`;
+  const desenharConf = () => {
+    const novas = o.quero.filter(id => !((o.inv[id] || 0) > 0)), rep = o.quero.filter(id => (o.inv[id] || 0) > 0), boas = o.dou.filter(id => !(o.dele[id] > 0)), tem = o.dou.filter(id => o.dele[id] > 0);
+    const nm = l => l.map(id => `<b>${esc(ALBUM_IDX[id].nome)}</b>`).join(", ");
+    const notas = [];
+    if(novas.length) notas.push(`<li>✅ ${novas.length === o.quero.length ? (novas.length > 1 ? `As ${novas.length} que você recebe são novas para você.` : "A que você recebe é nova para você.") : `Novas para você: ${nm(novas)}.`}</li>`);
+    if(rep.length) notas.push(`<li class="am">⚠️ Você já tem ${nm(rep)}: ${rep.length > 1 ? "vão" : "vai"} ficar repetida${rep.length > 1 ? "s" : ""}.</li>`);
+    if(boas.length) notas.push(`<li>✅ ${o.primeiro} não tem ${nm(boas)}: boa chance de aceitar.</li>`);
+    if(tem.length) notas.push(`<li class="am">⚠️ ${o.primeiro} já tem ${nm(tem)}: pode não aceitar.</li>`);
+    conf.innerHTML = `<p class="trb-tit">Confira a proposta</p>
+      <div class="trb-lado rec"><h4>⬇ Você recebe da ${o.primeiro}</h4>${figs(o.quero)}</div>
+      <div class="trb-lado dou"><h4>⬆ Você dá para ${o.primeiro}</h4>${figs(o.dou)}</div>
+      <ul class="trb-notas">${notas.join("")}</ul>`;
+    desenharFigurinhas(conf);
+    conf.querySelectorAll("[data-ver2]").forEach(b => b.onclick = () => modalFigurinha(b.dataset.ver2, { ver: true }));
+  };
+  const atualizar = () => {
+    const n = passo === 1 ? o.quero.length : o.dou.length;
+    if(passo < 3) res.innerHTML = n ? `<b>${n}</b> escolhida${n > 1 ? "s" : ""}` : (passo === 1 ? "Toque nas que você quer." : "Toque nas que você dá.");
+    else res.innerHTML = `Recebe <b>${o.quero.length}</b><br>Dá <b>${o.dou.length}</b>`;
+    prox.disabled = !n;
+  };
+  const ir = p => { passo = p;
+    b1.hidden = p !== 1; b2.hidden = p !== 2; conf.hidden = p !== 3; if(recado) recado.hidden = p !== 3;
+    barra.querySelectorAll("[data-p]").forEach(d => { const k = +d.dataset.p; d.className = k < p ? "ok" : k === p ? "on" : ""; });
+    volta.hidden = p === 1; prox.hidden = p === 3; bt.hidden = p !== 3;
+    if(p === 3) desenharConf();
+    atualizar(); const e = el.closest(".modal") || el; (barra.scrollIntoView ? barra : e).scrollIntoView({ block: "start" }); };
+  volta.onclick = () => { tocar("toque"); ir(passo - 1); };
+  prox.onclick = () => { if(prox.disabled) return; tocar("toque"); ir(passo + 1); };
+  el.addEventListener("click", e => { if(e.target.closest(".tr-bloco [data-quero], .tr-bloco [data-dou]")) setTimeout(atualizar, 0); });
+  ir(1);
+}
 /* ---------- mesa de troca (Modelo A) ---------- */
 function trMesa(el, o){
   const blocos = el.querySelectorAll(".tr-bloco"); if(blocos.length < 2) return;
@@ -20349,7 +20434,7 @@ async function modalTrocar(op){
       el.querySelectorAll("[data-quero],[data-dou]").forEach(f => { const q = f.hasAttribute("data-quero"), id = q ? f.dataset.quero : f.dataset.dou, n = q ? dele[id] : (inv[id] || 0);
         if(n > 0 && !f.querySelector(".fig-x")){ const b = document.createElement("em"); b.className = "fig-x"; b.textContent = "×" + n; b.title = (q ? primeiro : "Você") + " tem " + n; f.appendChild(b); } });
       el.querySelector("#trVoltar").onclick = passo1;
-      trMesa(el, { quero, dou, dele, inv, primeiro, nPedir: pedir.length, nDar: dar.length, nFalta });
+      trPassos(el, { quero, dou, dele, inv, primeiro, nFalta });
       const erro = el.querySelector("#trErro"), bt = el.querySelector("#trPropor");
       const alertas = () => { const l = [];
         quero.filter(id => (inv[id] || 0) > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ Você já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. Se receber, ela vai ficar repetida.</p>`));
