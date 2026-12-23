@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.165526">
+<meta name="versao" content="20261223.192112">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7598,7 +7598,36 @@ label.trc-recado input{width:100%;height:auto;margin:0;box-sizing:border-box;pad
 }</style><style>
 .tiles:not(.vf) .tile.t0,.tiles:not(.vf) .tile.t1,.tiles:not(.vf) .tile.t2,.tiles:not(.vf) .tile.t3{background:linear-gradient(180deg,#8A8DCD,#5656B6) !important;box-shadow:0 6px 0 #39367D !important;color:#fff !important;text-shadow:0 2px 0 rgba(0,0,0,.25) !important}
 .tiles:not(.vf) .tile.t0 .letter,.tiles:not(.vf) .tile.t1 .letter,.tiles:not(.vf) .tile.t2 .letter,.tiles:not(.vf) .tile.t3 .letter{color:#5656B6 !important}
-</style><style>html body .rk3-topo,html body .rk3>.rk3-topo{position:relative;z-index:6}html body .rk3-din-b{z-index:60}</style><style>html body .trc .trc-tit,html body .trc .trc-tit>span{color:#2B2580 !important;text-shadow:none !important}html body .trc .trc-qt{color:#2B2580 !important;background:rgba(43,37,128,.14) !important}html body .trc .trc-tit>.trc-nova,html body .trc .trc-nova{color:#fff !important}</style><style>html body .trc .trc-l>li{flex-shrink:0}html body .trc .trc-l{gap:8px;padding:4px 6px 8px 4px;scroll-padding-bottom:8px}</style></head>
+</style><style>html body .rk3-topo,html body .rk3>.rk3-topo{position:relative;z-index:6}html body .rk3-din-b{z-index:60}</style><style>html body .trc .trc-tit,html body .trc .trc-tit>span{color:#2B2580 !important;text-shadow:none !important}html body .trc .trc-qt{color:#2B2580 !important;background:rgba(43,37,128,.14) !important}html body .trc .trc-tit>.trc-nova,html body .trc .trc-nova{color:#fff !important}</style><style>html body .trc .trc-l>li{flex-shrink:0}html body .trc .trc-l{gap:8px;padding:4px 6px 8px 4px;scroll-padding-bottom:8px}</style><style>
+html body .trm .trm-mesa{position:sticky;top:-18px;z-index:6;margin:0 -4px 10px;background:#FFFDF8;border-radius:18px;padding:10px 10px 9px;box-shadow:0 4px 0 #D9C49A,0 8px 18px rgba(40,30,0,.18);display:grid;grid-template-columns:1fr 30px 1fr;gap:4px 6px;align-items:start;color:#2A2560}
+html body .trm .trm-lado h4{margin:0 0 6px !important;padding:0;font:900 12px/1.1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.4px}
+html body .trm .trm-lado.rec h4{color:#0B7044 !important}html body .trm .trm-lado.dou h4{color:#A63306 !important;text-align:right}
+.trm-slots{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding:6px 6px 2px 0;margin-top:-6px;scrollbar-width:none}
+.trm-lado.dou .trm-slots{flex-direction:row-reverse}.trm-lado{min-width:0}
+html body .trm .trm-slot{position:relative;flex:none;width:40px;height:56px;border-radius:7px;padding:0;margin:0;border:0;background:none;overflow:visible;cursor:pointer;box-shadow:none;min-height:0}
+.trm-slot .fig{zoom:.33;pointer-events:none}
+.trm-slot .trm-x{position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:#C8243A;color:#fff;font:900 13px/18px system-ui,sans-serif;text-align:center;border:2px solid #fff;z-index:3}
+html body .trm .trm-slot.vazio{border:2px dashed #B89A62;color:#8A6A30;font:900 22px/52px system-ui,sans-serif;text-align:center;background:#FBF4E4}
+.trm-ic{align-self:center;width:30px;height:30px;border-radius:50%;background:#FFD84A;color:#3A2A00;display:grid;place-items:center;font:900 17px/1 system-ui,sans-serif;box-shadow:0 2px 0 #B98C00;margin-top:18px}
+.trm-res{grid-column:1/-1;margin:4px 0 0;padding:6px 9px;border-radius:10px;background:#E3F6EC;color:#0B5A37;font:700 12px/1.25 "Barlow",sans-serif;text-align:center}
+.trm-res.dica{background:#ECEAFB;color:#2E2A7A}.trm-res.aviso{background:#FFF0CC;color:#6E4500}
+.trm-res b{color:inherit;font-weight:900}
+.trm-abas{display:flex;gap:4px;background:#E4D3B0;border-radius:14px;padding:4px;margin:0 0 10px}
+html body .trm .trm-abas button{flex:1;border:0;border-radius:11px;padding:9px 4px;background:transparent;color:#3B2E14 !important;font:900 14px/1.15 "Barlow",sans-serif;box-shadow:none;min-height:0;margin:0}
+html body .trm .trm-abas button small{display:block;font-size:11.5px;font-weight:700;color:#5A4826 !important;margin-top:2px}
+html body .trm .trm-abas button.on{background:#3E3A9C;color:#fff !important;box-shadow:0 3px 0 #27236E}
+html body .trm .trm-abas button.on small{color:#E4E2FF !important}
+.trm .tr-bloco>.tr-tit{display:none}
+.trm-chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+html body .trm .trm-chips button{padding:7px 12px;border-radius:99px;background:#fff;border:2px solid #CDB384;color:#3B2E14;font:800 12.5px/1 "Barlow",sans-serif;box-shadow:none;min-height:0;margin:0}
+html body .trm .trm-chips button.on{background:#0E8A52;border-color:#0E8A52;color:#fff !important}html body .trm .trm-chips button{color:#3B2E14 !important}
+.trm-chips button:disabled{opacity:.45}
+html body .trm .tr-cel.sel .fig.mini{outline:4px solid #22C474;outline-offset:2px;filter:none}
+html body .trm .tr-cel.sel::after{content:"✓";top:20px;left:-6px;width:26px;height:26px;background:#22C474;color:#fff;font:900 15px/22px system-ui,sans-serif;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+html body .trm .tr-cel .fig-x{font-size:11px;padding:2px 7px;background:#FFE27A;color:#2E2000}
+html body .modal.gm-auto .trm .tr-tag.nova,html body .modal.gm-auto .trm .tr-leg.nova,html body .trm .tr-tag.nova{text-shadow:none !important;background:#0E8A52 !important;border-color:#0E8A52 !important;color:#fff !important}
+html body .modal.gm-auto .trm .tr-tag.tem,html body .modal.gm-auto .trm .tr-leg.tem,html body .trm .tr-tag.tem{background:#E4D3B0 !important;border-color:#CDB384 !important;color:#3B2E14 !important}
+</style></head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
@@ -20211,6 +20240,57 @@ function telaTrocas(){
   if(Date.now() - trocasEm > 60000){ const a = trocasParaMim().length + "|" + trocasMinhasAbertas().length;
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== trocasParaMim().length + "|" + trocasMinhasAbertas().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
+/* ---------- mesa de troca (Modelo A) ---------- */
+function trMesa(el, o){
+  const blocos = el.querySelectorAll(".tr-bloco"); if(blocos.length < 2) return;
+  const [b1, b2] = blocos, meio = el.querySelector(".tr-meio"); if(meio) meio.remove();
+  el.classList.add("trm");
+  el.querySelectorAll(".fig-x").forEach(x => { x.textContent = "tem " + x.textContent; });
+  const mesa = document.createElement("div"); mesa.className = "trm-mesa";
+  mesa.innerHTML = `<div class="trm-lado rec"><h4>${iconeSVG("baixar") || ""}⬇ Você recebe</h4><div class="trm-slots" data-lado="quero"></div></div>
+    <div class="trm-ic" aria-hidden="true">⇄</div>
+    <div class="trm-lado dou"><h4>⬆ Você dá</h4><div class="trm-slots" data-lado="dou"></div></div>
+    <p class="trm-res" aria-live="polite"></p>`;
+  mesa.querySelector("h4").innerHTML = "⬇ Você recebe";
+  const abas = document.createElement("div"); abas.className = "trm-abas"; abas.setAttribute("role", "tablist");
+  abas.innerHTML = `<button type="button" role="tab" data-aba="1" class="on">Da ${o.primeiro}<small>${o.nPedir} repetida${o.nPedir === 1 ? "" : "s"}</small></button>
+    <button type="button" role="tab" data-aba="2">Suas repetidas<small>${o.nDar} livre${o.nDar === 1 ? "" : "s"}</small></button>`;
+  b1.before(mesa); b1.before(abas);
+  /* filtro vira botões */
+  const cb = el.querySelector("#trSoFalta"), lab = cb && cb.closest(".tr-filtro");
+  if(lab){ const ch = document.createElement("div"); ch.className = "trm-chips";
+    ch.innerHTML = `<button type="button" data-f="1" ${o.nFalta ? "" : "disabled"}>Só as que me faltam (${o.nFalta})</button><button type="button" data-f="0" class="on">Todas</button>`;
+    lab.after(ch); lab.hidden = true;
+    ch.querySelectorAll("button").forEach(b => b.onclick = () => { const q = b.dataset.f === "1"; if(cb.checked !== q){ cb.checked = q; cb.onchange && cb.onchange(); }
+      ch.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); tocar("toque"); }); }
+  let aba = 1;
+  const ir = n => { aba = n; b1.hidden = n !== 1; b2.hidden = n !== 2; abas.querySelectorAll("[data-aba]").forEach(b => { const on = +b.dataset.aba === n; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.style.setProperty("color", on ? "#fff" : "#3B2E14", "important"); const sm = b.querySelector("small"); if(sm) sm.style.setProperty("color", on ? "#E4E2FF" : "#5A4826", "important"); }); };
+  abas.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { if(+b.dataset.aba !== aba){ tocar("toque"); ir(+b.dataset.aba); abas.scrollIntoView({ block: "nearest" }); } });
+  ir(1);
+  const mini = id => { const c = ALBUM_IDX[id]; return c ? htmlFigurinha(c, 1, { cls: "mini", botao: false, semConta: true }) : ""; };
+  const desenhar = () => {
+    ["quero", "dou"].forEach(lado => { const l = o[lado], box = mesa.querySelector(`[data-lado="${lado}"]`);
+      box.innerHTML = l.map(id => `<button type="button" class="trm-slot" data-tira="${lado}" data-id="${esc(id)}" aria-label="Tirar ${esc((ALBUM_IDX[id] || {}).nome || "")} da mesa">${mini(id)}<span class="trm-x" aria-hidden="true">×</span></button>`).join("")
+        + (l.length < ALBUM_MAX_TROCA ? `<button type="button" class="trm-slot vazio" data-vai="${lado === "quero" ? 1 : 2}" aria-label="${lado === "quero" ? "Escolher o que você quer" : "Escolher o que você dá"}">+</button>` : "");
+      desenharFigurinhas(box); });
+    const novas = o.quero.filter(id => !((o.inv[id] || 0) > 0)).length, boas = o.dou.filter(id => !(o.dele[id] > 0)).length, res = mesa.querySelector(".trm-res");
+    let t, cls = "";
+    if(!o.quero.length && !o.dou.length){ t = `Toque nas figurinhas da ${o.primeiro} que você quer. Elas aparecem aqui na mesa.`; cls = "dica"; }
+    else if(!o.dou.length){ t = `Agora toque em <b>Suas repetidas</b> e escolha o que dar para ${o.primeiro}.`; cls = "dica"; }
+    else if(!o.quero.length){ t = `Agora toque em <b>Da ${o.primeiro}</b> e escolha o que você quer.`; cls = "dica"; }
+    else { const p = []; p.push(novas ? `${novas} figurinha${novas > 1 ? "s" : ""} nova${novas > 1 ? "s" : ""} pra você` : `as que você recebe vão ficar repetidas`);
+      p.push(boas ? `${o.primeiro} recebe ${boas} que não tem` : `${o.primeiro} já tem as que você dá`); t = (novas && boas ? "✅ " : "⚠️ ") + p.join(" · "); cls = novas && boas ? "" : "aviso"; }
+    res.className = "trm-res " + cls; res.innerHTML = t;
+  };
+  mesa.addEventListener("click", e => { const s = e.target.closest("[data-tira],[data-vai]"); if(!s) return;
+    if(s.dataset.vai){ tocar("toque"); ir(+s.dataset.vai); return; }
+    const lado = s.dataset.tira, id = s.dataset.id, b = [...el.querySelectorAll(`.tr-bloco [data-${lado}]`)].find(x => x.dataset[lado] === id); if(b) b.click(); });
+  el.addEventListener("click", e => { if(e.target.closest(".tr-bloco [data-quero], .tr-bloco [data-dou]")){
+    setTimeout(() => { desenhar();
+      /* escolheu a primeira do lado 1 e ainda não deu nada: mostra a aba 2 depois de um instante */
+    }, 0); } });
+  desenhar();
+}
 /* propor uma troca: 1) escolhe o amigo da sala; 2) escolhe uma ou mais figurinhas dele e uma ou mais repetidas suas */
 async function modalTrocar(op){
   op = op && op.uid ? op : null;
@@ -20269,6 +20349,7 @@ async function modalTrocar(op){
       el.querySelectorAll("[data-quero],[data-dou]").forEach(f => { const q = f.hasAttribute("data-quero"), id = q ? f.dataset.quero : f.dataset.dou, n = q ? dele[id] : (inv[id] || 0);
         if(n > 0 && !f.querySelector(".fig-x")){ const b = document.createElement("em"); b.className = "fig-x"; b.textContent = "×" + n; b.title = (q ? primeiro : "Você") + " tem " + n; f.appendChild(b); } });
       el.querySelector("#trVoltar").onclick = passo1;
+      trMesa(el, { quero, dou, dele, inv, primeiro, nPedir: pedir.length, nDar: dar.length, nFalta });
       const erro = el.querySelector("#trErro"), bt = el.querySelector("#trPropor");
       const alertas = () => { const l = [];
         quero.filter(id => (inv[id] || 0) > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ Você já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. Se receber, ela vai ficar repetida.</p>`));
