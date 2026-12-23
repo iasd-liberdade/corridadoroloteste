@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.161012">
+<meta name="versao" content="20261223.161514">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8117,6 +8117,9 @@ function dbFirebase(){
     async criarTroca(d){ const r = await col("trocas").add(d); return r.id; },
     async trocasPendentes(uid){ return lista(col("trocas").where("para","==",uid).where("status","==","pendente")); },
     async minhasTrocas(uid){ const [a, b] = await Promise.all([lista(col("trocas").where("de","==",uid)), lista(col("trocas").where("para","==",uid))]); return a.concat(b); },
+    ouvirTrocas(uid, cb){ const m = { a: null, b: null }, junta = () => { if(m.a && m.b) cb(Object.values(m.a).concat(Object.values(m.b))); };
+      const ouve = (campo, k) => col("trocas").where(campo, "==", uid).onSnapshot(q => { const o = {}; q.forEach(d => { o[d.id] = Object.assign({ id: d.id }, d.data()); }); m[k] = o; junta(); }, e => console.warn("trocas ao vivo", e && e.code));
+      const p1 = ouve("de", "a"), p2 = ouve("para", "b"); return () => { try{ p1(); p2(); }catch(e){} }; },
     async responderTroca(id, status){ await col("trocas").doc(id).update({ status, respondido: Date.now() }); },
     async getTroca(id){ const s = await col("trocas").doc(id).get(); return s.exists ? Object.assign({ id: s.id }, s.data()) : null; },
     async cancelarTroca(id){ await col("trocas").doc(id).delete(); },
@@ -8350,6 +8353,8 @@ function dbLocal(){
     async criarTroca(x){ const d = ler(), id = "t" + Date.now().toString(36) + Math.floor(Math.random()*1e4); (d.trocas = d.trocas || {})[id] = x; gravar(d); return id; },
     async trocasPendentes(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].para === uid && d[k].status === "pendente").map(k => Object.assign({id:k}, d[k])); },
     async minhasTrocas(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].de === uid || d[k].para === uid).map(k => Object.assign({id:k}, d[k])); },
+    ouvirTrocas(uid, cb){ let ult = ""; const olha = () => { const d = ler().trocas || {}, l = Object.keys(d).filter(k => d[k].de === uid || d[k].para === uid).map(k => Object.assign({ id: k }, d[k])), j = JSON.stringify(l); if(j !== ult){ ult = j; cb(l); } };
+      olha(); const iv = setInterval(olha, 1500); return () => clearInterval(iv); },
     async getTroca(id){ const d = ler(); return d.trocas && d.trocas[id] ? Object.assign({ id }, d.trocas[id]) : null; },
     async responderTroca(id, status){ const d = ler(); if(d.trocas && d.trocas[id]){ Object.assign(d.trocas[id], { status, respondido: Date.now() }); gravar(d); } },
     async cancelarTroca(id){ const d = ler(); if(d.trocas){ delete d.trocas[id]; gravar(d); } },
@@ -19925,11 +19930,11 @@ async function abrirPacotes(chaves){
 /* ---------- Trocas (só com a própria sala) ---------- */
 let TROCAS = [], trocasEm = 0, trocasOk = true;
 const trocaNotas = () => (perfil && perfil.figTrocas) || {};
-async function carregarTrocas(forcar){
+async function carregarTrocas(forcar, _trLista){
   if(!usuario || !perfil) return TROCAS;
   if(!albumLiberado()){ TROCAS = []; return TROCAS; }
   if(!forcar && Date.now() - trocasEm < 60000) return TROCAS;
-  try{ TROCAS = (await DB.minhasTrocas(usuario.uid)).filter(t => (t.criado || 0) >= ALBUM_INICIO).sort((a, b) => (b.criado || 0) - (a.criado || 0)); trocasOk = true; trocasEm = Date.now(); avisarTrocasNovas(); }
+  try{ TROCAS = (_trLista || await DB.minhasTrocas(usuario.uid)).filter(t => (t.criado || 0) >= ALBUM_INICIO).sort((a, b) => (b.criado || 0) - (a.criado || 0)); trocasOk = true; trocasEm = Date.now(); avisarTrocasNovas(); }
   catch(e){ if(/permission|insufficient/i.test(String(e && (e.code || e.message)))) trocasOk = false; return TROCAS; }
   /* trocas que eu propus e foram aceitas: anoto o meu lado (sai a que ofereci, entra a que pedi) */
   const notas = Object.assign({}, trocaNotas()); let mudou = 0;
@@ -20065,6 +20070,39 @@ async function responderTroca0(id, aceitar){
   if(tabAtual === "album") telaAlbum();
 }
 async function cancelarTroca(id){ try{ await DB.cancelarTroca(id); TROCAS = TROCAS.filter(t => t.id !== id); aviso("Proposta cancelada."); }catch(e){ aviso(erroMsg(e)); } if(tabAtual === "album") telaAlbum(); }
+/* ---------- trocas ao vivo ---------- */
+let _trOuvindo = "", _trParar = null, _trTimer = 0;
+const trAssinatura = l => (l || []).map(t => [t.id, t.status, (t.msgs || []).length, JSON.stringify(t.vis || {})].join(":")).sort().join("|");
+function trOuvir(){
+  const uid = usuario && perfil ? usuario.uid : "";
+  if(_trOuvindo && _trOuvindo !== uid){ if(_trParar) _trParar(); _trParar = null; _trOuvindo = ""; }
+  if(!uid || _trOuvindo || !DB.ouvirTrocas || typeof albumLiberado !== "function" || !albumLiberado()) return;
+  _trOuvindo = uid;
+  _trParar = DB.ouvirTrocas(uid, lista => { clearTimeout(_trTimer); _trTimer = setTimeout(() => trAoVivo(lista).catch(e => console.warn("trocas ao vivo", e)), 250); });
+}
+async function trAoVivo(lista){
+  if(!usuario) return;
+  const eu = usuario.uid, antes = trAssinatura(TROCAS), velhas = {}; TROCAS.forEach(t => { velhas[t.id] = (t.msgs || []).length; });
+  await carregarTrocas(true, lista);
+  if(trAssinatura(TROCAS) === antes) return;
+  const naTela = tabAtual === "album" && typeof albumTrocasAberta !== "undefined" && albumTrocasAberta && document.querySelector("#app .trc, #app [data-tr-aceitar], #app .tc-it, #app .trp-dica");
+  if(naTela){
+    /* guarda o que está sendo digitado, o foco e a rolagem */
+    const txt = {}; document.querySelectorAll("form[data-tr-msg] input").forEach(i => { const id = i.closest("form").dataset.trMsg; if(i.value) txt[id] = i.value; });
+    const ativo = document.activeElement, foco = ativo && ativo.closest && ativo.closest("form[data-tr-msg]") ? { id: ativo.closest("form").dataset.trMsg, a: ativo.selectionStart, b: ativo.selectionEnd } : null;
+    const y = window.scrollY;
+    telaTrocas(); window.scrollTo(0, y);
+    document.querySelectorAll("form[data-tr-msg]").forEach(f => { const i = f.querySelector("input"); if(i && txt[f.dataset.trMsg]) i.value = txt[f.dataset.trMsg]; });
+    if(foco){ const f = document.querySelector(`form[data-tr-msg="${foco.id}"] input`); if(f){ f.focus({ preventScroll: true }); try{ f.setSelectionRange(foco.a, foco.b); }catch(e){} } }
+  } else {
+    /* fora da tela das trocas: aviso curto de mensagem nova */
+    const novas = []; TROCAS.forEach(t => { const l = trMsgs(t); const n = l.length - (velhas[t.id] || 0); if(velhas[t.id] !== undefined && n > 0) l.slice(-n).filter(m => m.u !== eu).forEach(m => novas.push(m)); });
+    if(novas.length){ const m = novas[novas.length - 1]; aviso(`💬 ${String(m.n || "Alguém").split(" ")[0]}: ${String(m.x).slice(0, 80)}`); }
+    if(typeof atualizarSino === "function") atualizarSino();
+    if(typeof atualizarCasca === "function") try{ atualizarCasca(); }catch(e){}
+  }
+}
+setInterval(() => { try{ trOuvir(); }catch(e){} }, 3000);
 /* ---------- conversa da troca ---------- */
 const TR_MSG_MAX = 300, TR_MSGS_MAX = 40;
 /* mostra só as 5 últimas; "Mostrar mais mensagens" abre todas. "Ocultar conversa" recolhe (mensagem nova abre de novo). */
@@ -20122,6 +20160,7 @@ async function trEnviarMsg(f, depois){
   catch(e){ ocupado(bt, false); aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "As mensagens nas trocas ainda não foram liberadas: falta publicar as regras novas do Firestore." : "Não deu para mandar a mensagem: " + erroMsg(e)); }
 }
 function trLigarConversas(raiz, depois){
+  raiz.querySelectorAll(".trc-l").forEach(l => { l.scrollTop = l.scrollHeight; });
   raiz.querySelectorAll("form[data-tr-msg]").forEach(f => f.onsubmit = ev => { ev.preventDefault(); trEnviarMsg(f, depois); });
   raiz.querySelectorAll("[data-trc-ocultar]").forEach(b => b.onclick = () => { const id = b.dataset.trcOcultar, box = b.closest(".trc"), oc = !box.classList.contains("oculta");
     box.classList.toggle("oculta", oc); b.textContent = oc ? "Mostrar conversa" : "Ocultar conversa"; b.setAttribute("aria-expanded", String(!oc));
