@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.195941">
+<meta name="versao" content="20261223.205855">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20274,7 +20274,7 @@ function trPassos(el, o){
   barra.innerHTML = ["O que você quer", "O que você dá", "Conferir"].map((t, i) => `<div data-p="${i + 1}"><i></i>${i + 1}. ${t}</div>`).join("");
   b1.before(barra);
   const cab = (b, t, d) => { const h = document.createElement("div"); h.className = "trb-cab"; h.innerHTML = `<p class="trb-tit">${t}</p><p class="trb-dica">${d}</p>`; b.prepend(h); };
-  cab(b1, `Quais figurinhas da ${o.primeiro} você quer?`, `A bolinha amarela mostra quantas ${o.primeiro} tem.`);
+  cab(b1, `Quais figurinhas de ${o.primeiro} você quer?`, `A bolinha amarela mostra quantas ${o.primeiro} tem.`);
   cab(b2, `O que você dá para ${o.primeiro}?`, `São as suas repetidas livres. A bolinha amarela mostra quantas você tem.`);
   /* filtro vira botões */
   const cb = el.querySelector("#trSoFalta"), lab = cb && cb.closest(".tr-filtro");
@@ -20302,7 +20302,7 @@ function trPassos(el, o){
     if(boas.length) notas.push(`<li>✅ ${o.primeiro} não tem ${nm(boas)}: boa chance de aceitar.</li>`);
     if(tem.length) notas.push(`<li class="am">⚠️ ${o.primeiro} já tem ${nm(tem)}: pode não aceitar.</li>`);
     conf.innerHTML = `<p class="trb-tit">Confira a proposta</p>
-      <div class="trb-lado rec"><h4>⬇ Você recebe da ${o.primeiro}</h4>${figs(o.quero)}</div>
+      <div class="trb-lado rec"><h4>⬇ Você recebe de ${o.primeiro}</h4>${figs(o.quero)}</div>
       <div class="trb-lado dou"><h4>⬆ Você dá para ${o.primeiro}</h4>${figs(o.dou)}</div>
       <ul class="trb-notas">${notas.join("")}</ul>`;
     desenharFigurinhas(conf);
@@ -20338,7 +20338,7 @@ function trMesa(el, o){
     <p class="trm-res" aria-live="polite"></p>`;
   mesa.querySelector("h4").innerHTML = "⬇ Você recebe";
   const abas = document.createElement("div"); abas.className = "trm-abas"; abas.setAttribute("role", "tablist");
-  abas.innerHTML = `<button type="button" role="tab" data-aba="1" class="on">Da ${o.primeiro}<small>${o.nPedir} repetida${o.nPedir === 1 ? "" : "s"}</small></button>
+  abas.innerHTML = `<button type="button" role="tab" data-aba="1" class="on">De ${o.primeiro}<small>${o.nPedir} repetida${o.nPedir === 1 ? "" : "s"}</small></button>
     <button type="button" role="tab" data-aba="2">Suas repetidas<small>${o.nDar} livre${o.nDar === 1 ? "" : "s"}</small></button>`;
   b1.before(mesa); b1.before(abas);
   /* filtro vira botões */
@@ -20360,9 +20360,9 @@ function trMesa(el, o){
       desenharFigurinhas(box); });
     const novas = o.quero.filter(id => !((o.inv[id] || 0) > 0)).length, boas = o.dou.filter(id => !(o.dele[id] > 0)).length, res = mesa.querySelector(".trm-res");
     let t, cls = "";
-    if(!o.quero.length && !o.dou.length){ t = `Toque nas figurinhas da ${o.primeiro} que você quer. Elas aparecem aqui na mesa.`; cls = "dica"; }
+    if(!o.quero.length && !o.dou.length){ t = `Toque nas figurinhas de ${o.primeiro} que você quer. Elas aparecem aqui na mesa.`; cls = "dica"; }
     else if(!o.dou.length){ t = `Agora toque em <b>Suas repetidas</b> e escolha o que dar para ${o.primeiro}.`; cls = "dica"; }
-    else if(!o.quero.length){ t = `Agora toque em <b>Da ${o.primeiro}</b> e escolha o que você quer.`; cls = "dica"; }
+    else if(!o.quero.length){ t = `Agora toque em <b>De ${o.primeiro}</b> e escolha o que você quer.`; cls = "dica"; }
     else { const p = []; p.push(novas ? `${novas} figurinha${novas > 1 ? "s" : ""} nova${novas > 1 ? "s" : ""} pra você` : `as que você recebe vão ficar repetidas`);
       p.push(boas ? `${o.primeiro} recebe ${boas} que não tem` : `${o.primeiro} já tem as que você dá`); t = (novas && boas ? "✅ " : "⚠️ ") + p.join(" · "); cls = novas && boas ? "" : "aviso"; }
     res.className = "trm-res " + cls; res.innerHTML = t;
