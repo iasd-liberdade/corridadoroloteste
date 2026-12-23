@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.134757">
+<meta name="versao" content="20261223.154406">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20182,7 +20182,7 @@ async function modalTrocar(op){
       const quero = [], dou = [], primeiro = esc(String(outro.nome || "essa pessoa").split(" ")[0]);
       const pedidas = {}; trocasMinhasAbertas().forEach(t => trLista(t.quero).forEach(id => { (pedidas[id] = pedidas[id] || []).push(t.paraNome || "?"); }));
       const etiqueta = (c, attr) => { if(attr === "data-quero"){ const n = inv[c.id] || 0; return n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">Você não tem</span>`; }
-        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem</span>` : `<span class="tr-tag nova">${primeiro} não tem</span>`; };
+        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem ${dele[c.id]}</span>` : `<span class="tr-tag nova">${primeiro} não tem</span>`; };
       const grade = (lista, attr, marca) => `<div class="tr-grade" data-grade="${attr}">${lista.map(c => `<div class="tr-cel ${marca(c) ? "falta" : "tem"}">${etiqueta(c, attr)}${htmlFigurinha(c, 1, { cls: "mini", attr: `${attr}="${c.id}" aria-pressed="false"`, semConta: true })}<button type="button" class="tr-ver" data-ver="${c.id}" aria-label="Ver a carta: ${esc(c.nome)}">${iconeSVG("lupa")}</button></div>`).join("")}</div>`;
       const nFalta = pedir.filter(c => !((inv[c.id] || 0) > 0)).length;
       el.innerHTML = voltar + `
