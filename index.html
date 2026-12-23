@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.162129">
+<meta name="versao" content="20261223.165526">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20266,6 +20266,8 @@ async function modalTrocar(op){
         <p class="erro" id="trErro"></p>
         <div class="tr-rodape"><div class="tr-alertas" id="trAlertas" aria-live="polite"></div><p id="trResumo">Escolha as figurinhas dos dois lados.</p><button type="button" class="btn btn-main" id="trPropor" disabled>Propor a troca</button></div>`;
       desenharFigurinhas(el);
+      el.querySelectorAll("[data-quero],[data-dou]").forEach(f => { const q = f.hasAttribute("data-quero"), id = q ? f.dataset.quero : f.dataset.dou, n = q ? dele[id] : (inv[id] || 0);
+        if(n > 0 && !f.querySelector(".fig-x")){ const b = document.createElement("em"); b.className = "fig-x"; b.textContent = "×" + n; b.title = (q ? primeiro : "Você") + " tem " + n; f.appendChild(b); } });
       el.querySelector("#trVoltar").onclick = passo1;
       const erro = el.querySelector("#trErro"), bt = el.querySelector("#trPropor");
       const alertas = () => { const l = [];
