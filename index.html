@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.155407">
+<meta name="versao" content="20261223.160314">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7567,7 +7567,15 @@ html.natal #natalFx{display:block;position:fixed;inset:0;z-index:-1;pointer-even
 .trc-nova{background:#E0475B;color:#fff;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:800}
 .trc-l{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 .trc .trc-l>li.trc-m{max-width:82%;align-self:flex-start;background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0;display:block}
-.trc-m p{margin:0;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#1d1b4a;font-size:14.5px;line-height:1.35;box-shadow:0 1px 2px rgba(20,16,70,.12);overflow-wrap:anywhere}
+.trc-m p{display:flow-root;margin:0;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#1d1b4a;font-size:14.5px;line-height:1.35;box-shadow:0 1px 2px rgba(20,16,70,.12);overflow-wrap:anywhere}
+.trc .trc-hora{float:right;margin:6px -2px -3px 10px;font:600 11px/1 Barlow,sans-serif;color:#8A87B0;white-space:nowrap}
+.trc .trc-m.eu .trc-hora{color:#B9B6E6}
+.trc .trc-ck{font-style:normal;margin-left:4px;letter-spacing:-2px}
+.trc .trc-visto{display:block;text-align:right;margin:3px 6px 0;font:700 11.5px Barlow,sans-serif;color:#6B6890 !important}
+.trc .trc-l>li.trc-m.ele{display:flex;align-items:flex-end;gap:6px}
+.trc .trc-av{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(20,16,70,.18);display:grid;place-items:center;overflow:hidden}
+.trc .trc-av svg,.trc .trc-av img{width:30px;height:30px}
+.trc .trc-ini{font:900 14px Barlow,sans-serif;color:#2B2580}
 .trc .trc-m small{display:block;font-size:11.5px;font-weight:600;color:#6B6890 !important;opacity:1;margin:3px 6px 0}
 .trc .trc-l>li.trc-m.eu{align-self:flex-end;text-align:right}
 .trc-m.eu p{background:#2B2580;color:#fff;border-radius:16px 16px 4px 16px;text-align:left}
@@ -8115,6 +8123,7 @@ function dbFirebase(){
     async cancelarTroca(id){ await col("trocas").doc(id).delete(); },
     async trocaCancelada(id, motivo){ await col("trocas").doc(id).update({ status: "cancelado", respondido: Date.now(), motivo }); },
     async msgTroca(id, m){ await col("trocas").doc(id).update({ msgs: firebase.firestore.FieldValue.arrayUnion(m), msgEm: m.t }); },
+    async vistoTroca(id, uid, t){ await col("trocas").doc(id).update({ ["vis." + uid]: t }); },
     async getConfig(){ const d = await col("config").doc("geral").get(); return d.exists ? d.data() : {}; },
     async salvarConfig(c){ await col("config").doc("geral").set(c, {merge:true}); },
     // Salas (turmas) e seus membros. Membro: id = salaId_uid, status "ativo" | "pendente"
@@ -8345,6 +8354,7 @@ function dbLocal(){
     async getTroca(id){ const d = ler(); return d.trocas && d.trocas[id] ? Object.assign({ id }, d.trocas[id]) : null; },
     async responderTroca(id, status){ const d = ler(); if(d.trocas && d.trocas[id]){ Object.assign(d.trocas[id], { status, respondido: Date.now() }); gravar(d); } },
     async cancelarTroca(id){ const d = ler(); if(d.trocas){ delete d.trocas[id]; gravar(d); } },
+    async vistoTroca(id, uid, t){ const d = ler(); if(d.trocas && d.trocas[id]){ const x = d.trocas[id]; x.vis = Object.assign({}, x.vis || {}, { [uid]: t }); gravar(d); } },
     async msgTroca(id, m){ const d = ler(); if(d.trocas && d.trocas[id]){ const t = d.trocas[id]; t.msgs = (t.msgs || []).concat([m]); t.msgEm = m.t; gravar(d); } },
     async trocaCancelada(id, motivo){ const d = ler(); if(d.trocas && d.trocas[id] && d.trocas[id].status === "pendente"){ Object.assign(d.trocas[id], { status: "cancelado", respondido: Date.now(), motivo }); gravar(d); } },
     async getConfig(){ return ler().config || {}; },
@@ -20068,10 +20078,32 @@ function trMsgsNovas(t){ const eu = usuario && usuario.uid, v = trVistas(t.id); 
 function trMarcarVistas(lista){ (lista || []).forEach(t => { const l = trMsgs(t); if(l.length) lsSet(KEY + ":trmsg:" + usuario.uid + ":" + t.id, l[l.length - 1].t || 0); }); }
 /* para o sino: propostas que eu mandei e ainda estão abertas, com mensagem nova do outro */
 function trConversasNovas(){ try{ return usuario ? TROCAS.filter(t => t.status === "pendente" && t.de === usuario.uid && trMsgsNovas(t) > 0).length : 0; }catch(e){ return 0; } }
+/* personagem de quem mandou: o que veio na mensagem ou o que a sala conhece */
+function trAvatar(m){
+  let pr = m.p, nv = +m.nv || 0;
+  if(!pr && typeof membrosCache === "object"){ for(const k in membrosCache){ const x = ((membrosCache[k] || {}).lista || []).find(y => y.uid === m.u); if(x && x.profeta){ pr = x.profeta; nv = +x.nivel || 0; break; } } }
+  if(!pr) return `<span class="trc-ini">${esc(String(m.n || "?").trim().charAt(0).toUpperCase())}</span>`;
+  try{ return avatarSVG(personagemDe(pr, nv), null, nv); }catch(e){ return ""; }
+}
+function trHoraCurta(t){ const d = new Date(t), h = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"), hoje = new Date().toDateString() === d.toDateString();
+  return hoje ? "às " + h : "em " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + h; }
+/* grava "visto" na troca quando chegou mensagem do outro depois do meu último visto (precisa da regra "vis" no Firestore) */
+function trVistoNoServidor(lista){
+  if(!usuario || !DB.vistoTroca) return; const eu = usuario.uid, agora = Date.now();
+  (lista || []).forEach(t => { if(t.de !== eu && t.para !== eu) return; const dele = trMsgs(t).filter(m => m.u !== eu); if(!dele.length) return;
+    const meu = +((t.vis || {})[eu] || 0); if(meu >= (dele[dele.length - 1].t || 0)) return;
+    t.vis = Object.assign({}, t.vis || {}, { [eu]: agora }); DB.vistoTroca(t.id, eu, agora).catch(() => {}); });
+}
 function trConversa(t, aberta){
   const eu = usuario.uid, l = trMsgs(t), v = trVistas(t.id), outro = t.de === eu ? (t.paraNome || "?") : (t.deNome || "?");
   if(!aberta && !l.length) return "";
-  const bal = m => `<li class="trc-m ${m.u === eu ? "eu" : "ele"}${m.u !== eu && (m.t || 0) > v ? " nova" : ""}"><p>${esc(m.x)}</p><small>${m.u === eu ? "Você" : esc(m.n || outro)}${m.t && typeof haQuanto === "function" ? " · " + haQuanto(m.t) : ""}</small></li>`;
+  const outroUid = t.de === eu ? t.para : t.de, visDele = +((t.vis || {})[outroUid] || 0), ultima = l[l.length - 1];
+  const hora = m => m.t && typeof haQuanto === "function" ? haQuanto(m.t) : "";
+  const bal = m => { const meu = m.u === eu, visto = meu && visDele >= (m.t || 0);
+    const pe = `<span class="trc-hora">${hora(m)}${meu ? `<i class="trc-ck${visto ? " ok" : ""}" aria-label="${visto ? "vista" : "enviada"}">${visto ? "✓✓" : "✓"}</i>` : ""}</span>`;
+    const vistoTx = meu && m === ultima ? `<span class="trc-visto">${visto ? "Visto " + trHoraCurta(visDele) : "Enviada"}</span>` : "";
+    return meu ? `<li class="trc-m eu"><p>${esc(m.x)}${pe}</p>${vistoTx}</li>`
+      : `<li class="trc-m ele${(m.t || 0) > v ? " nova" : ""}"><span class="trc-av" aria-hidden="true">${trAvatar(m)}</span><p>${esc(m.x)}${pe}</p></li>`; };
   const novas = l.filter(m => m.u !== eu && (m.t || 0) > v).length;
   const oculta = TRC_OCULTAS.has(t.id) && !novas, todas = TRC_TODAS.has(t.id), escondidas = todas ? 0 : Math.max(0, l.length - TRC_VISIVEIS);
   return `<div class="trc${aberta ? "" : " fechada"}${oculta ? " oculta" : ""}" data-trc="${esc(t.id)}"><p class="trc-tit"><span>💬 Conversa${l.length ? ` <em class="trc-qt">${l.length}</em>` : ""}</span>${novas ? ` <span class="trc-nova">${novas === 1 ? "nova mensagem" : novas + " mensagens novas"}</span>` : ""}${l.length ? `<button type="button" class="trc-ocultar" data-trc-ocultar="${esc(t.id)}" aria-expanded="${!oculta}">${oculta ? "Mostrar conversa" : "Ocultar conversa"}</button>` : ""}</p>
@@ -20085,7 +20117,7 @@ async function trEnviarMsg(f, depois){
   const id = f.dataset.trMsg, inp = f.querySelector("input"), bt = f.querySelector("button"), x = (inp.value || "").trim().slice(0, TR_MSG_MAX);
   if(!x) { inp.focus(); return; }
   const t = TROCAS.find(o => o.id === id); if(!t) return;
-  const m = { u: usuario.uid, n: perfil.nome || "", t: Date.now(), x };
+  const m = { u: usuario.uid, n: perfil.nome || "", t: Date.now(), x, p: perfil.profeta || "", nv: +perfil.nivel || 0 };
   ocupado(bt, true);
   try{ await DB.msgTroca(id, m); t.msgs = trMsgs(t).concat([m]); t.msgEm = m.t; tocar("toque"); depois && depois(); }
   catch(e){ ocupado(bt, false); aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "As mensagens nas trocas ainda não foram liberadas: falta publicar as regras novas do Firestore." : "Não deu para mandar a mensagem: " + erroMsg(e)); }
@@ -25943,7 +25975,7 @@ function telaTrocas(){
   app.querySelectorAll("[data-tr-recusar]").forEach(b => b.onclick = () => responderTroca(b.dataset.trRecusar, false));
   app.querySelectorAll("[data-tr-cancelar]").forEach(b => b.onclick = () => cancelarTroca(b.dataset.trCancelar));
   trLigarConversas(app, () => { const y = window.scrollY; telaTrocas(); window.scrollTo(0, y); });
-  setTimeout(() => { trMarcarVistas(TROCAS); if(typeof atualizarSino === "function") atualizarSino(); }, 400);
+  setTimeout(() => { trMarcarVistas(TROCAS); trVistoNoServidor(TROCAS); if(typeof atualizarSino === "function") atualizarSino(); }, 400);
   if(Date.now() - trocasEm > 60000){ const a = TROCAS.length + "|" + trocasParaMim().length;
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== TROCAS.length + "|" + trocasParaMim().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
