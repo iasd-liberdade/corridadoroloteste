@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.112100">
+<meta name="versao" content="20261223.134253">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8111,6 +8111,7 @@ function dbFirebase(){
     async trocasPendentes(uid){ return lista(col("trocas").where("para","==",uid).where("status","==","pendente")); },
     async minhasTrocas(uid){ const [a, b] = await Promise.all([lista(col("trocas").where("de","==",uid)), lista(col("trocas").where("para","==",uid))]); return a.concat(b); },
     async responderTroca(id, status){ await col("trocas").doc(id).update({ status, respondido: Date.now() }); },
+    async getTroca(id){ const s = await col("trocas").doc(id).get(); return s.exists ? Object.assign({ id: s.id }, s.data()) : null; },
     async cancelarTroca(id){ await col("trocas").doc(id).delete(); },
     async trocaCancelada(id, motivo){ await col("trocas").doc(id).update({ status: "cancelado", respondido: Date.now(), motivo }); },
     async msgTroca(id, m){ await col("trocas").doc(id).update({ msgs: firebase.firestore.FieldValue.arrayUnion(m), msgEm: m.t }); },
@@ -8341,6 +8342,7 @@ function dbLocal(){
     async criarTroca(x){ const d = ler(), id = "t" + Date.now().toString(36) + Math.floor(Math.random()*1e4); (d.trocas = d.trocas || {})[id] = x; gravar(d); return id; },
     async trocasPendentes(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].para === uid && d[k].status === "pendente").map(k => Object.assign({id:k}, d[k])); },
     async minhasTrocas(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].de === uid || d[k].para === uid).map(k => Object.assign({id:k}, d[k])); },
+    async getTroca(id){ const d = ler(); return d.trocas && d.trocas[id] ? Object.assign({ id }, d.trocas[id]) : null; },
     async responderTroca(id, status){ const d = ler(); if(d.trocas && d.trocas[id]){ Object.assign(d.trocas[id], { status, respondido: Date.now() }); gravar(d); } },
     async cancelarTroca(id){ const d = ler(); if(d.trocas){ delete d.trocas[id]; gravar(d); } },
     async msgTroca(id, m){ const d = ler(); if(d.trocas && d.trocas[id]){ const t = d.trocas[id]; t.msgs = (t.msgs || []).concat([m]); t.msgEm = m.t; gravar(d); } },
@@ -20008,7 +20010,15 @@ function avisarTrocasCanceladas(){
 function repetidasLivres(inv){ const r = {}; ALBUM_CARTAS.forEach(c => { const n = (inv[c.id] || 0) - 1; if(n > 0) r[c.id] = n; }); trocasMinhasAbertas().forEach(t => trLista(t.dou).forEach(id => { if(r[id]) r[id]--; })); return r; }
 /* quantas de cada figurinha eu ainda posso dar: o que tenho menos o que já ofereci nas minhas propostas abertas */
 function trDisponivel(inv){ const r = {}; Object.keys(inv).forEach(id => { r[id] = inv[id] || 0; }); trocasMinhasAbertas().forEach(t => trLista(t.dou).forEach(id => { r[id] = (r[id] || 0) - 1; })); return r; }
+const TR_RESPONDENDO = new Set();
 async function responderTroca(id, aceitar){
+  if(TR_RESPONDENDO.has(id)) return;          // segundo toque enquanto o primeiro ainda está indo
+  TR_RESPONDENDO.add(id);
+  const bts = [...document.querySelectorAll(`[data-tr-aceitar="${id}"],[data-tr-recusar="${id}"]`)]; bts.forEach(b => b.disabled = true);
+  try{ await responderTroca0(id, aceitar); }
+  finally{ TR_RESPONDENDO.delete(id); bts.forEach(b => { if(b.isConnected) b.disabled = false; }); }
+}
+async function responderTroca0(id, aceitar){
   const t = TROCAS.find(x => x.id === id); if(!t || t.status !== "pendente") return;
   const inv = albumInventario(), dou = trLista(t.dou), quero = trLista(t.quero), nomes = l => l.map(i => ALBUM_IDX[i].nome).join(", ");
   if(aceitar){
@@ -20021,7 +20031,23 @@ async function responderTroca(id, aceitar){
     if(brigas.length) partes.push(`${brigas.length === 1 ? "Outra proposta envolve" : "Outras propostas envolvem"} a mesma figurinha e ${brigas.length === 1 ? "será cancelada" : "serão canceladas"}: ${brigas.map(c => trTxtConflito(c, true)).join("; ")}.`);
     if(partes.length && !(await confirmar("Aceitar a troca", partes.join(" "), "Trocar", "btn-main"))) return;
   }
-  try{ await DB.responderTroca(id, aceitar ? "aceito" : "recusado"); }catch(e){ aviso(erroMsg(e)); return; }
+  try{ await DB.responderTroca(id, aceitar ? "aceito" : "recusado"); }
+  catch(e){
+    /* recusado pelo servidor: vê como a proposta está agora */
+    let agora = null; try{ agora = DB.getTroca ? await DB.getTroca(id) : null; }catch(e2){}
+    const quer = aceitar ? "aceito" : "recusado";
+    if(!(agora && agora.status === quer)){
+      if(agora) Object.assign(t, agora); else t.status = "cancelado";
+      if(!agora) aviso("Esta proposta não existe mais: quem propôs cancelou.");
+      else if(agora.status === "cancelado") aviso("Esta proposta foi cancelada" + (agora.motivo ? ": uma das figurinhas já saiu em outra troca." : " por quem propôs."));
+      else if(agora.status === "aceito") aviso("Esta troca já tinha sido aceita.");
+      else if(agora.status === "recusado") aviso("Esta proposta já tinha sido recusada.");
+      else aviso(erroMsg(e));
+      if(tabAtual === "album") telaAlbum(); else if(typeof telaTrocas === "function" && document.querySelector("[data-tr-aceitar]")) telaTrocas();
+      return;
+    }
+    /* o primeiro toque já tinha dado certo: segue normalmente */
+  }
   t.status = aceitar ? "aceito" : "recusado"; t.respondido = Date.now();
   if(aceitar){ const c = await cancelarConflitos(t, true); if(c.length) setTimeout(() => aviso(`${c.length === 1 ? "1 proposta que envolvia" : c.length + " propostas que envolviam"} a mesma figurinha ${c.length === 1 ? "foi cancelada" : "foram canceladas"}.`), 1800); }
   if(aceitar){ const notas = Object.assign({}, trocaNotas(), { [id]: { m: quero, r: dou } }); perfil.figTrocas = notas; DB.salvarUsuario(usuario.uid, { figTrocas: notas }).catch(()=>{});
