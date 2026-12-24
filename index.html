@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.210641">
+<meta name="versao" content="20261224.212500">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -9905,7 +9905,7 @@ const CA_CATS = {
 };
 const CA_DTN_CAPS = 87;            // capítulos de "O Desejado de Todas as Nações"
 const CA_QR_PREFIXO = "CASA";
-let CA = null, caAba = "placar", caIgOutra = null, caEqVer = "", caAgFiltro = "", caGerAba = "equipes", caQzCat = "desejado", caRecAtiv = "", CA_JOG = null;
+let CA = null, caAba = "placar", caIgOutra = null, caEqVer = "", caAgFiltro = "", caGerAba = "equipes", caQzCat = "licao", caRecAtiv = "", CA_JOG = null;
 
 Object.defineProperty(window, "caIgOutra", { configurable: true, get: () => caIgOutra, set: v => { caIgOutra = v; } });
 function caAtivo(){ return !!(IGREJA && IGREJA.projetos && IGREJA.projetos.casaAberta); }
@@ -10499,21 +10499,43 @@ async function caGerRecepcao(g){
 }
 async function caGerQuizzes(g){
   g.innerHTML = `<section class="ca-card"><p class="ca-nota">Carregando…</p></section>`;
+  const chips = `<div class="ca-chips">${["licao", "desejado", "anobiblico"].map(k => `<button type="button" data-caqc="${k}" class="${k === caQzCat ? "on" : ""}" style="--c:#4A46B8">${CA_CATS[k].nome}</button>`).join("")}</div>`;
+  const ligarChips = () => g.querySelectorAll("[data-caqc]").forEach(b => b.onclick = () => { caQzCat = b.dataset.caqc; tocar("toque"); caGerQuizzes(g); });
+  if(caQzCat === "licao"){ caGerLicao(g, chips); ligarChips(); return; }
   const cont = await caConteudo(caQzCat, true); if(caGerAba !== "quizzes") return;
   const ws = caSemanas(), hj = caDomingo(hoje());
-  g.innerHTML = `<div class="ca-chips">${["desejado", "anobiblico"].map(k => `<button type="button" data-caqc="${k}" class="${k === caQzCat ? "on" : ""}" style="--c:#4A46B8">${CA_CATS[k].nome}</button>`).join("")}</div>
+  g.innerHTML = `${chips}
     <section class="ca-card"><h3>${CA_CATS[caQzCat].ic} ${CA_CATS[caQzCat].nome}</h3>
       <p class="ca-nota">Um quiz por semana (domingo a sábado). As perguntas valem para todas as igrejas que têm a Casa Aberta. ${caQzCat === "anobiblico" ? "A leitura é de 1 capítulo por dia, de segunda a sexta, de Mateus a Apocalipse (260 capítulos em 52 semanas)." : "O livro tem 87 capítulos; a leitura sugerida de cada semana pode ser trocada."}</p>
       ${caQzCat === "anobiblico" ? `<div class="ca-campos"><div class="field"><label for="caAbIni">Início do plano de leitura (segunda-feira)</label><input type="date" id="caAbIni" value="${esc(cont.inicio)}"></div></div><div class="ca-row"><button type="button" class="ca-bt2 ca-bt-sm" id="caAbSalva">Salvar início</button></div>` : ""}
       <ul class="ca-ger-l">${ws.map(w => { const s = cont.semanas[w] || {}, n = (s.perguntas || []).length, lt = caQzCat === "anobiblico" ? caLeiturasAB(cont, w).map(x => x.ref).join(", ") : caLeituraDTN(cont, w);
         return `<li class="${w === hj ? "hoje" : ""}"><div class="ca-ger-i"><b>Semana de ${caDataCurta(w)}${w === hj ? " (esta)" : ""}</b><span>${esc(lt || "—")}</span><div class="ca-ag-b"><em class="ca-tag ${n ? "ok" : ""}">${n ? n + " pergunta" + (n > 1 ? "s" : "") : "sem perguntas"}</em></div></div>
           <div class="ca-ger-b"><button type="button" class="ca-bt2 ca-bt-sm" data-casem="${w}">${n ? "Editar" : "Cadastrar"}</button></div></li>`; }).join("")}</ul></section>`;
-  g.querySelectorAll("[data-caqc]").forEach(b => b.onclick = () => { caQzCat = b.dataset.caqc; caGerQuizzes(g); });
+  ligarChips();
   g.querySelectorAll("[data-casem]").forEach(b => b.onclick = () => caModalSemana(caQzCat, b.dataset.casem, () => caGerQuizzes(g)));
   const abs = g.querySelector("#caAbSalva"); if(abs) abs.onclick = async () => {
     const v = g.querySelector("#caAbIni").value; if(!v || caD(v).getDay() !== 1){ aviso("Escolha uma segunda-feira."); return; }
     try{ await DB.caSalvarConteudo("anobiblico", { inicio: v }); cont.inicio = v; aviso("Início salvo"); caGerQuizzes(g); }catch(e){ aviso(erroMsg(e)); }
   };
+}
+/* Lição Jovem: é o quiz da lição de todo dia; as perguntas vêm do cadastro de lições (Admin › Importar lição / Perguntas) */
+function caGerLicao(g, chips){
+  const ini = CA.doc.inicio, fim = CA.doc.fim, hj = hoje();
+  const ls = (typeof LICOES !== "undefined" ? LICOES : []).filter(L => L && L.inicio && caSoma(L.inicio, 6) >= ini && L.inicio <= fim).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const porIni = {}; ls.forEach(L => { porIni[L.inicio] = L; });
+  /* sábados do semestre (a lição vai de sábado a sexta) */
+  const sabs = []; { let d = caD(ini); while(d.getDay() !== 6) d.setDate(d.getDate() - 1); for(let s2 = dataISO(d); s2 <= fim; s2 = caSoma(s2, 7)) sabs.push(s2); }
+  const qtd = L => L.pendente ? (Array.isArray(L.qtd) ? L.qtd.reduce((t, n) => t + (+n || 0), 0) : -1) : L.dias.reduce((t, d) => t + ((d.perguntas || []).length), 0);
+  const cad = sabs.filter(s2 => porIni[s2]).length;
+  g.innerHTML = `${chips}<section class="ca-card"><h3>${CA_CATS.licao.ic} Lição Jovem</h3>
+      <p class="ca-nota">É o quiz da lição de todos os dias, o mesmo que os jogadores fazem no Início. Ele já gera pontos para a equipe: vale a média diária de cada jogador nos dias do semestre. As perguntas são cadastradas no Admin, em <b>Importar lição</b> e <b>Perguntas</b>.</p>
+      <p class="ca-nota"><b>${cad} de ${sabs.length}</b> semanas do semestre já têm lição cadastrada.</p>
+      <div class="ca-row"><button type="button" class="ca-bt" id="caLicImp">Importar lição</button><button type="button" class="ca-bt2" id="caLicPerg">Editar perguntas</button></div></section>
+    <section class="ca-card"><h3>Semanas do semestre</h3><ul class="ca-ger-l">${sabs.map(s2 => { const L = porIni[s2], n = L ? qtd(L) : 0, agora = s2 <= hj && hj <= caSoma(s2, 6);
+      return `<li class="${agora ? "hoje" : ""}"><div class="ca-ger-i"><b>Semana de ${caDataCurta(s2)} a ${caDataCurta(caSoma(s2, 6))}${agora ? " (esta)" : ""}</b><span>${L ? esc(L.numero + " · " + L.titulo) : "Sem lição cadastrada"}</span>
+        <div class="ca-ag-b"><em class="ca-tag ${L && n !== 0 ? "ok" : ""}">${!L ? "falta cadastrar" : n < 0 ? "cadastrada" : n + " pergunta" + (n === 1 ? "" : "s")}</em></div></div></li>`; }).join("")}</ul></section>`;
+  g.querySelector("#caLicImp").onclick = () => { admTab = "licao"; nav("admin"); };
+  g.querySelector("#caLicPerg").onclick = () => { admTab = "perguntas"; nav("admin"); };
 }
 function caModalSemana(cat, sem, depois){
   const cont = CA.cont[cat], s = cont.semanas[sem] || {}, pergs = (s.perguntas || []).map(p => ({ p: p.p, o: (p.o || []).concat(["", "", "", ""]).slice(0, 4), c: +p.c || 0 }));
