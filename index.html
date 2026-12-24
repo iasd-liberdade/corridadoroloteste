@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.183404">
+<meta name="versao" content="20261224.210641">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -9883,7 +9883,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
    Pontos da equipe no semestre:
      • provas feitas (JA, PG, pôr do sol, missão, gincana…): o master lança;
      • frequência nas programações de todas as equipes: pontos × % da equipe que foi (QR Code na recepção);
-     • quizzes: média por jogador (soma dos pontos da equipe ÷ nº de jogadores) em 3 categorias:
+     • quizzes: média diária de cada jogador da equipe (pontos do jogador ÷ dias do semestre que já passaram),
+       e a equipe fica com a média desses valores; vale nas 3 categorias:
        Lição Jovem (o quiz que já existe), Desejado de Todas as Nações e Ano Bíblico.
    ============================================================ */
 const CA_TIPOS = {
@@ -9996,6 +9997,10 @@ const caSegundaDoAno = ini =>{ let d = caD(ini); while(d.getDay() !== 1) d.setDa
 const caAtivLista = () => Object.entries(CA.doc.ativ || {}).map(([id, a]) => Object.assign({ id }, a)).sort((a, b) => (a.data + (a.hora || "99")).localeCompare(b.data + (b.hora || "99")));
 const caMembrosDe = e => Object.values(CA.membros).filter(x => x.equipe === e).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
 const caEquipeDe = uid => { const x = CA.membros[uid]; return x && CA.doc.equipes[x.equipe] ? x.equipe : ""; };
+/* dias do semestre que já passaram (contando hoje); antes de começar = 0 */
+function caDiasCorridos(){ const hj = hoje(), ini = CA.doc.inicio, fim = hj < CA.doc.fim ? hj : CA.doc.fim; if(hj < ini) return 0; return Math.round((caD(fim) - caD(ini)) / 86400000) + 1; }
+const caSomaQuiz = (uid, c) => (c === "licao" ? CA.licao : CA.res.filter(r => r.cat === c)).reduce((t, r) => t + (r.uid === uid ? (+r.pts || 0) : 0), 0);
+const caMediaDia = (uid, c) => { const d = caDiasCorridos(); return d ? caSomaQuiz(uid, c) / d : 0; };
 const caTemPresenca = a => CA.pres.some(x => x.ativ === a.id);
 function caFreq(a, e){
   const ms = caMembrosDe(e), n = ms.length; if(!n) return { n: 0, p: 0, pct: 0 };
@@ -10008,12 +10013,9 @@ function caPontos(e){
     real += +((a.notas || {})[e]) || 0;
     if(a.freq && (+a.ptsFreq || 0) > 0 && caTemPresenca(a)) freq += Math.round((+a.ptsFreq) * caFreq(a, e).pct);
   });
-  const ms = caMembrosDe(e), n = ms.length, set = new Set(ms.map(x => x.id)), quiz = {};
-  Object.keys(CA_CATS).forEach(c => {
-    let s = 0;
-    (c === "licao" ? CA.licao : CA.res.filter(r => r.cat === c)).forEach(r => { if(set.has(r.uid)) s += +r.pts || 0; });
-    quiz[c] = n ? Math.round(s / n) : 0;
-  });
+  /* quiz: média diária de cada jogador (pontos ÷ dias corridos do semestre) e a média disso na equipe */
+  const ms = caMembrosDe(e), n = ms.length, quiz = {};
+  Object.keys(CA_CATS).forEach(c => { quiz[c] = n ? Math.round(ms.reduce((t, x) => t + caMediaDia(x.id, c), 0) / n) : 0; });
   return { real, freq, quiz, n, total: real + freq + quiz.licao + quiz.desejado + quiz.anobiblico };
 }
 const caEqBadge = (e, extra) => { const q = CA.doc.equipes[e]; return q ? `<span class="ca-eq" style="--c:${esc(q.cor)}">${esc(q.nome)}${extra || ""}</span>` : `<span class="ca-eq todas">Todas as equipes</span>`; };
@@ -10079,13 +10081,13 @@ function caPlacar(c){
         <div class="ca-pl-det" hidden><dl>
           <div><dt>Provas feitas</dt><dd>${caN(x.real)}</dd></div>
           <div><dt>Frequência nas programações</dt><dd>${caN(x.freq)}</dd></div>
-          ${Object.keys(CA_CATS).map(k => `<div><dt>Quiz ${esc(CA_CATS[k].nome)} <em>(média por jogador)</em></dt><dd>${caN(x.quiz[k])}</dd></div>`).join("")}
+          ${Object.keys(CA_CATS).map(k => `<div><dt>Quiz ${esc(CA_CATS[k].nome)} <em>(média diária por jogador)</em></dt><dd>${caN(x.quiz[k])}</dd></div>`).join("")}
         </dl></div></li>`; }).join("")}</ol>
       <p class="ca-nota">Toque numa equipe para ver de onde vêm os pontos.</p></section>
     <section class="ca-card"><h3>Como a equipe pontua</h3><ul class="ca-regras">
       <li><b>Provas:</b> cada equipe faz o seu JA, o seu PG, o seu pôr do sol e uma missão comunitária no semestre.</li>
       <li><b>Frequência:</b> nas programações, todas as equipes participam. Se 9 de 10 jogadores da equipe forem, ela ganha 90% dos pontos.</li>
-      <li><b>Quizzes:</b> vale a média dos pontos por jogador da equipe na Lição Jovem, no Desejado de Todas as Nações e no Ano Bíblico.</li>
+      <li><b>Quizzes:</b> vale a média diária de cada jogador: os pontos dele no semestre divididos pelos dias que já passaram. Dia sem jogar conta como zero. A equipe fica com a média dos seus jogadores na Lição Jovem, no Desejado de Todas as Nações e no Ano Bíblico.</li>
       <li><b>Gincana geral:</b> no fim do semestre, com muitos pontos em jogo.</li></ul></section>`;
   c.querySelectorAll("[data-capl]").forEach(b => b.onclick = () => { const det = b.nextElementSibling, ab = det.hidden; det.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); });
 }
@@ -10191,7 +10193,7 @@ async function caQuizzes(c){
     const pend = ws.filter(w => w !== sem && (cont.semanas[w] || {}).perguntas && cont.semanas[w].perguntas.length && !caMeuRes(cat, w));
     const meus = CA.res.filter(r => r.uid === usuario.uid && r.cat === cat).reduce((t, r) => t + (+r.pts || 0), 0);
     const leit = cat === "anobiblico" ? (sem ? caLeiturasAB(cont, sem) : []) : null;
-    return `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS[cat].ic}</span><div><h3>${CA_CATS[cat].nome}</h3><small>Seus pontos no semestre: <b>${caN(meus)}</b>${eq ? ` · média da equipe: <b>${caN(caPontos(eq).quiz[cat])}</b>` : ""}</small></div></div>
+    return `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS[cat].ic}</span><div><h3>${CA_CATS[cat].nome}</h3><small>Seus pontos no semestre: <b>${caN(meus)}</b> · sua média por dia: <b>${caN(caMediaDia(usuario.uid, cat))}</b>${eq ? ` · média diária da equipe: <b>${caN(caPontos(eq).quiz[cat])}</b>` : ""}</small></div></div>
       ${!sem ? `<p class="ca-nota">O semestre ainda não começou.</p>` : `
       <p class="ca-qz-sem">Semana de ${caDataCurta(sem)} a ${caDataCurta(caSoma(sem, 6))}</p>
       ${cat === "desejado" ? `<p class="ca-leitura"><b>Leitura:</b> ${esc(caLeituraDTN(cont, sem))}</p>` : ""}
@@ -10201,8 +10203,8 @@ async function caQuizzes(c){
         : `<p class="ca-nota">O quiz desta semana ainda não foi cadastrado.</p>`}
       ${pend.length ? `<div class="ca-pend"><small>Semanas que você ainda não fez:</small>${pend.map(w => `<button type="button" class="ca-bt2 ca-bt-sm" data-cajogar="${cat}|${w}">${caDataCurta(w)}</button>`).join("")}</div>` : ""}`}</section>`;
   };
-  c.innerHTML = `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS.licao.ic}</span><div><h3>Lição Jovem</h3><small>Seus pontos no semestre: <b>${caN(meuLic)}</b>${eq ? ` · média da equipe: <b>${caN(caPontos(eq).quiz.licao)}</b>` : ""}</small></div></div>
-      <p class="ca-nota">É o quiz da lição de todos os dias. Os pontos do semestre entram na média da sua equipe.</p><button type="button" class="ca-bt" id="caLicao">Ir para o quiz da lição</button></section>
+  c.innerHTML = `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS.licao.ic}</span><div><h3>Lição Jovem</h3><small>Seus pontos no semestre: <b>${caN(meuLic)}</b> · sua média por dia: <b>${caN(caMediaDia(usuario.uid, "licao"))}</b>${eq ? ` · média diária da equipe: <b>${caN(caPontos(eq).quiz.licao)}</b>` : ""}</small></div></div>
+      <p class="ca-nota">É o quiz da lição de todos os dias. Para a equipe, vale a sua média por dia: os seus pontos divididos pelos dias do semestre que já passaram. Dia sem jogar conta como zero.</p><button type="button" class="ca-bt" id="caLicao">Ir para o quiz da lição</button></section>
     ${cartao("desejado", dtn)}${cartao("anobiblico", ab)}`;
   c.querySelector("#caLicao").onclick = () => nav("inicio");
   c.querySelectorAll("[data-cabb]").forEach(b => b.onclick = () => bbAbrirVerso(b.dataset.cabb));
@@ -10264,7 +10266,7 @@ async function caFimQuiz(){
   catch(e){ ok = false; }
   caJogo = null;
   app.innerHTML = `<div class="result-area ca"><section class="ca-card ca-res"><div class="ca-big" aria-hidden="true">${r.acertos === total ? "🏆" : "🎉"}</div>
-    <small>${esc(CA_CATS[r.cat].nome)} · semana de ${caDataCurta(r.semana)}</small><h3>${caN(r.pts)} pontos</h3><p>Você acertou <b>${r.acertos} de ${total}</b>.${caEquipeDe(usuario.uid) ? " Seus pontos entram na média da sua equipe." : ""}</p>
+    <small>${esc(CA_CATS[r.cat].nome)} · semana de ${caDataCurta(r.semana)}</small><h3>${caN(r.pts)} pontos</h3><p>Você acertou <b>${r.acertos} de ${total}</b>.${caEquipeDe(usuario.uid) ? " Seus pontos entram na sua média diária, que soma para a sua equipe." : ""}</p>
     ${ok ? "" : `<p class="erro">Não deu para salvar agora. Confira a internet e toque em Tentar de novo.</p><button type="button" class="ca-bt" id="caDeNovo">Tentar de novo</button>`}
     <button type="button" class="ca-bt2" id="caVoltaQz">Voltar para a Casa Aberta</button></section></div>`;
   if(!ok){ caJogo = j; $("caDeNovo").onclick = caFimQuiz; }
