@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.212500">
+<meta name="versao" content="20261224.214411">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7839,6 +7839,30 @@ html body .ca .ca-card span{opacity:1}
 html body .ca .ca-ic{display:grid !important;place-items:center;width:40px;height:40px;font:400 22px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif !important;color:#221E5C}
 
 </style>
+<style id="css-biblia">
+.bib-estante{margin-top:14px}
+.capa.gerada.biblia-capa{background:linear-gradient(160deg,#6B2E1F,#2E1410);color:#FFE7A3}
+.capa.gerada.biblia-capa .bib-cruz{width:46%;height:auto;flex:none;margin-top:8%}
+.capa.gerada.biblia-capa .bib-i{display:none}
+.capa.gerada.biblia-capa b{font-size:1.25em}
+.capa.gerada.biblia-capa small,.capa.gerada.biblia-capa b,.capa.gerada.biblia-capa i{color:#FFE7A3 !important}
+.bib-cont,.bib-ab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body .bib .bib-cont small,html body .bib .bib-ab small{display:block;font:900 11.5px/1.2 "Barlow",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#4A4270 !important}
+.bib-cont b,.bib-ab b{display:block;font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C}
+.bib-ab{border:2px solid #0E7F4C;background:#EEF9F2}
+.bib-livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+html body .bib-livros button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;text-align:left;cursor:pointer;min-height:0;margin:0;box-shadow:0 2px 0 #E6D6B4;font-family:inherit}
+.bib-livros b{font:900 15px/1.2 "Barlow",sans-serif;color:#221E5C}
+html body .bib-livros small{font:700 12px/1.2 "Barlow",sans-serif;color:#4A4270 !important}
+.bib-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+html body .bib-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;font:900 17px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;padding:0;box-shadow:0 2px 0 #E6D6B4}
+.bib-vs p{margin:0 0 10px;font:500 17px/1.6 "Nunito","Barlow",sans-serif;color:#221E5C}
+.bib-vs sup{font:900 11px/1 "Barlow",sans-serif;color:#4A46B8;margin-right:4px;vertical-align:super}
+.bib-cred{margin:12px 0 0;font:600 11.5px/1.4 "Barlow",sans-serif;color:#4A4270}
+.bib-cred a{color:#2E2A7A}
+.bib-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 24px}
+.bib-nav .ca-bt,.bib-nav .ca-bt2{max-width:48%}
+</style>
 </head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -7862,7 +7886,7 @@ html body .ca .ca-ic{display:grid !important;place-items:center;width:40px;heigh
   <span class="nav-pilula" id="navPilula" aria-hidden="true"></span>
   <button type="button" data-tab="inicio"><span class="ic">🏠</span>Início</button>
   <button type="button" data-tab="mural"><span class="ic">📌</span>Mural</button>
-  <button type="button" data-tab="estudar" aria-label="Lição: estudar e fazer o quiz"><span class="ic" data-ic="licao" aria-hidden="true"></span>Lição</button>
+  <button type="button" data-tab="estudar" aria-label="Estudar: a lição, a Bíblia e o quiz"><span class="ic" data-ic="licao" aria-hidden="true"></span>Estudar</button>
   <button type="button" data-tab="ranking"><span class="ic">🏃‍♂️</span>Ranking</button>
   <button type="button" data-tab="missoes"><span class="ic">🗺️</span>Missões</button>
   <button type="button" data-tab="album"><span class="ic">📔</span>Álbum<b class="nav-n alb" id="navAlbumN" hidden></b><b class="nav-cd" id="navAlbumCd" hidden></b></button>
@@ -10594,6 +10618,84 @@ function ligarProjetosMaster(c, g, recarregar){
   const ab = c.querySelector("#pjAbrir"); if(ab) ab.onclick = () => { caIgOutra = g.id; CA = null; caAba = "placar"; nav("casa"); };
 }
 
+/* ============================================================
+   ESTUDAR › BÍBLIA — a Bíblia que o jogo já tem (Almeida, Bíblia Livre, Nova Bíblia Viva),
+   agora como um livro na estante: escolher livro → capítulo → ler, com anterior/próximo.
+   Quem é de igreja com a Casa Aberta vê também a leitura do Ano Bíblico de hoje.
+   ============================================================ */
+let bibLivro = -1, bibCap = 0, bibTest = "nt";
+const bibUltimo = () => lsGet(KEY + ":bibUlt", null);
+function capaBiblia(){ return `<span class="capa gerada biblia-capa" aria-hidden="true"><svg viewBox="0 0 40 52" class="bib-cruz"><path d="M17 4h6v12h11v6H23v26h-6V22H6v-6h11z" fill="url(#bibOuro)"/><defs><linearGradient id="bibOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#E0A93B"/></linearGradient></defs></svg><span><small>Bíblia</small><b>Sagrada</b></span><i class="bib-i"></i></span>`; }
+function htmlLivroBiblia(){
+  const u = bibUltimo();
+  return `<button type="button" class="livro biblia" id="abrirBiblia">${capaBiblia()}<span class="livro-tx"><b>Bíblia</b><small>Almeida · Bíblia Livre · Nova Bíblia Viva</small><small>${u && BB_LIVROS[u.l] ? "Você parou em " + esc(BB_LIVROS[u.l][0] + " " + u.c) : "Leia qualquer livro e capítulo"}</small><span class="badge">Ler a Bíblia</span></span></button>`;
+}
+function telaBiblia(){
+  estudoVista = "biblia";
+  if(bibLivro >= 0 && bibCap > 0) return telaBibliaCap();
+  if(bibLivro >= 0) return telaBibliaCaps();
+  const u = bibUltimo(), ini = bibTest === "nt" ? 39 : 0, fim = bibTest === "nt" ? 66 : 39;
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros")}${cabPagina("Estudar", "66 livros", "Bíblia", "Escolha o livro e o capítulo para ler.")}
+    <div id="bibAB"></div>
+    ${u && BB_LIVROS[u.l] ? `<section class="ca-card bib-cont"><div><small>Continuar lendo</small><b>${esc(BB_LIVROS[u.l][0])} ${u.c}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibCont">Continuar</button></section>` : ""}
+    <div class="ca-chips" role="tablist" aria-label="Testamento"><button type="button" role="tab" data-bibt="at" class="${bibTest === "at" ? "on" : ""}" aria-selected="${bibTest === "at"}" style="--c:#4A46B8">Antigo Testamento</button><button type="button" role="tab" data-bibt="nt" class="${bibTest === "nt" ? "on" : ""}" aria-selected="${bibTest === "nt"}" style="--c:#4A46B8">Novo Testamento</button></div>
+    <section class="ca-card"><div class="bib-livros">${BB_LIVROS.slice(ini, fim).map((l, k) => `<button type="button" data-bibl="${ini + k}"><b>${esc(l[0])}</b><small>${BB_CAPS[ini + k]} cap.</small></button>`).join("")}</div></section></div>`;
+  $("bibVolta").onclick = () => { estudoVista = "livros"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaEstudarLivros(); };
+  const c = $("bibCont"); if(c) c.onclick = () => { bibLivro = u.l; bibCap = u.c; window.scrollTo(0, 0); telaBibliaCap(); };
+  app.querySelectorAll("[data-bibt]").forEach(b => b.onclick = () => { bibTest = b.dataset.bibt; tocar("toque"); telaBiblia(); });
+  app.querySelectorAll("[data-bibl]").forEach(b => b.onclick = () => { tocar("toque"); bibLivro = +b.dataset.bibl; bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); });
+  bibLeituraAnoBiblico($("bibAB"));
+}
+/* Casa Aberta: a leitura do Ano Bíblico de hoje (ou o próximo dia de leitura) */
+async function bibLeituraAnoBiblico(box){
+  if(!box || typeof caAtivo !== "function" || !caAtivo()) return;
+  try{
+    if(!CA || CA.ig !== minhaIgreja()){ const salva = caIgOutra; caIgOutra = null; await caCarregar(); caIgOutra = salva; }
+    if(!CA || !CA.doc) return;
+    const cont = await caConteudo("anobiblico");
+    let ref = null, dia = hoje();
+    for(let i = 0; i < 7 && !ref; i++){ const d = caSoma(hoje(), i), l = caLeiturasAB(cont, caDomingo(d)).find(x => x.dia === d); if(l){ ref = l.ref; dia = d; } }
+    if(!ref || !box.isConnected) return;
+    box.innerHTML = `<section class="ca-card bib-ab"><div><small>Ano Bíblico · ${dia === hoje() ? "leitura de hoje" : caDataCurta(dia)}</small><b>${esc(ref)}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibABler">Ler agora</button></section>`;
+    box.querySelector("#bibABler").onclick = () => { const r = bbAcharRefs(ref)[0]; if(!r) return; bibLivro = r.livro; bibCap = r.cap; window.scrollTo(0, 0); telaBibliaCap(); };
+  }catch(e){ console.warn("ano bíblico", e); }
+}
+function telaBibliaCaps(){
+  estudoVista = "biblia";
+  const l = BB_LIVROS[bibLivro], n = BB_CAPS[bibLivro];
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros da Bíblia")}${cabPagina("Bíblia", n + (n === 1 ? " capítulo" : " capítulos"), esc(l[0]), "Toque no capítulo para ler.")}
+    <section class="ca-card"><div class="bib-caps">${Array.from({ length: n }, (_, i) => `<button type="button" data-bibc="${i + 1}" aria-label="${esc(l[0])} ${i + 1}">${i + 1}</button>`).join("")}</div></section></div>`;
+  $("bibVolta").onclick = () => { bibLivro = -1; window.scrollTo(0, 0); telaBiblia(); };
+  app.querySelectorAll("[data-bibc]").forEach(b => b.onclick = () => { tocar("toque"); bibCap = +b.dataset.bibc; window.scrollTo(0, 0); telaBibliaCap(); });
+}
+async function telaBibliaCap(){
+  estudoVista = "biblia";
+  const li = bibLivro, ca = bibCap, l = BB_LIVROS[li], n = BB_CAPS[li];
+  lsSet(KEY + ":bibUlt", { l: li, c: ca });
+  const ant = ca > 1 ? [li, ca - 1] : li > 0 ? [li - 1, BB_CAPS[li - 1]] : null, prox = ca < n ? [li, ca + 1] : li < 65 ? [li + 1, 1] : null;
+  const nomeDe = x => x ? BB_LIVROS[x[0]][0] + " " + x[1] : "";
+  let ver = bibVersaoAtual();
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os capítulos")}${cabPagina("Bíblia", esc(BB_VERSOES[ver].nome), esc(l[0] + " " + ca), "")}
+    <div class="ca-chips bib-ver" role="tablist" aria-label="Versão da Bíblia">${Object.keys(BB_VERSOES).map(k => `<button type="button" role="tab" data-bibv="${k}" class="${k === ver ? "on" : ""}" aria-selected="${k === ver}" style="--c:#4A46B8">${BB_VERSOES[k].nome}</button>`).join("")}</div>
+    <section class="ca-card bib-txt" id="bibTxt"><p class="ca-nota">Abrindo ${esc(l[0] + " " + ca)}…</p></section>
+    <div class="bib-nav">${ant ? `<button type="button" class="ca-bt2" id="bibAnt">‹ ${esc(nomeDe(ant))}</button>` : "<span></span>"}${prox ? `<button type="button" class="ca-bt" id="bibProx">${esc(nomeDe(prox))} ›</button>` : ""}</div></div>`;
+  $("bibVolta").onclick = () => { bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); };
+  const vai = x => { tocar("toque"); bibLivro = x[0]; bibCap = x[1]; window.scrollTo(0, 0); telaBibliaCap(); };
+  if(ant) $("bibAnt").onclick = () => vai(ant);
+  if(prox) $("bibProx").onclick = () => vai(prox);
+  app.querySelectorAll("[data-bibv]").forEach(b => b.onclick = () => { if(b.dataset.bibv === ver) return; lsSet(KEY + ":bbVer", b.dataset.bibv); telaBibliaCap(); });
+  const box = $("bibTxt");
+  try{
+    const livro = await bbLivro(li, ver), cap = livro && livro[ca - 1];
+    if(!cap) throw new Error("capítulo");
+    if(!box.isConnected || bibLivro !== li || bibCap !== ca) return;
+    const V = BB_VERSOES[ver];
+    box.innerHTML = `<div class="bib-vs">${cap.map((t, i) => `<p><sup>${i + 1}</sup>${esc(t)}</p>`).join("")}</div>
+      <p class="bib-cred">${V.link ? `<a href="${V.link}" target="_blank" rel="noopener">${esc(V.cred)}</a>` : esc(V.cred)}</p>`;
+  }catch(e){ if(box.isConnected) box.innerHTML = `<p class="erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`; }
+}
+function bibVersaoAtual(){ return bbVersao(); }
+
 DB.onAuth(async u => {
   usuario = u;
   try{
@@ -11553,6 +11655,7 @@ function capaLivro(tri){
 }
 function diasFeitos(L){ return L.dias.filter(d => resDe(L, d)).length; }
 function telaEstudar(){
+  if(estudoVista === "biblia") return telaBiblia();
   if(estudoVista === "dias" && estudoLicao && LICOES.includes(estudoLicao)) return telaEstudarDias();
   if(estudoVista === "licoes" && LICOES.some(l => l.trimestre === estudoTri)) return telaEstudarLicoes();
   return telaEstudarLivros();
@@ -11568,8 +11671,9 @@ function estanteDeLivros(tris){
 function telaEstudarLivros(){
   estudoVista = "livros";
   const tris = trimestresComLicao();
-  app.innerHTML = `<div class="estudo-area">${cabPagina("Lição", tris.length === 1 ? "1 livro" : tris.length + " livros", "Qual livro você quer abrir?", "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.")}
-    <section class="panel pg-card">${estanteDeLivros(tris)}</section></div>`;
+  app.innerHTML = `<div class="estudo-area">${cabPagina("Estudar", (tris.length + 1) + " livros", "Qual livro você quer abrir?", "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.")}
+    <section class="panel pg-card">${estanteDeLivros(tris)}<div class="livros um bib-estante">${htmlLivroBiblia()}</div></section></div>`;
+  const _bib = $("abrirBiblia"); if(_bib) _bib.onclick = () => { tocar("toque"); estudoVista = "biblia"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaBiblia(); };
   app.querySelectorAll("[data-tri]").forEach(b => b.onclick = async () => { if(!(await abrirLivro(b, b.dataset.tri))) return; estudoTri = b.dataset.tri; estudoVista = "licoes"; window.scrollTo(0, 0); telaEstudarLicoes(); });
 }
 function telaEstudarLicoes(){
@@ -13947,7 +14051,7 @@ async function importarDaApi(o, de, ate){
 function admLicao(){
   const tri = lsGet(KEY+":tri", ""), ini = lsGet(KEY+":ini", "");
   $("admC").innerHTML = `<section class="panel larga"><h3 class="h3">Cadastrar lição</h3>
-    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Lição fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
+    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Estudar fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
     <div class="adm-duo"><div class="adm-a">
     <div class="adm-campos">
       <div class="field"><label for="iTri">Trimestre (código)</label><input type="text" id="iTri" placeholder="ex.: 2027-t1" value="${esc(tri)}"></div>
@@ -13966,7 +14070,7 @@ function admLicao(){
       </div>
       <button class="btn btn-ghost" id="iGo">Importar o PDF</button></div>
     </div><div class="adm-b">
-    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Lição mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
+    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Estudar mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Publicar ao importar</strong><span>Ligado: a lição já aparece para todos. Enquanto a planilha de perguntas não for importada, valem as perguntas que já vêm no site (se houver para esse trimestre)</span></div><button class="switch" role="switch" aria-checked="true" id="iPub"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Substituir lições já cadastradas</strong><span>Desligado: pula as lições desse trimestre que já existem</span></div><button class="switch" role="switch" aria-checked="false" id="iSubst"></button></div>
     </div></div>
@@ -13999,7 +14103,7 @@ function admLicao(){
           : `<span>Veja o motivo no registro acima.</span>`);
       }
       if(!r.ok && !r.pulou) log("❌ Nenhuma lição foi salva.");
-      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Lição." : " como rascunho: para aparecerem em Lição (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
+      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Estudar." : " como rascunho: para aparecerem em Estudar (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
       await recarregarLicoes();
       if(r.ok || r.pulou) aviso("Importação concluída");
     }catch(e){ log("❌ " + (e.message || e)); er.textContent = e.message || String(e); }
@@ -14167,7 +14271,7 @@ async function admPerguntas(){
       <div class="field"><label for="vDatas">Datas (texto)</label><input type="text" id="vDatas" value="${esc(L.datas||"")}" placeholder="26 de setembro a 2 de outubro"></div><div class="field"><label for="vIni">Sábado inicial</label><input type="date" id="vIni" value="${esc(L.inicio)}"></div></div>
       <div class="tabs dias-adm" role="tablist">${NOMES_DIAS.map((d,k)=>`<button role="tab" aria-selected="${k===valDia}" data-d="${k}">${CURTOS[k]} (${L.dias[k].length})</button>`).join("")}</div>
       <div class="field"><label for="vTema">Tema de ${NOMES_DIAS[valDia]}</label><input type="text" id="vTema" value="${esc(L.temas[valDia])}"></div>
-      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Lição)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
+      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Estudar)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
       <details style="margin-bottom:14px"><summary class="muted" style="cursor:pointer;font-weight:700">Texto do dia (${fmt((L.textos[valDia]||"").length)} caracteres)</summary><textarea id="vTexto" style="min-height:160px;margin-top:8px">${esc(L.textos[valDia]||"")}</textarea></details>
       <h3 class="h3">Perguntas de ${NOMES_DIAS[valDia]}</h3>
       <div class="linha-sw" style="border-top:0;padding-top:0"><div class="txt"><strong>Perguntas que aparecem para o jogador</strong><span>${qs.filter(q=>!q.reflexao).length} objetiva(s) cadastrada(s)${qs.some(q=>q.reflexao) ? " + reflexão (sempre no fim)" : ""}. Cada pessoa recebe um sorteio diferente.</span></div><input type="number" id="vQtd" min="1" max="10" value="${L.qtd[valDia]}" style="width:84px;text-align:center;padding:10px"></div>
@@ -27919,7 +28023,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', casa:'Casa Aberta', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Estudar', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', casa:'Casa Aberta', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
