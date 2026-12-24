@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.210928">
+<meta name="versao" content="20261224.183404">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7657,7 +7657,189 @@ html body .tr-mb-info .tr-mb-nova{background:#0E8A52 !important;color:#fff !impo
 html body .tr-mb-info .tr-mb-sem{color:#4A3B1E !important}
 html body .tr-mb-info{display:flex;flex-wrap:wrap;gap:4px}
 .tr-membro.meia{background:#FFFBF0 !important}
-</style></head>
+</style><style id="css-casa">
+/* ===== Casa Aberta =====
+   fundo do jogo é roxo escuro: abas com letra branca; cartões creme com letra roxa escura (#221E5C / #3F3770) */
+.v2-tiles.cinco{grid-template-columns:repeat(5,1fr) !important;gap:4px !important}
+.v2-tiles.cinco .v2-lb{font-size:12.5px !important;line-height:1.1 !important;white-space:normal !important;text-align:center}
+.v2-tiles .t-casa .v2-ic svg{animation:rdMoedas 3s ease-in-out infinite .4s}
+.ca{padding-bottom:30px}
+.ca-abas{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ca-abas::-webkit-scrollbar{display:none}
+html body .ca-abas button{flex:none;border:1.5px solid rgba(255,255,255,.55);background:rgba(20,16,70,.45);color:#fff !important;border-radius:999px;padding:9px 15px;font:800 14px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;box-shadow:none}
+html body .ca-abas button.on{background:#FFFFFF;border-color:#FFFFFF;color:#221E5C !important;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ca-card{background:#FFFBF0;color:#221E5C;border-radius:18px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 4px 0 #D9C49A,0 8px 18px rgba(20,10,60,.18)}
+html body .ca-card h3{margin:0 0 8px;font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C !important}
+html body .ca-card p,html body .ca-card li,html body .ca-card dt,html body .ca-card dd,html body .ca-card span,html body .ca-card small,html body .ca-card label{color:inherit}
+.ca-card b{color:#221E5C}
+.ca-nota{margin:6px 0;font:600 13px/1.4 "Barlow",sans-serif;color:#4A4270 !important}
+.ca-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ca-cab h3{margin:0}
+.ca-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+html body .ca .ca-bt,html body .ca-bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;background:#4A46B8;color:#FFFFFF !important;font:900 15px/1.15 "Barlow",sans-serif;box-shadow:0 3px 0 #2E2A7A;cursor:pointer;min-height:0;margin:0;text-align:center}
+html body .ca .ca-bt2,html body .ca-bt2{display:inline-flex;align-items:center;justify-content:center;border:2px solid #4A46B8;border-radius:14px;padding:10px 14px;background:#FFFFFF;color:#2E2A7A !important;font:800 14px/1.15 "Barlow",sans-serif;box-shadow:none;cursor:pointer;min-height:0;margin:0;text-align:center}
+html body .ca .ca-bt-sm{padding:7px 11px;font-size:13px;border-radius:11px}
+.ca-bt:disabled,.ca-bt2:disabled{opacity:.55}
+.ca-card .ca-bt{width:100%;margin-top:8px}
+.ca-card .ca-row .ca-bt,.ca-card .ca-cab .ca-bt,.ca-card .ca-ger-b .ca-bt{width:auto;margin-top:0}
+.ca-eq{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--c);color:#FFFFFF !important;font:900 12px/1.3 "Barlow",sans-serif;white-space:nowrap}
+.ca-eq.todas{background:#3F3770}
+.ca-tag{display:inline-block;font-style:normal;padding:2px 8px;border-radius:999px;background:#E9DEC6;color:#3B2E14 !important;font:800 11.5px/1.35 "Barlow",sans-serif}
+.ca-tag.ok{background:#0E7F4C;color:#FFFFFF !important}
+.ca-tag.prox{background:#4A46B8;color:#FFFFFF !important}
+.ca-tag.voce{background:#2E2A7A;color:#FFFFFF !important}
+.ca-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#EFE6FF;display:grid;place-items:center;font-size:22px}
+.ca-big{width:84px;height:84px;margin:4px auto 8px;display:grid;place-items:center;font-size:56px}
+.ca-big svg{width:84px;height:84px}
+.ca-vazio{text-align:center}
+.ca-vazio p{font:600 14px/1.45 "Barlow",sans-serif;color:#3F3770}
+/* próxima programação */
+.ca-prox small{display:block;font:900 11.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#4A4270;margin-bottom:8px}
+.ca-prox-l{display:flex;gap:10px;align-items:flex-start}
+.ca-prox-l b{display:block;font:900 16px/1.2 "Barlow",sans-serif}
+.ca-prox-l span{display:block;font:600 13px/1.35 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-prox-l .ca-eq{display:inline-flex;color:#FFFFFF}
+/* placar */
+.ca-placar{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-placar li{border-radius:14px;background:#FFFFFF;border:2px solid var(--c);overflow:hidden}
+html body .ca-pl{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:transparent;color:#221E5C !important;text-align:left;cursor:pointer;min-height:0;margin:0;box-shadow:none;font-family:inherit}
+.ca-pos{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#FFFFFF !important;display:grid;place-items:center;font:900 15px/1 "Barlow",sans-serif}
+.ca-pl-n{flex:1;min-width:0}
+.ca-pl-n b{display:block;font:900 16px/1.15 "Barlow",sans-serif}
+.ca-pl-n small{display:block;font:600 12px/1.3 "Barlow",sans-serif;color:#4A4270}
+.ca-pl-t{flex:none;text-align:right;font:900 20px/1 "Barlow",sans-serif;color:#221E5C}
+.ca-pl-t small{display:block;font:700 11px/1.3 "Barlow",sans-serif;color:#4A4270}
+.ca-pl-det{padding:0 12px 10px}
+.ca-pl-det dl,.ca-dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.ca-pl-det dl div,.ca-dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed #D9C49A}
+.ca-pl-det dt,.ca-dl dt{font:600 13px/1.3 "Barlow",sans-serif;color:#3F3770}
+.ca-pl-det dt em{font-style:normal;color:#4A4270;font-size:12px}
+.ca-pl-det dd,.ca-dl dd{margin:0;font:900 14px/1.3 "Barlow",sans-serif;color:#221E5C;white-space:nowrap}
+.ca-dl .tot{border-top:2px solid #221E5C}
+.ca-dl .tot dt,.ca-dl .tot dd{font-weight:900;font-size:16px;color:#221E5C}
+.ca-regras{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:600 13.5px/1.4 "Barlow",sans-serif;color:#3F3770}
+/* chips (equipes, filtros) — sobre o fundo roxo */
+.ca-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 4px;scrollbar-width:none}
+.ca-chips::-webkit-scrollbar{display:none}
+html body .ca-chips button{flex:none;border:2px solid var(--c);background:#FFFBF0;color:#221E5C !important;border-radius:999px;padding:7px 13px;font:800 13px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;box-shadow:none}
+html body .ca-chips button.on{background:var(--c);color:#FFFFFF !important;border-color:#FFFFFF}
+/* equipe */
+.ca-aviso{background:#FFF0CC}
+.ca-aviso p{margin:0;font:700 14px/1.4 "Barlow",sans-serif;color:#5A3A00 !important}
+.ca-eqcard{background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+html body .ca-eqcard,html body .ca-eqcard h3,html body .ca-eqcard p,html body .ca-eqcard b,html body .ca-eqcard small{color:#FFFFFF !important}
+.ca-eqtopo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ca-eqtopo small{display:block;font:900 11.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;opacity:.9}
+.ca-eqtopo h3{margin:3px 0 2px;font-size:22px}
+.ca-eqtopo p{margin:0;font:600 13.5px/1.3 "Barlow",sans-serif}
+.ca-eqpts{text-align:right}
+.ca-eqpts b{display:block;font:900 28px/1 "Barlow",sans-serif}
+.ca-membros{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ca-membros li{display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:12px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-av{flex:none;width:34px;height:40px;border-radius:9px;background:linear-gradient(180deg,#C9CDEE,#A9ADE0);display:grid;place-items:end center;overflow:hidden}
+.ca-av svg{width:100%;height:auto}
+.ca-mn{flex:1;min-width:0;font:800 14.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+html body .ca-x{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #C8243A;background:#FFFFFF;color:#A3172B !important;font:900 17px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0;margin:0;box-shadow:none}
+.ca-provas,.ca-freq,.ca-agenda,.ca-ger-l,.ca-ab,.ca-pres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-provas li{display:flex;gap:10px;align-items:center;background:#FFFFFF;border-radius:12px;padding:8px 10px;border:1px solid #E6D6B4}
+.ca-provas li>div{flex:1;min-width:0}
+.ca-provas b,.ca-freq b{display:block;font:900 14.5px/1.2 "Barlow",sans-serif}
+.ca-provas span,.ca-freq span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770}
+.ca-provas em{flex:none;font-style:normal;font:800 12px/1.2 "Barlow",sans-serif;color:#3F3770;text-align:right;max-width:110px}
+.ca-provas li.ok{border-color:#0E7F4C;background:#EAF8F0}
+.ca-provas li.ok em{color:#0B5A37}
+.ca-freq li{display:grid;grid-template-columns:1fr 70px;gap:4px 10px;align-items:center;background:#FFFFFF;border-radius:12px;padding:8px 10px;border:1px solid #E6D6B4}
+.ca-freq em{grid-column:2;grid-row:1 / span 2;font-style:normal;text-align:right;font:900 12.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+.ca-barra{height:9px;border-radius:9px;background:#E9DEC6;overflow:hidden}
+.ca-barra i{display:block;height:100%;background:var(--c);border-radius:9px}
+/* agenda */
+.ca-mes{font:900 12.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#4A4270;padding:8px 2px 0}
+.ca-ag{display:flex;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px;border:1px solid #E6D6B4}
+.ca-ag.prox{border:2px solid #4A46B8;background:#F3F1FF}
+.ca-ag.passou{background:#F6F1E6}
+.ca-ag-d{flex:none;width:46px;text-align:center;border-radius:10px;background:#2E2A7A;padding:6px 0}
+.ca-ag-d b{display:block;font:900 20px/1 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-ag-d span{display:block;font:800 11px/1.2 "Barlow",sans-serif;color:#E4E2FF !important;text-transform:uppercase}
+.ca-ag-i{flex:1;min-width:0}
+.ca-ag-i>b{display:block;font:900 15px/1.2 "Barlow",sans-serif}
+.ca-ag-i>span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-ag-b{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ca-ag-fr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ca-ag-fr span,.ca-presq span{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--c);color:#FFFFFF !important;font:800 11.5px/1.35 "Barlow",sans-serif}
+/* quizzes */
+.ca-qz-cab{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ca-qz-cab h3{margin:0}
+.ca-qz-cab small{display:block;font:600 12.5px/1.35 "Barlow",sans-serif;color:#3F3770}
+.ca-qz-sem{margin:8px 0 4px;font:900 12.5px/1 "Barlow",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#4A4270}
+.ca-leitura{margin:4px 0;font:600 14px/1.4 "Barlow",sans-serif;color:#221E5C}
+.ca-ab li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFFFF;border-radius:10px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-ab li>span{font:700 12.5px/1 "Barlow",sans-serif;color:#3F3770}
+html body .ca-lnk{border:0;background:transparent;color:#2E2A7A !important;font:900 14px/1.2 "Barlow",sans-serif;text-decoration:underline;cursor:pointer;padding:4px;min-height:0;margin:0;box-shadow:none}
+.ca-feito{margin:10px 0 0;padding:10px;border-radius:12px;background:#EAF8F0;color:#0B5A37 !important;font:700 14px/1.35 "Barlow",sans-serif}
+.ca-feito b{color:#0B5A37}
+.ca-pend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ca-pend small{width:100%;font:700 12.5px/1.2 "Barlow",sans-serif;color:#3F3770}
+.ca-res{text-align:center}
+.ca-res small{display:block;font:800 12px/1.2 "Barlow",sans-serif;color:#4A4270;text-transform:uppercase;letter-spacing:.4px}
+html body .ca-res h3{font-size:30px;margin:6px 0}
+.ca-res p{font:600 15px/1.4 "Barlow",sans-serif;color:#3F3770}
+.ca-res .ca-bt2{width:100%;margin-top:8px}
+/* QR */
+.ca-qr{text-align:center}
+.ca-qr p{font:600 14px/1.4 "Barlow",sans-serif;color:#3F3770}
+.ca-qr-box{width:min(78vw,300px);margin:8px auto;padding:10px;background:#FFFFFF;border-radius:16px;border:2px solid #221E5C}
+.ca-qr-box svg{display:block;width:100%;height:auto}
+.ca-qr-nome{margin:6px 0 4px;font-size:18px}
+/* recepção */
+.ca-cam{position:relative;margin:10px 0;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:420px}
+.ca-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.ca-mira{position:absolute;inset:16%;border:3px solid #FFFFFF;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.ca-lido{min-height:0;border-radius:12px;font:700 15px/1.35 "Barlow",sans-serif}
+.ca-lido.ok,.ca-lido.ja,.ca-lido.erro{padding:10px 12px;margin:8px 0}
+.ca-lido.ok{background:#EAF8F0;color:#0B5A37}
+.ca-lido.ja{background:#FFF0CC;color:#5A3A00}
+.ca-lido.erro{background:#FDE7EA;color:#8E1428}
+.ca-lido .ca-eq{margin-left:6px}
+.ca-alerta{margin:6px 0;padding:8px 10px;border-radius:10px;background:#FFF0CC;color:#5A3A00 !important;font:700 13px/1.35 "Barlow",sans-serif}
+.ca-presq{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ca-pres li{display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:10px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-card select,.ca-card input[type=text],.ca-card input[type=date],.ca-card input[type=number],.ca-card input[type=time],.ca-card input[type=search]{width:100%;box-sizing:border-box;border:2px solid #CDB384;border-radius:12px;padding:10px;background:#FFFFFF;color:#221E5C;font:700 15px/1.2 "Barlow",sans-serif}
+.ca-card .field{margin:8px 0}
+.ca-card .field label{display:block;margin:0 0 4px;font:800 13px/1.2 "Barlow",sans-serif;color:#221E5C !important}
+/* gerenciar */
+.ca-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.ca-ger-eq{border-left:8px solid var(--c)}
+.ca-ger-eq h3{display:flex;align-items:center;gap:8px}
+.ca-dot{width:14px;height:14px;border-radius:50%;background:var(--c);display:inline-block}
+.ca-ger-l li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:9px 10px;border:1px solid #E6D6B4}
+.ca-ger-l li.hoje{border:2px solid #4A46B8}
+.ca-ger-i{flex:1 1 200px;min-width:0}
+.ca-ger-i b{display:block;font:900 14.5px/1.2 "Barlow",sans-serif}
+.ca-ger-i>span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-ger-b{display:flex;gap:6px;flex-wrap:wrap}
+/* dentro das janelas (fundo creme do jogo) */
+.ca-m-dica{font:600 13.5px/1.4 "Barlow",sans-serif;color:#3F3770 !important;margin:4px 0 8px}
+.ca-sel{list-style:none;margin:6px 0;padding:0;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ca-sel li label,html body .ca-sel-bt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;font:800 14.5px/1.2 "Barlow",sans-serif;cursor:pointer;text-align:left;min-height:0;margin:0;box-shadow:none}
+.ca-sel li label input{width:20px;height:20px;accent-color:#4A46B8;flex:none}
+.ca-sel-bt:disabled{opacity:.7}
+.ca-sel-bt .ca-eq,.ca-sel-bt .ca-tag{margin-left:auto}
+.ca-pq{border:1.5px solid #CDB384;border-radius:14px;padding:8px 10px 10px;margin:0 0 10px;background:#FFFFFF}
+.ca-pq legend{display:flex;align-items:center;gap:8px;font:900 13px/1 "Barlow",sans-serif;color:#221E5C;padding:0 4px}
+.ca-pq legend .ca-x{width:24px;height:24px;font-size:14px}
+.ca-pq textarea{width:100%;box-sizing:border-box;border:1.5px solid #CDB384;border-radius:10px;padding:8px;font:700 14px/1.3 "Barlow",sans-serif;color:#221E5C;background:#FFFDF8;resize:vertical}
+.ca-op{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ca-op b{width:16px;font:900 13px/1 "Barlow",sans-serif;color:#221E5C}
+.ca-op input[type=radio]{width:20px;height:20px;accent-color:#0E7F4C;flex:none;margin:0}
+.ca-op input[type=text]{flex:1;min-width:0;border:1.5px solid #CDB384;border-radius:10px;padding:7px 8px;font:700 14px/1.2 "Barlow",sans-serif;color:#221E5C;background:#FFFDF8}
+/* letras pequenas: o tema do jogo deixa <small> clarinho; aqui dentro dos cartões creme elas ficam escuras */
+html body .ca .ca-card small,html body .ca .ca-card .ca-pl-n small,html body .ca .ca-card .ca-pl-t small{color:#4A4270 !important;opacity:1 !important}
+html body .ca .ca-card.ca-eqcard small,html body .ca .ca-card.ca-eqcard p,html body .ca .ca-card.ca-eqcard b,html body .ca .ca-card.ca-eqcard h3{color:#FFFFFF !important;opacity:1 !important}
+html body .ca .ca-card span{opacity:1}
+html body .ca .ca-ic{display:grid !important;place-items:center;width:40px;height:40px;font:400 22px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif !important;color:#221E5C}
+
+</style>
+</head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
@@ -8277,6 +8459,22 @@ function dbFirebase(){
     async listarAvisos(autor){ return autor ? lista(col("avisos").where("autor", "==", autor)) : lista(col("avisos").orderBy("criadoEm", "desc").limit(25)); },
     async salvarAparelho(uid, id, info){ await col("privado").doc(uid).set({ aparelhos: { [id]: info } }, { merge: true }); },
     /* ---------- igrejas (licenças) e códigos de convite ---------- */
+    /* ---------- Casa Aberta ---------- */
+    async caGet(ig){ const d = await col("casaAberta").doc(ig).get(); return d.exists ? d.data() : null; },
+    async caCriar(ig, dados){ await col("casaAberta").doc(ig).set(dados); },
+    /* campos com ponto ("ativ.x", "equipes.e1") trocam só aquele pedaço; "apagar" tira campos */
+    async caAtualizar(ig, campos, apagar){ const u = Object.assign({}, campos); (apagar || []).forEach(k => { u[k] = firebase.firestore.FieldValue.delete(); }); await col("casaAberta").doc(ig).update(u); },
+    async caMembros(ig){ return lista(col("casaAberta").doc(ig).collection("membros")); },
+    async caAddMembro(ig, uid, dados){ await col("casaAberta").doc(ig).collection("membros").doc(uid).set(dados); },
+    async caTirarMembro(ig, uid){ await col("casaAberta").doc(ig).collection("membros").doc(uid).delete(); },
+    async caPresencas(ig){ return lista(col("casaAberta").doc(ig).collection("presencas")); },
+    async caMarcar(ig, id, dados){ await col("casaAberta").doc(ig).collection("presencas").doc(id).set(dados); },
+    async caDesmarcar(ig, id){ await col("casaAberta").doc(ig).collection("presencas").doc(id).delete(); },
+    async caResultados(ig){ return lista(col("casaAberta").doc(ig).collection("resultados")); },
+    async caSalvarResultado(ig, r){ await col("casaAberta").doc(ig).collection("resultados").doc(r.uid + "_" + r.cat + "_" + r.semana).set(r); },
+    async caConteudo(cat){ const d = await col("caConteudo").doc(cat).get(); return d.exists ? d.data() : null; },
+    async caSalvarConteudo(cat, dados){ await col("caConteudo").doc(cat).set(dados, { merge: true }); },
+    async caSalvarSemana(cat, sem, dados){ await col("caConteudo").doc(cat).update({ ["semanas." + sem]: dados }).catch(async e => { if(e && e.code === "not-found") await col("caConteudo").doc(cat).set({ semanas: { [sem]: dados } }, { merge: true }); else throw e; }); },
     async getIgreja(id){ const d = await col("igrejas").doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null; },
     async listarIgrejas(){ return lista(col("igrejas")); },
     /* mensalidade de cada igreja: só o master lê (fica fora do documento da igreja, que os jogadores leem) */
@@ -8359,6 +8557,22 @@ function dbLocal(){
     async exportarColecao(nome){ const d = ler(), m = d[nome] || {}; return Array.isArray(m) ? m : Object.keys(m).map(k => Object.assign({id:k}, m[k])); },
     async salvarUsuario(uid, dados){ const d = ler(); d.usuarios[uid] = Object.assign(d.usuarios[uid]||{}, dados); gravar(d); },
     async listarUsuarios(){ const d = ler(); return Object.keys(d.usuarios).map(k=>Object.assign({id:k}, d.usuarios[k])); },
+    async caGet(ig){ const d = ler(); return ((d.casaAberta || {})[ig] || {}).doc || null; },
+    async caCriar(ig, dados){ const d = ler(); d.casaAberta = d.casaAberta || {}; d.casaAberta[ig] = Object.assign(d.casaAberta[ig] || { membros: {}, presencas: {}, resultados: {} }, { doc: JSON.parse(JSON.stringify(dados)) }); gravar(d); },
+    async caAtualizar(ig, campos, apagar){ const d = ler(), x = ((d.casaAberta || {})[ig] || {}).doc; if(!x) throw err("not-found", "sem documento");
+      const poe = (o, cam, v) => { const p = cam.split("."); let a = o; p.slice(0, -1).forEach(k => { if(!a[k] || typeof a[k] !== "object") a[k] = {}; a = a[k]; }); if(v === undefined) delete a[p[p.length - 1]]; else a[p[p.length - 1]] = JSON.parse(JSON.stringify(v)); };
+      Object.keys(campos || {}).forEach(k => poe(x, k, campos[k])); (apagar || []).forEach(k => poe(x, k, undefined)); gravar(d); },
+    async caMembros(ig){ const x = (ler().casaAberta || {})[ig] || {}; return Object.keys(x.membros || {}).map(k => Object.assign({ id: k }, x.membros[k])); },
+    async caAddMembro(ig, uid, dados){ const d = ler(), x = d.casaAberta[ig]; x.membros = x.membros || {}; x.membros[uid] = dados; gravar(d); },
+    async caTirarMembro(ig, uid){ const d = ler(), x = d.casaAberta[ig]; if(x && x.membros) delete x.membros[uid]; gravar(d); },
+    async caPresencas(ig){ const x = (ler().casaAberta || {})[ig] || {}; return Object.keys(x.presencas || {}).map(k => Object.assign({ id: k }, x.presencas[k])); },
+    async caMarcar(ig, id, dados){ const d = ler(), x = d.casaAberta[ig]; x.presencas = x.presencas || {}; if(x.presencas[id]) throw err("permission-denied", "já existe"); x.presencas[id] = dados; gravar(d); },
+    async caDesmarcar(ig, id){ const d = ler(), x = d.casaAberta[ig]; if(x && x.presencas) delete x.presencas[id]; gravar(d); },
+    async caResultados(ig){ const x = (ler().casaAberta || {})[ig] || {}; return Object.keys(x.resultados || {}).map(k => Object.assign({ id: k }, x.resultados[k])); },
+    async caSalvarResultado(ig, r){ const d = ler(), x = d.casaAberta[ig], id = r.uid + "_" + r.cat + "_" + r.semana; x.resultados = x.resultados || {}; if(x.resultados[id]) throw err("permission-denied", "já existe"); x.resultados[id] = r; gravar(d); },
+    async caConteudo(cat){ const d = ler(); return (d.caConteudo || {})[cat] || null; },
+    async caSalvarConteudo(cat, dados){ const d = ler(); d.caConteudo = d.caConteudo || {}; d.caConteudo[cat] = Object.assign(d.caConteudo[cat] || {}, JSON.parse(JSON.stringify(dados))); gravar(d); },
+    async caSalvarSemana(cat, sem, dados){ const d = ler(); d.caConteudo = d.caConteudo || {}; const c = d.caConteudo[cat] = d.caConteudo[cat] || {}; c.semanas = c.semanas || {}; c.semanas[sem] = JSON.parse(JSON.stringify(dados)); gravar(d); },
     async getIgreja(id){ const d = ler(), g = (d.igrejas || {})[id]; return g ? Object.assign({ id }, g) : null; },
     async listarIgrejas(){ const d = ler(); return Object.keys(d.igrejas || {}).map(k => Object.assign({ id: k }, d.igrejas[k])); },
     async getValores(){ const d = ler(); return Object.assign({}, (d.licencas || {}).v || {}); },
@@ -9093,6 +9307,7 @@ function nav(tab){
   pararTimer(); if(typeof pararCamera === "function") pararCamera(); if(typeof MUSICA !== "undefined") MUSICA.parar();
   if(typeof antesDaConta !== "undefined" && antesDaConta && !AREA_DA_CONTA.includes(tab)) antesDaConta = null;      // saiu da conta por outro caminho: esquece para onde voltar
   if(tab === "loja" && tabAtual !== "loja" && typeof lojaCat !== "undefined"){ lojaCat = ""; lojaAba = "loja"; }          // vindo de outra tela, a loja abre nas categorias
+  if(typeof caPararCamera === "function") caPararCamera();          // a câmera da recepção desliga ao sair da tela
   tabAtual = tab; atualizarCasca(); window.scrollTo(0,0);
   if(typeof carregarNotificacoes === "function") carregarNotificacoes();        // confere reações novas (no máximo a cada 90 s)
   if(typeof conferirDesafios === "function" && Date.now() - desafiosEm > 3 * MIN) conferirDesafios().catch(()=>{});      // e desafios (no máximo a cada 3 min)
@@ -9101,7 +9316,7 @@ function nav(tab){
   if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje
   if(typeof duplaConferirCutucadas === "function") duplaConferirCutucadas();          // e se a dupla me cutucou                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
-  ({ copa: () => telaCopa(), inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
+  ({ copa: () => telaCopa(), inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, casa: () => telaCasa(), mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = ()=>{ const t = b.dataset.tab; if(t === "estudar") estudoVista = "livros"; if(t === "ranking") corridaVista = "salas"; if(t === "loja"){ lojaCat = ""; lojaAba = "loja"; } if(t === "missoes") missoesVista = "mapas"; nav(t); });   // pelo menu, a Lição abre na estante de livros, e a Corrida na escolha da sala
 /* Tocar no personagem abre a Minha conta; tocar de novo fecha e volta para a tela (e a altura) em que a pessoa estava */
@@ -9382,7 +9597,7 @@ async function painelIgreja(c, igId, master){
       <div class="btn-row uma"><button class="btn btn-main" id="igAdd" ${lic.s === "bloqueada" ? "disabled" : ""}>Adicionar jogador</button></div>
       ${cheio ? `<p class="note">${qtd >= lim ? "Todas as vagas da licença estão ocupadas." : "As vagas que sobram já têm código esperando uso."} Para entrar mais gente, ${master ? "aumente o limite abaixo" : "fale com o responsável pelo jogo para aumentar a licença"} ou remova alguém.</p>` : ""}
     </section>
-    ${master ? htmlSalasMaster(g, salasT) + htmlLicencaMaster(g, jog.length) : ""}
+    ${master ? htmlSalasMaster(g, salasT) + htmlProjetosMaster(g) + htmlLicencaMaster(g, jog.length) : ""}
     <section class="panel larga"><h3 class="h3">Códigos esperando uso${ativos.length ? " (" + ativos.length + ")" : ""}</h3>
       ${ativos.length ? `<ul class="lista ig-cods">${ativos.map(linhaCod).join("")}</ul>` : `<p class="vazio">Nenhum código em aberto. Toque em <b>Adicionar jogador</b> para gerar um.</p>`}</section>
     <section class="panel larga"><h3 class="h3">Jogadores (${jog.length})</h3>
@@ -9409,7 +9624,7 @@ async function painelIgreja(c, igId, master){
       aviso((u.nome || "Jogador") + " saiu da igreja"); recarregar();
     }catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
   });
-  if(master){ ligarLicencaMaster(c, g, jog, recarregar); ligarSalasMaster(c, g, salasT, recarregar);
+  if(master){ ligarLicencaMaster(c, g, jog, recarregar); ligarProjetosMaster(c, g, recarregar); ligarSalasMaster(c, g, salasT, recarregar);
     const v2 = c.querySelector("#lgVoltar2"); if(v2) v2.onclick = () => { admIgSel = null; admIgrejas(); };
     const ex = c.querySelector("#lgExcluir"); if(ex) ex.onclick = () => modalRemoverIgreja(g, jog, salasT); }
 }
@@ -9629,6 +9844,7 @@ function modalNovaIgreja(igs, liberdade){
     <div class="field"><label for="niAte">Válida até <small>(vazio = sem vencimento)</small></label><input type="date" id="niAte" value="${dataInput(ateIni)}"></div>
     ${liberdade ? `<div class="field"><label for="niSala">Sala em que entra quem usar o código</label><select id="niSala">${salasLib.map(s => `<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join("")}<option value="">Criar uma sala nova "Liberdade"</option></select></div>`
       : `<div class="field"><label for="niSalaNova">Sala da igreja</label><select id="niSalaNova"><option value="nova">Criar uma sala nova com o nome da igreja</option><option value="">Nenhuma agora (vou trazer salas que já existem)</option></select></div>`}
+    <label class="check"><input type="checkbox" id="niCasa"><span>Participa do projeto <b>Casa Aberta</b></span></label>
     <p class="erro" id="niErro"></p><div class="btn-row uma"><button class="btn btn-main" id="niOk">${liberdade ? "Cadastrar" : "Criar igreja"}</button></div>`, (m, fechar) => {
     const q = s => m.querySelector(s), er = q("#niErro");
     q("#niOk").onclick = async () => {
@@ -9648,7 +9864,7 @@ function modalNovaIgreja(igs, liberdade){
           await DB.salvarSala(salaId, { nome, descricao: "Sala da igreja", codigo: await novoCodigoSala(), publica: false, global: false, dono: usuario.uid, donoNome: perfil.nome || "", criadaEm: Date.now(), igreja: id, admins: [] });
         }
         if(v !== ""){ const vv = Math.round(+v * 100) / 100; await DB.salvarValor(id, vv); (VALORES = VALORES || {})[id] = vv; }
-        await DB.salvarIgreja(id, { nome, limite: lim, qtd: 0, ate: dt ? new Date(dt + "T23:59:59").getTime() : 0, ativa: true, admins: [], sala: salaId, salaNome, criadaEm: Date.now() });
+        await DB.salvarIgreja(id, { nome, limite: lim, qtd: 0, ate: dt ? new Date(dt + "T23:59:59").getTime() : 0, ativa: true, admins: [], sala: salaId, salaNome, criadaEm: Date.now(), projetos: { casaAberta: !!(q("#niCasa") && q("#niCasa").checked) } });
         if(liberdade && CONFIG.aprovacaoAuto){ try{ await DB.salvarConfig({ aprovacaoAuto: false }); CONFIG.aprovacaoAuto = false; }catch(e){} }
         fechar(); aviso(liberdade ? "Liberdade cadastrada" : "Igreja criada"); admIgSel = id; admIgrejas();
         try{ await carregarSalas(); }catch(e){}
@@ -9656,6 +9872,704 @@ function modalNovaIgreja(igs, liberdade){
     };
   });
 }
+/*! QR Code Generator for JavaScript | Copyright (c) 2009 Kazuhiko Arase | MIT license */
+var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ar(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,C=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?C:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(o*f,u*f,f,f)},v};P.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},P.stringToBytes=P.stringToBytesFuncs.default,P.createStringToBytes=function(x,w){var g=(function(){for(var n=rr(x),s=function(){var T=n.read();if(T==-1)throw"eof";return T},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r})(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var D={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},L={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},k=(function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case L.PATTERN000:return function(r,h){return(r+h)%2==0};case L.PATTERN001:return function(r,h){return r%2==0};case L.PATTERN010:return function(r,h){return h%3==0};case L.PATTERN011:return function(r,h){return(r+h)%3==0};case L.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case L.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case L.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case L.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case D.MODE_NUMBER:return 10;case D.MODE_ALPHA_NUM:return 9;case D.MODE_8BIT_BYTE:return 8;case D.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case D.MODE_NUMBER:return 12;case D.MODE_ALPHA_NUM:return 11;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case D.MODE_NUMBER:return 14;case D.MODE_ALPHA_NUM:return 13;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var T=-1;T<=1;T+=1)v+T<0||r<=v+T||y==0&&T==0||B==t.isDark(i+y,v+T)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n})(),M=(function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l})();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=(function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s})(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=(function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g})(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},$=function(x){var w=D.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},W=function(x){var w=D.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},V=function(x){var w=D.MODE_8BIT_BYTE,g=x,l=P.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},q=function(x){var w=D.MODE_KANJI,g=x,l=P.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},z=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},rr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},tr=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(T,E){if(T>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(T<<_|B)),E-=8-_,T>>>=8-_,B=0,_=0;B=T<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),T=0;T<v;T+=1)y.add(String.fromCharCode(T));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},er=function(x,w,g){for(var l=tr(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=z(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return P})();(function(){qrcode.stringToBytesFuncs["UTF-8"]=function(P){function D(O){for(var L=[],k=0;k<O.length;k++){var M=O.charCodeAt(k);M<128?L.push(M):M<2048?L.push(192|M>>6,128|M&63):M<55296||M>=57344?L.push(224|M>>12,128|M>>6&63,128|M&63):(k++,M=65536+((M&1023)<<10|O.charCodeAt(k)&1023),L.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return L}return D(P)}})(),(function(P){typeof define=="function"&&define.amd?define([],P):typeof exports=="object"&&(module.exports=P())})(function(){return qrcode});
+/* ============================================================
+   CASA ABERTA — projeto por igreja (o master liga em Admin › Igrejas)
+   4 equipes; cada uma tem um líder (o master define). O líder coloca na equipe
+   os jogadores da igreja que ainda não estão em nenhuma.
+   Pontos da equipe no semestre:
+     • provas feitas (JA, PG, pôr do sol, missão, gincana…): o master lança;
+     • frequência nas programações de todas as equipes: pontos × % da equipe que foi (QR Code na recepção);
+     • quizzes: média por jogador (soma dos pontos da equipe ÷ nº de jogadores) em 3 categorias:
+       Lição Jovem (o quiz que já existe), Desejado de Todas as Nações e Ano Bíblico.
+   ============================================================ */
+const CA_TIPOS = {
+  ja:      { nome: "Culto JA",            ic: "🙌", pts: 2500,  ptsFreq: 2000, freq: true,  hora: "17:00" },
+  pg:      { nome: "Pequeno Grupo (PG)",  ic: "🏠", pts: 2000,  ptsFreq: 1500, freq: true,  hora: "20:00" },
+  por:     { nome: "Pôr do sol",          ic: "🌅", pts: 2000,  ptsFreq: 1500, freq: true,  hora: "18:00" },
+  missao:  { nome: "Missão comunitária",  ic: "🤝", pts: 2500,  ptsFreq: 0,    freq: false, hora: "" },
+  gincana: { nome: "Gincana geral",       ic: "🏆", pts: 10000, ptsFreq: 0,    freq: false, hora: "09:00" },
+  outro:   { nome: "Outra prova",         ic: "⭐", pts: 1000,  ptsFreq: 0,    freq: false, hora: "" }
+};
+/* cores das equipes: todas escuras o bastante para letra branca (contraste acima de 4,5) */
+const CA_CORES = [["#C8243A", "Vermelha"], ["#1F63C6", "Azul"], ["#0E7F4C", "Verde"], ["#B0520A", "Laranja"], ["#6A3FC0", "Roxa"], ["#AD1F73", "Rosa"], ["#0D7A8A", "Turquesa"], ["#5B4A2E", "Marrom"]];
+const CA_EQ = ["e1", "e2", "e3", "e4"];
+const CA_CATS = {
+  licao:      { nome: "Lição Jovem",                   ic: "📘" },
+  desejado:   { nome: "Desejado de Todas as Nações",   ic: "📖" },
+  anobiblico: { nome: "Ano Bíblico",                   ic: "✝️" }
+};
+const CA_DTN_CAPS = 87;            // capítulos de "O Desejado de Todas as Nações"
+const CA_QR_PREFIXO = "CASA";
+let CA = null, caAba = "placar", caIgOutra = null, caEqVer = "", caAgFiltro = "", caGerAba = "equipes", caQzCat = "desejado", caRecAtiv = "", CA_JOG = null;
+
+Object.defineProperty(window, "caIgOutra", { configurable: true, get: () => caIgOutra, set: v => { caIgOutra = v; } });
+function caAtivo(){ return !!(IGREJA && IGREJA.projetos && IGREJA.projetos.casaAberta); }
+function caIgreja(){ return caIgOutra || minhaIgreja(); }
+const caSouMaster = () => ehMaster();
+const caSouLider = () => !!(CA && CA.doc && usuario && (CA.doc.lideres || {})[usuario.uid]);
+const caSouRecepcao = () => ehMaster() || !!(CA && CA.doc && usuario && (CA.doc.recepcao || {})[usuario.uid]);
+const caN = n => fmt(Math.round(+n || 0));
+
+/* ---------- datas ---------- */
+const caD = s => { const [a, m, d] = String(s).split("-").map(Number); return new Date(a, m - 1, d, 12); };
+const caSoma = (s, dias) => { const d = caD(s); d.setDate(d.getDate() + dias); return dataISO(d); };
+const caDomingo = s => { const d = caD(s); d.setDate(d.getDate() - d.getDay()); return dataISO(d); };
+const CA_DSEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], CA_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const caDataCurta = s => { const d = caD(s); return CA_DSEM[d.getDay()] + ", " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); };
+const caHora = h => h ? h.replace(/^0(\d)/, "$1").replace(":", "h").replace(/h00$/, "h") : "";
+function caSemanas(){          // domingos do semestre
+  const out = [], ini = CA.doc.inicio, fim = CA.doc.fim; let s = caDomingo(ini); if(s < ini) s = caSoma(s, 7);
+  for(; s <= fim; s = caSoma(s, 7)) out.push(s);
+  return out;
+}
+function caSemestreNome(d){ const i = caD(d.inicio), f = caD(d.fim); return (i.getMonth() < 6 ? "1º" : "2º") + " semestre de " + i.getFullYear() + (f.getFullYear() !== i.getFullYear() ? "/" + f.getFullYear() : ""); }
+
+/* ---------- documento padrão ---------- */
+function caDocPadrao(){
+  const ano = new Date().getMonth() >= 9 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+  const eq = {}; CA_EQ.forEach((e, i) => { eq[e] = { nome: "Equipe " + CA_CORES[i][1], cor: CA_CORES[i][0], lider: "", liderNome: "" }; });
+  return { titulo: "Casa Aberta", inicio: ano + "-01-01", fim: ano + "-06-30", equipes: eq, lideres: {}, recepcao: {}, ativ: {}, criadoEm: Date.now() };
+}
+function caNormal(d){
+  const p = caDocPadrao(); d = Object.assign({}, p, d || {});
+  d.equipes = Object.assign({}, p.equipes, d.equipes || {}); CA_EQ.forEach(e => { d.equipes[e] = Object.assign({}, p.equipes[e], d.equipes[e] || {}); });
+  d.lideres = d.lideres || {}; d.recepcao = d.recepcao || {}; d.ativ = d.ativ || {};
+  return d;
+}
+/* calendário sugerido: 1 JA, 1 PG, 1 pôr do sol e 1 missão por equipe, espalhados no semestre;
+   JA e pôr do sol nunca no mesmo sábado; gincana geral no último domingo */
+function caCalendarioPadrao(ini, fim){
+  const dias = (dw, de, ate) => { const out = []; let d = caD(de); while(d.getDay() !== dw) d.setDate(d.getDate() + 1); for(let s = dataISO(d); s <= ate; s = caSoma(s, 7)) out.push(s); return out; };
+  const espalha = (lista, n) => { if(lista.length <= n) return lista.slice(); const out = []; for(let i = 0; i < n; i++) out.push(lista[Math.round(i * (lista.length - 1) / (n - 1))]); return out; };
+  const sab = espalha(dias(6, caSoma(ini, 14), caSoma(fim, -18)), 8);
+  const ordemSab = [["ja", "e1"], ["por", "e2"], ["ja", "e3"], ["por", "e4"], ["ja", "e2"], ["por", "e1"], ["ja", "e4"], ["por", "e3"]];
+  const sabSet = new Set(sab);
+  const sex = espalha(dias(5, caSoma(ini, 21), caSoma(fim, -14)).filter(s => !sabSet.has(caSoma(s, 1)) && !sabSet.has(caSoma(s, -6))), 4);
+  const ordemPg = ["e3", "e1", "e4", "e2"];
+  const dom = espalha(dias(0, caSoma(ini, 35), caSoma(fim, -14)).filter(s => !sabSet.has(caSoma(s, -1))), 4);
+  const gincana = dias(0, caSoma(fim, -6), fim).pop() || fim;
+  const ativ = {}; let k = 0;
+  const add = (tipo, data, equipe) => { const T = CA_TIPOS[tipo]; ativ["a" + (++k).toString().padStart(2, "0") + Math.random().toString(36).slice(2, 6)] = { tipo, titulo: "", data, hora: T.hora, local: tipo === "pg" ? "Casa de um membro da equipe" : tipo === "missao" ? "A combinar" : "Igreja", equipe, pts: T.pts, ptsFreq: T.ptsFreq, freq: T.freq, notas: {} }; };
+  sab.forEach((s, i) => { const o = ordemSab[i]; if(o) add(o[0], s, o[1]); });
+  sex.forEach((s, i) => add("pg", s, ordemPg[i]));
+  dom.forEach((s, i) => add("missao", s, CA_EQ[i]));
+  add("gincana", gincana, "");
+  return ativ;
+}
+
+/* ---------- carregar ---------- */
+async function caJogadoresIgreja(ig, forcar){
+  if(!forcar && CA_JOG && CA_JOG.ig === ig && Date.now() - CA_JOG.em < 5 * 60000) return CA_JOG.l;
+  const us = ig === IGREJA_PADRAO ? (await DB.listarUsuarios()).filter(u => (u.igreja || IGREJA_PADRAO) === IGREJA_PADRAO) : await DB.usuariosDaIgreja(ig);
+  const l = us.filter(u => u.aprovado || u.admin || u.master).map(u => ({ id: u.id, nome: u.nome || "Jogador", profeta: u.profeta || "", nivel: u.nivel || 0 })).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+  CA_JOG = { ig, l, em: Date.now() }; return l;
+}
+async function caCarregar(forcar){
+  const ig = caIgreja();
+  if(!forcar && CA && CA.ig === ig && Date.now() - CA.em < 60000) return CA;
+  const doc = await DB.caGet(ig);
+  if(!doc){ CA = { ig, doc: null, membros: {}, pres: [], res: [], licao: [], cont: {}, em: Date.now() }; return CA; }
+  const [membros, pres, res] = await Promise.all([DB.caMembros(ig), DB.caPresencas(ig), DB.caResultados(ig)]);
+  const m = {}; membros.forEach(x => { m[x.id] = x; });
+  const d = caNormal(doc);
+  let licao = [];
+  const uids = Object.keys(m);
+  if(uids.length){ try{ licao = (await DB.resultadosDeUsuarios(uids)).filter(r => r.data >= d.inicio && r.data <= d.fim); }catch(e){ console.warn("lição", e); } }
+  CA = { ig, doc: d, membros: m, pres, res, licao, cont: (CA && CA.ig === ig && CA.cont) || {}, em: Date.now() };
+  return CA;
+}
+async function caConteudo(cat, forcar){
+  if(!forcar && CA.cont[cat]) return CA.cont[cat];
+  let c = null; try{ c = await DB.caConteudo(cat); }catch(e){ console.warn("conteúdo", e); }
+  c = c || {}; c.semanas = c.semanas || {};
+  if(cat === "anobiblico" && !c.inicio) c.inicio = caSegundaDoAno(CA.doc.inicio);
+  CA.cont[cat] = c; return c;
+}
+function caIcone(){ return (window.ICN2 && window.ICN2.casa) || "🏡"; }
+const caSegundaDoAno = ini =>{ let d = caD(ini); while(d.getDay() !== 1) d.setDate(d.getDate() + 1); return dataISO(d); };
+
+/* ---------- contas ---------- */
+const caAtivLista = () => Object.entries(CA.doc.ativ || {}).map(([id, a]) => Object.assign({ id }, a)).sort((a, b) => (a.data + (a.hora || "99")).localeCompare(b.data + (b.hora || "99")));
+const caMembrosDe = e => Object.values(CA.membros).filter(x => x.equipe === e).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+const caEquipeDe = uid => { const x = CA.membros[uid]; return x && CA.doc.equipes[x.equipe] ? x.equipe : ""; };
+const caTemPresenca = a => CA.pres.some(x => x.ativ === a.id);
+function caFreq(a, e){
+  const ms = caMembrosDe(e), n = ms.length; if(!n) return { n: 0, p: 0, pct: 0 };
+  const set = new Set(ms.map(x => x.id)), p = CA.pres.filter(x => x.ativ === a.id && set.has(x.uid)).length;
+  return { n, p, pct: p / n };
+}
+function caPontos(e){
+  let real = 0, freq = 0;
+  caAtivLista().forEach(a => {
+    real += +((a.notas || {})[e]) || 0;
+    if(a.freq && (+a.ptsFreq || 0) > 0 && caTemPresenca(a)) freq += Math.round((+a.ptsFreq) * caFreq(a, e).pct);
+  });
+  const ms = caMembrosDe(e), n = ms.length, set = new Set(ms.map(x => x.id)), quiz = {};
+  Object.keys(CA_CATS).forEach(c => {
+    let s = 0;
+    (c === "licao" ? CA.licao : CA.res.filter(r => r.cat === c)).forEach(r => { if(set.has(r.uid)) s += +r.pts || 0; });
+    quiz[c] = n ? Math.round(s / n) : 0;
+  });
+  return { real, freq, quiz, n, total: real + freq + quiz.licao + quiz.desejado + quiz.anobiblico };
+}
+const caEqBadge = (e, extra) => { const q = CA.doc.equipes[e]; return q ? `<span class="ca-eq" style="--c:${esc(q.cor)}">${esc(q.nome)}${extra || ""}</span>` : `<span class="ca-eq todas">Todas as equipes</span>`; };
+const caTituloAtiv = a => a.titulo || (CA_TIPOS[a.tipo] || CA_TIPOS.outro).nome;
+
+/* ============================================================
+   TELA
+   ============================================================ */
+async function telaCasa(){
+  if(typeof caPararCamera === "function") caPararCamera();
+  app.innerHTML = `<div class="result-area"><section class="panel"><p class="vazio">Abrindo a Casa Aberta…</p></section></div>`;
+  try{ await caCarregar(); }
+  catch(e){ app.innerHTML = `<div class="result-area">${botaoVoltar("caVolta0", "o Início")}<section class="panel"><p class="erro">${esc(erroMsg(e))}</p><p class="note">Se aparecer "sem permissão", o master precisa publicar as regras novas do Firestore.</p></section></div>`; $("caVolta0").onclick = () => nav("inicio"); return; }
+  if(tabAtual !== "casa") return;
+  caDesenhar();
+}
+function caAbas(){
+  const l = [["placar", "Placar"], ["equipe", caEquipeDe(usuario.uid) ? "Minha equipe" : "Equipes"], ["agenda", "Agenda"], ["quizzes", "Quizzes"], ["qr", "Meu QR Code"]];
+  if(caSouRecepcao()) l.push(["recepcao", "Recepção"]);
+  if(caSouMaster()) l.push(["gerenciar", "Gerenciar"]);
+  return l;
+}
+function caDesenhar(){
+  if(typeof caPararCamera === "function") caPararCamera();
+  const d = CA.doc, outra = caIgOutra && caIgOutra !== minhaIgreja();
+  if(!d){
+    app.innerHTML = `<div class="result-area ca">${botaoVoltar("caVolta", outra ? "as igrejas" : "o Início")}${cabPagina("Projeto", "", "Casa Aberta", "")}
+      <section class="ca-card ca-vazio"><div class="ca-big" aria-hidden="true">${caIcone()}</div>
+      ${caSouMaster() ? `<h3>Vamos montar a Casa Aberta${outra ? " desta igreja" : ""}</h3><p>Ao começar, já criamos as 4 equipes e um calendário sugerido para o semestre (JA, PG, pôr do sol, missões e a gincana). Depois você ajusta tudo em Gerenciar.</p><button type="button" class="ca-bt" id="caCriar">Começar a Casa Aberta</button>`
+        : `<h3>A Casa Aberta está sendo preparada</h3><p>Logo as equipes e o calendário aparecem aqui. Fique de olho!</p>`}</section></div>`;
+    $("caVolta").onclick = caVoltar;
+    const b = $("caCriar"); if(b) b.onclick = async () => {
+      ocupado(b, true);
+      try{ const novo = caDocPadrao(); novo.ativ = caCalendarioPadrao(novo.inicio, novo.fim); await DB.caCriar(caIgreja(), novo); await caCarregar(true); caAba = "gerenciar"; caGerAba = "equipes"; caDesenhar(); aviso("Casa Aberta criada: agora defina os líderes"); }
+      catch(e){ aviso(erroMsg(e)); ocupado(b, false); }
+    };
+    return;
+  }
+  const abas = caAbas(); if(!abas.some(a => a[0] === caAba)) caAba = "placar";
+  const minha = caEquipeDe(usuario.uid);
+  const sub = minha ? `Você está na ${esc(d.equipes[minha].nome)}${caSouLider() && d.lideres[usuario.uid] === minha ? " · você é o líder" : ""}` : "Equipes, provas, presença e quizzes do semestre";
+  app.innerHTML = `<div class="result-area ca">${botaoVoltar("caVolta", outra ? "as igrejas" : "o Início")}
+    ${cabPagina("Projeto", esc(caSemestreNome(d)) + (outra ? " · " + esc(caIgOutra) : ""), "Casa Aberta", sub)}
+    <nav class="ca-abas" role="tablist" aria-label="Casa Aberta">${abas.map(([k, t]) => `<button type="button" role="tab" data-caaba="${k}" class="${k === caAba ? "on" : ""}" aria-selected="${k === caAba}">${t}</button>`).join("")}</nav>
+    <div id="caCorpo"></div></div>`;
+  $("caVolta").onclick = caVoltar;
+  app.querySelectorAll("[data-caaba]").forEach(b => b.onclick = () => { tocar("toque"); caAba = b.dataset.caaba; caDesenhar(); });
+  const on = app.querySelector(".ca-abas .on"); if(on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  const corpo = $("caCorpo");
+  ({ placar: caPlacar, equipe: caEquipe, agenda: caAgenda, quizzes: caQuizzes, qr: caMeuQR, recepcao: caRecepcao, gerenciar: caGerenciar }[caAba] || caPlacar)(corpo);
+}
+function caVoltar(){ if(caIgOutra && caIgOutra !== minhaIgreja()){ caIgOutra = null; CA = null; nav("admin"); } else nav("inicio"); }
+async function caRecarregar(){ try{ await caCarregar(true); }catch(e){ aviso(erroMsg(e)); } if(tabAtual === "casa") caDesenhar(); }
+
+/* ---------- Placar ---------- */
+function caPlacar(c){
+  const linhas = CA_EQ.map(e => Object.assign({ e }, caPontos(e))).sort((a, b) => b.total - a.total);
+  const prox = caAtivLista().find(a => a.data >= hoje());
+  c.innerHTML = `${prox ? `<section class="ca-card ca-prox"><small>Próxima programação</small><div class="ca-prox-l"><span class="ca-ic" aria-hidden="true">${(CA_TIPOS[prox.tipo] || CA_TIPOS.outro).ic}</span><div><b>${esc(caTituloAtiv(prox))}</b><span>${caDataCurta(prox.data)}${prox.hora ? " · " + caHora(prox.hora) : ""}${prox.local ? " · " + esc(prox.local) : ""}</span>${caEqBadge(prox.equipe, prox.equipe ? "" : "")}</div></div></section>` : ""}
+    <section class="ca-card"><h3>Placar das equipes</h3>
+      <ol class="ca-placar">${linhas.map((x, i) => { const q = CA.doc.equipes[x.e]; return `<li style="--c:${esc(q.cor)}">
+        <button type="button" class="ca-pl" data-capl="${x.e}" aria-expanded="false"><span class="ca-pos">${i + 1}º</span><span class="ca-pl-n"><b>${esc(q.nome)}</b><small>${x.n} jogador${x.n === 1 ? "" : "es"}${q.liderNome ? " · líder " + esc(q.liderNome.split(" ")[0]) : ""}</small></span><span class="ca-pl-t">${caN(x.total)}<small>pontos</small></span></button>
+        <div class="ca-pl-det" hidden><dl>
+          <div><dt>Provas feitas</dt><dd>${caN(x.real)}</dd></div>
+          <div><dt>Frequência nas programações</dt><dd>${caN(x.freq)}</dd></div>
+          ${Object.keys(CA_CATS).map(k => `<div><dt>Quiz ${esc(CA_CATS[k].nome)} <em>(média por jogador)</em></dt><dd>${caN(x.quiz[k])}</dd></div>`).join("")}
+        </dl></div></li>`; }).join("")}</ol>
+      <p class="ca-nota">Toque numa equipe para ver de onde vêm os pontos.</p></section>
+    <section class="ca-card"><h3>Como a equipe pontua</h3><ul class="ca-regras">
+      <li><b>Provas:</b> cada equipe faz o seu JA, o seu PG, o seu pôr do sol e uma missão comunitária no semestre.</li>
+      <li><b>Frequência:</b> nas programações, todas as equipes participam. Se 9 de 10 jogadores da equipe forem, ela ganha 90% dos pontos.</li>
+      <li><b>Quizzes:</b> vale a média dos pontos por jogador da equipe na Lição Jovem, no Desejado de Todas as Nações e no Ano Bíblico.</li>
+      <li><b>Gincana geral:</b> no fim do semestre, com muitos pontos em jogo.</li></ul></section>`;
+  c.querySelectorAll("[data-capl]").forEach(b => b.onclick = () => { const det = b.nextElementSibling, ab = det.hidden; det.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); });
+}
+
+/* ---------- Equipe ---------- */
+function caEquipe(c){
+  const minha = caEquipeDe(usuario.uid), lider = (CA.doc.lideres || {})[usuario.uid] || "";
+  if(!caEqVer || !CA.doc.equipes[caEqVer]) caEqVer = lider || minha || "e1";
+  const e = caEqVer, q = CA.doc.equipes[e], ms = caMembrosDe(e), pts = caPontos(e);
+  const pode = caSouMaster() || lider === e;
+  const provas = caAtivLista().filter(a => a.equipe === e);
+  const gerais = caAtivLista().filter(a => a.freq && caTemPresenca(a));
+  c.innerHTML = `<div class="ca-chips" role="tablist" aria-label="Equipes">${CA_EQ.map(k => `<button type="button" data-caeq="${k}" class="${k === e ? "on" : ""}" style="--c:${esc(CA.doc.equipes[k].cor)}" aria-selected="${k === e}">${esc(CA.doc.equipes[k].nome)}</button>`).join("")}</div>
+    ${!minha && !caSouMaster() ? `<section class="ca-card ca-aviso"><p>Você ainda não está em uma equipe. O líder de uma das equipes pode te colocar na equipe dele.</p></section>` : ""}
+    <section class="ca-card ca-eqcard" style="--c:${esc(q.cor)}">
+      <div class="ca-eqtopo"><div><small>Equipe</small><h3>${esc(q.nome)}</h3><p>Líder: <b>${q.liderNome ? esc(q.liderNome) : "a definir"}</b></p></div><div class="ca-eqpts"><b>${caN(pts.total)}</b><small>pontos</small></div></div>
+    </section>
+    <section class="ca-card"><div class="ca-cab"><h3>Jogadores (${ms.length})</h3>${pode ? `<button type="button" class="ca-bt ca-bt-sm" id="caAdd">+ Adicionar</button>` : ""}</div>
+      ${ms.length ? `<ul class="ca-membros">${ms.map(x => `<li><span class="ca-av">${avatarSVG(personagemDe(x.profeta, x.nivel), null, x.nivel)}</span><span class="ca-mn">${esc(x.nome)}${CA.doc.lideres[x.id] === e ? ` <em class="ca-tag">líder</em>` : ""}${x.id === usuario.uid ? ` <em class="ca-tag voce">você</em>` : ""}</span>${pode && CA.doc.lideres[x.id] !== e ? `<button type="button" class="ca-x" data-catira="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} da equipe">×</button>` : ""}</li>`).join("")}</ul>`
+        : `<p class="ca-nota">Nenhum jogador ainda.${pode ? " Toque em + Adicionar." : ""}</p>`}</section>
+    <section class="ca-card"><h3>Provas da equipe</h3>
+      ${provas.length ? `<ul class="ca-provas">${provas.map(a => { const n = +((a.notas || {})[e]) || 0, feita = n > 0, passou = a.data < hoje();
+        return `<li class="${feita ? "ok" : passou ? "atras" : ""}"><span class="ca-ic" aria-hidden="true">${(CA_TIPOS[a.tipo] || CA_TIPOS.outro).ic}</span><div><b>${esc(caTituloAtiv(a))}</b><span>${caDataCurta(a.data)}${a.hora ? " · " + caHora(a.hora) : ""}${a.local ? " · " + esc(a.local) : ""}</span></div><em>${feita ? "Feita · +" + caN(n) : passou ? "Aguardando o master lançar" : "Vale " + caN(a.pts)}</em></li>`; }).join("")}</ul>`
+        : `<p class="ca-nota">Nenhuma prova marcada para esta equipe.</p>`}</section>
+    ${gerais.length ? `<section class="ca-card"><h3>Frequência da equipe</h3><ul class="ca-freq">${gerais.map(a => { const f = caFreq(a, e); return `<li><div><b>${esc(caTituloAtiv(a))}</b><span>${caDataCurta(a.data)} · ${f.p} de ${f.n} foram</span></div><div class="ca-barra" role="img" aria-label="${Math.round(f.pct * 100)}%"><i style="width:${Math.round(f.pct * 100)}%;--c:${esc(q.cor)}"></i></div><em>${Math.round(f.pct * 100)}% · +${caN(Math.round((+a.ptsFreq || 0) * f.pct))}</em></li>`; }).join("")}</ul></section>` : ""}
+    <section class="ca-card"><h3>Pontos da equipe</h3><dl class="ca-dl">
+      <div><dt>Provas feitas</dt><dd>${caN(pts.real)}</dd></div><div><dt>Frequência</dt><dd>${caN(pts.freq)}</dd></div>
+      ${Object.keys(CA_CATS).map(k => `<div><dt>Quiz ${esc(CA_CATS[k].nome)}</dt><dd>${caN(pts.quiz[k])}</dd></div>`).join("")}
+      <div class="tot"><dt>Total</dt><dd>${caN(pts.total)}</dd></div></dl></section>`;
+  c.querySelectorAll("[data-caeq]").forEach(b => b.onclick = () => { caEqVer = b.dataset.caeq; tocar("toque"); caEquipe(c); });
+  const add = c.querySelector("#caAdd"); if(add) add.onclick = () => caModalAdicionar(e);
+  c.querySelectorAll("[data-catira]").forEach(b => b.onclick = async () => {
+    const x = CA.membros[b.dataset.catira]; if(!x) return;
+    if(!(await confirmar("Tirar da equipe", `${x.nome} sai da ${q.nome} e fica livre para entrar em outra equipe.`, "Tirar", "btn-danger"))) return;
+    try{ await DB.caTirarMembro(CA.ig, x.id); delete CA.membros[x.id]; aviso(x.nome + " saiu da equipe"); caEquipe(c); }catch(er){ aviso(erroMsg(er)); }
+  });
+}
+async function caModalAdicionar(e){
+  const q = CA.doc.equipes[e];
+  modal("Adicionar à " + q.nome, `<p class="ca-m-dica">Só aparecem os jogadores da igreja que ainda não estão em nenhuma equipe.</p>
+    <div class="field"><label for="caBusca">Procurar</label><input type="search" id="caBusca" placeholder="Nome do jogador" autocomplete="off"></div>
+    <ul class="ca-sel" id="caSel"><li class="ca-m-dica">Carregando…</li></ul><p class="erro" id="caAddErro"></p>
+    <div class="btn-row uma"><button type="button" class="btn btn-main" id="caAddOk" disabled>Adicionar</button></div>`, async (m, fechar) => {
+    let livres = [];
+    try{ livres = (await caJogadoresIgreja(CA.ig, true)).filter(u => !CA.membros[u.id]); }catch(er){ m.querySelector("#caSel").innerHTML = `<li class="erro">${esc(erroMsg(er))}</li>`; return; }
+    const marcados = new Set(), sel = m.querySelector("#caSel"), ok = m.querySelector("#caAddOk");
+    const pinta = () => { const t = m.querySelector("#caBusca").value.trim().toLowerCase(), l = livres.filter(u => !t || String(u.nome).toLowerCase().includes(t));
+      sel.innerHTML = l.length ? l.map(u => `<li><label><input type="checkbox" value="${esc(u.id)}" ${marcados.has(u.id) ? "checked" : ""}><span class="ca-av">${avatarSVG(personagemDe(u.profeta, u.nivel), null, u.nivel)}</span><span>${esc(u.nome)}</span></label></li>`).join("") : `<li class="ca-m-dica">${livres.length ? "Ninguém com esse nome." : "Todos os jogadores da igreja já estão em uma equipe."}</li>`;
+      sel.querySelectorAll("input").forEach(i => i.onchange = () => { i.checked ? marcados.add(i.value) : marcados.delete(i.value); ok.disabled = !marcados.size; ok.textContent = marcados.size ? `Adicionar (${marcados.size})` : "Adicionar"; }); };
+    m.querySelector("#caBusca").oninput = pinta; pinta();
+    ok.onclick = async () => {
+      ocupado(ok, true); const er = m.querySelector("#caAddErro"); er.textContent = ""; let n = 0;
+      for(const id of marcados){ const u = livres.find(x => x.id === id); if(!u) continue;
+        const dados = { equipe: e, nome: String(u.nome).slice(0, 40), profeta: u.profeta || "", nivel: +u.nivel || 0, por: usuario.uid, em: Date.now() };
+        try{ await DB.caAddMembro(CA.ig, id, dados); CA.membros[id] = Object.assign({ id }, dados); n++; }catch(x){ er.textContent = `${u.nome}: ${erroMsg(x)}`; } }
+      if(n){ aviso(n === 1 ? "1 jogador entrou na equipe" : n + " jogadores entraram na equipe"); }
+      if(!er.textContent){ fechar(); } else ocupado(ok, false);
+      if(tabAtual === "casa" && caAba === "equipe") caEquipe($("caCorpo"));
+    };
+  });
+}
+
+/* ---------- Agenda ---------- */
+function caAgenda(c){
+  const l = caAtivLista().filter(a => !caAgFiltro || a.equipe === caAgFiltro || (!a.equipe));
+  const hj = hoje(); let mes = "";
+  const proxId = (caAtivLista().find(a => a.data >= hj) || {}).id;
+  c.innerHTML = `<div class="ca-chips"><button type="button" data-caf="" class="${!caAgFiltro ? "on" : ""}" style="--c:#4A46B8">Todas</button>${CA_EQ.map(k => `<button type="button" data-caf="${k}" class="${caAgFiltro === k ? "on" : ""}" style="--c:${esc(CA.doc.equipes[k].cor)}">${esc(CA.doc.equipes[k].nome)}</button>`).join("")}</div>
+    <section class="ca-card"><h3>Calendário do semestre</h3>${l.length ? `<ul class="ca-agenda">${l.map(a => {
+      const d = caD(a.data), m = CA_MES[d.getMonth()] + " de " + d.getFullYear(), cab = m !== mes ? `<li class="ca-mes">${m}</li>` : ""; mes = m;
+      const T = CA_TIPOS[a.tipo] || CA_TIPOS.outro, feita = Object.values(a.notas || {}).some(v => +v > 0), passou = a.data < hj;
+      const fr = a.freq && caTemPresenca(a) ? `<div class="ca-ag-fr">${CA_EQ.map(e => `<span style="--c:${esc(CA.doc.equipes[e].cor)}">${esc(CA.doc.equipes[e].nome.replace(/^Equipe /, ""))} ${Math.round(caFreq(a, e).pct * 100)}%</span>`).join("")}</div>` : "";
+      return cab + `<li class="ca-ag ${a.id === proxId ? "prox" : ""} ${passou ? "passou" : ""}"><div class="ca-ag-d"><b>${d.getDate()}</b><span>${CA_DSEM[d.getDay()]}</span></div>
+        <div class="ca-ag-i"><b><span aria-hidden="true">${T.ic}</span> ${esc(caTituloAtiv(a))}</b><span>${a.hora ? caHora(a.hora) : "Horário a combinar"}${a.local ? " · " + esc(a.local) : ""}</span>
+        <div class="ca-ag-b">${caEqBadge(a.equipe)}${a.id === proxId ? `<em class="ca-tag prox">Próxima</em>` : ""}${feita ? `<em class="ca-tag ok">Feita</em>` : ""}${a.freq ? `<em class="ca-tag">Vale presença</em>` : ""}</div>${fr}</div></li>`; }).join("")}</ul>` : `<p class="ca-nota">Nada marcado${caAgFiltro ? " para esta equipe" : ""}.</p>`}</section>`;
+  c.querySelectorAll("[data-caf]").forEach(b => b.onclick = () => { caAgFiltro = b.dataset.caf; tocar("toque"); caAgenda(c); });
+}
+
+/* ---------- Quizzes ---------- */
+const caMeuRes = (cat, sem) => CA.res.find(r => r.uid === usuario.uid && r.cat === cat && r.semana === sem);
+function caLeiturasAB(cont, sem){          // os 5 capítulos (seg a sex) da semana que começa no domingo "sem"
+  const ini = cont.inicio || caSegundaDoAno(CA.doc.inicio), caps = [];
+  for(let b = 39; b < 66; b++) for(let k = 1; k <= BB_CAPS[b]; k++) caps.push(BB_LIVROS[b][0] + " " + k);
+  const out = [];
+  for(let i = 1; i <= 5; i++){ const dia = caSoma(sem, i), n = Math.round((caD(dia) - caD(ini)) / 86400000); if(n < 0) continue;
+    const idx = Math.floor(n / 7) * 5 + (n % 7); if(n % 7 > 4 || idx >= caps.length) continue; out.push({ dia, ref: caps[idx] }); }
+  return out;
+}
+function caLeituraDTN(cont, sem){
+  const s = (cont.semanas || {})[sem]; if(s && s.leitura) return s.leitura;
+  const ws = caSemanas(), i = ws.indexOf(sem); if(i < 0) return "";
+  const a = Math.floor(i * CA_DTN_CAPS / ws.length) + 1, b = Math.floor((i + 1) * CA_DTN_CAPS / ws.length);
+  return b > a ? `Capítulos ${a} a ${b}` : `Capítulo ${a}`;
+}
+async function caQuizzes(c){
+  c.innerHTML = `<section class="ca-card"><p class="ca-nota">Carregando…</p></section>`;
+  const [dtn, ab] = await Promise.all([caConteudo("desejado"), caConteudo("anobiblico")]);
+  if(tabAtual !== "casa" || caAba !== "quizzes") return;
+  const hj = hoje(), semHoje = caDomingo(hj), ws = caSemanas().filter(s => s <= semHoje);
+  const meuLic = CA.licao.filter(r => r.uid === usuario.uid).reduce((s, r) => s + (+r.pts || 0), 0), eq = caEquipeDe(usuario.uid);
+  const cartao = (cat, cont) => {
+    const sem = ws.includes(semHoje) ? semHoje : ws[ws.length - 1], s = sem ? (cont.semanas || {})[sem] : null, feito = sem && caMeuRes(cat, sem);
+    const pend = ws.filter(w => w !== sem && (cont.semanas[w] || {}).perguntas && cont.semanas[w].perguntas.length && !caMeuRes(cat, w));
+    const meus = CA.res.filter(r => r.uid === usuario.uid && r.cat === cat).reduce((t, r) => t + (+r.pts || 0), 0);
+    const leit = cat === "anobiblico" ? (sem ? caLeiturasAB(cont, sem) : []) : null;
+    return `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS[cat].ic}</span><div><h3>${CA_CATS[cat].nome}</h3><small>Seus pontos no semestre: <b>${caN(meus)}</b>${eq ? ` · média da equipe: <b>${caN(caPontos(eq).quiz[cat])}</b>` : ""}</small></div></div>
+      ${!sem ? `<p class="ca-nota">O semestre ainda não começou.</p>` : `
+      <p class="ca-qz-sem">Semana de ${caDataCurta(sem)} a ${caDataCurta(caSoma(sem, 6))}</p>
+      ${cat === "desejado" ? `<p class="ca-leitura"><b>Leitura:</b> ${esc(caLeituraDTN(cont, sem))}</p>` : ""}
+      ${leit ? (leit.length ? `<ul class="ca-ab">${leit.map(x => `<li><span>${caDataCurta(x.dia)}</span><button type="button" class="ca-lnk" data-cabb="${esc(x.ref)}">📖 ${esc(x.ref)}</button></li>`).join("")}</ul>` : `<p class="ca-nota">O plano de leitura começa em ${caDataCurta(cont.inicio)}.</p>`) : ""}
+      ${feito ? `<p class="ca-feito">✅ Quiz desta semana feito: <b>${caN(feito.pts)} pontos</b> (${feito.acertos} de ${feito.total})</p>`
+        : s && s.perguntas && s.perguntas.length ? `<button type="button" class="ca-bt" data-cajogar="${cat}|${sem}">Jogar o quiz da semana (${s.perguntas.length} perguntas)</button>`
+        : `<p class="ca-nota">O quiz desta semana ainda não foi cadastrado.</p>`}
+      ${pend.length ? `<div class="ca-pend"><small>Semanas que você ainda não fez:</small>${pend.map(w => `<button type="button" class="ca-bt2 ca-bt-sm" data-cajogar="${cat}|${w}">${caDataCurta(w)}</button>`).join("")}</div>` : ""}`}</section>`;
+  };
+  c.innerHTML = `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS.licao.ic}</span><div><h3>Lição Jovem</h3><small>Seus pontos no semestre: <b>${caN(meuLic)}</b>${eq ? ` · média da equipe: <b>${caN(caPontos(eq).quiz.licao)}</b>` : ""}</small></div></div>
+      <p class="ca-nota">É o quiz da lição de todos os dias. Os pontos do semestre entram na média da sua equipe.</p><button type="button" class="ca-bt" id="caLicao">Ir para o quiz da lição</button></section>
+    ${cartao("desejado", dtn)}${cartao("anobiblico", ab)}`;
+  c.querySelector("#caLicao").onclick = () => nav("inicio");
+  c.querySelectorAll("[data-cabb]").forEach(b => b.onclick = () => bbAbrirVerso(b.dataset.cabb));
+  c.querySelectorAll("[data-cajogar]").forEach(b => b.onclick = () => { const [cat, sem] = b.dataset.cajogar.split("|"); caJogar(cat, sem); });
+}
+
+/* ---------- quiz da semana (mesmo visual e pontuação do quiz da lição) ---------- */
+let caJogo = null;
+function caJogar(cat, sem){
+  if(caMeuRes(cat, sem)){ aviso("Você já fez este quiz."); return; }
+  const cont = CA.cont[cat], s = cont && cont.semanas[sem];
+  if(!s || !s.perguntas || !s.perguntas.length){ aviso("Este quiz ainda não tem perguntas."); return; }
+  const chave = KEY + ":ca:" + usuario.uid + ":" + cat + ":" + sem, salvo = lsGet(chave, null);
+  caJogo = salvo && salvo.q != null ? Object.assign(salvo, { chave, perguntas: s.perguntas, cat, sem }) : { chave, cat, sem, perguntas: s.perguntas, q: 0, pts: 0, acertos: 0, mostrada: null, resp: [] };
+  /* saiu no meio de uma pergunta e o tempo dela já passou: conta como tempo esgotado */
+  while(caJogo.q < caJogo.perguntas.length && caJogo.mostrada && caJogo.mostrada.q === caJogo.q && Date.now() - caJogo.mostrada.em > TEMPO * 1000){ caJogo.resp.push({ q: caJogo.q, k: -1, g: 0 }); caJogo.q++; caJogo.mostrada = null; }
+  if(caJogo.q >= caJogo.perguntas.length){ caFimQuiz(); return; }
+  if(caJogo.q > 0) aviso("Continuando de onde você parou");
+  caPergunta();
+}
+function caSalvarJogo(){ const j = caJogo; lsSet(j.chave, { q: j.q, pts: j.pts, acertos: j.acertos, mostrada: j.mostrada, resp: j.resp }); }
+function caPergunta(){
+  const j = caJogo, p = j.perguntas[j.q], n = j.perguntas.length, ops = (p.o || []).map((o, k) => [o, k]).filter(x => String(x[0]).trim());
+  app.innerHTML = `<div class="quiz-area"><div class="qtop"><div class="where"><b>${esc(CA_CATS[j.cat].nome)}</b><br>Pergunta ${j.q + 1} de ${n}</div>
+    <div class="ring" id="ring"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="track" cx="32" cy="32" r="27" fill="none" stroke-width="7"/><circle class="bar" id="bar" cx="32" cy="32" r="27" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="0"/></svg><div class="num" id="num">${TEMPO}</div></div></div>
+    <p class="qhint">Quanto mais rápido, mais pontos</p><h2 class="qtext">${esc(p.p)}</h2>
+    <div class="tiles" id="tiles">${ops.map(([o, k], i) => `<button class="tile t${i}" data-k="${k}"><span class="letter">${LETRAS[i]}</span><span>${esc(o)}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+  window.scrollTo(0, 0);
+  app.querySelectorAll(".tile").forEach(t => t.onclick = () => caResponder(+t.dataset.k));
+  if(!(j.mostrada && j.mostrada.q === j.q)) j.mostrada = { q: j.q, em: Date.now() };
+  caSalvarJogo();
+  const ini = performance.now() - Math.max(0, (Date.now() - j.mostrada.em)), C = 169.65; j.inicio = ini;
+  const tick = t => { if(!document.getElementById("bar") || !caJogo) return; const resta = Math.max(0, TEMPO - (t - ini) / 1000);
+    $("bar").setAttribute("stroke-dashoffset", String(C * (1 - resta / TEMPO))); $("num").textContent = Math.ceil(resta); $("ring").classList.toggle("low", resta <= 5);
+    if(resta <= 0){ caResponder(-1); return; } j.raf = requestAnimationFrame(tick); };
+  j.raf = requestAnimationFrame(tick);
+}
+function caResponder(k){
+  const j = caJogo, tiles = $("tiles"); if(!j || !tiles || tiles.classList.contains("done")) return;
+  cancelAnimationFrame(j.raf); tiles.classList.add("done");
+  const p = j.perguntas[j.q], certo = k === +p.c, resta = Math.max(0, TEMPO - (performance.now() - j.inicio) / 1000);
+  const ganho = certo ? Math.round(BASE + (MAX - BASE) * (resta / TEMPO)) : 0;
+  if(certo) j.acertos++; j.pts += ganho; j.resp.push({ q: j.q, k, g: ganho });
+  tocar(certo ? "certo" : "errado");
+  tiles.querySelectorAll(".tile").forEach(t => { const kk = +t.dataset.k; if(kk === +p.c){ const m = document.createElement("span"); m.className = "mark"; m.textContent = "Resposta certa"; t.appendChild(m); } else t.classList.add("dim"); });
+  const ultima = j.q + 1 >= j.perguntas.length;
+  $("fb").innerHTML = `<div class="feedback ${certo ? "ok" : "bad"}"><h3>${certo ? "Certo! +" + fmt(ganho) : k === -1 ? "Tempo esgotado" : "Não foi dessa vez"}</h3>${certo ? "" : `<p>A resposta certa era ${esc(String(p.o[+p.c] || ""))}.</p>`}</div>
+    <div class="btn-row uma"><button class="btn btn-main" id="caProx">${ultima ? "Ver resultado" : "Próxima pergunta"}</button></div>`;
+  j.q++; j.mostrada = null; caSalvarJogo();
+  const bp = $("caProx"); bp.focus({ preventScroll: true }); bp.scrollIntoView({ block: "nearest" });
+  bp.onclick = () => { if(j.q < j.perguntas.length) caPergunta(); else { ocupado(bp, true); caFimQuiz(); } };
+}
+async function caFimQuiz(){
+  const j = caJogo, total = j.perguntas.length;
+  const r = { uid: usuario.uid, nome: String(perfil.nome || "").slice(0, 40), cat: j.cat, semana: j.sem, pts: Math.min(j.pts, total * MAX), acertos: Math.min(j.acertos, total), total, quando: Date.now() };
+  app.innerHTML = `<div class="result-area ca"><section class="ca-card ca-res"><p class="ca-nota">Salvando…</p></section></div>`;
+  let ok = true;
+  try{ await DB.caSalvarResultado(CA.ig, r); CA.res.push(r); try{ localStorage.removeItem(j.chave); }catch(e){} }
+  catch(e){ ok = false; }
+  caJogo = null;
+  app.innerHTML = `<div class="result-area ca"><section class="ca-card ca-res"><div class="ca-big" aria-hidden="true">${r.acertos === total ? "🏆" : "🎉"}</div>
+    <small>${esc(CA_CATS[r.cat].nome)} · semana de ${caDataCurta(r.semana)}</small><h3>${caN(r.pts)} pontos</h3><p>Você acertou <b>${r.acertos} de ${total}</b>.${caEquipeDe(usuario.uid) ? " Seus pontos entram na média da sua equipe." : ""}</p>
+    ${ok ? "" : `<p class="erro">Não deu para salvar agora. Confira a internet e toque em Tentar de novo.</p><button type="button" class="ca-bt" id="caDeNovo">Tentar de novo</button>`}
+    <button type="button" class="ca-bt2" id="caVoltaQz">Voltar para a Casa Aberta</button></section></div>`;
+  if(!ok){ caJogo = j; $("caDeNovo").onclick = caFimQuiz; }
+  $("caVoltaQz").onclick = () => { caAba = "quizzes"; caDesenhar(); };
+}
+
+/* ---------- Meu QR Code ---------- */
+function caQRsvg(txt){
+  const q = qrcode(0, "M"); q.addData(txt); q.make(); const n = q.getModuleCount(); let d = "";
+  for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(q.isDark(r, c)) d += `M${c},${r}h1v1h-1z`;
+  return `<svg viewBox="-4 -4 ${n + 8} ${n + 8}" shape-rendering="crispEdges" role="img" aria-label="QR Code de presença"><rect x="-4" y="-4" width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+}
+function caMeuQR(c){
+  const e = caEquipeDe(usuario.uid);
+  c.innerHTML = `<section class="ca-card ca-qr"><h3>Meu QR Code de presença</h3><p>Mostre na recepção quando chegar às programações da Casa Aberta.</p>
+    <div class="ca-qr-box">${caQRsvg(CA_QR_PREFIXO + "|" + CA.ig + "|" + usuario.uid)}</div>
+    <p class="ca-qr-nome"><b>${esc(perfil.nome || "")}</b></p>${e ? caEqBadge(e) : `<p class="ca-nota">Você ainda não está em uma equipe: a presença fica registrada, mas só conta pontos depois que você entrar numa.</p>`}
+    <p class="ca-nota">Dica: aumente o brilho da tela para a leitura ser rápida.</p></section>`;
+}
+
+/* ---------- Recepção (leitor de QR) ---------- */
+let caCam = null;
+function caCarregarJsQR(){ return new Promise((ok, no) => { if(window.jsQR) return ok(); const s = document.createElement("script"); s.src = "jsqr.min.js"; s.onload = () => ok(); s.onerror = () => no(new Error("Não deu para carregar o leitor de QR Code.")); document.head.appendChild(s); }); }
+function caPararCamera(){ if(caCam){ cancelAnimationFrame(caCam.raf); try{ caCam.stream.getTracks().forEach(t => t.stop()); }catch(e){} caCam = null; } }
+async function caAbrirCamera(video, aoLer){
+  caPararCamera();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Este aparelho não deixa usar a câmera aqui.");
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+  video.srcObject = stream; video.setAttribute("playsinline", ""); video.muted = true; await video.play().catch(() => {});
+  let det = null;
+  if("BarcodeDetector" in window){ try{ const f = await BarcodeDetector.getSupportedFormats(); if(f.includes("qr_code")) det = new BarcodeDetector({ formats: ["qr_code"] }); }catch(e){} }
+  if(!det) await caCarregarJsQR();
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  caCam = { stream, raf: 0 }; let ult = 0, ocup = false;
+  const loop = async t => {
+    if(!caCam || caCam.stream !== stream) return; caCam.raf = requestAnimationFrame(loop);
+    if(ocup || t - ult < 220 || video.readyState < 2) return; ult = t; ocup = true;
+    try{ let txt = null;
+      if(det){ const r = await det.detect(video); if(r && r[0]) txt = r[0].rawValue; }
+      else { const w = video.videoWidth, h = video.videoHeight, s = Math.min(1, 720 / Math.max(w, h)); cv.width = Math.round(w * s); cv.height = Math.round(h * s); cx.drawImage(video, 0, 0, cv.width, cv.height);
+        const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: "dontInvert" }); if(r) txt = r.data; }
+      if(txt) await aoLer(txt);
+    }catch(e){}
+    ocup = false;
+  };
+  caCam.raf = requestAnimationFrame(loop);
+}
+function caAtivsPresenca(){ return caAtivLista().filter(a => a.freq); }
+async function caRecepcao(c){
+  const l = caAtivsPresenca(), hj = hoje();
+  if(!l.length){ c.innerHTML = `<section class="ca-card"><p class="ca-nota">Nenhuma programação vale presença no calendário.</p></section>`; return; }
+  if(!l.some(a => a.id === caRecAtiv)) caRecAtiv = (l.find(a => a.data === hj) || l.find(a => a.data > hj) || l[l.length - 1]).id;
+  const a = CA.doc.ativ[caRecAtiv]; a.id = caRecAtiv;
+  let jog = []; try{ jog = await caJogadoresIgreja(CA.ig); }catch(e){}
+  if(tabAtual !== "casa" || caAba !== "recepcao") return;
+  const nomeDe = uid => (CA.membros[uid] || jog.find(u => u.id === uid) || {}).nome || "Jogador";
+  const lista = () => CA.pres.filter(x => x.ativ === caRecAtiv).sort((x, y) => (y.em || 0) - (x.em || 0));
+  c.innerHTML = `<section class="ca-card"><h3>Registrar presença</h3>
+      <div class="field"><label for="caRecSel">Programação</label><select id="caRecSel">${l.map(x => `<option value="${esc(x.id)}" ${x.id === caRecAtiv ? "selected" : ""}>${caDataCurta(x.data)} · ${esc(caTituloAtiv(x))}${x.data === hj ? " (hoje)" : ""}</option>`).join("")}</select></div>
+      ${a.data !== hj ? `<p class="ca-alerta">Atenção: esta programação é de ${caDataCurta(a.data)}, não de hoje.</p>` : ""}
+      <div class="ca-cam" id="caCamBox" hidden><video id="caVideo" playsinline muted></video><div class="ca-mira" aria-hidden="true"></div></div>
+      <div id="caLido" class="ca-lido" aria-live="assertive"></div>
+      <div class="ca-row"><button type="button" class="ca-bt" id="caCamBt">📷 Abrir câmera</button><button type="button" class="ca-bt2" id="caManual">Procurar pelo nome</button></div></section>
+    <section class="ca-card"><div class="ca-cab"><h3>Presentes (<span id="caNPres">0</span>)</h3></div><div class="ca-presq" id="caPresQ"></div><ul class="ca-pres" id="caPres"></ul></section>`;
+  const sel = c.querySelector("#caRecSel"); sel.onchange = () => { caRecAtiv = sel.value; caPararCamera(); caRecepcao(c); };
+  const pintaLista = () => {
+    const ps = lista(); c.querySelector("#caNPres").textContent = ps.length;
+    c.querySelector("#caPresQ").innerHTML = CA_EQ.map(e => { const f = caFreq(Object.assign({}, a), e); return `<span style="--c:${esc(CA.doc.equipes[e].cor)}">${esc(CA.doc.equipes[e].nome)}: ${f.p}/${f.n}</span>`; }).join("");
+    c.querySelector("#caPres").innerHTML = ps.length ? ps.map(x => { const e = caEquipeDe(x.uid); return `<li><span class="ca-mn">${esc(x.nome || nomeDe(x.uid))}</span>${e ? caEqBadge(e) : `<em class="ca-tag">sem equipe</em>`}<button type="button" class="ca-x" data-cades="${esc(x.uid)}" aria-label="Tirar a presença de ${esc(x.nome || "")}">×</button></li>`; }).join("") : `<li class="ca-nota">Ninguém registrado ainda.</li>`;
+    c.querySelectorAll("[data-cades]").forEach(b => b.onclick = async () => {
+      const uid = b.dataset.cades; if(!(await confirmar("Tirar presença", `Tirar a presença de ${nomeDe(uid)} nesta programação?`, "Tirar", "btn-danger"))) return;
+      try{ await DB.caDesmarcar(CA.ig, caRecAtiv + "__" + uid); CA.pres = CA.pres.filter(x => !(x.ativ === caRecAtiv && x.uid === uid)); pintaLista(); }catch(e){ aviso(erroMsg(e)); }
+    });
+  };
+  pintaLista();
+  const lido = c.querySelector("#caLido");
+  const mostra = (cls, html) => { lido.className = "ca-lido " + cls; lido.innerHTML = html; clearTimeout(lido._t); lido._t = setTimeout(() => { lido.innerHTML = ""; lido.className = "ca-lido"; }, 3500); };
+  let ultimo = { uid: "", em: 0 };
+  const marcar = async uid => {
+    if(CA.pres.some(x => x.ativ === caRecAtiv && x.uid === uid)){ mostra("ja", `<b>${esc(nomeDe(uid))}</b> já está com presença.`); return; }
+    const dados = { ativ: caRecAtiv, uid, nome: String(nomeDe(uid)).slice(0, 40), por: usuario.uid, em: Date.now() };
+    try{ await DB.caMarcar(CA.ig, caRecAtiv + "__" + uid, dados); CA.pres.push(dados); tocar("certo");
+      const e = caEquipeDe(uid); mostra("ok", `✅ <b>${esc(dados.nome)}</b> ${e ? caEqBadge(e) : `<em class="ca-tag">sem equipe</em>`}`); pintaLista(); }
+    catch(er){ tocar("errado"); mostra("erro", esc(erroMsg(er))); }
+  };
+  const aoLer = async txt => {
+    const p = String(txt).split("|");
+    if(p[0] !== CA_QR_PREFIXO || p.length !== 3){ if(Date.now() - ultimo.em > 2500){ ultimo = { uid: "?", em: Date.now() }; mostra("erro", "Esse QR Code não é da Casa Aberta."); } return; }
+    if(p[1] !== CA.ig){ mostra("erro", "Esse QR Code é de outra igreja."); return; }
+    if(ultimo.uid === p[2] && Date.now() - ultimo.em < 4000) return;
+    ultimo = { uid: p[2], em: Date.now() };
+    if(!CA.membros[p[2]] && !jog.some(u => u.id === p[2])){ mostra("erro", "Jogador não encontrado nesta igreja."); return; }
+    await marcar(p[2]);
+  };
+  const camBt = c.querySelector("#caCamBt"), box = c.querySelector("#caCamBox");
+  camBt.onclick = async () => {
+    if(caCam){ caPararCamera(); box.hidden = true; camBt.textContent = "📷 Abrir câmera"; return; }
+    box.hidden = false; camBt.textContent = "Fechar câmera";
+    try{ await caAbrirCamera(c.querySelector("#caVideo"), aoLer); }
+    catch(e){ box.hidden = true; camBt.textContent = "📷 Abrir câmera"; mostra("erro", esc(e && e.name === "NotAllowedError" ? "Permita o uso da câmera para ler os QR Codes." : (e && e.message) || "Não deu para abrir a câmera.")); }
+  };
+  c.querySelector("#caManual").onclick = () => modal("Procurar jogador", `<div class="field"><label for="caMb">Nome</label><input type="search" id="caMb" autocomplete="off" placeholder="Digite o nome"></div><ul class="ca-sel" id="caMl"></ul>`, (m, fechar) => {
+    const pinta = () => { const t = m.querySelector("#caMb").value.trim().toLowerCase(), r = jog.filter(u => !t || String(u.nome).toLowerCase().includes(t)).slice(0, 40);
+      m.querySelector("#caMl").innerHTML = r.map(u => { const ja = CA.pres.some(x => x.ativ === caRecAtiv && x.uid === u.id), e = caEquipeDe(u.id); return `<li><button type="button" class="ca-sel-bt" data-caum="${esc(u.id)}" ${ja ? "disabled" : ""}><span class="ca-av">${avatarSVG(personagemDe(u.profeta, u.nivel), null, u.nivel)}</span><span>${esc(u.nome)}</span>${ja ? `<em class="ca-tag ok">presente</em>` : e ? caEqBadge(e) : ""}</button></li>`; }).join("") || `<li class="ca-m-dica">Ninguém com esse nome.</li>`;
+      m.querySelectorAll("[data-caum]").forEach(b => b.onclick = async () => { ocupado(b, true); await marcar(b.dataset.caum); fechar(); }); };
+    m.querySelector("#caMb").oninput = pinta; pinta();
+  });
+}
+
+/* ---------- Gerenciar (master) ---------- */
+function caGerenciar(c){
+  const abas = [["equipes", "Equipes"], ["calendario", "Calendário"], ["recepcao", "Recepção"], ["quizzes", "Quizzes"], ["semestre", "Semestre"]];
+  c.innerHTML = `<div class="ca-chips ca-sub">${abas.map(([k, t]) => `<button type="button" data-cag="${k}" class="${k === caGerAba ? "on" : ""}" style="--c:#4A46B8">${t}</button>`).join("")}</div><div id="caGer"></div>`;
+  c.querySelectorAll("[data-cag]").forEach(b => b.onclick = () => { caGerAba = b.dataset.cag; tocar("toque"); caGerenciar(c); });
+  const g = c.querySelector("#caGer");
+  ({ equipes: caGerEquipes, calendario: caGerCalendario, recepcao: caGerRecepcao, quizzes: caGerQuizzes, semestre: caGerSemestre }[caGerAba] || caGerEquipes)(g);
+}
+async function caGerEquipes(g){
+  g.innerHTML = `<section class="ca-card"><p class="ca-nota">Carregando jogadores…</p></section>`;
+  let jog = []; try{ jog = await caJogadoresIgreja(CA.ig, true); }catch(e){ g.innerHTML = `<section class="ca-card"><p class="erro">${esc(erroMsg(e))}</p></section>`; return; }
+  if(caGerAba !== "equipes" || tabAtual !== "casa") return;
+  const semEq = jog.filter(u => !CA.membros[u.id]).length;
+  g.innerHTML = `<section class="ca-card"><h3>As 4 equipes</h3><p class="ca-nota">Dê o nome, a cor e o líder de cada equipe. O líder entra na própria equipe e pode colocar nela os jogadores que ainda não estão em nenhuma (${semEq} sem equipe agora).</p></section>
+    ${CA_EQ.map(e => { const q = CA.doc.equipes[e], n = caMembrosDe(e).length, provas = caAtivLista().filter(a => a.equipe === e);
+      return `<section class="ca-card ca-ger-eq" style="--c:${esc(q.cor)}" data-ge="${e}"><div class="ca-cab"><h3><span class="ca-dot" aria-hidden="true"></span>${esc(q.nome)}</h3><span class="ca-tag">${n} jogador${n === 1 ? "" : "es"}</span></div>
+        <div class="ca-campos"><div class="field"><label for="caNo${e}">Nome da equipe</label><input type="text" id="caNo${e}" maxlength="30" value="${esc(q.nome)}"></div>
+        <div class="field"><label for="caCo${e}">Cor</label><select id="caCo${e}">${CA_CORES.map(([cor, nm]) => `<option value="${cor}" ${cor === q.cor ? "selected" : ""}>${nm}</option>`).join("")}</select></div>
+        <div class="field"><label for="caLi${e}">Líder</label><select id="caLi${e}"><option value="">— escolher —</option>${jog.map(u => { const outra = CA.doc.lideres[u.id] && CA.doc.lideres[u.id] !== e; return `<option value="${esc(u.id)}" ${q.lider === u.id ? "selected" : ""} ${outra ? "disabled" : ""}>${esc(u.nome)}${outra ? " (líder de outra equipe)" : ""}</option>`; }).join("")}</select></div></div>
+        <p class="ca-nota">Provas desta equipe: ${provas.length ? provas.map(a => `${(CA_TIPOS[a.tipo] || CA_TIPOS.outro).ic} ${esc(caTituloAtiv(a))} (${caDataCurta(a.data)})`).join(" · ") : "nenhuma"}. Ajuste em Calendário.</p>
+        <p class="erro" id="caEr${e}"></p><div class="ca-row"><button type="button" class="ca-bt" data-casalvaeq="${e}">Salvar equipe</button><button type="button" class="ca-bt2" data-caveq="${e}">Ver jogadores</button></div></section>`; }).join("")}`;
+  g.querySelectorAll("[data-caveq]").forEach(b => b.onclick = () => { caEqVer = b.dataset.caveq; caAba = "equipe"; caDesenhar(); });
+  g.querySelectorAll("[data-casalvaeq]").forEach(b => b.onclick = async () => {
+    const e = b.dataset.casalvaeq, er = g.querySelector("#caEr" + e), nome = g.querySelector("#caNo" + e).value.trim().replace(/\s+/g, " "), cor = g.querySelector("#caCo" + e).value, lider = g.querySelector("#caLi" + e).value;
+    er.textContent = "";
+    if(nome.length < 2){ er.textContent = "Dê um nome para a equipe."; return; }
+    if(CA_EQ.some(k => k !== e && CA.doc.equipes[k].nome.toLowerCase() === nome.toLowerCase())){ er.textContent = "Já existe uma equipe com esse nome."; return; }
+    const u = jog.find(x => x.id === lider), atual = CA.membros[lider];
+    if(lider && atual && atual.equipe !== e && !(await confirmar("Mudar de equipe", `${u.nome} hoje está na ${CA.doc.equipes[atual.equipe].nome}. Como líder, vai passar para a ${nome}.`, "Continuar", "btn-main"))) return;
+    ocupado(b, true);
+    try{
+      const lideres = Object.assign({}, CA.doc.lideres); Object.keys(lideres).forEach(k => { if(lideres[k] === e) delete lideres[k]; }); if(lider) lideres[lider] = e;
+      const eq = { nome, cor, lider: lider || "", liderNome: u ? String(u.nome).slice(0, 40) : "" };
+      await DB.caAtualizar(CA.ig, { ["equipes." + e]: eq, lideres });
+      if(lider && (!atual || atual.equipe !== e)){ const dados = { equipe: e, nome: String(u.nome).slice(0, 40), profeta: u.profeta || "", nivel: +u.nivel || 0, por: usuario.uid, em: Date.now() }; await DB.caAddMembro(CA.ig, lider, dados); CA.membros[lider] = Object.assign({ id: lider }, dados); }
+      CA.doc.equipes[e] = eq; CA.doc.lideres = lideres; aviso("Equipe salva"); caGerEquipes(g);
+    }catch(x){ er.textContent = erroMsg(x); ocupado(b, false); }
+  });
+}
+function caGerCalendario(g){
+  const l = caAtivLista();
+  g.innerHTML = `<section class="ca-card"><div class="ca-cab"><h3>Calendário (${l.length})</h3><button type="button" class="ca-bt ca-bt-sm" id="caNova">+ Nova</button></div>
+      <p class="ca-nota">PG na sexta às 20h · JA no sábado às 17h · pôr do sol no sábado às 18h. JA e pôr do sol nunca no mesmo sábado. Depois da programação, toque em <b>Lançar pontos</b> para dar os pontos da prova à equipe.</p>
+      <ul class="ca-ger-l">${l.map(a => { const T = CA_TIPOS[a.tipo] || CA_TIPOS.outro, lan = Object.entries(a.notas || {}).filter(([, v]) => +v > 0);
+        return `<li><div class="ca-ger-i"><b>${T.ic} ${esc(caTituloAtiv(a))}</b><span>${caDataCurta(a.data)}${a.hora ? " · " + caHora(a.hora) : ""}${a.local ? " · " + esc(a.local) : ""}</span>
+          <div class="ca-ag-b">${caEqBadge(a.equipe)}<em class="ca-tag">prova ${caN(a.pts)}</em>${a.freq ? `<em class="ca-tag">presença ${caN(a.ptsFreq)}</em>` : ""}${lan.length ? `<em class="ca-tag ok">lançado: ${lan.map(([k, v]) => esc(CA.doc.equipes[k] ? CA.doc.equipes[k].nome.replace(/^Equipe /, "") : k) + " " + caN(v)).join(", ")}</em>` : ""}</div></div>
+          <div class="ca-ger-b"><button type="button" class="ca-bt ca-bt-sm" data-canota="${esc(a.id)}">Lançar pontos</button><button type="button" class="ca-bt2 ca-bt-sm" data-caedit="${esc(a.id)}">Editar</button></div></li>`; }).join("")}</ul>
+      <div class="ca-row"><button type="button" class="ca-bt2" id="caPadrao">Refazer o calendário sugerido</button></div></section>`;
+  g.querySelector("#caNova").onclick = () => caModalAtiv(null);
+  g.querySelectorAll("[data-caedit]").forEach(b => b.onclick = () => caModalAtiv(b.dataset.caedit));
+  g.querySelectorAll("[data-canota]").forEach(b => b.onclick = () => caModalNotas(b.dataset.canota));
+  g.querySelector("#caPadrao").onclick = async () => {
+    if(!(await confirmar("Refazer o calendário", "Todas as programações atuais (e os pontos lançados nelas) saem, e entra o calendário sugerido do semestre. As presenças já registradas deixam de contar.", "Refazer", "btn-danger"))) return;
+    try{ const ativ = caCalendarioPadrao(CA.doc.inicio, CA.doc.fim); await DB.caAtualizar(CA.ig, { ativ }); CA.doc.ativ = ativ; aviso("Calendário refeito"); caGerCalendario(g); }catch(e){ aviso(erroMsg(e)); }
+  };
+}
+function caConflito(a, id){
+  if(a.tipo !== "ja" && a.tipo !== "por") return "";
+  const x = caAtivLista().find(o => o.id !== id && o.data === a.data && (o.tipo === "ja" || o.tipo === "por"));
+  return x ? `Já tem ${caTituloAtiv(x)} em ${caDataCurta(x.data)}. JA e pôr do sol não podem cair no mesmo dia, porque a igreja toda participa junta.` : "";
+}
+function caModalAtiv(id){
+  const a = id ? Object.assign({}, CA.doc.ativ[id]) : { tipo: "ja", titulo: "", data: "", hora: CA_TIPOS.ja.hora, local: "Igreja", equipe: "e1", pts: CA_TIPOS.ja.pts, ptsFreq: CA_TIPOS.ja.ptsFreq, freq: true, notas: {} };
+  modal(id ? "Editar programação" : "Nova programação", `
+    <div class="field"><label for="caTp">Tipo</label><select id="caTp">${Object.entries(CA_TIPOS).map(([k, T]) => `<option value="${k}" ${a.tipo === k ? "selected" : ""}>${T.ic} ${T.nome}</option>`).join("")}</select></div>
+    <div class="field"><label for="caTi">Nome <small>(vazio = o nome do tipo)</small></label><input type="text" id="caTi" maxlength="50" value="${esc(a.titulo || "")}" placeholder="${esc((CA_TIPOS[a.tipo] || CA_TIPOS.outro).nome)}"></div>
+    <div class="ca-campos"><div class="field"><label for="caDt">Data</label><input type="date" id="caDt" value="${esc(a.data || "")}"></div><div class="field"><label for="caHr">Horário</label><input type="time" id="caHr" value="${esc(a.hora || "")}"></div></div>
+    <div class="field"><label for="caLo">Local</label><input type="text" id="caLo" maxlength="60" value="${esc(a.local || "")}"></div>
+    <div class="field"><label for="caEq">Equipe responsável</label><select id="caEq"><option value="" ${!a.equipe ? "selected" : ""}>Todas as equipes</option>${CA_EQ.map(e => `<option value="${e}" ${a.equipe === e ? "selected" : ""}>${esc(CA.doc.equipes[e].nome)}</option>`).join("")}</select></div>
+    <div class="ca-campos"><div class="field"><label for="caPt">Pontos da prova</label><input type="number" id="caPt" min="0" step="100" value="${+a.pts || 0}"></div><div class="field"><label for="caPf">Pontos de presença</label><input type="number" id="caPf" min="0" step="100" value="${+a.ptsFreq || 0}"></div></div>
+    <label class="check"><input type="checkbox" id="caFq" ${a.freq ? "checked" : ""}><span>Vale presença: todas as equipes participam e ganham os pontos de presença pela % de jogadores que foram (QR Code)</span></label>
+    <p class="erro" id="caAtErro"></p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="caAtOk">Salvar</button>${id ? `<button type="button" class="btn btn-danger" id="caAtDel">Excluir</button>` : ""}</div>`, (m, fechar) => {
+    const q = s => m.querySelector(s);
+    q("#caTp").onchange = () => { const T = CA_TIPOS[q("#caTp").value]; q("#caTi").placeholder = T.nome; if(!id){ q("#caHr").value = T.hora; q("#caPt").value = T.pts; q("#caPf").value = T.ptsFreq; q("#caFq").checked = T.freq; } };
+    q("#caAtOk").onclick = async () => {
+      const er = q("#caAtErro"), n = { tipo: q("#caTp").value, titulo: q("#caTi").value.trim().slice(0, 50), data: q("#caDt").value, hora: q("#caHr").value, local: q("#caLo").value.trim().slice(0, 60), equipe: q("#caEq").value,
+        pts: Math.max(0, Math.round(+q("#caPt").value || 0)), ptsFreq: Math.max(0, Math.round(+q("#caPf").value || 0)), freq: q("#caFq").checked, notas: a.notas || {} };
+      er.textContent = "";
+      if(!n.data){ er.textContent = "Escolha a data."; return; }
+      const dw = caD(n.data).getDay();
+      if(n.tipo === "pg" && dw !== 5){ er.textContent = "O PG é na sexta-feira."; return; }
+      if((n.tipo === "ja" || n.tipo === "por") && dw !== 6){ er.textContent = (n.tipo === "ja" ? "O JA" : "O pôr do sol") + " é no sábado."; return; }
+      const cf = caConflito(n, id); if(cf){ er.textContent = cf; return; }
+      if(n.data < CA.doc.inicio || n.data > CA.doc.fim){ if(!(await confirmar("Fora do semestre", `Essa data fica fora do semestre (${caDataCurta(CA.doc.inicio)} a ${caDataCurta(CA.doc.fim)}). Salvar mesmo assim?`, "Salvar", "btn-main"))) return; }
+      const b = q("#caAtOk"); ocupado(b, true);
+      const nid = id || "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      try{ await DB.caAtualizar(CA.ig, { ["ativ." + nid]: n }); CA.doc.ativ[nid] = n; fechar(); aviso("Programação salva"); caDesenhar(); }catch(e){ er.textContent = erroMsg(e); ocupado(b, false); }
+    };
+    const del = q("#caAtDel"); if(del) del.onclick = async () => {
+      if(!(await confirmar("Excluir programação", `Excluir "${caTituloAtiv(a)}" de ${caDataCurta(a.data)}? Os pontos lançados e as presenças dela deixam de contar.`, "Excluir", "btn-danger"))) return;
+      try{ await DB.caAtualizar(CA.ig, {}, ["ativ." + id]); delete CA.doc.ativ[id]; fechar(); aviso("Programação excluída"); caDesenhar(); }catch(e){ aviso(erroMsg(e)); }
+    };
+  });
+}
+function caModalNotas(id){
+  const a = CA.doc.ativ[id], notas = a.notas || {}, T = CA_TIPOS[a.tipo] || CA_TIPOS.outro;
+  const sug = e => notas[e] != null ? +notas[e] : 0;
+  modal("Lançar pontos", `<p class="ca-m-dica"><b>${T.ic} ${esc(caTituloAtiv(a))}</b> · ${caDataCurta(a.data)}<br>${a.equipe ? `Equipe responsável: <b>${esc(CA.doc.equipes[a.equipe].nome)}</b> · a prova vale <b>${caN(a.pts)}</b>.` : `Vale até <b>${caN(a.pts)}</b>. Lance quanto cada equipe fez.`}${a.freq ? "<br>Os pontos de presença entram sozinhos pelo QR Code." : ""}</p>
+    ${CA_EQ.map(e => `<div class="field"><label for="caNt${e}">${esc(CA.doc.equipes[e].nome)}</label><input type="number" id="caNt${e}" min="0" step="100" value="${sug(e)}"></div>`).join("")}
+    ${a.equipe ? `<div class="btn-row uma"><button type="button" class="btn btn-ghost" id="caFeita">Prova feita: dar ${caN(a.pts)} à ${esc(CA.doc.equipes[a.equipe].nome)}</button></div>` : ""}
+    <p class="erro" id="caNtErro"></p><div class="btn-row uma"><button type="button" class="btn btn-main" id="caNtOk">Salvar pontos</button></div>`, (m, fechar) => {
+    const f = m.querySelector("#caFeita"); if(f) f.onclick = () => { m.querySelector("#caNt" + a.equipe).value = a.pts; };
+    m.querySelector("#caNtOk").onclick = async () => {
+      const n = {}; CA_EQ.forEach(e => { const v = Math.max(0, Math.round(+m.querySelector("#caNt" + e).value || 0)); if(v) n[e] = v; });
+      const b = m.querySelector("#caNtOk"); ocupado(b, true);
+      try{ await DB.caAtualizar(CA.ig, { ["ativ." + id + ".notas"]: n }); a.notas = n; fechar(); aviso("Pontos lançados"); caDesenhar(); }catch(e){ m.querySelector("#caNtErro").textContent = erroMsg(e); ocupado(b, false); }
+    };
+  });
+}
+async function caGerRecepcao(g){
+  let jog = []; try{ jog = await caJogadoresIgreja(CA.ig); }catch(e){}
+  const rec = CA.doc.recepcao || {};
+  g.innerHTML = `<section class="ca-card"><h3>Quem faz a recepção</h3><p class="ca-nota">Essas pessoas abrem a câmera em Casa Aberta › Recepção e leem o QR Code de quem chega. Você (master) também pode.</p>
+    ${Object.keys(rec).length ? `<ul class="ca-membros">${Object.entries(rec).map(([uid, nome]) => `<li><span class="ca-mn">${esc(nome)}</span><button type="button" class="ca-x" data-carecx="${esc(uid)}" aria-label="Tirar ${esc(nome)} da recepção">×</button></li>`).join("")}</ul>` : `<p class="ca-nota">Ninguém ainda.</p>`}
+    <div class="field"><label for="caRecNovo">Adicionar pessoa</label><select id="caRecNovo"><option value="">— escolher —</option>${jog.filter(u => !rec[u.id]).map(u => `<option value="${esc(u.id)}">${esc(u.nome)}</option>`).join("")}</select></div>
+    <div class="ca-row"><button type="button" class="ca-bt" id="caRecAdd">Adicionar à recepção</button></div></section>`;
+  const salvar = async r => { await DB.caAtualizar(CA.ig, { recepcao: r }); CA.doc.recepcao = r; caGerRecepcao(g); };
+  g.querySelector("#caRecAdd").onclick = async () => { const id = g.querySelector("#caRecNovo").value; if(!id) return; const u = jog.find(x => x.id === id); try{ await salvar(Object.assign({}, rec, { [id]: String(u.nome).slice(0, 40) })); aviso(u.nome + " agora faz a recepção"); }catch(e){ aviso(erroMsg(e)); } };
+  g.querySelectorAll("[data-carecx]").forEach(b => b.onclick = async () => { const r = Object.assign({}, rec); delete r[b.dataset.carecx]; try{ await salvar(r); }catch(e){ aviso(erroMsg(e)); } });
+}
+async function caGerQuizzes(g){
+  g.innerHTML = `<section class="ca-card"><p class="ca-nota">Carregando…</p></section>`;
+  const cont = await caConteudo(caQzCat, true); if(caGerAba !== "quizzes") return;
+  const ws = caSemanas(), hj = caDomingo(hoje());
+  g.innerHTML = `<div class="ca-chips">${["desejado", "anobiblico"].map(k => `<button type="button" data-caqc="${k}" class="${k === caQzCat ? "on" : ""}" style="--c:#4A46B8">${CA_CATS[k].nome}</button>`).join("")}</div>
+    <section class="ca-card"><h3>${CA_CATS[caQzCat].ic} ${CA_CATS[caQzCat].nome}</h3>
+      <p class="ca-nota">Um quiz por semana (domingo a sábado). As perguntas valem para todas as igrejas que têm a Casa Aberta. ${caQzCat === "anobiblico" ? "A leitura é de 1 capítulo por dia, de segunda a sexta, de Mateus a Apocalipse (260 capítulos em 52 semanas)." : "O livro tem 87 capítulos; a leitura sugerida de cada semana pode ser trocada."}</p>
+      ${caQzCat === "anobiblico" ? `<div class="ca-campos"><div class="field"><label for="caAbIni">Início do plano de leitura (segunda-feira)</label><input type="date" id="caAbIni" value="${esc(cont.inicio)}"></div></div><div class="ca-row"><button type="button" class="ca-bt2 ca-bt-sm" id="caAbSalva">Salvar início</button></div>` : ""}
+      <ul class="ca-ger-l">${ws.map(w => { const s = cont.semanas[w] || {}, n = (s.perguntas || []).length, lt = caQzCat === "anobiblico" ? caLeiturasAB(cont, w).map(x => x.ref).join(", ") : caLeituraDTN(cont, w);
+        return `<li class="${w === hj ? "hoje" : ""}"><div class="ca-ger-i"><b>Semana de ${caDataCurta(w)}${w === hj ? " (esta)" : ""}</b><span>${esc(lt || "—")}</span><div class="ca-ag-b"><em class="ca-tag ${n ? "ok" : ""}">${n ? n + " pergunta" + (n > 1 ? "s" : "") : "sem perguntas"}</em></div></div>
+          <div class="ca-ger-b"><button type="button" class="ca-bt2 ca-bt-sm" data-casem="${w}">${n ? "Editar" : "Cadastrar"}</button></div></li>`; }).join("")}</ul></section>`;
+  g.querySelectorAll("[data-caqc]").forEach(b => b.onclick = () => { caQzCat = b.dataset.caqc; caGerQuizzes(g); });
+  g.querySelectorAll("[data-casem]").forEach(b => b.onclick = () => caModalSemana(caQzCat, b.dataset.casem, () => caGerQuizzes(g)));
+  const abs = g.querySelector("#caAbSalva"); if(abs) abs.onclick = async () => {
+    const v = g.querySelector("#caAbIni").value; if(!v || caD(v).getDay() !== 1){ aviso("Escolha uma segunda-feira."); return; }
+    try{ await DB.caSalvarConteudo("anobiblico", { inicio: v }); cont.inicio = v; aviso("Início salvo"); caGerQuizzes(g); }catch(e){ aviso(erroMsg(e)); }
+  };
+}
+function caModalSemana(cat, sem, depois){
+  const cont = CA.cont[cat], s = cont.semanas[sem] || {}, pergs = (s.perguntas || []).map(p => ({ p: p.p, o: (p.o || []).concat(["", "", "", ""]).slice(0, 4), c: +p.c || 0 }));
+  if(!pergs.length) pergs.push({ p: "", o: ["", "", "", ""], c: 0 });
+  modal(`${CA_CATS[cat].nome} · semana de ${caDataCurta(sem)}`, `
+    ${cat === "desejado" ? `<div class="field"><label for="caLeit">Leitura da semana</label><input type="text" id="caLeit" maxlength="80" value="${esc(s.leitura || "")}" placeholder="${esc(caLeituraDTN({ semanas: {} }, sem))}"></div>` : `<p class="ca-m-dica">Leitura: ${esc(caLeiturasAB(cont, sem).map(x => x.ref).join(", ") || "—")}</p>`}
+    <div id="caPergs"></div><div class="btn-row uma"><button type="button" class="btn btn-ghost" id="caMaisP">+ Pergunta</button></div>
+    <p class="ca-m-dica">Marque a bolinha da resposta certa. Pode deixar a C e a D vazias para perguntas de 2 opções. Máximo de 15 perguntas.</p>
+    <p class="erro" id="caSemErro"></p><div class="btn-row uma"><button type="button" class="btn btn-main" id="caSemOk">Salvar a semana</button></div>`, (m, fechar) => {
+    const box = m.querySelector("#caPergs");
+    const ler = () => box.querySelectorAll(".ca-pq").forEach((el, i) => { pergs[i] = { p: el.querySelector("textarea").value, o: [...el.querySelectorAll("input[type=text]")].map(x => x.value), c: +((el.querySelector("input[type=radio]:checked") || {}).value || 0) }; });
+    const pinta = () => { box.innerHTML = pergs.map((p, i) => `<fieldset class="ca-pq"><legend>Pergunta ${i + 1}${pergs.length > 1 ? ` <button type="button" class="ca-x" data-capx="${i}" aria-label="Apagar a pergunta ${i + 1}">×</button>` : ""}</legend>
+        <textarea rows="2" maxlength="220" aria-label="Texto da pergunta ${i + 1}" placeholder="Escreva a pergunta">${esc(p.p)}</textarea>
+        ${p.o.map((o, k) => `<div class="ca-op"><input type="radio" name="caC${i}" value="${k}" ${p.c === k ? "checked" : ""} aria-label="${LETRAS[k]} é a certa"><b>${LETRAS[k]}</b><input type="text" maxlength="120" value="${esc(o)}" aria-label="Alternativa ${LETRAS[k]}" placeholder="Alternativa ${LETRAS[k]}${k > 1 ? " (opcional)" : ""}"></div>`).join("")}</fieldset>`).join("");
+      box.querySelectorAll("[data-capx]").forEach(b => b.onclick = () => { ler(); pergs.splice(+b.dataset.capx, 1); pinta(); }); };
+    pinta();
+    m.querySelector("#caMaisP").onclick = () => { ler(); if(pergs.length >= 15){ aviso("Máximo de 15 perguntas."); return; } pergs.push({ p: "", o: ["", "", "", ""], c: 0 }); pinta(); };
+    m.querySelector("#caSemOk").onclick = async () => {
+      ler(); const er = m.querySelector("#caSemErro"); er.textContent = "";
+      const lim = pergs.filter(p => p.p.trim() || p.o.some(o => o.trim()));
+      for(let i = 0; i < lim.length; i++){ const p = lim[i];
+        if(!p.p.trim()){ er.textContent = `Pergunta ${i + 1}: falta o texto.`; return; }
+        if(!p.o[0].trim() || !p.o[1].trim()){ er.textContent = `Pergunta ${i + 1}: preencha pelo menos A e B.`; return; }
+        if(!String(p.o[p.c] || "").trim()){ er.textContent = `Pergunta ${i + 1}: a resposta marcada como certa está vazia.`; return; } }
+      const dados = { perguntas: lim.map(p => ({ p: p.p.trim(), o: p.o.map(o => o.trim()), c: p.c })) };
+      if(cat === "desejado") dados.leitura = m.querySelector("#caLeit").value.trim();
+      const b = m.querySelector("#caSemOk"); ocupado(b, true);
+      try{ await DB.caSalvarSemana(cat, sem, dados); cont.semanas[sem] = dados; fechar(); aviso("Semana salva"); if(depois) depois(); }catch(e){ er.textContent = erroMsg(e); ocupado(b, false); }
+    };
+  });
+}
+function caGerSemestre(g){
+  const d = CA.doc;
+  g.innerHTML = `<section class="ca-card"><h3>Semestre</h3><div class="ca-campos"><div class="field"><label for="caIni">Começa em</label><input type="date" id="caIni" value="${esc(d.inicio)}"></div><div class="field"><label for="caFim">Termina em</label><input type="date" id="caFim" value="${esc(d.fim)}"></div></div>
+    <p class="ca-nota">Os quizzes da Lição Jovem contam a partir do início; as semanas dos outros quizzes seguem estas datas.</p><p class="erro" id="caSmErro"></p>
+    <div class="ca-row"><button type="button" class="ca-bt" id="caSmOk">Salvar semestre</button></div></section>`;
+  g.querySelector("#caSmOk").onclick = async () => {
+    const i = g.querySelector("#caIni").value, f = g.querySelector("#caFim").value, er = g.querySelector("#caSmErro");
+    if(!i || !f || f <= i){ er.textContent = "Confira as datas: o fim vem depois do início."; return; }
+    try{ await DB.caAtualizar(CA.ig, { inicio: i, fim: f }); await caCarregar(true); aviso("Semestre salvo"); caDesenhar(); }catch(e){ er.textContent = erroMsg(e); }
+  };
+}
+
+/* ---------- master: ligar o projeto na igreja (Admin › Igrejas) ---------- */
+function htmlProjetosMaster(g){
+  const on = !!(g.projetos && g.projetos.casaAberta);
+  return `<section class="panel larga"><h3 class="h3">Projetos da igreja</h3>
+    <label class="check"><input type="checkbox" id="pjCasa" ${on ? "checked" : ""}><span><b>Casa Aberta</b>: equipes, provas, presença por QR Code e quizzes do semestre. O ícone aparece no Início de quem é desta igreja.</span></label>
+    <div class="btn-row"><button class="btn btn-main" id="pjSalvar">Salvar projetos</button>${on ? `<button class="btn btn-ghost" id="pjAbrir">Abrir a Casa Aberta</button>` : ""}</div></section>`;
+}
+function ligarProjetosMaster(c, g, recarregar){
+  const s = c.querySelector("#pjSalvar"); if(!s) return;
+  s.onclick = async () => { ocupado(s, true);
+    try{ const projetos = Object.assign({}, g.projetos || {}, { casaAberta: c.querySelector("#pjCasa").checked }); await DB.salvarIgreja(g.id, { projetos }); g.projetos = projetos; if(IGREJA && IGREJA.id === g.id) IGREJA.projetos = projetos; aviso(projetos.casaAberta ? "Casa Aberta ligada nesta igreja" : "Casa Aberta desligada"); recarregar(); }
+    catch(e){ aviso(erroMsg(e)); ocupado(s, false); } };
+  const ab = c.querySelector("#pjAbrir"); if(ab) ab.onclick = () => { caIgOutra = g.id; CA = null; caAba = "placar"; nav("casa"); };
+}
+
 DB.onAuth(async u => {
   usuario = u;
   try{
@@ -26665,6 +27579,17 @@ salas:S('sa',lg('saA','#9BEA7E','#3FAE55')+lg('saB','#FF9ACB','#E43F86')+lg('saC
 })();
 (function(){
 const g=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+window.ICN2.casa=`<svg viewBox="0 0 64 64"><defs>${g('caR','#5EDCFF','#1F86D6')}${g('caW','#FFF8EA','#FFDDB0')}${g('caL','#FFF6C2','#FFC23D')}${g('caP','#C98A5A','#7A4626')}${g('caH','#FF8FA3','#E2384A')}${g('caJ','#9BEBFF','#3DB8F0')}<linearGradient id="caBR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <ellipse cx="32" cy="59" rx="23" ry="2.6" fill="#1B1550" opacity=".25"/>
+ <path d="M24 57h17l8 3H17z" fill="#FFE58A" opacity=".55"/>
+ <rect x="12" y="30" width="40" height="26" rx="3" fill="url(#caW)"/>
+ <path d="M7 33.5 32 16l25 17.5a2.6 2.6 0 0 1-3 4.2L32 22.4 10 37.7a2.6 2.6 0 0 1-3-4.2z" fill="url(#caR)"/>
+ <path d="M14 31.5 30.5 20" fill="none" stroke="url(#caBR)" stroke-width="2.6" stroke-linecap="round"/>
+ <rect x="26" y="37" width="12" height="19" rx="1.6" fill="url(#caL)"/>
+ <path d="M26 37l-7 2.6v18.6l7-2.2z" fill="url(#caP)"/><circle cx="21.6" cy="48" r="1" fill="#FFD86B"/>
+ <rect x="42" y="38" width="7" height="7" rx="1.4" fill="url(#caJ)"/><path d="M45.5 38v7M42 41.5h7" stroke="#fff" stroke-width="1" opacity=".7"/>
+ <path d="M32 15.5c-6.4-4.2-8.6-7.6-7.3-10.6 1.2-2.7 5-2.9 7.3-.2 2.3-2.7 6.1-2.5 7.3.2 1.3 3-.9 6.4-7.3 10.6z" fill="url(#caH)"/>
+ <path d="M27.6 5.6c-.9.6-1.2 1.6-.9 2.6" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".8"/></svg>`;
 window.ICN2.copa=`<svg viewBox="0 0 64 64"><defs>${g('cpG','#FFE58A','#F5A623')}${g('cpH','#FFC94D','#C97C08')}${g('cpR','#FF8A7A','#D9283C')}${g('cpB','#5EDCFF','#1FA3EC')}<linearGradient id="cpBR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
  <ellipse cx="32" cy="60" rx="15" ry="2.5" fill="#1B1550" opacity=".25"/>
  <path d="M14 9h36c0 15-6 25-18 27C20 34 14 24 14 9z" fill="url(#cpG)"/>
@@ -26682,7 +27607,7 @@ window.ICN2.copa=`<svg viewBox="0 0 64 64"><defs>${g('cpG','#FFE58A','#F5A623')}
   const ALVOS=[['#nav button[data-tab="inicio"] .ic','inicio','2'],['#nav button[data-tab="ranking"] .ic','ranking','2'],['#nav button[data-tab="estudar"] .ic','licao','2'],
     ['#nav button[data-tab="album"] .ic','album','2'],['#nav button[data-tab="mural"] .ic','mural','2'],
     ['.v3-copa-ic','copa','1'],['.bau-ic','bau','1'],['.v3-sq-ic','superquiz','1'],['.v3-des-ic','desafios','1'],
-    ['.v2-tiles .t-missoes .v2-ic','missoes','1'],['.v2-tiles .t-loja .v2-ic','loja','1'],['.v2-tiles .t-jogos .v2-ic','jogos','1'],['.v2-tiles .t-salas .v2-ic','salas','1']];
+    ['.v2-tiles .t-missoes .v2-ic','missoes','1'],['.v2-tiles .t-loja .v2-ic','loja','1'],['.v2-tiles .t-jogos .v2-ic','jogos','1'],['.v2-tiles .t-salas .v2-ic','salas','1'],['.v2-tiles .t-casa .v2-ic','casa','1']];
   function aplicar(){ if(!window.ICN2) return;
     ALVOS.forEach(([q,k,rd])=>document.querySelectorAll(q).forEach(e=>{ if(e.querySelector('svg[data-icn="'+k+'"]')) return;
       e.innerHTML=ICN2[k]; e.classList.add('icn'); const s=e.querySelector('svg'); s.setAttribute('data-icn',k); s.setAttribute('data-rd',rd); s.setAttribute('aria-hidden','true'); })); }
@@ -26936,6 +27861,12 @@ async function sqVerPerguntas(x){
       var b = el('button', 't-' + x[0]); b.type = 'button';
       b.appendChild(el('span', 'v2-ic', svg(x[0]))); b.appendChild(el('span', 'v2-lb', x[1]));
       b.addEventListener('click', function(){ tocarNav(x[0]); }); t.appendChild(b);
+      if(x[0] === 'missoes' && typeof window.caAtivo === 'function' && window.caAtivo()){
+        var ca = el('button', 't-casa'); ca.type = 'button';
+        ca.appendChild(el('span', 'v2-ic', '')); ca.appendChild(el('span', 'v2-lb', 'Casa Aberta'));
+        ca.addEventListener('click', function(){ if(typeof window.tocar === 'function') try{ tocar('toque'); }catch(e){} window.caIgOutra = null; if(typeof window.nav === 'function') window.nav('casa'); });
+        t.appendChild(ca); t.classList.add('cinco');
+      }
     });
     if(jogos) t.appendChild(viraAtalho(jogos, 't-jogos', 'jogos', 'Jogos'));
     var sl = el('button', 't-salas'); sl.type = 'button';
@@ -26964,7 +27895,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', casa:'Casa Aberta', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
