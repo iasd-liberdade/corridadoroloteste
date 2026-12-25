@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261225.164015">
+<meta name="versao" content="20261225.220447">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7837,6 +7837,114 @@ html body .ca .ca-card small,html body .ca .ca-card .ca-pl-n small,html body .ca
 html body .ca .ca-card.ca-eqcard small,html body .ca .ca-card.ca-eqcard p,html body .ca .ca-card.ca-eqcard b,html body .ca .ca-card.ca-eqcard h3{color:#FFFFFF !important;opacity:1 !important}
 html body .ca .ca-card span{opacity:1}
 html body .ca .ca-ic{display:grid !important;place-items:center;width:40px;height:40px;font:400 22px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif !important;color:#221E5C}
+/* ===== casca: no celular fica como antes; no notebook vira sistema com menu lateral ===== */
+.ca-side-top,.ca-side-eq,.ca-mhead,.ca-ab-ic,.ca-so-desk{display:none}
+.ca-g>.ca-card+.ca-card{margin-top:0}
+.ca-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ca-cinza{font:600 13px/1.3 "Barlow",sans-serif;color:#5A5080}
+html body .result-area.ca.ca-desk{max-width:1440px !important;width:calc(100% - 48px) !important;margin:0 auto;padding-top:20px}
+.ca-desk .ca-cel{display:none}
+.ca-desk .ca-shell{display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;align-items:start}
+.ca-desk .ca-side{position:sticky;top:92px;background:rgba(22,18,78,.78);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(10,6,40,.35)}
+.ca-desk .ca-side-top{display:flex;gap:10px;align-items:center;padding:2px 4px 14px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:12px}
+.ca-side-ic{flex:none;width:46px;height:46px;display:grid;place-items:center}
+.ca-side-ic svg{width:46px;height:46px}
+html body .ca-side-top b{display:block;font:900 18px/1.1 "Barlow",sans-serif;color:#FFFFFF !important}
+html body .ca-side-top small{display:block;font:700 12.5px/1.3 "Barlow",sans-serif;color:#DDDAFF !important;margin-top:3px}
+.ca-desk .ca-side-eq{display:block;background:var(--c);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+html body .ca-side-eq small{display:block;font:900 11px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#FFFFFF !important;opacity:.95}
+html body .ca-side-eq b{display:block;font:900 16px/1.2 "Barlow",sans-serif;color:#FFFFFF !important;margin:4px 0 2px}
+html body .ca-side-eq span{display:block;font:700 13px/1.3 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-desk .ca-abas{flex-direction:column;overflow:visible;padding:0;margin:0;gap:4px}
+html body .ca-desk .ca-abas button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:11px 12px;font:800 15px/1.1 "Barlow",sans-serif;color:#FFFFFF !important;box-shadow:none}
+html body .ca-desk .ca-abas button:hover{background:rgba(255,255,255,.12)}
+html body .ca-desk .ca-abas button.on{background:#FFFFFF;color:#221E5C !important;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ca-desk .ca-ab-ic{display:grid;place-items:center;width:22px;height:22px;flex:none}
+.ca-desk .ca-mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 16px}
+html body .ca-mhead small{display:block;font:900 12px/1 "Barlow",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#DDDAFF !important}
+html body .ca-mhead h2{margin:6px 0 4px;font:900 32px/1.1 "Barlow",sans-serif;color:#FFFFFF !important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html body .ca-mhead p{margin:0;font:600 15px/1.35 "Barlow",sans-serif;color:#ECEAFF !important}
+html body .ca-mhead .ca-atual{flex:none;background:#FFFFFF}
+.ca-desk .ca-so-desk{display:block}
+.ca-desk .ca-g{display:grid;gap:16px;align-items:start;margin-bottom:16px}
+.ca-desk .ca-g>.ca-card{margin:0}
+.ca-desk .ca-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ca-desk .ca-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ca-desk .ca-g-pl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.ca-desk .ca-g-qr{grid-template-columns:minmax(320px,440px) minmax(0,1fr)}
+.ca-desk .ca-chips{flex-wrap:wrap;overflow:visible}
+/* placar: cartões das equipes */
+.ca-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+html body .ca-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#FFFBF0;color:#221E5C !important;border:0;border-top:6px solid var(--c);border-radius:18px;padding:14px 16px 16px;box-shadow:0 4px 0 #D9C49A,0 8px 18px rgba(20,10,60,.18);cursor:pointer;min-height:0;margin:0;font-family:inherit}
+html body .ca-kpi:hover{transform:translateY(-2px)}
+.ca-kpi-pos{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#FFFFFF !important;display:grid;place-items:center;font:900 14px/1 "Barlow",sans-serif}
+html body .ca-kpi small{font:700 12.5px/1.3 "Barlow",sans-serif;color:#4A4270 !important;padding-right:40px}
+.ca-kpi b{font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C}
+.ca-kpi strong{font:900 34px/1.05 "Barlow",sans-serif;color:#221E5C;margin-top:6px}
+.ca-kpi-bar{display:block;width:100%;height:8px;border-radius:8px;background:#E9DEC6;margin-top:8px;overflow:hidden}
+.ca-kpi-bar i{display:block;height:100%;background:var(--c);border-radius:8px}
+/* tabelas */
+.ca-tabwrap{overflow-x:auto;margin:0 -4px}
+.ca-tab{width:100%;border-collapse:separate;border-spacing:0;font-family:"Barlow",sans-serif}
+.ca-tab thead th{text-align:left;font:900 12px/1.2 "Barlow",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#4A4270;padding:10px;border-bottom:2px solid #E1CFA8;white-space:nowrap}
+.ca-tab td,.ca-tab tbody th{padding:11px 10px;border-bottom:1px solid #EEE2C8;font:600 14px/1.3 "Barlow",sans-serif;color:#221E5C;text-align:left;vertical-align:middle}
+.ca-tab tbody th{font-weight:900;white-space:nowrap}
+.ca-tab tbody tr:hover td,.ca-tab tbody tr:hover th{background:#F7F0E0}
+.ca-tab:not(.ca-tab-ag):not(.ca-tab-ger) td,.ca-tab:not(.ca-tab-ag):not(.ca-tab-ger) thead th:not(:first-child){text-align:right}
+.ca-tab td.tot{font-weight:900;font-size:16px}
+.ca-tab .ca-dot{margin-right:8px;vertical-align:-1px}
+.ca-tab td b{display:block;font:900 14.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+.ca-tab td b+span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin-top:2px}
+.ca-tab-ag tr.prox td{background:#F1EFFF}
+.ca-tab-ag tr.prox td:first-child{box-shadow:inset 4px 0 0 #4A46B8}
+.ca-tab .ca-ag-fr{margin:0}
+.ca-td-d{white-space:nowrap}
+.ca-td-ac{white-space:nowrap;text-align:right !important}
+.ca-td-ac .ca-bt,.ca-td-ac .ca-bt2{margin-left:6px !important}
+.ca-lan{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:8px;background:var(--c);color:#FFFFFF !important;font:800 12px/1.35 "Barlow",sans-serif;white-space:nowrap}
+/* próximas programações */
+.ca-mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-mini li{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E6D6B4;border-radius:12px;padding:8px 10px}
+.ca-mini-d{flex:none;width:46px;padding:5px 0;border-radius:10px;background:#2E2A7A;color:#E4E2FF !important;text-align:center;font:800 11px/1.1 "Barlow",sans-serif;text-transform:uppercase}
+.ca-mini-d b{display:block;font:900 18px/1 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-mini li>div{flex:1;min-width:0}
+.ca-mini li>div b{display:block;font:900 14px/1.2 "Barlow",sans-serif;color:#221E5C}
+.ca-mini li>div span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770}
+/* equipe: grade */
+.ca-desk .ca-eqgrid{columns:2;column-gap:16px}
+.ca-desk .ca-eqgrid>.ca-card{break-inside:avoid;margin:0 0 16px;display:block}
+.ca-desk .ca-eqgrid>.ca-eqcard,.ca-desk .ca-eqgrid>.ca-aviso{column-span:all}
+.ca-desk .ca-membros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ca-desk .ca-ger-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ca-desk .ca-qr-box{width:280px}
+/* o tema do jogo pinta tabelas de cinza com letra clara: aqui dentro do cartão creme elas ficam claras com letra escura */
+html body .ca .ca-tab,html body .ca .ca-tab thead,html body .ca .ca-tab tbody,html body .ca .ca-tab tr{background:transparent !important}
+html body .ca .ca-tab thead th{background:transparent !important;color:#4A4270 !important;white-space:normal;padding:8px;font-size:11.5px;line-height:1.15;vertical-align:bottom}
+html body .ca .ca-tab td,html body .ca .ca-tab tbody th{background:transparent !important;color:#221E5C !important;opacity:1 !important;padding:10px 8px}
+html body .ca .ca-tab tbody tr:hover td,html body .ca .ca-tab tbody tr:hover th{background:#F7F0E0 !important}
+html body .ca .ca-tab-ag tr.prox td{background:#F1EFFF !important}
+html body .ca .ca-tab td b{color:#221E5C !important}
+html body .ca .ca-tab td b+span{color:#3F3770 !important}
+html body .ca .ca-tab .ca-eq,html body .ca .ca-tab .ca-lan,html body .ca .ca-tab .ca-ag-fr span,html body .ca .ca-tab .ca-tag.ok,html body .ca .ca-tab .ca-tag.prox{color:#FFFFFF !important}
+html body .ca .ca-tab .ca-tag{color:#3B2E14 !important}
+html body .ca .ca-tab .ca-cinza{color:#5A5080 !important}
+.ca-card .ca-td-ac .ca-bt,.ca-card .ca-td-ac .ca-bt2{width:auto;margin-top:0}
+html body .ca-kpi small{padding-right:48px}
+@media (max-width:1399px){
+  .ca-desk .ca-g-pl{grid-template-columns:minmax(0,1fr)}
+  .ca-desk .ca-g-pl .ca-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1199px){
+  .ca-desk .ca-shell{grid-template-columns:220px minmax(0,1fr);gap:18px}
+  .ca-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ca-desk .ca-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ca-desk .ca-membros,.ca-desk .ca-ger-l{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1199px){
+  .ca-td-ac{white-space:normal}
+  html body .ca .ca-td-ac .ca-bt,html body .ca .ca-td-ac .ca-bt2{display:flex;width:100%;margin:0 0 6px !important}
+}
+@media (max-width:1199px){ html body .ca .ca-td-ac .ca-bt-sm{padding:6px 8px;font-size:12.5px} .ca-tab-ger .ca-td-ac{width:96px} }
 
 </style>
 <style id="css-biblia">
@@ -9942,6 +10050,22 @@ const CA_DTN_CAPS = 87;            // capítulos de "O Desejado de Todas as Naç
 const CA_QR_PREFIXO = "CASA";
 let CA = null, caAba = "placar", caIgOutra = null, caEqVer = "", caAgFiltro = "", caGerAba = "equipes", caQzCat = "licao", caRecAtiv = "", CA_JOG = null;
 
+/* notebook/computador: tela larga, layout de sistema (menu lateral, tabelas, colunas) */
+const caDesk = () => window.matchMedia("(min-width: 1024px)").matches;
+let CA_DESK_ULT = false;
+window.addEventListener("resize", () => { clearTimeout(window._caRz); window._caRz = setTimeout(() => {
+  if(typeof tabAtual === "undefined" || tabAtual !== "casa" || !CA || !CA.doc || caJogo || caCam || document.querySelector(".modal-bg")) return;
+  if(caDesk() !== CA_DESK_ULT) caDesenhar(); }, 200); });
+const _caSvg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CA_ICONES = {
+  placar: _caSvg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  equipe: _caSvg('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>'),
+  agenda: _caSvg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>'),
+  quizzes: _caSvg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"/><path d="M12 17h.01"/>'),
+  qr: _caSvg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/>'),
+  recepcao: _caSvg('<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/>'),
+  gerenciar: _caSvg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
+};
 Object.defineProperty(window, "caIgOutra", { configurable: true, get: () => caIgOutra, set: v => { caIgOutra = v; } });
 function caAtivo(){ return !!(IGREJA && IGREJA.projetos && IGREJA.projetos.casaAberta); }
 function caIgreja(){ return caIgOutra || minhaIgreja(); }
@@ -10092,13 +10216,26 @@ function caDesenhar(){
   const abas = caAbas(); if(!abas.some(a => a[0] === caAba)) caAba = "placar";
   const minha = caEquipeDe(usuario.uid);
   const sub = minha ? `Você está na ${esc(d.equipes[minha].nome)}${caSouLider() && d.lideres[usuario.uid] === minha ? " · você é o líder" : ""}` : "Equipes, provas, presença e quizzes do semestre";
-  app.innerHTML = `<div class="result-area ca">${botaoVoltar("caVolta", outra ? "as igrejas" : "o Início")}
-    ${cabPagina("Projeto", esc(caSemestreNome(d)) + (outra ? " · " + esc(caIgOutra) : ""), "Casa Aberta", sub)}
-    <nav class="ca-abas" role="tablist" aria-label="Casa Aberta">${abas.map(([k, t]) => `<button type="button" role="tab" data-caaba="${k}" class="${k === caAba ? "on" : ""}" aria-selected="${k === caAba}">${t}</button>`).join("")}</nav>
-    <div id="caCorpo"></div></div>`;
+  const tit = (abas.find(a => a[0] === caAba) || abas[0])[1];
+  const pos = minha ? CA_EQ.map(e => [e, caPontos(e).total]).sort((a, b) => b[1] - a[1]).findIndex(x => x[0] === minha) + 1 : 0;
+  CA_DESK_ULT = caDesk();
+  app.innerHTML = `<div class="result-area ca ${CA_DESK_ULT ? "ca-desk" : ""}">${botaoVoltar("caVolta", outra ? "as igrejas" : "o Início")}
+    <div class="ca-cel">${cabPagina("Projeto", esc(caSemestreNome(d)) + (outra ? " · " + esc(caIgOutra) : ""), "Casa Aberta", sub)}</div>
+    <div class="ca-shell">
+      <aside class="ca-side" aria-label="Menu da Casa Aberta">
+        <div class="ca-side-top"><span class="ca-side-ic" aria-hidden="true">${caIcone()}</span><div><b>Casa Aberta</b><small>${esc(caSemestreNome(d))}${outra ? " · " + esc(caIgOutra) : ""}</small></div></div>
+        ${minha ? `<div class="ca-side-eq" style="--c:${esc(d.equipes[minha].cor)}"><small>Sua equipe</small><b>${esc(d.equipes[minha].nome)}</b><span>${pos}º lugar · ${caN(caPontos(minha).total)} pontos</span></div>` : ""}
+        <nav class="ca-abas" role="tablist" aria-label="Casa Aberta">${abas.map(([k, t]) => `<button type="button" role="tab" data-caaba="${k}" class="${k === caAba ? "on" : ""}" aria-selected="${k === caAba}"><span class="ca-ab-ic" aria-hidden="true">${CA_ICONES[k] || ""}</span><span>${t}</span></button>`).join("")}</nav>
+      </aside>
+      <main class="ca-main">
+        <header class="ca-mhead"><div><small>Casa Aberta</small><h2>${tit}</h2><p>${sub}</p></div><button type="button" class="ca-bt2 ca-bt-sm ca-atual" id="caAtualiza" title="Buscar os dados mais recentes">↻ Atualizar</button></header>
+        <div id="caCorpo"></div>
+      </main>
+    </div></div>`;
+  $("caAtualiza").onclick = async () => { const b = $("caAtualiza"); ocupado(b, true); await caRecarregar(); };
   $("caVolta").onclick = caVoltar;
   app.querySelectorAll("[data-caaba]").forEach(b => b.onclick = () => { tocar("toque"); caAba = b.dataset.caaba; caDesenhar(); });
-  const on = app.querySelector(".ca-abas .on"); if(on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  const on = app.querySelector(".ca-abas .on"); if(on && on.scrollIntoView && !CA_DESK_ULT) on.scrollIntoView({ block: "nearest", inline: "center" });
   const corpo = $("caCorpo");
   ({ placar: caPlacar, equipe: caEquipe, agenda: caAgenda, quizzes: caQuizzes, qr: caMeuQR, recepcao: caRecepcao, gerenciar: caGerenciar }[caAba] || caPlacar)(corpo);
 }
@@ -10125,6 +10262,24 @@ function caPlacar(c){
       <li><b>Quizzes:</b> vale a média diária de cada jogador: os pontos dele no semestre divididos pelos dias que já passaram. Dia sem jogar conta como zero. A equipe fica com a média dos seus jogadores na Lição Jovem, no Desejado de Todas as Nações e no Ano Bíblico.</li>
       <li><b>Gincana geral:</b> no fim do semestre, com muitos pontos em jogo.</li></ul></section>`;
   c.querySelectorAll("[data-capl]").forEach(b => b.onclick = () => { const det = b.nextElementSibling, ab = det.hidden; det.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); });
+  if(caDesk()) caPlacarDesk(c, linhas);
+}
+/* notebook: 4 cartões de equipe, tabela com a composição dos pontos e as próximas programações ao lado */
+function caPlacarDesk(c, linhas){
+  const hj = hoje(), prox = caAtivLista().filter(a => a.data >= hj).slice(0, 6), maior = Math.max(1, ...linhas.map(x => x.total));
+  const regras = c.querySelector(".ca-regras").closest(".ca-card").outerHTML;
+  c.innerHTML = `<div class="ca-kpis">${linhas.map((x, i) => { const q = CA.doc.equipes[x.e]; return `<button type="button" class="ca-kpi" style="--c:${esc(q.cor)}" data-cavereq="${x.e}" title="Ver a ${esc(q.nome)}">
+      <span class="ca-kpi-pos">${i + 1}º</span><small>${x.n} jogador${x.n === 1 ? "" : "es"}${q.liderNome ? " · líder " + esc(q.liderNome.split(" ")[0]) : ""}</small><b>${esc(q.nome)}</b>
+      <strong>${caN(x.total)}</strong><span class="ca-kpi-bar"><i style="width:${Math.round(x.total / maior * 100)}%"></i></span></button>`; }).join("")}</div>
+    <div class="ca-g ca-g-pl">
+      <section class="ca-card"><div class="ca-cab"><h3>Composição dos pontos</h3><span class="ca-tag">quizzes: média diária por jogador</span></div>
+        <div class="ca-tabwrap"><table class="ca-tab"><thead><tr><th scope="col">Equipe</th><th scope="col">Provas</th><th scope="col">Frequência</th>${Object.keys(CA_CATS).map(k => `<th scope="col">${esc(CA_CATS[k].nome.replace(" de Todas as Nações", ""))}</th>`).join("")}<th scope="col">Total</th></tr></thead>
+        <tbody>${linhas.map((x, i) => { const q = CA.doc.equipes[x.e]; return `<tr><th scope="row"><span class="ca-dot" style="--c:${esc(q.cor)}" aria-hidden="true"></span>${i + 1}º ${esc(q.nome)}</th><td>${caN(x.real)}</td><td>${caN(x.freq)}</td>${Object.keys(CA_CATS).map(k => `<td>${caN(x.quiz[k])}</td>`).join("")}<td class="tot">${caN(x.total)}</td></tr>`; }).join("")}</tbody></table></div></section>
+      <section class="ca-card"><h3>Próximas programações</h3>${prox.length ? `<ul class="ca-mini">${prox.map(a => { const d = caD(a.data); return `<li><span class="ca-mini-d"><b>${d.getDate()}</b>${CA_MES[d.getMonth()].slice(0, 3)}</span><div><b>${(CA_TIPOS[a.tipo] || CA_TIPOS.outro).ic} ${esc(caTituloAtiv(a))}</b><span>${CA_DSEM[d.getDay()]}${a.hora ? " · " + caHora(a.hora) : ""}${a.local ? " · " + esc(a.local) : ""}</span></div>${caEqBadge(a.equipe)}</li>`; }).join("")}</ul>` : `<p class="ca-nota">Nada marcado daqui para frente.</p>`}
+        <div class="ca-row"><button type="button" class="ca-bt2 ca-bt-sm" id="caVerAg">Ver a agenda completa</button></div></section>
+    </div>${regras}`;
+  c.querySelectorAll("[data-cavereq]").forEach(b => b.onclick = () => { caEqVer = b.dataset.cavereq; caAba = "equipe"; caDesenhar(); });
+  c.querySelector("#caVerAg").onclick = () => { caAba = "agenda"; caDesenhar(); };
 }
 
 /* ---------- Equipe ---------- */
@@ -10136,11 +10291,11 @@ function caEquipe(c){
   const provas = caAtivLista().filter(a => a.equipe === e);
   const gerais = caAtivLista().filter(a => a.freq && caTemPresenca(a));
   c.innerHTML = `<div class="ca-chips" role="tablist" aria-label="Equipes">${CA_EQ.map(k => `<button type="button" data-caeq="${k}" class="${k === e ? "on" : ""}" style="--c:${esc(CA.doc.equipes[k].cor)}" aria-selected="${k === e}">${esc(CA.doc.equipes[k].nome)}</button>`).join("")}</div>
-    ${!minha && !caSouMaster() ? `<section class="ca-card ca-aviso"><p>Você ainda não está em uma equipe. O líder de uma das equipes pode te colocar na equipe dele.</p></section>` : ""}
+    <div class="ca-eqgrid">${!minha && !caSouMaster() ? `<section class="ca-card ca-aviso"><p>Você ainda não está em uma equipe. O líder de uma das equipes pode te colocar na equipe dele.</p></section>` : ""}
     <section class="ca-card ca-eqcard" style="--c:${esc(q.cor)}">
       <div class="ca-eqtopo"><div><small>Equipe</small><h3>${esc(q.nome)}</h3><p>Líder: <b>${q.liderNome ? esc(q.liderNome) : "a definir"}</b></p></div><div class="ca-eqpts"><b>${caN(pts.total)}</b><small>pontos</small></div></div>
     </section>
-    <section class="ca-card"><div class="ca-cab"><h3>Jogadores (${ms.length})</h3>${pode ? `<button type="button" class="ca-bt ca-bt-sm" id="caAdd">+ Adicionar</button>` : ""}</div>
+    <section class="ca-card ca-jog"><div class="ca-cab"><h3>Jogadores (${ms.length})</h3>${pode ? `<button type="button" class="ca-bt ca-bt-sm" id="caAdd">+ Adicionar</button>` : ""}</div>
       ${ms.length ? `<ul class="ca-membros">${ms.map(x => `<li><span class="ca-av">${avatarSVG(personagemDe(x.profeta, x.nivel), null, x.nivel)}</span><span class="ca-mn">${esc(x.nome)}${CA.doc.lideres[x.id] === e ? ` <em class="ca-tag">líder</em>` : ""}${x.id === usuario.uid ? ` <em class="ca-tag voce">você</em>` : ""}</span>${pode && CA.doc.lideres[x.id] !== e ? `<button type="button" class="ca-x" data-catira="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} da equipe">×</button>` : ""}</li>`).join("")}</ul>`
         : `<p class="ca-nota">Nenhum jogador ainda.${pode ? " Toque em + Adicionar." : ""}</p>`}</section>
     <section class="ca-card"><h3>Provas da equipe</h3>
@@ -10151,7 +10306,7 @@ function caEquipe(c){
     <section class="ca-card"><h3>Pontos da equipe</h3><dl class="ca-dl">
       <div><dt>Provas feitas</dt><dd>${caN(pts.real)}</dd></div><div><dt>Frequência</dt><dd>${caN(pts.freq)}</dd></div>
       ${Object.keys(CA_CATS).map(k => `<div><dt>Quiz ${esc(CA_CATS[k].nome)}</dt><dd>${caN(pts.quiz[k])}</dd></div>`).join("")}
-      <div class="tot"><dt>Total</dt><dd>${caN(pts.total)}</dd></div></dl></section>`;
+      <div class="tot"><dt>Total</dt><dd>${caN(pts.total)}</dd></div></dl></section></div>`;
   c.querySelectorAll("[data-caeq]").forEach(b => b.onclick = () => { caEqVer = b.dataset.caeq; tocar("toque"); caEquipe(c); });
   const add = c.querySelector("#caAdd"); if(add) add.onclick = () => caModalAdicionar(e);
   c.querySelectorAll("[data-catira]").forEach(b => b.onclick = async () => {
@@ -10198,6 +10353,14 @@ function caAgenda(c){
       return cab + `<li class="ca-ag ${a.id === proxId ? "prox" : ""} ${passou ? "passou" : ""}"><div class="ca-ag-d"><b>${d.getDate()}</b><span>${CA_DSEM[d.getDay()]}</span></div>
         <div class="ca-ag-i"><b><span aria-hidden="true">${T.ic}</span> ${esc(caTituloAtiv(a))}</b><span>${a.hora ? caHora(a.hora) : "Horário a combinar"}${a.local ? " · " + esc(a.local) : ""}</span>
         <div class="ca-ag-b">${caEqBadge(a.equipe)}${a.id === proxId ? `<em class="ca-tag prox">Próxima</em>` : ""}${feita ? `<em class="ca-tag ok">Feita</em>` : ""}${a.freq ? `<em class="ca-tag">Vale presença</em>` : ""}</div>${fr}</div></li>`; }).join("")}</ul>` : `<p class="ca-nota">Nada marcado${caAgFiltro ? " para esta equipe" : ""}.</p>`}</section>`;
+  if(caDesk()){
+    const sec = c.querySelector(".ca-card");
+    sec.innerHTML = `<div class="ca-cab"><h3>Calendário do semestre</h3><span class="ca-tag">${l.length} programaç${l.length === 1 ? "ão" : "ões"}</span></div>${l.length ? `<div class="ca-tabwrap"><table class="ca-tab ca-tab-ag"><thead><tr><th scope="col">Data</th><th scope="col">Programação</th><th scope="col">Horário</th><th scope="col">Responsável</th><th scope="col">Situação</th><th scope="col">Frequência por equipe</th></tr></thead><tbody>${l.map(a => {
+      const T = CA_TIPOS[a.tipo] || CA_TIPOS.outro, feita = Object.values(a.notas || {}).some(v => +v > 0), passou = a.data < hj;
+      const sit = a.id === proxId ? `<em class="ca-tag prox">Próxima</em>` : feita ? `<em class="ca-tag ok">Feita</em>` : passou ? `<em class="ca-tag">Realizada</em>` : `<em class="ca-tag">Agendada</em>`;
+      const fr = a.freq ? (caTemPresenca(a) ? `<div class="ca-ag-fr">${CA_EQ.map(e => `<span style="--c:${esc(CA.doc.equipes[e].cor)}">${Math.round(caFreq(a, e).pct * 100)}%</span>`).join("")}</div>` : `<span class="ca-cinza">vale presença</span>`) : `<span class="ca-cinza">—</span>`;
+      return `<tr class="${a.id === proxId ? "prox" : ""} ${passou ? "passou" : ""}"><td class="ca-td-d"><b>${caDataCurta(a.data)}</b></td><td><b>${T.ic} ${esc(caTituloAtiv(a))}</b><span>${esc(a.local || "")}</span></td><td>${a.hora ? caHora(a.hora) : "a combinar"}</td><td>${caEqBadge(a.equipe)}</td><td>${sit}</td><td>${fr}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="ca-nota">Nada marcado${caAgFiltro ? " para esta equipe" : ""}.</p>`}`;
+  }
   c.querySelectorAll("[data-caf]").forEach(b => b.onclick = () => { caAgFiltro = b.dataset.caf; tocar("toque"); caAgenda(c); });
 }
 
@@ -10238,9 +10401,9 @@ async function caQuizzes(c){
         : `<p class="ca-nota">O quiz desta semana ainda não foi cadastrado.</p>`}
       ${pend.length ? `<div class="ca-pend"><small>Semanas que você ainda não fez:</small>${pend.map(w => `<button type="button" class="ca-bt2 ca-bt-sm" data-cajogar="${cat}|${w}">${caDataCurta(w)}</button>`).join("")}</div>` : ""}`}</section>`;
   };
-  c.innerHTML = `<section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS.licao.ic}</span><div><h3>Lição Jovem</h3><small>Seus pontos no semestre: <b>${caN(meuLic)}</b> · sua média por dia: <b>${caN(caMediaDia(usuario.uid, "licao"))}</b>${eq ? ` · média diária da equipe: <b>${caN(caPontos(eq).quiz.licao)}</b>` : ""}</small></div></div>
+  c.innerHTML = `<div class="ca-g ca-g3"><section class="ca-card ca-qz"><div class="ca-qz-cab"><span class="ca-ic" aria-hidden="true">${CA_CATS.licao.ic}</span><div><h3>Lição Jovem</h3><small>Seus pontos no semestre: <b>${caN(meuLic)}</b> · sua média por dia: <b>${caN(caMediaDia(usuario.uid, "licao"))}</b>${eq ? ` · média diária da equipe: <b>${caN(caPontos(eq).quiz.licao)}</b>` : ""}</small></div></div>
       <p class="ca-nota">É o quiz da lição de todos os dias. Para a equipe, vale a sua média por dia: os seus pontos divididos pelos dias do semestre que já passaram. Dia sem jogar conta como zero.</p><button type="button" class="ca-bt" id="caLicao">Ir para o quiz da lição</button></section>
-    ${cartao("desejado", dtn)}${cartao("anobiblico", ab)}`;
+    ${cartao("desejado", dtn)}${cartao("anobiblico", ab)}</div>`;
   c.querySelector("#caLicao").onclick = () => nav("inicio");
   c.querySelectorAll("[data-cabb]").forEach(b => b.onclick = () => bbAbrirVerso(b.dataset.cabb));
   c.querySelectorAll("[data-cajogar]").forEach(b => b.onclick = () => { const [cat, sem] = b.dataset.cajogar.split("|"); caJogar(cat, sem); });
@@ -10319,7 +10482,13 @@ function caMeuQR(c){
   c.innerHTML = `<section class="ca-card ca-qr"><h3>Meu QR Code de presença</h3><p>Mostre na recepção quando chegar às programações da Casa Aberta.</p>
     <div class="ca-qr-box">${caQRsvg(CA_QR_PREFIXO + "|" + CA.ig + "|" + usuario.uid)}</div>
     <p class="ca-qr-nome"><b>${esc(perfil.nome || "")}</b></p>${e ? caEqBadge(e) : `<p class="ca-nota">Você ainda não está em uma equipe: a presença fica registrada, mas só conta pontos depois que você entrar numa.</p>`}
-    <p class="ca-nota">Dica: aumente o brilho da tela para a leitura ser rápida.</p></section>`;
+    <p class="ca-nota">Dica: aumente o brilho da tela para a leitura ser rápida.</p></section>
+    <section class="ca-card ca-so-desk"><h3>Como funciona a presença</h3><ol class="ca-regras">
+      <li>Abra a Casa Aberta no celular e toque em <b>Meu QR Code</b>.</li>
+      <li>Mostre o código para quem está na recepção. Ele lê com a câmera do aparelho dele.</li>
+      <li>A presença entra na hora na programação do dia e conta para a frequência da sua equipe.</li>
+      <li>Se 9 de 10 jogadores da equipe forem, a equipe ganha 90% dos pontos de presença.</li></ol></section>`;
+  c.innerHTML = `<div class="ca-g ca-g-qr">${c.innerHTML}</div>`;
 }
 
 /* ---------- Recepção (leitor de QR) ---------- */
@@ -10359,13 +10528,13 @@ async function caRecepcao(c){
   if(tabAtual !== "casa" || caAba !== "recepcao") return;
   const nomeDe = uid => (CA.membros[uid] || jog.find(u => u.id === uid) || {}).nome || "Jogador";
   const lista = () => CA.pres.filter(x => x.ativ === caRecAtiv).sort((x, y) => (y.em || 0) - (x.em || 0));
-  c.innerHTML = `<section class="ca-card"><h3>Registrar presença</h3>
+  c.innerHTML = `<div class="ca-g ca-g2"><section class="ca-card"><h3>Registrar presença</h3>
       <div class="field"><label for="caRecSel">Programação</label><select id="caRecSel">${l.map(x => `<option value="${esc(x.id)}" ${x.id === caRecAtiv ? "selected" : ""}>${caDataCurta(x.data)} · ${esc(caTituloAtiv(x))}${x.data === hj ? " (hoje)" : ""}</option>`).join("")}</select></div>
       ${a.data !== hj ? `<p class="ca-alerta">Atenção: esta programação é de ${caDataCurta(a.data)}, não de hoje.</p>` : ""}
       <div class="ca-cam" id="caCamBox" hidden><video id="caVideo" playsinline muted></video><div class="ca-mira" aria-hidden="true"></div></div>
       <div id="caLido" class="ca-lido" aria-live="assertive"></div>
       <div class="ca-row"><button type="button" class="ca-bt" id="caCamBt">📷 Abrir câmera</button><button type="button" class="ca-bt2" id="caManual">Procurar pelo nome</button></div></section>
-    <section class="ca-card"><div class="ca-cab"><h3>Presentes (<span id="caNPres">0</span>)</h3></div><div class="ca-presq" id="caPresQ"></div><ul class="ca-pres" id="caPres"></ul></section>`;
+    <section class="ca-card"><div class="ca-cab"><h3>Presentes (<span id="caNPres">0</span>)</h3></div><div class="ca-presq" id="caPresQ"></div><ul class="ca-pres" id="caPres"></ul></section></div>`;
   const sel = c.querySelector("#caRecSel"); sel.onchange = () => { caRecAtiv = sel.value; caPararCamera(); caRecepcao(c); };
   const pintaLista = () => {
     const ps = lista(); c.querySelector("#caNPres").textContent = ps.length;
@@ -10425,13 +10594,13 @@ async function caGerEquipes(g){
   if(caGerAba !== "equipes" || tabAtual !== "casa") return;
   const semEq = jog.filter(u => !CA.membros[u.id]).length;
   g.innerHTML = `<section class="ca-card"><h3>As 4 equipes</h3><p class="ca-nota">Dê o nome, a cor e o líder de cada equipe. O líder entra na própria equipe e pode colocar nela os jogadores que ainda não estão em nenhuma (${semEq} sem equipe agora).</p></section>
-    ${CA_EQ.map(e => { const q = CA.doc.equipes[e], n = caMembrosDe(e).length, provas = caAtivLista().filter(a => a.equipe === e);
+    <div class="ca-g ca-g2">${CA_EQ.map(e => { const q = CA.doc.equipes[e], n = caMembrosDe(e).length, provas = caAtivLista().filter(a => a.equipe === e);
       return `<section class="ca-card ca-ger-eq" style="--c:${esc(q.cor)}" data-ge="${e}"><div class="ca-cab"><h3><span class="ca-dot" aria-hidden="true"></span>${esc(q.nome)}</h3><span class="ca-tag">${n} jogador${n === 1 ? "" : "es"}</span></div>
         <div class="ca-campos"><div class="field"><label for="caNo${e}">Nome da equipe</label><input type="text" id="caNo${e}" maxlength="30" value="${esc(q.nome)}"></div>
         <div class="field"><label for="caCo${e}">Cor</label><select id="caCo${e}">${CA_CORES.map(([cor, nm]) => `<option value="${cor}" ${cor === q.cor ? "selected" : ""}>${nm}</option>`).join("")}</select></div>
         <div class="field"><label for="caLi${e}">Líder</label><select id="caLi${e}"><option value="">— escolher —</option>${jog.map(u => { const outra = CA.doc.lideres[u.id] && CA.doc.lideres[u.id] !== e; return `<option value="${esc(u.id)}" ${q.lider === u.id ? "selected" : ""} ${outra ? "disabled" : ""}>${esc(u.nome)}${outra ? " (líder de outra equipe)" : ""}</option>`; }).join("")}</select></div></div>
         <p class="ca-nota">Provas desta equipe: ${provas.length ? provas.map(a => `${(CA_TIPOS[a.tipo] || CA_TIPOS.outro).ic} ${esc(caTituloAtiv(a))} (${caDataCurta(a.data)})`).join(" · ") : "nenhuma"}. Ajuste em Calendário.</p>
-        <p class="erro" id="caEr${e}"></p><div class="ca-row"><button type="button" class="ca-bt" data-casalvaeq="${e}">Salvar equipe</button><button type="button" class="ca-bt2" data-caveq="${e}">Ver jogadores</button></div></section>`; }).join("")}`;
+        <p class="erro" id="caEr${e}"></p><div class="ca-row"><button type="button" class="ca-bt" data-casalvaeq="${e}">Salvar equipe</button><button type="button" class="ca-bt2" data-caveq="${e}">Ver jogadores</button></div></section>`; }).join("")}</div>`;
   g.querySelectorAll("[data-caveq]").forEach(b => b.onclick = () => { caEqVer = b.dataset.caveq; caAba = "equipe"; caDesenhar(); });
   g.querySelectorAll("[data-casalvaeq]").forEach(b => b.onclick = async () => {
     const e = b.dataset.casalvaeq, er = g.querySelector("#caEr" + e), nome = g.querySelector("#caNo" + e).value.trim().replace(/\s+/g, " "), cor = g.querySelector("#caCo" + e).value, lider = g.querySelector("#caLi" + e).value;
@@ -10459,6 +10628,13 @@ function caGerCalendario(g){
           <div class="ca-ag-b">${caEqBadge(a.equipe)}<em class="ca-tag">prova ${caN(a.pts)}</em>${a.freq ? `<em class="ca-tag">presença ${caN(a.ptsFreq)}</em>` : ""}${lan.length ? `<em class="ca-tag ok">lançado: ${lan.map(([k, v]) => esc(CA.doc.equipes[k] ? CA.doc.equipes[k].nome.replace(/^Equipe /, "") : k) + " " + caN(v)).join(", ")}</em>` : ""}</div></div>
           <div class="ca-ger-b"><button type="button" class="ca-bt ca-bt-sm" data-canota="${esc(a.id)}">Lançar pontos</button><button type="button" class="ca-bt2 ca-bt-sm" data-caedit="${esc(a.id)}">Editar</button></div></li>`; }).join("")}</ul>
       <div class="ca-row"><button type="button" class="ca-bt2" id="caPadrao">Refazer o calendário sugerido</button></div></section>`;
+  if(caDesk() && l.length){
+    g.querySelector(".ca-ger-l").outerHTML = `<div class="ca-tabwrap"><table class="ca-tab ca-tab-ger"><thead><tr><th scope="col">Data</th><th scope="col">Programação</th><th scope="col">Responsável</th><th scope="col">Vale</th><th scope="col">Pontos lançados</th><th scope="col"><span class="ca-sr">Ações</span></th></tr></thead><tbody>${l.map(a => {
+      const T = CA_TIPOS[a.tipo] || CA_TIPOS.outro, lan = Object.entries(a.notas || {}).filter(([, v]) => +v > 0);
+      return `<tr><td class="ca-td-d"><b>${caDataCurta(a.data)}</b><span>${a.hora ? caHora(a.hora) : "a combinar"}</span></td><td><b>${T.ic} ${esc(caTituloAtiv(a))}</b><span>${esc(a.local || "")}</span></td><td>${caEqBadge(a.equipe)}</td><td><b>${caN(a.pts)}</b><span>${a.freq ? "presença " + caN(a.ptsFreq) : "sem presença"}</span></td>
+        <td>${lan.length ? lan.map(([k, v]) => `<span class="ca-lan" style="--c:${esc(CA.doc.equipes[k] ? CA.doc.equipes[k].cor : "#3F3770")}">${esc(CA.doc.equipes[k] ? CA.doc.equipes[k].nome.replace(/^Equipe /, "") : k)} ${caN(v)}</span>`).join("") : `<span class="ca-cinza">nenhum</span>`}</td>
+        <td class="ca-td-ac"><button type="button" class="ca-bt ca-bt-sm" data-canota="${esc(a.id)}">Lançar pontos</button><button type="button" class="ca-bt2 ca-bt-sm" data-caedit="${esc(a.id)}">Editar</button></td></tr>`; }).join("")}</tbody></table></div>`;
+  }
   g.querySelector("#caNova").onclick = () => caModalAtiv(null);
   g.querySelectorAll("[data-caedit]").forEach(b => b.onclick = () => caModalAtiv(b.dataset.caedit));
   g.querySelectorAll("[data-canota]").forEach(b => b.onclick = () => caModalNotas(b.dataset.canota));
