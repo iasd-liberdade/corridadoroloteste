@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.214411">
+<meta name="versao" content="20261225.164015">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8343,11 +8343,19 @@ function dbFirebase(){
     async atualizarIndiceLicao(id, e){ await col("config").doc("licoes").set({ at: Date.now(), l: { [id]: e === null ? firebase.firestore.FieldValue.delete() : e } }, {merge:true}); },
     async salvarLicao(id, dados){ await col("licoes").doc(id).set(paraFs(dados)); },
     async excluirLicao(id){ await col("licoes").doc(id).delete(); },
-    async meusResultados(uid){ return lista(col("resultados").where("uid","==",uid)); },
-    async meusResultadosDaLicao(uid, licaoId){ return lista(col("resultados").where("uid","==",uid).where("licaoId","==",licaoId)); },
+    async meusResultados(uid){ return resSinc(await lista(col("resultados").where("uid","==",uid))); },
+    async meusResultadosDaLicao(uid, licaoId){ return resSinc(await lista(col("resultados").where("uid","==",uid).where("licaoId","==",licaoId))); },
     // Resultados (de todos) feitos depois de um instante: é o que mantém a pista em dia sem reler tudo
-    async resultadosDesde(t){ return lista(col("resultados").where("quando",">",t)); },
-    async resultadosLicao(licaoId){ return lista(col("resultados").where("licaoId","==",licaoId)); },
+    /* novidades desde a última busca: pelo horário do servidor ("sinc") e, para resultados de versões antigas, por "quando" */
+    async resultadosDesde(t, ts){
+      const [a, b] = await Promise.all([
+        lista(col("resultados").where("quando", ">", t)),
+        ts > 0 ? lista(col("resultados").where("sinc", ">", firebase.firestore.Timestamp.fromMillis(Math.floor(ts)))).catch(e => { console.warn("sinc", e); return []; }) : Promise.resolve([])
+      ]);
+      const m = {}; a.concat(b).forEach(r => { m[r.id || (r.uid + "_" + r.licaoId + "_" + r.data)] = r; });
+      return resSinc(Object.values(m));
+    },
+    async resultadosLicao(licaoId){ return resSinc(await lista(col("resultados").where("licaoId","==",licaoId))); },
     async todosResultados(){ return lista(col("resultados")); },
     async todosMembros(){ return lista(col("membros")); },
     async meusPremios(uid){ return lista(col("premios").where("uid", "==", uid)); },
@@ -8357,7 +8365,7 @@ function dbFirebase(){
     async getPedido(id){ const d = await col("pedidos").doc(id).get(); return d.exists ? Object.assign({ id: d.id }, d.data()) : null; },
     async todasTrocas(){ return lista(col("trocas")); },
     async todosDesafios(){ return lista(col("desafios")); },
-    async resultadosTrimestre(tri){ return lista(col("resultados").where("trimestre","==",tri)); },
+    async resultadosTrimestre(tri){ return resSinc(await lista(col("resultados").where("trimestre","==",tri))); },
     // Resultados só de algumas pessoas (membros de uma sala), em blocos de 30 uids; com licaoId, só daquela lição
     async resultadosDeUsuarios(uids, licaoId){
       const out = [];
@@ -8372,7 +8380,7 @@ function dbFirebase(){
       }
       return out;
     },
-    async salvarResultado(r){ await col("resultados").doc(r.uid+"_"+r.licaoId+"_"+r.data).set(r); },
+    async salvarResultado(r){ const d = Object.assign({}, r); delete d.id; d.sinc = firebase.firestore.FieldValue.serverTimestamp(); await col("resultados").doc(r.uid+"_"+r.licaoId+"_"+r.data).set(d); },
     async resultadoDe(uid, licaoId, data){ const d = await col("resultados").doc(uid+"_"+licaoId+"_"+data).get(); return d.exists ? d.data() : null; },
     async criarDesafio(d){ const r = await col("desafios").add(d); return r.id; },
     async meusDesafios(uid, meses){ const ks = meses.map(m => uid + "|" + m); const [a, b] = await Promise.all([lista(col("desafios").where("deMes","in",ks)), lista(col("desafios").where("paraMes","in",ks))]); return a.concat(b); },
@@ -8628,7 +8636,7 @@ function dbLocal(){
     async excluirLicao(id){ const d = ler(); delete d.licoes[id]; gravar(d); },
     async meusResultados(uid){ const d = ler(); return Object.values(d.resultados).filter(r=>r.uid===uid); },
     async meusResultadosDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.resultados).filter(r=>r.uid===uid && r.licaoId===licaoId); },
-    async resultadosDesde(t){ const d = ler(); return Object.values(d.resultados).filter(r=>(r.quando||0) > t); },
+    async resultadosDesde(t, ts){ const d = ler(); return Object.values(d.resultados).filter(r=>(r.quando||0) > t || (ts > 0 && (r.sinc||0) > ts)); },
     async resultadosLicao(licaoId){ const d = ler(); return Object.values(d.resultados).filter(r=>r.licaoId===licaoId); },
     async todosResultados(){ const d = ler(); return Object.values(d.resultados); },
     async todosMembros(){ const d = ler(); return Object.keys(d.membros || {}).map(k => Object.assign({ id: k }, d.membros[k])); },
@@ -8641,7 +8649,7 @@ function dbLocal(){
     async todosDesafios(){ const d = ler(); return Object.keys(d.desafios || {}).map(k => Object.assign({ id: k }, d.desafios[k])); },
     async resultadosTrimestre(tri){ const d = ler(); return Object.values(d.resultados).filter(r=>r.trimestre===tri); },
     async resultadosDeUsuarios(uids, licaoId){ const d = ler(), set = new Set(uids); return Object.values(d.resultados).filter(r=>set.has(r.uid) && (!licaoId || r.licaoId===licaoId)); },
-    async salvarResultado(r){ const d = ler(); d.resultados[r.uid+"_"+r.licaoId+"_"+r.data] = r; gravar(d); },
+    async salvarResultado(r){ const d = ler(); d.resultados[r.uid+"_"+r.licaoId+"_"+r.data] = Object.assign({}, r, { sinc: Date.now() }); gravar(d); },
     async resultadoDe(uid, licaoId, data){ return ler().resultados[uid+"_"+licaoId+"_"+data] || null; },
     async criarDesafio(x){ const d = ler(), id = "d" + Date.now().toString(36) + Math.floor(Math.random()*1e4); (d.desafios = d.desafios || {})[id] = x; gravar(d); return id; },
     async meusDesafios(uid, meses){ const d = ler().desafios || {}; return Object.keys(d).filter(k => (d[k].de === uid || d[k].para === uid) && meses.includes(d[k].mes)).map(k => Object.assign({id:k}, d[k])); },
@@ -8920,6 +8928,7 @@ async function carregarMeusResultados(){
   };
 })();
 
+function resSinc(l){ (l || []).forEach(r => { if(r && r.sinc && typeof r.sinc.toMillis === "function") r.sinc = r.sinc.toMillis(); else if(r && r.sinc && typeof r.sinc === "object" && r.sinc.seconds != null) r.sinc = r.sinc.seconds * 1000; }); return l; }
 /* ---------- Resultados de todos os jogadores, por lição (para a pista) ----------
    Cada lição é baixada inteira uma vez neste aparelho. Depois, uma leitura só traz o que foi feito desde a última vez
    (de qualquer lição) e cada resultado novo entra na lição dele. Uma leitura por minuto, no máximo. */
@@ -8931,13 +8940,15 @@ async function _resultadosGlobais(escopo){
   let meta = (await GUARDA.get("res:meta")) || { cursor: 0, full: {} };
   if(meta.cursor && agora - meta.cursor > RES_VALIDADE) meta = { cursor: 0, full: {} };       // aparelho parado há muito tempo: começa de novo
   if((CONFIG.resVersao || 0) !== (meta.v || 0)) meta = { cursor: 0, full: {}, v: CONFIG.resVersao || 0 };      // o admin corrigiu resultados (Auditoria): baixa tudo de novo
+  if(meta.s !== 2) meta = { cursor: 0, full: {}, v: CONFIG.resVersao || 0, s: 2, sc: 0 };       // busca pelo horário do servidor: uma vez, baixa tudo de novo para recuperar o que ficou para trás
   const ids = escopo.licaoId ? [escopo.licaoId] : LICOES.filter(l => l.trimestre === escopo.trimestre).map(l => l.id);
   const regs = {}, mudou = new Set();
   const reg = async id => regs[id] || (regs[id] = (await GUARDA.get("res:l:" + id)) || { docs: {} });
   if(!meta.cursor || agora - meta.cursor >= MIN){
     if(meta.cursor && Object.keys(meta.full).length){
-      const novos = await DB.resultadosDesde(meta.cursor - RES_MARGEM);
-      for(const r of novos){ if(!meta.full[r.licaoId]) continue; (await reg(r.licaoId)).docs[idRes(r)] = r; mudou.add(r.licaoId); }
+      const fulls = Object.values(meta.full), ts = meta.sc ? meta.sc - RES_MARGEM : Math.min(...fulls) - DIA_MS;
+      const novos = await DB.resultadosDesde(meta.cursor - RES_MARGEM, ts);
+      for(const r of novos){ if(+r.sinc > (meta.sc || 0)) meta.sc = +r.sinc; if(!meta.full[r.licaoId]) continue; (await reg(r.licaoId)).docs[idRes(r)] = r; mudou.add(r.licaoId); }
     }
     meta.cursor = agora;
   }
@@ -8947,7 +8958,7 @@ async function _resultadosGlobais(escopo){
     if(escopo.trimestre && faltam.length > 2){
       (await DB.resultadosTrimestre(escopo.trimestre)).forEach(r => { if(faltam.includes(r.licaoId)) regs[r.licaoId].docs[idRes(r)] = r; });
     } else for(const id of faltam) (await DB.resultadosLicao(id)).forEach(r => { regs[id].docs[idRes(r)] = r; });
-    faltam.forEach(id => { meta.full[id] = agora; });
+    faltam.forEach(id => { meta.full[id] = agora; Object.values(regs[id].docs).forEach(r => { if(+r.sinc > (meta.sc || 0)) meta.sc = +r.sinc; }); });
   }
   for(const id of mudou) await GUARDA.set("res:l:" + id, regs[id]);
   await GUARDA.set("res:meta", meta);
