@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.033317">
+<meta name="versao" content="20261226.033806">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -11955,31 +11955,61 @@ function abrirPagina(pags, i){
    ============================================================ */
 /* Corrida do Rolo: cada dia feito no prazo = 1 passo; com atraso = meio passo.
    No modo trimestre, a pista começa sozinha na primeira lição em que alguém da sala fez quiz (sem configuração). */
+/* trimestres que aparecem nos filtros: o atual e, até começar a Lição 2 dele, também o anterior */
+function corridaTrisVisiveis(){
+  const atualTri = (LICAO && LICAO.trimestre) || TRIMESTRE_BASE, out = [atualTri];
+  const antes = [...new Set(LICOES.map(l => l.trimestre))].filter(t => t && t < atualTri).sort(), ant = antes[antes.length - 1];
+  if(ant){
+    const l1 = LICOES.filter(l => l.trimestre === atualTri && l.dias && l.dias[0]).sort((a, b) => a.n - b.n)[0];
+    let fim = "";
+    if(l1){ const d = new Date(l1.dias[0].data + "T12:00:00"); d.setDate(d.getDate() + 7); fim = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    if(!fim || hoje() < fim) out.push(ant);
+  }
+  return out;
+}
+/* opções do seletor de lição, separadas por trimestre quando há mais de um; comTri = inclui "Trimestre inteiro" */
+function corridaOpcoes(cfg, selId, comTri, triSel){
+  const atualId = (LICOES[indiceLicaoAtual()] || {}).id, varios = cfg.grupos.length > 1;
+  return cfg.grupos.map(g => {
+    const ops = g.lics.map(l => `<option value="${l.id}" ${l.id === selId ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l.id === atualId ? " (esta semana)" : ""}</option>`).join("")
+      + (comTri ? `<option value="tri:${g.tri}" ${triSel === g.tri ? "selected" : ""}>${varios ? esc(nomeTrimestre(g.tri)) + " inteiro" : "Trimestre inteiro"}</option>` : "");
+    return varios ? `<optgroup label="${esc(nomeTrimestre(g.tri))}">${ops}</optgroup>` : ops;
+  }).join("");
+}
+/* escolher "tri:2026-t4": fica numa lição desse trimestre (a atual, se for dele; senão a última) */
+function corridaEscolherTri(t){
+  const cur = LICOES.find(l => l.id === corridaLicao);
+  if(cur && cur.trimestre === t) return;
+  const atualL = LICOES[indiceLicaoAtual()], ls = LICOES.filter(l => l.trimestre === t);
+  corridaLicao = (atualL && atualL.trimestre === t ? atualL : ls[ls.length - 1] || {}).id || corridaLicao;
+}
 function corridaCfg(res, membros){
-  const tri = (LICAO && LICAO.trimestre) || TRIMESTRE_BASE;
+  const tris = corridaTrisVisiveis(), selL = LICOES.find(l => l.id === corridaLicao);
+  const tri = selL && tris.includes(selL.trimestre) ? selL.trimestre : tris[0];
   const lics = LICOES.filter(l=>l.trimestre===tri);
-  const atual = lics.find(l => l.id === (LICOES[indiceLicaoAtual()]||{}).id) || lics[0];
-  let inicio = atual ? atual.n : (lics[0] ? lics[0].n : 1);
+  const grupos = tris.map(t => ({ tri: t, lics: LICOES.filter(l => l.trimestre === t) })).filter(g => g.lics.length), todas = grupos.reduce((a, g) => a.concat(g.lics), []);
+  const atual = lics.find(l => l.id === (LICOES[indiceLicaoAtual()]||{}).id) || (tri === tris[0] ? lics[0] : null);
+  let inicio = atual ? atual.n : (lics.length ? lics[tri === tris[0] ? 0 : lics.length - 1].n : 1);
   if(res){
     const nDe = {}; lics.forEach(l => nDe[l.id] = l.n);
     res.forEach(r => { const n = nDe[r.licaoId]; if(n && n < inicio && (!membros || membros.has(r.uid))) inicio = n; });
   }
   const pista = lics.filter(l => l.n >= inicio);
-  return { tri, lics, pista, inicio, atual };
+  return { tri, lics, pista, inicio, atual, grupos, todas };
 }
 let corridaModo = "licao", corridaLicao = null, corridaVista = "pista";   // "salas": antes da pista, escolhe a sala (quando há mais de uma)
 async function telaCorridaPistas(){
   if(corridaVista === "salas" || semSala()) return telaListaDeSalas("corrida");
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1;
   const cfg = corridaCfg();
-  if(!corridaLicao || !cfg.lics.find(l=>l.id===corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[0] && cfg.lics[0].id);
+  if(!corridaLicao || !cfg.todas.find(l=>l.id===corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[0] && cfg.lics[0].id);
   if(corridaModo !== "licao" && corridaModo !== "tri") corridaModo = "licao";
   const porLicao = corridaModo === "licao", licSel = cfg.lics.find(l=>l.id===corridaLicao) || cfg.atual;
   app.innerHTML = `<div class="result-area duas"><div class="lado">
     ${variasSalas ? botaoVoltar("crVoltar", "a lista de salas") : ""}${cabPagina(esc(sala.nome) + seloSala(sala), `<i id="crPeriodo">${porLicao && licSel ? `Lição ${licSel.n}` : (cfg.pista.length ? `Lições ${cfg.pista[0].n} a ${cfg.pista[cfg.pista.length-1].n}` : esc(cfg.tri))}</i>`, "Corrida do Rolo", "No prazo vale um passo; com atraso, meio passo.")}
     <section class="panel pg-card">
       <div class="tabs" role="tablist" style="margin-bottom:${porLicao?"10px":"0"}"><button role="tab" aria-selected="${porLicao}" data-m="licao">Por lição</button><button role="tab" aria-selected="${corridaModo==="tri"}" data-m="tri">Trimestre</button></div>
-      ${porLicao ? `<div class="field" style="margin:0"><select id="crLic" aria-label="Lição">${cfg.lics.map(l=>`<option value="${l.id}" ${l.id===corridaLicao?"selected":""}>${esc(l.numero)}: ${esc(l.titulo)}${l===cfg.atual?" (esta semana)":""}</option>`).join("")}</select></div>` : ""}
+      ${porLicao ? `<div class="field" style="margin:0"><select id="crLic" aria-label="Lição">${corridaOpcoes(cfg, corridaLicao, false)}</select></div>` : ""}
     </section></div>
     <div class="principal" id="rkCorpo"><section class="panel"><p class="vazio">Carregando a pista…</p></section></div></div>`;
   app.querySelectorAll("[data-m]").forEach(b=> b.onclick = ()=>{ corridaModo = b.dataset.m; telaRanking(); });
@@ -26588,14 +26618,14 @@ async function telaRanking(){
     if(raiz){
       const sala = salaAtual(), varias = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), tri = corridaModo === "tri";
       const lic = cfg.lics.find(l => l.id === corridaLicao) || cfg.atual;
-      const rot = tri ? "Trimestre inteiro" : lic ? "Lição " + lic.n : "Lição";
+      const rot = tri ? (cfg.grupos.length > 1 ? nomeTrimestre(cfg.tri).replace(" trimestre de ", " tri ") : "Trimestre inteiro") : lic ? (cfg.grupos.length > 1 && cfg.tri !== cfg.grupos[0].tri ? "Lição " + lic.n + " · " + nomeTrimestre(cfg.tri).replace(" trimestre de ", " tri ") : "Lição " + lic.n) : "Lição";
       raiz.classList.add("rk-corrida");
       raiz.insertAdjacentHTML("beforebegin", rkSeg() + `<div class="rk3-topo">${rkSalaBtn(sala, varias, "corSala")}
         <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${tri ? "Período" : "Lição"}</small><b>${esc(rot)}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
-          <select id="corLic" aria-label="Escolher a lição da corrida">${cfg.lics.map(l => `<option value="${l.id}" ${!tri && lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}<option value="tri" ${tri ? "selected" : ""}>Trimestre inteiro</option></select></label></div>`);
+          <select id="corLic" aria-label="Escolher a lição da corrida">${corridaOpcoes(cfg, !tri && lic ? lic.id : "", true, tri ? cfg.tri : "")}</select></label></div>`);
       ligarSeg();
       ligarSalaSel("corSala"); ligarDin();
-      const cl = $("corLic"); if(cl) cl.onchange = () => { if(cl.value === "tri") corridaModo = "tri"; else { corridaModo = "licao"; corridaLicao = cl.value; } if(typeof tocar === "function") tocar("toque"); telaRanking(); };
+      const cl = $("corLic"); if(cl) cl.onchange = () => { if(cl.value.startsWith("tri")){ corridaModo = "tri"; const t = cl.value.split(":")[1]; if(t) corridaEscolherTri(t); } else { corridaModo = "licao"; corridaLicao = cl.value; } if(typeof tocar === "function") tocar("toque"); telaRanking(); };
     }
     return p;
   }
@@ -26968,7 +26998,7 @@ function duplaAvisoDoDia(){
 }
 async function telaRankingPontos(){
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg();
-  if(!corridaLicao || !cfg.lics.find(l => l.id === corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[cfg.lics.length - 1] || {}).id;
+  if(!corridaLicao || !cfg.todas.find(l => l.id === corridaLicao)) corridaLicao = cfg.atual ? cfg.atual.id : (cfg.lics[cfg.lics.length - 1] || {}).id;
   const lic = cfg.lics.find(l => l.id === corridaLicao) || cfg.atual || cfg.lics[cfg.lics.length - 1], licAtual = !!(cfg.atual && lic && lic.id === cfg.atual.id);
   /* Dia e Duplas: o dia escolhido na faixa de dias da lição (padrão: hoje; numa lição passada, o último dia) */
   const diasLic = ((LICOES.find(l => lic && l.id === lic.id) || lic || {}).dias) || [], hjR = hoje();
@@ -26979,15 +27009,15 @@ async function telaRankingPontos(){
   const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre", duplas: "Duplas" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
     <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}
-      <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${rkPeriodo === "tri" ? "Período" : "Lição"}</small><b>${rkPeriodo === "tri" ? "Trimestre" : lic ? "Lição " + lic.n : "Lição"}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
-        <select id="rkLic" aria-label="Escolher a lição do ranking">${cfg.lics.map(l => `<option value="${l.id}" ${lic && l.id === lic.id ? "selected" : ""}>${esc(l.numero)}: ${esc(l.titulo)}${l === cfg.atual ? " (esta semana)" : ""}</option>`).join("")}</select></label></div>
+      <label class="rk3-pill rk3-lic"><span class="rk3-pill-ic">${RK_ICONES.livro}</span><span class="rk3-pill-tx"><small>${rkPeriodo === "tri" ? "Período" : "Lição"}</small><b>${rkPeriodo === "tri" ? (cfg.grupos.length > 1 ? nomeTrimestre(cfg.tri).replace(" trimestre de ", " tri ") : "Trimestre") : lic ? (cfg.grupos.length > 1 && cfg.tri !== cfg.grupos[0].tri ? "Lição " + lic.n + " · " + nomeTrimestre(cfg.tri).replace(" trimestre de ", " tri ") : "Lição " + lic.n) : "Lição"}</b></span><span class="rk3-pill-seta">${RK_ICONES.seta}</span>
+        <select id="rkLic" aria-label="Escolher a lição do ranking">${corridaOpcoes(cfg, rkPeriodo === "tri" ? "" : (lic && lic.id), cfg.grupos.length > 1, rkPeriodo === "tri" ? cfg.tri : "")}</select></label></div>
     <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}${rkPeriodo === "duplas" ? `<button type="button" class="rk3-info" id="rkDpInfo" aria-label="Como funcionam as duplas" title="Como funcionam as duplas">i</button>` : ""}</div>
     ${faixaDias}<div class="rk3-corpo-w">${rkPeriodo === "duplas" ? "" : `<button type="button" class="rk3-share-ic" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}</button>`}<div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
   ligarSalaSel("rkSalas"); ligarDin();
   app.querySelectorAll("[data-rkdia]").forEach(b => b.onclick = () => { if(b.disabled || rkDia === b.dataset.rkdia) return; rkDia = b.dataset.rkdia; if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
-  { const sl = $("rkLic"); if(sl) sl.onchange = () => { corridaLicao = sl.value; corridaModo = "licao"; if(rkPeriodo === "tri") rkPeriodo = "semana"; if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); }; }
+  { const sl = $("rkLic"); if(sl) sl.onchange = () => { if(sl.value.startsWith("tri:")){ corridaEscolherTri(sl.value.slice(4)); rkPeriodo = "tri"; lsSet(KEY + ":rkPeriodo", "tri"); } else { corridaLicao = sl.value; corridaModo = "licao"; if(rkPeriodo === "tri") rkPeriodo = "semana"; } if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); }; }
   try{
     if(rkPeriodo === "duplas"){ await rkDuplasCorpo(sala, lic); duplaConferirPremio(); return; }
     const membros = await membrosAtivos(sala);
