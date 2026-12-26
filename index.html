@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.104611">
+<meta name="versao" content="20261226.124019">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8032,6 +8032,11 @@ html body .ler-lbnav span{min-width:62px;text-align:center;font:800 14px/1 "Barl
 .ler-adm-it small{display:block}.ler-adm-link{word-break:break-all;opacity:.8}
 @media (min-width:1100px){ .livros.ler-estante:not(.um), .livros.um.ler-estante{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))} .livros.um.ler-estante .livro{display:flex;flex-direction:row;align-items:center;gap:22px;padding:18px} .livros.um.ler-estante .capa{width:150px;flex:none} .livros.um.ler-estante .livro-tx b{font-size:22px !important} .livros.bib-estante{margin-top:0} }
 </style>
+<style>
+.lic-of{position:absolute;right:6px;bottom:6px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#2E2A7A;box-shadow:0 3px 10px rgba(0,0,0,.4);cursor:pointer}
+.lic-of svg{width:20px;height:20px}
+.lic-of:focus-visible{outline:3px solid #F5BD45}
+</style>
 </head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -10950,6 +10955,7 @@ function bibVersaoAtual(){ return bbVersao(); }
    - Livros para ler: "O Desejado de Todas as Nações" e outros que o admin cadastrar em Admin › Livros.
      A leitura abre no site oficial e gratuito (Ellen G. White Writings); aqui a pessoa marca os capítulos lidos
      (guardado no aparelho). */
+const LICAO_OFICIAL = "https://cpb.com.br/categoria/7/6/escola-sabatina/jovens";
 let estanteAba = lsGet(KEY + ":estanteAba", "licao");
 const LIVROS_LER_BASE = [
   { id: "dtn", titulo: "O Desejado de Todas as Nações", autor: "Ellen G. White", caps: 87, link: "https://m.egwwritings.org/pt/book/1813", cor: "#7A1F2B", cor2: "#2A0B10", sobre: "A vida de Jesus, do nascimento à ascensão." }
@@ -10984,6 +10990,14 @@ function telaEstudarLivros(){
   app.querySelectorAll("[data-esa]").forEach(b => b.onclick = () => { if(b.dataset.esa === estanteAba) return; estanteAba = b.dataset.esa; lsSet(KEY + ":estanteAba", estanteAba); if(typeof tocar === "function") tocar("toque"); telaEstudarLivros(); });
   const _bib = $("abrirBiblia"); if(_bib) _bib.onclick = () => { tocar("toque"); estudoVista = "biblia"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaBiblia(); };
   app.querySelectorAll("[data-tri]").forEach(b => b.onclick = async () => { if(!(await abrirLivro(b, b.dataset.tri))) return; estudoTri = b.dataset.tri; estudoVista = "licoes"; window.scrollTo(0, 0); telaEstudarLicoes(); });
+  app.querySelectorAll(".livro[data-tri] .capa").forEach(c => {
+    const i = document.createElement("span"); i.className = "lic-of"; i.tabIndex = 0; i.setAttribute("role", "link");
+    i.title = "Abrir a lição no site da CPB"; i.setAttribute("aria-label", i.title);
+    i.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>`;
+    const abrir = e => { e.preventDefault(); e.stopPropagation(); window.open(LICAO_OFICIAL, "_blank", "noopener"); };
+    i.onclick = abrir; i.onkeydown = e => { if(e.key === "Enter" || e.key === " ") abrir(e); };
+    c.appendChild(i);
+  });
   app.querySelectorAll("[data-ler]").forEach(b => b.onclick = () => { tocar("toque"); estudoVista = "ler"; lerLivroId = b.dataset.ler; window.scrollTo(0, 0); telaLivroLer(); });
 }
 let lerLivroId = "", lerCapN = null;
