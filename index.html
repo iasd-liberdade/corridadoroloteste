@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.040029">
+<meta name="versao" content="20261226.102344">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -10978,6 +10978,8 @@ function telaEstudarLivros(){
   app.querySelectorAll("[data-ler]").forEach(b => b.onclick = () => { tocar("toque"); estudoVista = "ler"; lerLivroId = b.dataset.ler; window.scrollTo(0, 0); telaLivroLer(); });
 }
 let lerLivroId = "", lerCapN = null;
+const _capaBibliaDesenhada = capaBiblia;
+capaBiblia = function(){ return CONFIG.bibliaCapa ? `<span class="capa"><img src="${esc(CONFIG.bibliaCapa)}" alt="Capa da Bíblia"></span>` : _capaBibliaDesenhada(); };
 /* capítulos de um livro: os importados (com páginas) ou 1..caps (livro só com link) */
 function lerCapitulos(l){
   if(Array.isArray(l.capitulos) && l.capitulos.length) return l.capitulos;
@@ -11064,8 +11066,13 @@ admLivros = function(){
   const extra = lerListaCfg(), novas = {};
   const lista = livrosLer().concat(extra.filter(e => e.oculto).map(e => Object.assign({}, LIVROS_LER_BASE.find(b => b.id === e.id) || {}, e)));
   const sec = document.createElement("section"); sec.className = "panel larga"; sec.id = "admLer";
-  sec.innerHTML = `<h3 class="h3">Capas dos livros para ler</h3>
-    <p class="muted small" style="margin-top:0">Os livros da aba <b>Livros › Livros para ler</b>. Para cadastrar ou importar um livro, use <b>Importar livro</b> › Livro para ler.</p>
+  sec.innerHTML = `<h3 class="h3">Capas da Bíblia e dos livros para ler</h3>
+    <p class="muted small" style="margin-top:0">A Bíblia (aba <b>Livros › Bíblia</b>) e os livros da aba <b>Livros › Livros para ler</b>. Para cadastrar ou importar um livro, use <b>Importar livro</b> › Livro para ler.</p>
+    <div class="adm-livro" data-lerid="__biblia"><div data-prev>${capaBiblia()}</div><div>
+      <p class="pg-sobre" style="margin:0 0 6px"><b>Bíblia</b> · ${CONFIG.bibliaCapa ? "capa enviada" : "capa desenhada pelo jogo"}</p>
+      <div class="field"><label for="lc__biblia">Trocar a capa (imagem ou PDF)</label><input type="file" id="lc__biblia" data-lerarq accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp"></div>
+      <p class="erro" data-erro></p>
+      <div class="adm-acoes"><button class="btn btn-main btn-sm" data-lersalvar>Salvar capa</button><button class="btn btn-ghost btn-sm" data-lersemcapa ${CONFIG.bibliaCapa ? "" : "disabled"}>Voltar para a capa desenhada</button></div></div></div>
     ${lista.map(l => `<div class="adm-livro" data-lerid="${esc(l.id)}"><div data-prev>${capaLer(l)}</div><div>
       <p class="pg-sobre" style="margin:0 0 6px"><b>${esc(l.titulo)}</b>${l.autor ? " · " + esc(l.autor) : ""}${l.paginas ? " · " + l.paginas + " páginas, " + lerCapitulos(l).length + " capítulos" : l.link ? " · leitura por link" : ""}${l.oculto ? " · escondido" : ""}</p>
       <div class="field"><label for="lc${esc(l.id)}">Trocar a capa (imagem ou PDF)</label><input type="file" id="lc${esc(l.id)}" data-lerarq accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp"></div>
@@ -11083,8 +11090,9 @@ admLivros = function(){
         it.querySelector("[data-prev]").innerHTML = `<span class="capa"><img src="${novas[id]}" alt="Capa nova"></span>`;
       }catch(err){ erro.textContent = err.message || "Não deu para abrir o arquivo."; delete novas[id]; }
     };
-    it.querySelector("[data-lersalvar]").onclick = async e => { if(!novas[id]){ erro.textContent = "Escolha a imagem da capa primeiro."; return; } const b = e.currentTarget; ocupado(b, true); try{ await lerGravarLista(lerAtualizarEntrada(id, { capa: novas[id] })); aviso("Capa salva"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); ocupado(b, false); } };
-    it.querySelector("[data-lersemcapa]").onclick = async () => { try{ const lst = lerAtualizarEntrada(id, {}); const x = lst.find(y => y.id === id); delete x.capa; await lerGravarLista(lst); aviso("Capa tirada"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
+    it.querySelector("[data-lersalvar]").onclick = async e => { if(!novas[id]){ erro.textContent = "Escolha a imagem da capa primeiro."; return; } const b = e.currentTarget; ocupado(b, true);
+      try{ if(id === "__biblia"){ await DB.salvarConfig({ bibliaCapa: novas[id] }); CONFIG.bibliaCapa = novas[id]; } else await lerGravarLista(lerAtualizarEntrada(id, { capa: novas[id] })); aviso("Capa salva"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); ocupado(b, false); } };
+    it.querySelector("[data-lersemcapa]").onclick = async () => { if(id === "__biblia"){ try{ await DB.salvarConfig({ bibliaCapa: "" }); CONFIG.bibliaCapa = ""; aviso("A Bíblia voltou para a capa desenhada"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } return; } try{ const lst = lerAtualizarEntrada(id, {}); const x = lst.find(y => y.id === id); delete x.capa; await lerGravarLista(lst); aviso("Capa tirada"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
     const oc = it.querySelector("[data-lerocul]"); if(oc) oc.onclick = async () => { const atual = extra.find(x => x.id === id) || {}; try{ await lerGravarLista(lerAtualizarEntrada(id, { oculto: !atual.oculto })); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
     const tr = it.querySelector("[data-lertira]"); if(tr) tr.onclick = async () => { if(!confirmarSimples("Tirar este livro do jogo? As páginas importadas também serão apagadas.")) return; try{ await lerGravarLista(extra.filter(x => x.id !== id)); DB.excluirPaginas("ler-" + id).catch(() => {}); aviso("Livro tirado"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
   });
