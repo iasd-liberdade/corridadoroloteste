@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.033806">
+<meta name="versao" content="20261226.034708">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7983,7 +7983,33 @@ html body .bib-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFF
   .livros.bib-estante .livro-tx b{font-size:22px !important}
 }
 @media (min-width:1500px){ .livros:not(.um){grid-template-columns:repeat(auto-fill,minmax(460px,1fr))} .livros:not(.um) .capa{width:170px} .livros.bib-estante{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))} .livros.bib-estante .capa{width:170px} }
-</style></head>
+</style><style id="css-livros-abas">
+.est-abas{margin:0 0 12px}
+.est-abas button{flex:1}
+.capa.gerada.ler-capa{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14% 10%;background:linear-gradient(160deg,var(--c),var(--c2));color:#FFE7A3;text-align:center}
+.capa.gerada.ler-capa b{font:900 1.05em/1.15 "Barlow",sans-serif;color:#FFE7A3 !important;letter-spacing:.2px}
+.capa.gerada.ler-capa small{font:800 .62em/1.2 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#F5D58A !important;display:block}
+.livros.um.ler-estante .capa.gerada.ler-capa b{font-size:15px}
+.livro-topo .capa.gerada.ler-capa{padding:10px 6px}.livro-topo .capa.gerada.ler-capa b{font-size:8.5px}.livro-topo .capa.gerada.ler-capa small{font-size:6px}
+.ler-acao{display:flex;flex-direction:column;gap:10px}
+.ler-prog{display:flex;align-items:center;gap:14px}
+.ler-prog>div{flex:none}
+html body .ler-prog small{display:block;font:900 11.5px/1.2 "Barlow",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#E6E4FF !important}
+html body .ler-prog b{display:block;font:900 18px/1.2 "Barlow",sans-serif;color:#FFFFFF !important}
+.ler-barra{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}.ler-barra i{display:block;height:100%;background:#5FE0B0;border-radius:99px}
+a.btn.ler-abrir{display:flex;justify-content:center;text-decoration:none}
+html body .ler-nota{margin:0;font:600 13.5px/1.4 "Barlow",sans-serif;color:#F1F0FF !important}
+.ler-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+html body .ler-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFFF;border:1.5px solid #D9D6F0;color:#221E5C !important;font:900 16px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;padding:0;box-shadow:0 2px 0 #D9D6F0}
+html body .ler-caps button.ok{background:#16A36A;border-color:#0E7F4C;color:#FFFFFF !important;box-shadow:0 2px 0 #0E6B40}
+html body .ler-caps button.prox{border:2.5px solid #F5BD45}
+.ler-adm-lista{display:flex;flex-direction:column;gap:10px}
+.ler-adm-it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ler-adm-capa .capa{width:56px}.ler-adm-capa .capa.gerada.ler-capa{padding:8px 4px}.ler-adm-capa .capa.gerada.ler-capa b{font-size:7px}.ler-adm-capa .capa.gerada.ler-capa small{font-size:5px}
+.ler-adm-it small{display:block}.ler-adm-link{word-break:break-all;opacity:.8}
+@media (min-width:1100px){ .livros.ler-estante:not(.um), .livros.um.ler-estante{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))} .livros.um.ler-estante .livro{display:flex;flex-direction:row;align-items:center;gap:22px;padding:18px} .livros.um.ler-estante .capa{width:150px;flex:none} .livros.um.ler-estante .livro-tx b{font-size:22px !important} .livros.bib-estante{margin-top:0} }
+</style>
+</head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
   <div class="carga-in">
@@ -8006,7 +8032,7 @@ html body .bib-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFF
   <span class="nav-pilula" id="navPilula" aria-hidden="true"></span>
   <button type="button" data-tab="inicio"><span class="ic">🏠</span>Início</button>
   <button type="button" data-tab="mural"><span class="ic">📌</span>Mural</button>
-  <button type="button" data-tab="estudar" aria-label="Estudar: a lição, a Bíblia e o quiz"><span class="ic" data-ic="licao" aria-hidden="true"></span>Estudar</button>
+  <button type="button" data-tab="estudar" aria-label="Livros: a lição, a Bíblia e outros livros"><span class="ic" data-ic="licao" aria-hidden="true"></span>Livros</button>
   <button type="button" data-tab="ranking"><span class="ic">🏃‍♂️</span>Ranking</button>
   <button type="button" data-tab="missoes"><span class="ic">🗺️</span>Missões</button>
   <button type="button" data-tab="album"><span class="ic">📔</span>Álbum<b class="nav-n alb" id="navAlbumN" hidden></b><b class="nav-cd" id="navAlbumCd" hidden></b></button>
@@ -10834,7 +10860,7 @@ function telaBiblia(){
   if(bibLivro >= 0 && bibCap > 0) return telaBibliaCap();
   if(bibLivro >= 0) return telaBibliaCaps();
   const u = bibUltimo(), ini = bibTest === "nt" ? 39 : 0, fim = bibTest === "nt" ? 66 : 39;
-  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros")}${cabPagina("Estudar", "66 livros", "Bíblia", "Escolha o livro e o capítulo para ler.")}
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros")}${cabPagina("Livros", "66 livros", "Bíblia", "Escolha o livro e o capítulo para ler.")}
     <div id="bibAB"></div>
     ${u && BB_LIVROS[u.l] ? `<section class="ca-card bib-cont"><div><small>Continuar lendo</small><b>${esc(BB_LIVROS[u.l][0])} ${u.c}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibCont">Continuar</button></section>` : ""}
     <div class="ca-chips" role="tablist" aria-label="Testamento"><button type="button" role="tab" data-bibt="at" class="${bibTest === "at" ? "on" : ""}" aria-selected="${bibTest === "at"}" style="--c:#4A46B8">Antigo Testamento</button><button type="button" role="tab" data-bibt="nt" class="${bibTest === "nt" ? "on" : ""}" aria-selected="${bibTest === "nt"}" style="--c:#4A46B8">Novo Testamento</button></div>
@@ -10894,6 +10920,117 @@ async function telaBibliaCap(){
   }catch(e){ if(box.isConnected) box.innerHTML = `<p class="erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`; }
 }
 function bibVersaoAtual(){ return bbVersao(); }
+
+/* ===== v294: aba "Livros" (antes Lição/Estudar) com 3 abas: Lição Jovem · Bíblia · Livros para ler =====
+   - Lição Jovem: os livros dos trimestres (como antes).
+   - Bíblia: a Bíblia do jogo.
+   - Livros para ler: "O Desejado de Todas as Nações" e outros que o admin cadastrar em Admin › Livros.
+     A leitura abre no site oficial e gratuito (Ellen G. White Writings); aqui a pessoa marca os capítulos lidos
+     (guardado no aparelho). */
+let estanteAba = lsGet(KEY + ":estanteAba", "licao");
+const LIVROS_LER_BASE = [
+  { id: "dtn", titulo: "O Desejado de Todas as Nações", autor: "Ellen G. White", caps: 87, link: "https://m.egwwritings.org/pt/book/1813", cor: "#7A1F2B", cor2: "#2A0B10", sobre: "A vida de Jesus, do nascimento à ascensão." }
+];
+function livrosLer(){
+  const extra = Array.isArray(CONFIG.livrosLer) ? CONFIG.livrosLer : [];
+  const base = LIVROS_LER_BASE.map(b => Object.assign({}, b, extra.find(e => e.id === b.id) || {}));
+  return base.concat(extra.filter(e => e && e.id && !LIVROS_LER_BASE.some(b => b.id === e.id))).filter(l => !l.oculto);
+}
+const lerFeitos = id => { const v = lsGet(KEY + ":ler:" + id, []); return Array.isArray(v) ? v : []; };
+function capaLer(l){
+  if(l.capa) return `<span class="capa"><img src="${esc(l.capa)}" alt="Capa de ${esc(l.titulo)}"></span>`;
+  return `<span class="capa gerada ler-capa" style="--c:${esc(l.cor || "#3B3790")};--c2:${esc(l.cor2 || "#16144A")}" aria-hidden="true"><small>${esc(l.autor || "")}</small><b>${esc(l.titulo)}</b></span>`;
+}
+function htmlLivroLer(l){
+  const n = lerFeitos(l.id).length, caps = +l.caps || 0;
+  return `<button type="button" class="livro" data-ler="${esc(l.id)}">${capaLer(l)}<span class="livro-tx"><b>${esc(l.titulo)}</b><small>${esc(l.autor || "")}</small>${caps ? `<small>${n} de ${caps} capítulos lidos</small>` : ""}<span class="badge sala-ativa">${n ? "Continuar" : "Começar a ler"}</span></span></button>`;
+}
+function telaEstudarLivros(){
+  estudoVista = "livros";
+  if(["licao", "biblia", "ler"].indexOf(estanteAba) < 0) estanteAba = "licao";
+  const tris = trimestresComLicao(), ler = livrosLer();
+  const ABAS = { licao: "Lição Jovem", biblia: "Bíblia", ler: "Livros para ler" };
+  const conta = { licao: tris.length, biblia: 1, ler: ler.length };
+  const sub = { licao: "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.", biblia: "Leia qualquer livro e capítulo, em três versões.", ler: "Abra o livro e marque os capítulos que você já leu." };
+  const corpo = estanteAba === "licao" ? estanteDeLivros(tris)
+    : estanteAba === "biblia" ? `<div class="livros um bib-estante">${htmlLivroBiblia()}</div>`
+    : (ler.length ? `<div class="livros ${ler.length === 1 ? "um" : ""} ler-estante">${ler.map(htmlLivroLer).join("")}</div>` : `<p class="vazio">Nenhum livro por enquanto.</p>`);
+  app.innerHTML = `<div class="estudo-area">${cabPagina("Livros", conta[estanteAba] + " " + (conta[estanteAba] === 1 ? "livro" : "livros"), "Qual livro você quer abrir?", sub[estanteAba])}
+    <div class="tabs est-abas" role="tablist" aria-label="Tipo de livro">${Object.keys(ABAS).map(k => `<button type="button" role="tab" data-esa="${k}" aria-selected="${k === estanteAba}">${ABAS[k]}</button>`).join("")}</div>
+    <section class="panel pg-card">${corpo}</section></div>`;
+  app.querySelectorAll("[data-esa]").forEach(b => b.onclick = () => { if(b.dataset.esa === estanteAba) return; estanteAba = b.dataset.esa; lsSet(KEY + ":estanteAba", estanteAba); if(typeof tocar === "function") tocar("toque"); telaEstudarLivros(); });
+  const _bib = $("abrirBiblia"); if(_bib) _bib.onclick = () => { tocar("toque"); estudoVista = "biblia"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaBiblia(); };
+  app.querySelectorAll("[data-tri]").forEach(b => b.onclick = async () => { if(!(await abrirLivro(b, b.dataset.tri))) return; estudoTri = b.dataset.tri; estudoVista = "licoes"; window.scrollTo(0, 0); telaEstudarLicoes(); });
+  app.querySelectorAll("[data-ler]").forEach(b => b.onclick = () => { tocar("toque"); estudoVista = "ler"; lerLivroId = b.dataset.ler; window.scrollTo(0, 0); telaLivroLer(); });
+}
+let lerLivroId = "";
+function telaLivroLer(){
+  const l = livrosLer().find(x => x.id === lerLivroId);
+  if(!l){ estudoVista = "livros"; return telaEstudarLivros(); }
+  estudoVista = "ler";
+  const caps = +l.caps || 0, feitos = new Set(lerFeitos(l.id)), prox = (() => { for(let i = 1; i <= caps; i++) if(!feitos.has(i)) return i; return 0; })();
+  const pct = caps ? Math.round(100 * feitos.size / caps) : 0;
+  app.innerHTML = `<div class="estudo-area ler">${botaoVoltar("lerVolta", "os livros")}
+    <div class="livro-topo">${capaLer(l)}${cabPagina("Livros para ler", esc(l.autor || ""), esc(l.titulo), esc(l.sobre || ""))}</div>
+    <section class="panel ler-acao">
+      ${caps ? `<div class="ler-prog"><div><small>Seu progresso</small><b>${feitos.size} de ${caps} capítulos</b></div><span class="ler-barra"><i style="width:${pct}%"></i></span></div>` : ""}
+      ${l.link ? `<a class="btn btn-main ler-abrir" href="${esc(l.link)}" target="_blank" rel="noopener">${prox && feitos.size ? "Continuar a leitura · capítulo " + prox : "Ler o livro"}</a>
+      <p class="ler-nota">A leitura abre no site oficial e gratuito ${/egwwritings/.test(l.link) ? "Ellen G. White Writings" : ""}. Depois volte aqui e marque o capítulo que você leu.</p>` : `<p class="ler-nota">O link de leitura ainda não foi cadastrado.</p>`}
+    </section>
+    ${caps ? `<section class="panel"><h3 class="h3" style="margin-top:0">Capítulos</h3><p class="ler-nota" style="margin-top:0">Toque no número para marcar ou desmarcar como lido.</p>
+      <div class="ler-caps">${Array.from({ length: caps }, (_, k) => k + 1).map(i => `<button type="button" data-cap="${i}" class="${feitos.has(i) ? "ok" : ""}${i === prox ? " prox" : ""}" aria-pressed="${feitos.has(i)}" aria-label="Capítulo ${i}${feitos.has(i) ? ", lido" : ""}">${i}</button>`).join("")}</div></section>` : ""}
+  </div>`;
+  $("lerVolta").onclick = () => { estudoVista = "livros"; window.scrollTo(0, 0); telaEstudarLivros(); };
+  app.querySelectorAll("[data-cap]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.cap, s = new Set(lerFeitos(l.id));
+    if(s.has(i)) s.delete(i); else { s.add(i); if(typeof tocar === "function") tocar("certo"); }
+    lsSet(KEY + ":ler:" + l.id, [...s].sort((a, c) => a - c));
+    const y = window.scrollY; telaLivroLer(); window.scrollTo(0, y);
+  });
+}
+/* Admin › Livros: cadastrar livros para ler */
+const _admLivrosAntes = admLivros;
+admLivros = function(){
+  _admLivrosAntes();
+  const box = $("admC"); if(!box) return;
+  const extra = Array.isArray(CONFIG.livrosLer) ? CONFIG.livrosLer.slice() : [];
+  const sec = document.createElement("section"); sec.className = "panel larga"; sec.id = "admLer";
+  let capaNova = "";
+  const lista = livrosLer().concat(extra.filter(e => e.oculto));
+  sec.innerHTML = `<h3 class="h3">Livros para ler</h3>
+    <p class="muted small" style="margin-top:0">Aparecem na aba <b>Livros › Livros para ler</b>. A leitura abre no link que você cadastrar (de preferência um site oficial e gratuito); no jogo a pessoa marca os capítulos lidos.</p>
+    <div class="ler-adm-lista">${lista.map(l => `<div class="ler-adm-it"><div class="ler-adm-capa">${capaLer(l)}</div><div><b>${esc(l.titulo)}</b><small>${esc(l.autor || "")}${l.caps ? " · " + l.caps + " capítulos" : ""}${l.oculto ? " · escondido" : ""}</small><small class="ler-adm-link">${esc(l.link || "sem link")}</small></div>
+      <div class="adm-acoes">${LIVROS_LER_BASE.some(b => b.id === l.id) ? `<button class="btn btn-ghost btn-sm" data-lerocul="${esc(l.id)}">${l.oculto ? "Mostrar" : "Esconder"}</button>` : `<button class="btn btn-ghost btn-sm" data-lertira="${esc(l.id)}">Tirar</button>`}</div></div>`).join("")}</div>
+    <h4 class="h3" style="font-size:16px;margin:16px 0 6px">Cadastrar outro livro</h4>
+    <div class="field"><label for="lerT">Título</label><input type="text" id="lerT" maxlength="80"></div>
+    <div class="field"><label for="lerA">Autor</label><input type="text" id="lerA" maxlength="60"></div>
+    <div class="field"><label for="lerC">Número de capítulos</label><input type="number" id="lerC" min="0" max="300" inputmode="numeric"></div>
+    <div class="field"><label for="lerL">Link para ler</label><input type="text" inputmode="url" id="lerL" maxlength="300" placeholder="https://…"></div>
+    <div class="field"><label for="lerS">Sobre o livro (uma frase, opcional)</label><input type="text" id="lerS" maxlength="120"></div>
+    <div class="field"><label for="lerI">Capa (imagem, opcional)</label><input type="file" id="lerI" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"></div>
+    <p class="erro" id="lerErro"></p>
+    <div class="adm-acoes"><button class="btn btn-main btn-sm" id="lerAdd">Cadastrar livro</button></div>`;
+  box.appendChild(sec);
+  const gravar = async lst => { await DB.salvarConfig({ livrosLer: lst }); CONFIG.livrosLer = lst; aviso("Livros salvos"); admLivros(); };
+  const erro = sec.querySelector("#lerErro");
+  sec.querySelector("#lerI").onchange = async e => { const f = e.target.files && e.target.files[0]; capaNova = ""; erro.textContent = ""; if(!f) return; try{ capaNova = await redimensionarCapa(f); }catch(err){ erro.textContent = err.message || "Não deu para abrir a imagem."; } };
+  sec.querySelector("#lerAdd").onclick = async e => {
+    const titulo = sec.querySelector("#lerT").value.trim().replace(/\s+/g, " "), link = sec.querySelector("#lerL").value.trim();
+    if(!titulo){ erro.textContent = "Escreva o título do livro."; return; }
+    if(link && !/^https:\/\//i.test(link)){ erro.textContent = "O link precisa começar com https://"; return; }
+    const novo = { id: "l" + Date.now().toString(36), titulo, autor: sec.querySelector("#lerA").value.trim(), caps: Math.max(0, Math.min(300, parseInt(sec.querySelector("#lerC").value, 10) || 0)), link, sobre: sec.querySelector("#lerS").value.trim() };
+    if(capaNova) novo.capa = capaNova;
+    const b = e.currentTarget; ocupado(b, true);
+    try{ await gravar(extra.concat([novo])); }catch(err){ erro.textContent = erroMsg(err); ocupado(b, false); }
+  };
+  sec.querySelectorAll("[data-lertira]").forEach(b => b.onclick = async () => { if(!confirmarSimples("Tirar este livro da lista?")) return; try{ await gravar(extra.filter(x => x.id !== b.dataset.lertira)); }catch(err){ erro.textContent = erroMsg(err); } });
+  sec.querySelectorAll("[data-lerocul]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.lerocul, i = extra.findIndex(x => x.id === id), atual = i >= 0 ? extra[i] : { id };
+    const novo = Object.assign({}, atual, { oculto: !atual.oculto }), lst = extra.slice(); if(i >= 0) lst[i] = novo; else lst.push(novo);
+    try{ await gravar(lst); }catch(err){ erro.textContent = erroMsg(err); }
+  });
+};
+function confirmarSimples(t){ try{ return window.confirm(t); }catch(e){ return true; } }
 
 DB.onAuth(async u => {
   usuario = u;
@@ -11855,6 +11992,7 @@ function capaLivro(tri){
 function diasFeitos(L){ return L.dias.filter(d => resDe(L, d)).length; }
 function telaEstudar(){
   if(estudoVista === "biblia") return telaBiblia();
+  if(estudoVista === "ler") return telaLivroLer();
   if(estudoVista === "dias" && estudoLicao && LICOES.includes(estudoLicao)) return telaEstudarDias();
   if(estudoVista === "licoes" && LICOES.some(l => l.trimestre === estudoTri)) return telaEstudarLicoes();
   return telaEstudarLivros();
@@ -11867,7 +12005,7 @@ function estanteDeLivros(tris){
       return `<button type="button" class="livro ${t === atual ? "atual" : ""}" data-tri="${esc(t)}">${capaLivro(t)}<span class="livro-tx"><b>${esc(tituloLivro(t))}</b><small>${esc(nomeTrimestre(t))}</small><small>${ls.length} ${ls.length === 1 ? "lição" : "lições"} · ${feitos} de ${ls.length * 7} dias feitos</small>${t === atual ? `<span class="badge sala-ativa">Trimestre atual</span>` : ""}</span>${tris.length === 1 ? (() => { const agora = LICOES[indiceLicaoAtual()]; return `<span class="livro-lics" aria-hidden="true">${ls.map(l => { const n = diasFeitos(l); return `<i class="${n >= 7 ? "ok" : n ? "meio" : ""}${l === agora ? " agora" : ""}"><b>${esc(String(l.n))}</b><small>${esc(l.titulo || "")}</small><em style="--p:${Math.round(100 * n / 7)}%"></em></i>`; }).join("")}</span>`; })() : ""}</button>`; }).join("")}</div>`
       : `<p class="vazio">Ainda não há lições publicadas.</p>`;
 }
-function telaEstudarLivros(){
+function telaEstudarLivrosAntiga(){
   estudoVista = "livros";
   const tris = trimestresComLicao();
   app.innerHTML = `<div class="estudo-area">${cabPagina("Estudar", (tris.length + 1) + " livros", "Qual livro você quer abrir?", "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.")}
@@ -14280,7 +14418,7 @@ async function importarDaApi(o, de, ate){
 function admLicao(){
   const tri = lsGet(KEY+":tri", ""), ini = lsGet(KEY+":ini", "");
   $("admC").innerHTML = `<section class="panel larga"><h3 class="h3">Cadastrar lição</h3>
-    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Estudar fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
+    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Livros fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
     <div class="adm-duo"><div class="adm-a">
     <div class="adm-campos">
       <div class="field"><label for="iTri">Trimestre (código)</label><input type="text" id="iTri" placeholder="ex.: 2027-t1" value="${esc(tri)}"></div>
@@ -14299,7 +14437,7 @@ function admLicao(){
       </div>
       <button class="btn btn-ghost" id="iGo">Importar o PDF</button></div>
     </div><div class="adm-b">
-    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Estudar mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
+    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Livros mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Publicar ao importar</strong><span>Ligado: a lição já aparece para todos. Enquanto a planilha de perguntas não for importada, valem as perguntas que já vêm no site (se houver para esse trimestre)</span></div><button class="switch" role="switch" aria-checked="true" id="iPub"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Substituir lições já cadastradas</strong><span>Desligado: pula as lições desse trimestre que já existem</span></div><button class="switch" role="switch" aria-checked="false" id="iSubst"></button></div>
     </div></div>
@@ -14332,7 +14470,7 @@ function admLicao(){
           : `<span>Veja o motivo no registro acima.</span>`);
       }
       if(!r.ok && !r.pulou) log("❌ Nenhuma lição foi salva.");
-      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Estudar." : " como rascunho: para aparecerem em Estudar (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
+      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Livros." : " como rascunho: para aparecerem em Livros (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
       await recarregarLicoes();
       if(r.ok || r.pulou) aviso("Importação concluída");
     }catch(e){ log("❌ " + (e.message || e)); er.textContent = e.message || String(e); }
@@ -14500,7 +14638,7 @@ async function admPerguntas(){
       <div class="field"><label for="vDatas">Datas (texto)</label><input type="text" id="vDatas" value="${esc(L.datas||"")}" placeholder="26 de setembro a 2 de outubro"></div><div class="field"><label for="vIni">Sábado inicial</label><input type="date" id="vIni" value="${esc(L.inicio)}"></div></div>
       <div class="tabs dias-adm" role="tablist">${NOMES_DIAS.map((d,k)=>`<button role="tab" aria-selected="${k===valDia}" data-d="${k}">${CURTOS[k]} (${L.dias[k].length})</button>`).join("")}</div>
       <div class="field"><label for="vTema">Tema de ${NOMES_DIAS[valDia]}</label><input type="text" id="vTema" value="${esc(L.temas[valDia])}"></div>
-      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Estudar)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
+      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Livros)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
       <details style="margin-bottom:14px"><summary class="muted" style="cursor:pointer;font-weight:700">Texto do dia (${fmt((L.textos[valDia]||"").length)} caracteres)</summary><textarea id="vTexto" style="min-height:160px;margin-top:8px">${esc(L.textos[valDia]||"")}</textarea></details>
       <h3 class="h3">Perguntas de ${NOMES_DIAS[valDia]}</h3>
       <div class="linha-sw" style="border-top:0;padding-top:0"><div class="txt"><strong>Perguntas que aparecem para o jogador</strong><span>${qs.filter(q=>!q.reflexao).length} objetiva(s) cadastrada(s)${qs.some(q=>q.reflexao) ? " + reflexão (sempre no fim)" : ""}. Cada pessoa recebe um sorteio diferente.</span></div><input type="number" id="vQtd" min="1" max="10" value="${L.qtd[valDia]}" style="width:84px;text-align:center;padding:10px"></div>
@@ -28255,7 +28393,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Estudar', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', casa:'Casa Aberta', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Livros', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', casa:'Casa Aberta', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
