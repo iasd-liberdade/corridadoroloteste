@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.102344">
+<meta name="versao" content="20261226.104611">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8014,6 +8014,15 @@ html body .ler-lista .ler-t small{display:block;font:700 12px/1.2 "Barlow",sans-
 .ler-pgs{display:flex;flex-direction:column;gap:12px}
 .ler-pg{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .ler-pg img{display:block;width:100%;height:auto}
+.ler-pgw{position:relative;cursor:zoom-in;line-height:0}
+html body .ler-dica{margin:0 0 10px;font:700 13px/1.35 "Barlow",sans-serif;color:#F1F0FF !important;text-align:center}
+.lb.ler-lb{background:#15143A}
+.lb .ler-lbpg{position:relative;width:min(100%,900px);margin:0 auto;line-height:0;background:#fff}
+.lb .ler-lbpg img{width:100%;min-width:0;max-width:none}
+.ler-lbnav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:81;display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(20,18,60,.88);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html body .ler-lbnav button{width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:50%;border:0;background:#fff;color:#221E5C !important;font:900 24px/1 "Barlow",sans-serif;cursor:pointer}
+html body .ler-lbnav button:disabled{opacity:.35;cursor:default}
+html body .ler-lbnav span{min-width:62px;text-align:center;font:800 14px/1 "Barlow",sans-serif;color:#fff !important}
 .ler-fim{display:flex;flex-direction:column;gap:10px;margin:16px 0 28px}
 .ler-navc{display:flex;justify-content:space-between;gap:10px}
 @media (min-width:1100px){ .ler-cap .ler-pgs,.ler-cap .ler-fim{max-width:820px;margin-left:auto;margin-right:auto;width:100%} }
@@ -11049,8 +11058,29 @@ function telaLerCapitulo(l, n){
   };
   lerPaginas(l, c.n).then(lista => {
     const box = $("lerPgs"); if(!box || lerCapN !== n) return;
-    box.innerHTML = lista.length ? lista.map((p, i) => `<figure class="pg ler-pg"><img src="${p.img}" alt="Página ${i + 1} do capítulo" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></figure>`).join("") : `<p class="vazio">As páginas deste capítulo não foram encontradas.</p>`;
+    box.innerHTML = lista.length ? lista.map((p, i) => `<figure class="pg ler-pg"><div class="ler-pgw" data-lpi="${i}" role="button" tabindex="0" aria-label="Abrir a página ${i + 1} em tela cheia"><img src="${p.img}" alt="Página ${i + 1} do capítulo" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></div></figure>`).join("") : `<p class="vazio">As páginas deste capítulo não foram encontradas.</p>`;
+    box.querySelectorAll("[data-lpi]").forEach(w => { const i = +w.dataset.lpi; try{ bbCamadaRefs(w, lista[i]); }catch(e){}
+      w.onclick = () => lerTelaCheia(lista, i); w.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); lerTelaCheia(lista, i); } }; });
+    if(lista.length && !$("lerDica")){ const d = document.createElement("p"); d.id = "lerDica"; d.className = "ler-dica"; d.textContent = "Toque na página para abrir em tela cheia. As referências em azul abrem o versículo."; box.parentNode.insertBefore(d, box); }
   }).catch(e => { const box = $("lerPgs"); if(box) box.innerHTML = `<p class="erro">Não deu para carregar: ${esc(erroMsg(e))}</p>`; });
+}
+
+/* página em tela cheia, com zoom (dois dedos, Ctrl + roda ou toque duplo), links dos versículos e setas para passar a página */
+function lerTelaCheia(lista, i){
+  const lb = document.createElement("div"); lb.className = "lb ler-lb";
+  document.body.appendChild(lb); document.body.style.overflow = "hidden";
+  const fechar = () => { lb.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const ir = k => { if(k < 0 || k >= lista.length) return; fechar(); lerTelaCheia(lista, k); };
+  const tecla = e => { if(e.key === "Escape") fechar(); else if(e.key === "ArrowRight") ir(i + 1); else if(e.key === "ArrowLeft") ir(i - 1); };
+  lb.innerHTML = `<button class="fechar" type="button" aria-label="Fechar">✕</button>
+    <div class="ler-lbpg"><img src="${lista[i].img}" alt="Página ${i + 1} de ${lista.length}"></div>
+    <div class="ler-lbnav"><button type="button" data-lbv="-1" ${i ? "" : "disabled"} aria-label="Página anterior">‹</button><span>${i + 1} / ${lista.length}</span><button type="button" data-lbv="1" ${i < lista.length - 1 ? "" : "disabled"} aria-label="Próxima página">›</button></div>`;
+  const folha = lb.querySelector(".ler-lbpg");
+  try{ bbCamadaRefs(folha, lista[i]); }catch(e){}
+  document.addEventListener("keydown", tecla);
+  lb.querySelector(".fechar").onclick = fechar;
+  lb.querySelectorAll("[data-lbv]").forEach(b => b.onclick = () => ir(i + +b.dataset.lbv));
+  ligarPinca(lb, folha, { larg0: "", pillEm: lb, dica: true });
 }
 
 /* ---------- Admin ---------- */
@@ -11192,11 +11222,13 @@ async function importarLivroLer(file, d, o){
   }
   const lid = "ler-" + d.id;
   o.log("Apagando as páginas antigas deste livro (se houver)…"); await DB.excluirPaginas(lid);
-  let feitas = 0;
+  let feitas = 0, nRefs = 0;
   for(const c of caps){
     for(let p = c.p0, seq = 1; p <= c.p1; p++, seq++){
       const img = await renderizarPagina(pdf, p, 1000);
-      await DB.salvarPagina({ id: lid + "_" + c.n + "_" + seq, licaoId: lid, chave: lid + "|" + c.n, dia: c.n, seq, pagina: p, img });
+      let refs = []; try{ refs = typeof bbRefsPdf === "function" ? await bbRefsPdf(pdf, p) : []; }catch(e){}
+      const doc = { id: lid + "_" + c.n + "_" + seq, licaoId: lid, chave: lid + "|" + c.n, dia: c.n, seq, pagina: p, img }; if(refs && refs.length) doc.refs = refs;
+      await DB.salvarPagina(doc); nRefs += (refs || []).length;
       feitas++; o.bar(.1 + .88 * feitas / N); if(feitas % 20 === 0) o.log(`Páginas guardadas: ${feitas} de ${N}…`);
     }
   }
@@ -11204,6 +11236,7 @@ async function importarLivroLer(file, d, o){
   delete dados.link;
   if(o.capa){ try{ dados.capa = await renderizarPagina(pdf, 1, 360); }catch(e){} }
   await lerGravarLista(lerAtualizarEntrada(d.id, dados)); o.bar(1);
+  o.log(`${nRefs} referências bíblicas viraram link.`);
   return { paginas: N, caps: caps.length };
 }
 function confirmarSimples(t){ try{ return window.confirm(t); }catch(e){ return true; } }
