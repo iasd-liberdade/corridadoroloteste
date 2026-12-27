@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.124019">
+<meta name="versao" content="20261227.221122">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8037,6 +8037,66 @@ html body .ler-lbnav span{min-width:62px;text-align:center;font:800 14px/1 "Barl
 .lic-of svg{width:20px;height:20px}
 .lic-of:focus-visible{outline:3px solid #F5BD45}
 </style>
+<style id="css-bib-trilha">
+.bib-vistas{margin:12px 0 10px}
+.bib-tests{justify-content:center}
+html body .bib .bib-tests button{background:#322C74;color:#FFFFFF !important;border-color:#8C86E0}
+html body .bib .bib-tests button.on{background:#FFFAEE;color:#221E5C !important;border-color:#FFFAEE}
+html body .bib .bib-cont .ca-bt,html body .bib .bib-ab .ca-bt{width:auto;flex:none;padding-left:20px;padding-right:20px}
+.bt-eu:not(.cima){flex-direction:column-reverse !important}
+.bt-eu:not(.cima) .bt-bal{margin:7px 0 0}
+.bt-eu:not(.cima) .bt-bal:after{bottom:auto;top:-6px;border:6px solid transparent;border-bottom-color:#F5BD45;border-top:0}
+#bibCorpo{margin:4px 0 28px}
+html body .bib-caps button.ok{background:#12804F;border-color:#0B5F3A;color:#FFFFFF !important;box-shadow:0 2px 0 #0B5F3A}
+html body .bib-lido{display:block;width:100%;margin:0 0 12px;padding:14px;border-radius:16px;border:0;background:#F5BD45;color:#221E5C !important;font:900 17px/1.2 "Barlow",sans-serif;box-shadow:0 4px 0 #B9801A;cursor:pointer}
+html body .bib-lido.ok{background:#12804F;color:#fff !important;box-shadow:0 4px 0 #0B5F3A}
+html body .bib-lido[hidden]{display:none}
+/* estante */
+.be{border-radius:22px;padding:14px 10px 18px;background:linear-gradient(#5A3418,#3F230F);box-shadow:0 5px 0 #26140A,inset 0 0 0 5px #7C4A22}
+.be-nome{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 6px 6px}
+.be-nome span{display:flex;align-items:center;gap:6px;font:900 14px/1.2 "Barlow",sans-serif;color:#FFE9C2}
+.be-nome i{width:11px;height:11px;border-radius:4px;border:1.5px solid #FFE9C2}
+.be-prat{display:flex;align-items:flex-end;gap:3px;min-height:140px;padding:8px 5px 0;margin-bottom:12px;background:linear-gradient(#2A160A,#3A2010);border-bottom:12px solid #B87333;border-radius:6px 6px 4px 4px;box-shadow:0 5px 0 #7D4A1C}
+html body .be-liv{position:relative;flex:1 1 0;min-width:0;max-width:50px;min-height:0;margin:0;padding:0;border:0;border-top:5px solid #F5BD45;border-radius:6px 6px 2px 2px;background:var(--c);box-shadow:inset 5px 0 0 rgba(255,255,255,.16),inset -4px 0 0 rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible;transition:transform .15s}
+html body .be-liv b{writing-mode:vertical-rl;transform:rotate(180deg);font:900 14.5px/1 "Barlow",sans-serif;color:#fff !important;white-space:nowrap;letter-spacing:.2px}
+.be-liv i{position:absolute;left:0;bottom:0;height:6px;background:#FFD35C;border-radius:0 3px 0 2px}
+.be-liv em{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:20px;height:22px;background:#F5BD45;color:#221E5C;font:900 13px/19px "Barlow",sans-serif;text-align:center;border-radius:0 0 10px 10px}
+html body .be-liv.ok{padding-top:12px}
+@media (hover:hover){html body .be-liv:hover{transform:translateY(-7px)}}
+.be-vao{width:14px;flex:none}
+.be-enf{height:92px;width:auto;margin:0 auto;flex:0 1 auto;min-width:0}
+/* trilha */
+.bt{position:relative;border-radius:26px;overflow:hidden;background:var(--fundo);box-shadow:0 0 0 5px #FFFAEE,0 9px 0 4px #DCC89C}
+.bt svg{display:block}
+.bt>svg{position:absolute;left:0;top:0}
+.bt-placa{position:absolute;left:50%;transform:translateX(-50%);z-index:2;min-width:210px;max-width:90%;padding:9px 22px 10px;text-align:center;background:var(--c);border:3px solid #FFF3D2;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+html body .bt-placa b{display:block;font:900 18px/1.15 "Barlow",sans-serif;color:#fff !important;white-space:nowrap}
+html body .bt-placa small{display:block;margin-top:2px;font:800 12.5px/1.2 "Barlow",sans-serif;color:#FFF3D2 !important;white-space:nowrap}
+.bt-placa.ok{border-color:#FFD35C}
+html body .bt-no{position:absolute;z-index:2;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);padding:0;min-height:0;border:0;background:none;box-shadow:none;cursor:pointer;overflow:visible}
+.bt-moeda{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:conic-gradient(#FFC93C var(--p),#FFFFFF 0);box-shadow:0 6px 0 rgba(0,0,0,.32),0 10px 14px rgba(0,0,0,.2);position:relative}
+.bt-moeda:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 5px 0 rgba(255,255,255,.2)}
+html body .bt-moeda b{position:relative;font:900 21px/1 "Barlow",sans-serif;color:#fff !important}
+html body .bt-no.ok .bt-moeda:before{background:#12804F}
+html body .bt-no.ok .bt-moeda b{font-size:27px}
+.bt-rot{position:absolute;left:50%;top:calc(100% - 2px);transform:translateX(-50%);padding:4px 11px 5px;border-radius:11px;background:#FFFAEE;box-shadow:0 3px 0 rgba(0,0,0,.2);text-align:center;white-space:nowrap}
+html body .bt-rot b{display:block;font:900 14px/1.15 "Barlow",sans-serif;color:#221E5C !important}
+html body .bt-rot small{display:block;font:800 11.5px/1.15 "Barlow",sans-serif;color:#4A4270 !important}
+.bt-no.ag{z-index:3 !important}
+.bt-no.ag .bt-moeda:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #FFC93C;animation:btAro 1.6s ease-out infinite}
+html body .bt-eu{position:absolute;z-index:4;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;padding:0;margin:0;min-height:0;border:0;background:none;box-shadow:none;cursor:pointer}
+.bt-av{display:block;width:78px;height:92px;animation:btPula 1.5s ease-in-out infinite;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3))}
+.bt-av svg,.bt-av img,.bt-av canvas{width:100%;height:100%;display:block}
+.bt-bal{position:relative;margin-bottom:5px;padding:8px 13px;border-radius:13px;background:#F5BD45;color:#221E5C;font:900 14.5px/1 "Barlow",sans-serif;white-space:nowrap;box-shadow:0 3px 0 #B9801A}
+.bt-bal:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#B9801A;border-bottom:0}
+html body .bt-fim{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;margin:0;min-height:0;padding:13px 20px;border:0;border-radius:15px;background:#F5BD45;color:#221E5C !important;font:900 15.5px/1 "Barlow",sans-serif;white-space:nowrap;box-shadow:0 4px 0 #B9801A;cursor:pointer}
+.bt-boia{animation:btBoia 3.6s ease-in-out infinite}.bt-pisca{animation:btPisca 2.6s ease-in-out infinite}
+@keyframes btAro{from{transform:scale(.92);opacity:1}to{transform:scale(1.2);opacity:0}}
+@keyframes btPula{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes btBoia{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes btPisca{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bt *{animation:none !important}}
+</style>
 </head>
 <body class="sem-menu"><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -10891,12 +10951,14 @@ function telaBiblia(){
   app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros")}${cabPagina("Livros", "66 livros", "Bíblia", "Escolha o livro e o capítulo para ler.")}
     <div id="bibAB"></div>
     ${u && BB_LIVROS[u.l] ? `<section class="ca-card bib-cont"><div><small>Continuar lendo</small><b>${esc(BB_LIVROS[u.l][0])} ${u.c}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibCont">Continuar</button></section>` : ""}
-    <div class="ca-chips" role="tablist" aria-label="Testamento"><button type="button" role="tab" data-bibt="at" class="${bibTest === "at" ? "on" : ""}" aria-selected="${bibTest === "at"}" style="--c:#4A46B8">Antigo Testamento</button><button type="button" role="tab" data-bibt="nt" class="${bibTest === "nt" ? "on" : ""}" aria-selected="${bibTest === "nt"}" style="--c:#4A46B8">Novo Testamento</button></div>
-    <section class="ca-card"><div class="bib-livros">${BB_LIVROS.slice(ini, fim).map((l, k) => `<button type="button" data-bibl="${ini + k}"><b>${esc(l[0])}</b><small>${BB_CAPS[ini + k]} cap.</small></button>`).join("")}</div></section></div>`;
+    <div class="tabs est-abas bib-vistas" role="tablist" aria-label="Como ver os livros"><button type="button" role="tab" data-bibw="estante" aria-selected="${bibVista !== "trilha"}">Estante</button><button type="button" role="tab" data-bibw="trilha" aria-selected="${bibVista === "trilha"}">Trilha</button></div>
+    <div class="ca-chips bib-tests" role="tablist" aria-label="Testamento"><button type="button" role="tab" data-bibt="at" class="${bibTest === "at" ? "on" : ""}" aria-selected="${bibTest === "at"}" style="--c:#4A46B8">Antigo Testamento</button><button type="button" role="tab" data-bibt="nt" class="${bibTest === "nt" ? "on" : ""}" aria-selected="${bibTest === "nt"}" style="--c:#4A46B8">Novo Testamento</button></div>
+    <div id="bibCorpo"></div></div>`;
   $("bibVolta").onclick = () => { estudoVista = "livros"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaEstudarLivros(); };
   const c = $("bibCont"); if(c) c.onclick = () => { bibLivro = u.l; bibCap = u.c; window.scrollTo(0, 0); telaBibliaCap(); };
   app.querySelectorAll("[data-bibt]").forEach(b => b.onclick = () => { bibTest = b.dataset.bibt; tocar("toque"); telaBiblia(); });
-  app.querySelectorAll("[data-bibl]").forEach(b => b.onclick = () => { tocar("toque"); bibLivro = +b.dataset.bibl; bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); });
+  app.querySelectorAll("[data-bibw]").forEach(b => b.onclick = () => { if(b.dataset.bibw === bibVista) return; bibVista = b.dataset.bibw; lsSet(KEY + ":bibVista", bibVista); tocar("toque"); telaBiblia(); });
+  bibCorpo(true);
   bibLeituraAnoBiblico($("bibAB"));
 }
 /* Casa Aberta: a leitura do Ano Bíblico de hoje (ou o próximo dia de leitura) */
@@ -10915,9 +10977,9 @@ async function bibLeituraAnoBiblico(box){
 }
 function telaBibliaCaps(){
   estudoVista = "biblia";
-  const l = BB_LIVROS[bibLivro], n = BB_CAPS[bibLivro];
-  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros da Bíblia")}${cabPagina("Bíblia", n + (n === 1 ? " capítulo" : " capítulos"), esc(l[0]), "Toque no capítulo para ler.")}
-    <section class="ca-card"><div class="bib-caps">${Array.from({ length: n }, (_, i) => `<button type="button" data-bibc="${i + 1}" aria-label="${esc(l[0])} ${i + 1}">${i + 1}</button>`).join("")}</div></section></div>`;
+  const l = BB_LIVROS[bibLivro], n = BB_CAPS[bibLivro], lidos = new Set(bibLidosDe(bibLivro));
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros da Bíblia")}${cabPagina("Bíblia", n + (n === 1 ? " capítulo" : " capítulos"), esc(l[0]), lidos.size ? lidos.size + " de " + n + (n === 1 ? " capítulo lido." : " capítulos lidos.") : "Toque no capítulo para ler.")}
+    <section class="ca-card"><div class="bib-caps">${Array.from({ length: n }, (_, i) => `<button type="button" data-bibc="${i + 1}" class="${lidos.has(i + 1) ? "ok" : ""}" aria-label="${esc(l[0])} ${i + 1}${lidos.has(i + 1) ? ", lido" : ""}">${i + 1}</button>`).join("")}</div></section></div>`;
   $("bibVolta").onclick = () => { bibLivro = -1; window.scrollTo(0, 0); telaBiblia(); };
   app.querySelectorAll("[data-bibc]").forEach(b => b.onclick = () => { tocar("toque"); bibCap = +b.dataset.bibc; window.scrollTo(0, 0); telaBibliaCap(); });
 }
@@ -10931,6 +10993,7 @@ async function telaBibliaCap(){
   app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os capítulos")}${cabPagina("Bíblia", esc(BB_VERSOES[ver].nome), esc(l[0] + " " + ca), "")}
     <div class="ca-chips bib-ver" role="tablist" aria-label="Versão da Bíblia">${Object.keys(BB_VERSOES).map(k => `<button type="button" role="tab" data-bibv="${k}" class="${k === ver ? "on" : ""}" aria-selected="${k === ver}" style="--c:#4A46B8">${BB_VERSOES[k].nome}</button>`).join("")}</div>
     <section class="ca-card bib-txt" id="bibTxt"><p class="ca-nota">Abrindo ${esc(l[0] + " " + ca)}…</p></section>
+    <button type="button" class="bib-lido" id="bibLido" hidden></button>
     <div class="bib-nav">${ant ? `<button type="button" class="ca-bt2" id="bibAnt">‹ ${esc(nomeDe(ant))}</button>` : "<span></span>"}${prox ? `<button type="button" class="ca-bt" id="bibProx">${esc(nomeDe(prox))} ›</button>` : ""}</div></div>`;
   $("bibVolta").onclick = () => { bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); };
   const vai = x => { tocar("toque"); bibLivro = x[0]; bibCap = x[1]; window.scrollTo(0, 0); telaBibliaCap(); };
@@ -10945,6 +11008,10 @@ async function telaBibliaCap(){
     const V = BB_VERSOES[ver];
     box.innerHTML = `<div class="bib-vs">${cap.map((t, i) => `<p><sup>${i + 1}</sup>${esc(t)}</p>`).join("")}</div>
       <p class="bib-cred">${V.link ? `<a href="${V.link}" target="_blank" rel="noopener">${esc(V.cred)}</a>` : esc(V.cred)}</p>`;
+    const bl = $("bibLido"), pinta = () => { const s = bibLidosDe(li).includes(ca); bl.hidden = false; bl.classList.toggle("ok", s); bl.setAttribute("aria-pressed", s); bl.textContent = s ? "✓ Capítulo lido" : "Marcar como lido"; };
+    pinta();
+    bl.onclick = async () => { const s = !bibLidosDe(li).includes(ca); bl.disabled = true; const ok = await bibMarcar(li, ca, s); bl.disabled = false; if(!bl.isConnected) return; pinta();
+      if(ok && s){ tocar("toque"); if(bibCompleto(li)) aviso("Parabéns! Você terminou " + l[0] + "."); } };
   }catch(e){ if(box.isConnected) box.innerHTML = `<p class="erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`; }
 }
 function bibVersaoAtual(){ return bbVersao(); }
@@ -11254,6 +11321,204 @@ async function importarLivroLer(file, d, o){
   return { paginas: N, caps: caps.length };
 }
 function confirmarSimples(t){ try{ return window.confirm(t); }catch(e){ return true; } }
+
+/* ============================================================
+   BÍBLIA em duas abas: Estante (livros em pé, por grupo) e Trilha (viagem ilustrada:
+   cada parte da Bíblia tem o seu cenário e o personagem da pessoa anda por ela).
+   Capítulos lidos ficam na conta: perfil.bibLidos = { "39": [1,2,3] } (39 = Mateus).
+   ============================================================ */
+const BIB_PARTES = [
+  { t: "at", nome: "Pentateuco", lugar: "Do Éden ao Sinai", de: 0, ate: 5, cor: "#A34A12", cena: "eden" },
+  { t: "at", nome: "Livros históricos", lugar: "Reinos de Israel", de: 5, ate: 17, cor: "#1B6F52", cena: "reino" },
+  { t: "at", nome: "Livros poéticos", lugar: "Noite de cânticos", de: 17, ate: 22, cor: "#7A3FA8", cena: "noite" },
+  { t: "at", nome: "Profetas maiores", lugar: "Portões da Babilônia", de: 22, ate: 27, cor: "#1F56A8", cena: "babilonia" },
+  { t: "at", nome: "Profetas menores", lugar: "O mar de Jonas", de: 27, ate: 39, cor: "#B0384E", cena: "mar" },
+  { t: "nt", nome: "Evangelhos", lugar: "Colinas da Galileia", de: 39, ate: 43, cor: "#B8471B", cena: "galileia" },
+  { t: "nt", nome: "História", lugar: "Mar Mediterrâneo", de: 43, ate: 44, cor: "#0F6E7C", cena: "mar2" },
+  { t: "nt", nome: "Cartas de Paulo", lugar: "Estradas de Roma", de: 44, ate: 57, cor: "#4C46B6", cena: "roma" },
+  { t: "nt", nome: "Cartas gerais", lugar: "Montes ao entardecer", de: 57, ate: 65, cor: "#A8326F", cena: "montes" },
+  { t: "nt", nome: "Profecia", lugar: "Nova Jerusalém", de: 65, ate: 66, cor: "#8F6200", cena: "ceu" }
+];
+let bibVista = lsGet(KEY + ":bibVista", "estante");
+/* ---------- capítulos lidos ---------- */
+function bibLidosDe(li){ const m = perfil && perfil.bibLidos, v = m && m[li]; return Array.isArray(v) ? v : []; }
+const bibQtd = li => Math.min(BB_CAPS[li], bibLidosDe(li).length);
+const bibCompleto = li => bibQtd(li) >= BB_CAPS[li];
+async function bibMarcar(li, cap, lido){
+  const m = Object.assign({}, perfil.bibLidos || {}), s = new Set(bibLidosDe(li));
+  if(lido) s.add(cap); else s.delete(cap);
+  m[li] = [...s].sort((a, b) => a - b);
+  const antes = perfil.bibLidos; perfil.bibLidos = m;
+  try{ await DB.salvarUsuario(usuario.uid, { bibLidos: m }); return true; }
+  catch(e){ perfil.bibLidos = antes; aviso("Não deu para salvar. Confira a internet e tente de novo."); return false; }
+}
+/* onde a pessoa está neste testamento: o último livro aberto (se faltar algo nele) ou o primeiro que falta */
+function bibAtual(t){
+  const ini = t === "nt" ? 39 : 0, fim = t === "nt" ? 66 : 39, u = bibUltimo();
+  if(u && u.l >= ini && u.l < fim && !bibCompleto(u.l)) return u.l;
+  for(let i = ini; i < fim; i++) if(!bibCompleto(i)) return i;
+  return -1;
+}
+function bibProxCap(li){
+  const s = new Set(bibLidosDe(li)), u = bibUltimo();
+  if(u && u.l === li && !s.has(u.c)) return u.c;
+  for(let c = 1; c <= BB_CAPS[li]; c++) if(!s.has(c)) return c;
+  return 1;
+}
+/* ---------- Estante ---------- */
+function bibEstante(t, W){
+  const porLinha = Math.max(6, Math.min(16, Math.floor((W - 20) / 47)));
+  const curto = n => n.replace("Tessalonicenses", "Tessalon.").replace("Deuteronômio", "Deuteron.").replace("Eclesiastes", "Eclesiast.").replace("Lamentações", "Lament.");
+  const enf = { eden: "palmeira", reino: "torre", noite: "harpa", babilonia: "zigurate", mar: "barco", galileia: "casa", mar2: "barco", roma: "templo", montes: "lanterna", ceu: "coroa" };
+  /* grupos pequenos dividem a prateleira; os grandes ocupam quantas precisarem */
+  const linhas = []; let at = null;
+  BIB_PARTES.filter(p => p.t === t).forEach(p => {
+    const ls = []; for(let i = p.de; i < p.ate; i++) ls.push(i);
+    if(at && at.n + ls.length + .6 <= porLinha){ at.gr.push([p, ls]); at.n += ls.length + .6; return; }
+    for(let k = 0; k < ls.length; k += porLinha){ at = { gr: [[p, ls.slice(k, k + porLinha)]], n: Math.min(porLinha, ls.length - k) }; linhas.push(at); }
+  });
+  return `<div class="be">${linhas.map(l => {
+    const sobra = porLinha - l.n, ult = l.gr[l.gr.length - 1][0];
+    return `<div class="be-nome">${l.gr.map(g => `<span><i style="background:${g[0].cor}"></i>${esc(g[0].nome)}</span>`).join("")}</div>
+    <div class="be-prat">${l.gr.map(([p, ls]) => ls.map(i => {
+      const q = bibQtd(i), n = BB_CAPS[i], ok = q >= n, alt = 118 + [0, -9, 5, -4, 8][(i * 7) % 5];
+      return `<button type="button" class="be-liv${ok ? " ok" : ""}" data-bibl="${i}" style="--c:${p.cor};height:${alt}px" aria-label="${esc(BB_LIVROS[i][0])}, ${q} de ${n} capítulos lidos">${ok ? `<em aria-hidden="true">✓</em>` : ""}<b>${esc(curto(BB_LIVROS[i][0]))}</b><i style="width:${Math.round(100 * q / n)}%"></i></button>`; }).join("")).join(`<span class="be-vao"></span>`)}
+      ${sobra >= 1.6 ? `<svg class="be-enf" viewBox="-45 -88 90 92" aria-hidden="true">${BIB_D[enf[ult.cena]](0, 0, 1)}</svg>` : ""}</div>`; }).join("")}</div>`;
+}
+/* ---------- desenhos do cenário (origem = pé do desenho, no centro) ---------- */
+const bibG = (x, y, s, c, cl) => `<g transform="translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) scale(${s})"><g${cl ? ` class="${cl}"` : ""}>${c}</g></g>`;
+const bibSombra = (w, o) => `<ellipse cx="0" cy="0" rx="${w}" ry="${w * .22}" fill="#000" opacity="${o || .18}"/>`;
+const BIB_D = {
+  arvore: (x, y, s) => bibG(x, y, s, bibSombra(24) + `<path d="M-5 0L-3-26H3L5 0Z" fill="#7A4A23"/><circle cx="-13" cy="-36" r="17" fill="#2F8A46"/><circle cx="13" cy="-36" r="17" fill="#2A7D3F"/><circle cx="0" cy="-51" r="20" fill="#3FA557"/><circle cx="-6" cy="-57" r="8" fill="#6CC87A" opacity=".8"/>`),
+  frutas: (x, y, s) => BIB_D.arvore(x, y, s) + bibG(x, y, s, `<circle cx="-14" cy="-36" r="3.5" fill="#E8452F"/><circle cx="9" cy="-42" r="3.5" fill="#E8452F"/><circle cx="1" cy="-56" r="3.5" fill="#E8452F"/><circle cx="17" cy="-31" r="3.5" fill="#E8452F"/>`),
+  oliveira: (x, y, s) => bibG(x, y, s, bibSombra(26) + `<path d="M-7 0C-2-12-9-18-13-28L-8-30 0-17 8-31 13-28C8-17 4-10 8 0Z" fill="#80603C"/><ellipse cx="-13" cy="-38" rx="18" ry="13" fill="#6F8F4E"/><ellipse cx="13" cy="-38" rx="18" ry="13" fill="#648446"/><ellipse cx="0" cy="-49" rx="20" ry="14" fill="#86A862"/><ellipse cx="-5" cy="-53" rx="9" ry="5" fill="#A9C584"/>`),
+  cipreste: (x, y, s) => bibG(x, y, s, bibSombra(13) + `<path d="M-3 0V-10H3V0Z" fill="#6B4423"/><path d="M0-84C13-58 15-32 9-8H-9C-15-32-13-58 0-84Z" fill="#256B4B"/><path d="M0-84C4-58 3-32 0-8H-9C-15-32-13-58 0-84Z" fill="#348A62"/>`),
+  palmeira: (x, y, s) => bibG(x, y, s, bibSombra(18) + `<path d="M-5 0C-3-22 0-40 5-56L10-54C6-38 4-20 5 0Z" fill="#A06B35"/><path d="M-4-10H5M-3-22H5M-1-34H7M2-45H9" stroke="#7C4F22" stroke-width="2"/><g fill="#2E9250"><path d="M8-56C-8-70-24-66-32-50-18-60-4-58 8-56Z"/><path d="M8-56C22-72 38-68 44-52 32-60 20-59 8-56Z"/><path d="M8-56C-4-56-20-48-22-32-12-46 0-52 8-56Z"/><path d="M8-56C22-56 34-46 36-30 27-44 17-51 8-56Z"/></g><path d="M8-56C4-74-6-82-18-80-6-76 2-68 8-56C14-74 24-82 34-78 22-74 14-68 8-56Z" fill="#46B36A"/><circle cx="4" cy="-52" r="4" fill="#8A4B1D"/><circle cx="12" cy="-51" r="4" fill="#8A4B1D"/>`),
+  casa: (x, y, s) => bibG(x, y, s, bibSombra(34) + `<path d="M-30 0V-34H8V0Z" fill="#F7EBD3"/><path d="M8 0V-48H32V0Z" fill="#E6D2AE"/><path d="M-33-34H11V-40H-33Z" fill="#C98B55"/><path d="M5-48H35V-54H5Z" fill="#B87642"/><path d="M-18 0V-16A7 7 0 0 1-4-16V0Z" fill="#7A4A23"/><rect x="15" y="-36" width="10" height="12" rx="5" fill="#5B7FB5"/><rect x="-1" y="-26" width="6" height="8" rx="3" fill="#5B7FB5"/>`),
+  tenda: (x, y, s) => bibG(x, y, s, bibSombra(36) + `<path d="M-36 0L0-50 36 0Z" fill="#C9573A"/><path d="M0-50L-36 0H-20Z" fill="#E88A55"/><path d="M0-50L-5 0H-20Z" fill="#FBE3B4"/><path d="M0-50L12 0H-5Z" fill="#6B2C1C"/><path d="M0-50L36 0H24Z" fill="#FBE3B4"/><path d="M0-50V-60" stroke="#6B4423" stroke-width="3"/><path d="M0-60L14-55 0-51Z" fill="#F5BD45"/>`),
+  arca: (x, y, s) => bibG(x, y, s, bibSombra(44) + `<path d="M-44-22H44C40-6 30 0 22 0H-22C-30 0-40-6-44-22Z" fill="#8A4F24"/><path d="M-41-14H41M-35-7H35" stroke="#6B3A17" stroke-width="2.5"/><path d="M-28-22V-42H28V-22Z" fill="#C98B55"/><path d="M-34-42L-24-56H24L34-42Z" fill="#7A3E1B"/><rect x="-18" y="-37" width="9" height="9" rx="2" fill="#4A2A12"/><rect x="-4" y="-37" width="9" height="9" rx="2" fill="#4A2A12"/><rect x="10" y="-37" width="9" height="9" rx="2" fill="#4A2A12"/>`),
+  sinai: (x, y, s) => bibG(x, y, s, bibSombra(46) + `<path d="M-48 0L-18-52-8-44 6-80 26-40 32-46 50 0Z" fill="#A9683F"/><path d="M6-80L26-40 32-46 50 0H12L18-30Z" fill="#8A4F2E"/><path d="M6-80L-3-57 5-60 10-54 16-60Z" fill="#FFE7A3"/><g transform="translate(-4 -6)"><path d="M-15 0V-17A7 7 0 0 1-1-17V0ZM1 0V-17A7 7 0 0 1 15-17V0Z" fill="#EDEFF5"/><path d="M-12-15H-4M-12-10H-4M-12-5H-4M4-15H12M4-10H12M4-5H12" stroke="#8C93A8" stroke-width="2"/></g>`),
+  castelo: (x, y, s) => bibG(x, y, s, bibSombra(44) + `<path d="M-30 0V-38H30V0Z" fill="#E3C48E"/><path d="M-30-38V-45H-22V-40H-14V-45H-6V-40H6V-45H14V-40H22V-45H30V-38Z" fill="#E3C48E"/><path d="M-44 0V-56H-24V0ZM24 0V-56H44V0Z" fill="#CFA868"/><path d="M-47-56L-34-76-21-56ZM21-56L34-76 47-56Z" fill="#B0384E"/><path d="M-10 0V-18A10 10 0 0 1 10-18V0Z" fill="#6B3A17"/><rect x="-37" y="-44" width="6" height="11" rx="3" fill="#5B3A1A"/><rect x="31" y="-44" width="6" height="11" rx="3" fill="#5B3A1A"/><path d="M-34-76V-86L-24-82-34-78ZM34-76V-86L44-82 34-78Z" fill="#F5BD45"/>`),
+  torre: (x, y, s) => bibG(x, y, s, bibSombra(22) + `<path d="M-15 0L-12-54H12L15 0Z" fill="#D9B87E"/><path d="M2 0V-54H12L15 0Z" fill="#BF9A5D"/><path d="M-17-54V-68H-9V-62H-4V-68H4V-62H9V-68H17V-54Z" fill="#E8CD98"/><path d="M-6 0V-14A6 6 0 0 1 6-14V0Z" fill="#5B3A1A"/><rect x="-3" y="-42" width="6" height="12" rx="3" fill="#5B3A1A"/>`),
+  trigo: (x, y, s) => bibG(x, y, s, bibSombra(28, .12) + [-24, -16, -8, 0, 8, 16, 24].map((k, i) => `<path d="M${k} 0Q${k + (i - 3)}-16 ${k + (i - 3) * 2}-${30 + (i % 2) * 8}" stroke="#C78A1E" stroke-width="2.5" fill="none"/><ellipse cx="${k + (i - 3) * 2}" cy="-${34 + (i % 2) * 8}" rx="4" ry="9" fill="#F2BE45"/>`).join("")),
+  ovelha: (x, y, s) => bibG(x, y, s, bibSombra(20) + `<path d="M-10-2V-12M-3-2V-12M6-2V-12M12-2V-12" stroke="#4A4270" stroke-width="3.5"/><g fill="#FFFFFF"><circle cx="-10" cy="-18" r="10"/><circle cx="0" cy="-23" r="11"/><circle cx="10" cy="-18" r="10"/><circle cx="0" cy="-14" r="10"/></g><ellipse cx="20" cy="-22" rx="7" ry="8" fill="#4A4270"/><circle cx="22" cy="-24" r="1.6" fill="#fff"/><circle cx="17" cy="-29" r="5" fill="#fff"/>`),
+  harpa: (x, y, s) => bibG(x, y, s, bibSombra(24) + `<path d="M-20-4C-26-34-22-60-8-74-2-64 12-60 22-66 24-44 8-20-4-4Z" fill="none" stroke="#F5BD45" stroke-width="7" stroke-linejoin="round"/><path d="M-13-10V-62M-6-10V-64M1-16V-60M8-27V-58M15-42V-60" stroke="#FFF3CF" stroke-width="1.8"/><path d="M-24 0H4V-6H-24Z" fill="#C98B1E"/>`),
+  lagoLua: (x, y, s) => bibG(x, y, s, `<ellipse cx="0" cy="-14" rx="46" ry="19" fill="#223B86"/><ellipse cx="0" cy="-16" rx="42" ry="16" fill="#3557B5"/><circle cx="4" cy="-17" r="11" fill="#FFF0BE"/><circle cx="9" cy="-20" r="9" fill="#3557B5"/><path d="M-30-14H-16M-26-9H-18M22-11H34" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round"/><path d="M-44-10C-48-24-46-30-42-34-42-24-40-18-40-10Z" fill="#4B9A6A"/>`),
+  flores: (x, y, s) => bibG(x, y, s, [[-20, -14, "#FF8FB8"], [-6, -22, "#FFD35C"], [9, -15, "#C79BFF"], [21, -21, "#FF8FB8"]].map(f => `<path d="M${f[0]} 0V${f[1]}" stroke="#3E9A5E" stroke-width="2.5"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(f[0] + 5 * Math.cos(a / 57.3)).toFixed(1)}" cy="${(f[1] + 5 * Math.sin(a / 57.3)).toFixed(1)}" r="4" fill="${f[2]}"/>`).join("")}<circle cx="${f[0]}" cy="${f[1]}" r="3" fill="#fff"/>`).join("")),
+  zigurate: (x, y, s) => bibG(x, y, s, bibSombra(46) + `<path d="M-46 0L-42-20H42L46 0Z" fill="#D29A55"/><path d="M-34-20L-31-38H31L34-20Z" fill="#E0B06C"/><path d="M-23-38L-20-54H20L23-38Z" fill="#D29A55"/><path d="M-12-54V-70H12V-54Z" fill="#2B62C4"/><path d="M-15-70H15V-75H-15Z" fill="#F5BD45"/><path d="M-7 0L-4-54H4L7 0Z" fill="#F6DDAE"/><path d="M-6-8H6M-6-16H6M-5-24H5M-5-32H5M-4-40H4M-4-48H4" stroke="#C08A48" stroke-width="1.6"/>`),
+  portao: (x, y, s) => bibG(x, y, s, bibSombra(44) + `<path d="M-42 0V-62H-16V0ZM16 0V-62H42V0Z" fill="#2458B8"/><path d="M-16 0V-50H16V0Z" fill="#1A4796"/><path d="M-42-62V-70H-35V-65H-32V-70H-26V-65H-23V-70H-16V-62ZM16-62V-70H23V-65H26V-70H32V-65H35V-70H42V-62Z" fill="#F5BD45"/><path d="M-10 0V-26A10 10 0 0 1 10-26V0Z" fill="#0D2350"/><path d="M-42-52H-16M16-52H42M-42-8H-16M16-8H42" stroke="#F5BD45" stroke-width="3"/><g fill="#FFD983"><path d="M-37-26h9l3-4 4 2-2 4v8h-3v-5h-7v5h-3zM37-26h-9l-3-4-4 2 2 4v8h3v-5h7v5h3z"/></g>`),
+  barco: (x, y, s) => bibG(x, y, s, `<path d="M-40-2Q0 12 40-2" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M-36-18H36C32-4 22 2 14 2H-14C-24 2-33-4-36-18Z" fill="#8A4F24"/><path d="M-33-11H33" stroke="#F5BD45" stroke-width="3"/><path d="M-1-18V-76H3V-18Z" fill="#5B3A1A"/><path d="M5-72C28-62 32-42 28-26H5Z" fill="#FFF6E0"/><path d="M-3-66C-20-56-26-40-26-26H-3Z" fill="#F0DDB4"/><path d="M5-60Q18-56 26-50M5-46Q18-43 30-40" stroke="#C9573A" stroke-width="4" fill="none"/><path d="M3-76L-12-81 3-86Z" fill="#E8452F"/>`, "bt-boia"),
+  lagoBarco: (x, y, s) => bibG(x, y, s, `<ellipse cx="0" cy="-2" rx="58" ry="20" fill="#E9D9A0"/><ellipse cx="0" cy="-3" rx="52" ry="16" fill="#4FB4DC"/>`) + BIB_D.barco(x, y - 6 * s, s * .8),
+  peixao: (x, y, s) => bibG(x, y, s, `<path d="M-46-2Q0 14 46-2" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/><path d="M-44-8C-44-38-12-46 10-38 26-32 32-22 36-20 40-32 48-36 54-34 52-26 48-18 44-14 38-2 20 2 0 2H-20C-36 2-44-2-44-8Z" fill="#2F5FA8"/><path d="M-44-8C-30-4-6-6 14-2 4 2-10 2-20 2-36 2-44-2-44-8Z" fill="#DCE9FB"/><circle cx="-26" cy="-18" r="4" fill="#fff"/><circle cx="-27" cy="-18" r="2" fill="#0D2350"/><path d="M-6-42C-8-54-18-58-22-54M-6-42C-4-56 6-60 10-54M-6-42V-58" stroke="#BFE3FF" stroke-width="4" fill="none" stroke-linecap="round"/>`, "bt-boia"),
+  ilha: (x, y, s) => bibG(x, y, s, `<ellipse cx="0" cy="-3" rx="38" ry="12" fill="#BFEFF2" opacity=".55"/><ellipse cx="0" cy="-5" rx="31" ry="9" fill="#F3D89B"/>`) + BIB_D.palmeira(x, y - 5 * s, s * .8),
+  peixes: (x, y, s) => bibG(x, y, s, [[-16, -10, "#FFB347"], [10, -24, "#FFE08A"], [18, -4, "#FF8A66"]].map(f => `<path transform="translate(${f[0]} ${f[1]})" d="M-12 0C-6-8 6-8 11 0L18-6V6L11 0C6 8-6 8-12 0Z" fill="${f[2]}"/>`).join(""), "bt-boia"),
+  templo: (x, y, s) => bibG(x, y, s, bibSombra(44) + `<path d="M-44 0V-6H44V0ZM-40-6V-11H40V-6Z" fill="#D8D3E6"/><path d="M-34-11V-44H-26V-11ZM-15-11V-44H-7V-11ZM7-11V-44H15V-11ZM26-11V-44H34V-11Z" fill="#FFFFFF"/><path d="M-28-11V-44H-26V-11ZM-9-11V-44H-7V-11ZM13-11V-44H15V-11ZM32-11V-44H34V-11Z" fill="#CFC9E2"/><path d="M-40-44H40V-51H-40Z" fill="#EDEAF6"/><path d="M-42-51L0-74 42-51Z" fill="#C9573A"/><path d="M-28-53L0-68 28-53Z" fill="#F7EBD3"/>`),
+  aqueduto: (x, y, s) => bibG(x, y, s, bibSombra(48) + `<path d="M-48 0V-52H48V0H36V-22A12 12 0 0 0 12-22V0H0-12V-22A12 12 0 0 0-36-22V0Z" fill="#D9A87A"/><path d="M-48-52H48V-59H-48Z" fill="#B87C50"/><path d="M-48-46H48" stroke="#C08F60" stroke-width="3"/><path d="M-46-61H46" stroke="#7CC4EE" stroke-width="4" stroke-linecap="round"/>`),
+  coluna: (x, y, s) => bibG(x, y, s, bibSombra(20) + `<path d="M-14 0V-6H14V0ZM-14-52V-58H14V-52Z" fill="#E5E0F0"/><path d="M-10-6V-52H10V-6Z" fill="#FFFFFF"/><path d="M-4-6V-52M3-6V-52" stroke="#CFC9E2" stroke-width="2.5"/><path d="M12 0V-12L20-14 26 0Z" fill="#DDD6EB"/>`),
+  carta: (x, y, s) => bibG(x, y, s, bibSombra(26) + `<path d="M-22-6V-46H22V-6Z" fill="#FFF3D2"/><path d="M-26-46A5 5 0 0 1-26-56H26A5 5 0 0 1 26-46ZM-26 0A5 5 0 0 1-26-10H26A5 5 0 0 1 26 0Z" fill="#E0B86C"/><path d="M-15-38H15M-15-31H15M-15-24H8" stroke="#A97B3C" stroke-width="2.5"/><circle cx="13" cy="-17" r="6" fill="#C42F3F"/>`),
+  monte: (x, y, s) => bibG(x, y, s, bibSombra(48) + `<path d="M-50 0L-14-62 4-34 16-50 50 0Z" fill="#7B4A8E"/><path d="M-14-62L4-34 16-50 50 0H4Z" fill="#623876"/><path d="M-14-62L-24-45-17-48-11-42-6-49Z" fill="#FFE3D0"/><path d="M16-50L11-43 17-40 23-41Z" fill="#FFD0C0"/>`),
+  lanterna: (x, y, s) => bibG(x, y, s, `<circle cx="0" cy="-30" r="34" fill="#FFD983" opacity=".25" class="bt-pisca"/>` + bibSombra(16) + `<path d="M-14 0H14L10-7H-10ZM-11-46H11L7-55H-7Z" fill="#6B4423"/><path d="M-10-7V-46H10V-7Z" fill="#FFE9A8"/><path d="M0-14C-7-20-3-28 0-35 4-28 7-20 0-14Z" fill="#F08A24"/><path d="M-10-7V-46M10-7V-46M0-7V-12" stroke="#6B4423" stroke-width="3"/><path d="M-6-55A6 6 0 0 1 6-55" stroke="#6B4423" stroke-width="3" fill="none"/>`),
+  ancora: (x, y, s) => bibG(x, y, s, bibSombra(22) + `<path d="M0-48V-6M-12-38H12M-24-20C-22-4-8-2 0-2 8-2 22-4 24-20" stroke="#E7EAF5" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="0" cy="-55" r="6" fill="none" stroke="#E7EAF5" stroke-width="5"/>`),
+  coroa: (x, y, s) => bibG(x, y, s, bibSombra(28) + `<path d="M-28-6L-34-44-16-28 0-54 16-28 34-44 28-6Z" fill="#F5BD45"/><path d="M-28-6H28V2H-28Z" fill="#D9951B"/><circle cx="-34" cy="-46" r="5" fill="#FFE7A3"/><circle cx="0" cy="-57" r="6" fill="#FFE7A3"/><circle cx="34" cy="-46" r="5" fill="#FFE7A3"/><circle cx="0" cy="-18" r="5" fill="#C42F3F"/><circle cx="-15" cy="-15" r="4" fill="#2B62C4"/><circle cx="15" cy="-15" r="4" fill="#2B62C4"/>`),
+  nuvem: (x, y, s) => bibG(x, y, s, `<path d="M-36 0A13 13 0 0 1-32-25 18 18 0 0 1 0-34 16 16 0 0 1 27-25 13 13 0 0 1 34 0Z" fill="#FFFFFF" opacity=".92"/><path d="M-36 0A13 13 0 0 1-44-9Q0-2 43-8A13 13 0 0 1 34 0Z" fill="#FFE3AC"/>`),
+  cidade: (x, y, s) => bibG(x, y, s, `<g class="bt-pisca" fill="#FFF6D0" opacity=".55"><path d="M0-90L-120-210-84-226ZM0-90L-38-240 38-240ZM0-90L84-226 120-210Z"/></g><path d="M-150 0V-52H150V0Z" fill="#F2C057"/><path d="M-150-52V-60H-138V-54H-126V-60H-114V-54H-102V-60H-90V-54H-78V-60H-66V-54H-54V-60H-42V-54H42V-60H54V-54H66V-60H78V-54H90V-60H102V-54H114V-60H126V-54H138V-60H150V-52Z" fill="#FFDD8A"/><path d="M-112-52V-100H-82V-52ZM-70-52V-126H-38V-52ZM38-52V-126H70V-52ZM82-52V-100H112V-52Z" fill="#FFE9B0"/><path d="M-116-100L-97-124-78-100ZM-74-126L-54-156-34-126ZM34-126L54-156 74-126ZM78-100L97-124 116-100Z" fill="#E08E2B"/><path d="M-28-52V-142H28V-52Z" fill="#FFF6DA"/><path d="M-34-142L0-190 34-142Z" fill="#F5BD45"/><path d="M-3-190V-214H-10V-220H-3V-228H3V-220H10V-214H3V-190Z" fill="#fff"/><g fill="#B8741A"><path d="M-20 0V-30A20 20 0 0 1 20-30V0Z"/><path d="M-92 0V-22A12 12 0 0 1-68-22V0ZM68 0V-22A12 12 0 0 1 92-22V0Z"/></g><path d="M-14 0V-29A14 14 0 0 1 14-29V0Z" fill="#FFFBEA"/><g fill="#C98B1E"><rect x="-101" y="-88" width="8" height="16" rx="4"/><rect x="-58" y="-112" width="8" height="18" rx="4"/><rect x="50" y="-112" width="8" height="18" rx="4"/><rect x="93" y="-88" width="8" height="16" rx="4"/><circle cx="0" cy="-112" r="11"/></g><g fill="#fff"><circle cx="-130" cy="-26" r="6"/><circle cx="-44" cy="-26" r="6"/><circle cx="44" cy="-26" r="6"/><circle cx="130" cy="-26" r="6"/></g>`),
+  belem: (x, y, s) => bibG(x, y, s, `<g class="bt-pisca"><path d="M0-150L9-112 44-104 9-96 0-30-9-96-44-104-9-112Z" fill="#FFF3C4"/><circle cx="0" cy="-104" r="34" fill="#FFF3C4" opacity=".25"/></g>`) + BIB_D.casa(x - 62 * s, y, s * .95) + BIB_D.casa(x + 58 * s, y + 5 * s, s * 1.05) + BIB_D.palmeira(x + 112 * s, y + 2, s * .8) + BIB_D.palmeira(x - 112 * s, y + 2, s * .75)
+};
+const BIB_CENAS = {
+  eden: { c: ["#8FD07A", "#E9C983"], m: "#4E9E48", m2: "#D9AE62", pr: ["arca", "sinai", "tenda", "palmeira", "frutas"], via: ["#B98A4E", "#F4DDA8"] },
+  reino: { c: ["#DDBB6E", "#9CC872"], m: "#7FB05A", m2: "#79AE58", pr: ["torre", "oliveira", "trigo", "ovelha", "coroa", "castelo", "arvore", "casa", "castelo", "trigo", "torre", "coroa"], via: ["#A9793F", "#F7E4B8"] },
+  noite: { c: ["#2C3A78", "#232C66"], m: "#3A4C96", m2: "#1C2354", pr: ["ovelha", "harpa", "lanterna", "lagoLua", "flores"], via: ["#1A2050", "#8F9BE0"], noite: 1 },
+  babilonia: { c: ["#EBC07C", "#D99C5B"], m: "#F3D39A", m2: "#C98A48", pr: ["portao", "zigurate", "palmeira", "lanterna", "portao"], via: ["#1F4E9E", "#7FB2F0"] },
+  mar: { c: ["#38A9C4", "#1D6FA5"], m: "#58C3D8", m2: "#175F92", pr: ["barco", "ilha", "peixes", "ilha", "peixao", "barco", "ilha", "peixes", "ancora", "ilha", "barco", "peixes"], via: ["#6B3F1D", "#D9A15F"], agua: 1 },
+  galileia: { c: ["#A6D982", "#6FBF73"], m: "#C4E89C", m2: "#58A863", pr: ["casa", "oliveira", "ovelha", "lagoBarco"], via: ["#A9793F", "#F9E8BF"] },
+  mar2: { c: ["#36B3C9", "#2389B5"], m: "#5CCBDB", m2: "#1B78A3", pr: ["barco"], via: ["#6B3F1D", "#D9A15F"], agua: 1 },
+  roma: { c: ["#F0C795", "#DDA272"], m: "#F8DCB4", m2: "#C98D5D", pr: ["templo", "cipreste", "carta", "aqueduto", "coluna", "cipreste", "templo", "carta", "oliveira", "aqueduto", "coluna", "cipreste", "carta"], via: ["#8C7F9E", "#EFEAF6"], pedra: 1 },
+  montes: { c: ["#F3A078", "#A35A93"], m: "#F9BE97", m2: "#874A85", pr: ["monte", "lanterna", "tenda", "ancora", "monte", "carta", "lanterna", "monte"], via: ["#5C2F6E", "#FFD9B8"] },
+  ceu: { c: ["#FFD98A", "#FFF1C4"], m: "#FFE9B4", m2: "#FFFFFF", pr: ["nuvem"], via: ["#D9951B", "#FFF8DE"], ceu: 1 }
+};
+/* ---------- Trilha ---------- */
+function bibTrilha(t, W){
+  const desk = W >= 720, cols = desk ? (W >= 980 ? 5 : 4) : 1, R = desk ? 42 : 37, passo = desk ? 184 : 122, topo = desk ? 190 : 128, s0 = desk ? 1.12 : .98;
+  const partes = BIB_PARTES.filter(p => p.t === t), atual = bibAtual(t), P = []; let y = 0;
+  const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const secs = partes.map(p => {
+    const n = p.ate - p.de, lin = Math.ceil(n / cols), sec = { p, y0: y, C: BIB_CENAS[p.cena] };
+    for(let k = 0; k < n; k++){
+      let x, yy;
+      if(desk){ const r = Math.floor(k / cols), c = k % cols, ida = r % 2 === 0, na = Math.min(cols, n - r * cols), f = cols === 1 ? .5 : c / (cols - 1);
+        x = n === 1 ? W / 2 : W * (.13 + .74 * (ida ? f : 1 - f)); yy = y + topo + r * passo + 40 + (c % 2 ? 26 : -8); if(na < 1) x = W / 2; }
+      else { x = W / 2 + W * .265 * Math.sin((P.length) * 1.12 + .6) * (n === 1 ? .1 : 1); yy = y + topo + k * passo + R; }
+      P.push({ i: p.de + k, x, y: yy, sec, k });
+    }
+    y += topo + lin * passo + (desk ? 44 : 34);
+    if(p.cena === "ceu"){ sec.fim = y + (desk ? 250 : 190); y += desk ? 290 : 226; }
+    if(p.cena === "mar" ){ sec.fim = y + 150; y += 190; }
+    sec.y1 = y; return sec;
+  });
+  const H = y, idx = P.findIndex(q => q.i === atual);
+  /* chão de cada cenário, com borda ondulada por cima do anterior */
+  let chao = "", defs = "", props = "", via1 = "", via2 = "", via3 = "", ouro = "";
+  secs.forEach((s, n) => {
+    const id = "btg" + t + n, a = s.y0, b = s.y1 + 40, C = s.C;
+    defs += `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.c[0]}"/><stop offset="1" stop-color="${C.c[1]}"/></linearGradient>`;
+    const q = W / 4, onda = dy => n ? `M0 ${a + dy}Q${q / 2} ${a + dy - 26} ${q} ${a + dy}T${2 * q} ${a + dy}T${3 * q} ${a + dy}T${W} ${a + dy}V${b}H0Z` : `M0 0H${W}V${b}H0Z`;
+    if(n) chao += `<path d="${onda(-9)}" fill="#fff" opacity=".45"/>`;
+    chao += `<path d="${onda(0)}" fill="url(#${id})"/>`;
+    const area = Math.round((s.y1 - a) * W / 15000);
+    for(let k = 0; k < area; k++){ const x = rnd(n * 91 + k * 3 + 1) * W, yy = a + 34 + rnd(n * 57 + k * 5 + 2) * (s.y1 - a - 50), g = rnd(k * 7 + n + 3);
+      if(C.agua) chao += `<path d="M${x.toFixed(0)} ${yy.toFixed(0)}q9-7 18 0t18 0" stroke="${k % 2 ? "#fff" : C.m2}" stroke-width="3" fill="none" stroke-linecap="round" opacity="${k % 2 ? .4 : .5}"/>`;
+      else if(C.noite) chao += k % 3 ? `<circle cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(1.2 + g * 1.8).toFixed(1)}" fill="#FFF3C4" class="${k % 2 ? "bt-pisca" : ""}"/>` : `<ellipse cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" rx="${(34 + g * 40).toFixed(0)}" ry="${(9 + g * 9).toFixed(0)}" fill="${C.m}" opacity=".35"/>`;
+      else if(C.ceu) chao += BIB_D.nuvem(x, yy, .5 + g * .7);
+      else chao += k % 3 ? `<ellipse cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" rx="${(28 + g * 46).toFixed(0)}" ry="${(8 + g * 12).toFixed(0)}" fill="${k % 2 ? C.m : C.m2}" opacity=".32"/>` : `<path d="M${x.toFixed(0)} ${yy.toFixed(0)}l-4-8M${x.toFixed(0)} ${yy.toFixed(0)}v-11M${x.toFixed(0)} ${yy.toFixed(0)}l4-8" stroke="${C.m2}" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>`;
+    }
+    if(s.p.cena === "ceu") props += BIB_D.cidade(W / 2, s.fim, desk ? 1.15 : .92);
+    if(s.p.cena === "mar") props += bibG(W / 2, s.fim, 1, `<ellipse cx="0" cy="2" rx="${Math.min(W * .46, 210)}" ry="30" fill="#BFEFF2" opacity=".5"/><ellipse cx="0" cy="0" rx="${Math.min(W * .42, 190)}" ry="24" fill="#F3D89B"/>`) + BIB_D.belem(W / 2, s.fim, desk ? 1.15 : 1);
+  });
+  /* caminho: um trecho por livro; o que já foi lido fica dourado */
+  P.forEach((q, n) => {
+    const v = P[n + 1]; let d;
+    if(!v){ if(!q.sec.fim || q.sec.C.ceu) return; d = `M${q.x} ${q.y}C${q.x} ${q.y + 60} ${W / 2} ${q.y + 40} ${W / 2} ${q.sec.fim - 6}`; }
+    else if(desk && Math.abs(v.y - q.y) < 70) d = `M${q.x} ${q.y}C${(q.x + v.x) / 2} ${q.y} ${(q.x + v.x) / 2} ${v.y} ${v.x} ${v.y}`;
+    else if(desk && Math.abs(v.x - q.x) < 20){ const l = q.x > W / 2 ? 1 : -1; d = `M${q.x} ${q.y}C${q.x + l * W * .13} ${q.y + 10} ${q.x + l * W * .13} ${v.y - 10} ${v.x} ${v.y}`; }
+    else d = `M${q.x} ${q.y}C${q.x} ${q.y + (v.y - q.y) * .55} ${v.x} ${v.y - (v.y - q.y) * .55} ${v.x} ${v.y}`;
+    const C = q.sec.C.via, lg = desk ? 34 : 30;
+    via1 += `<path d="${d}" stroke="${C[0]}" stroke-width="${lg}"/>`; via2 += `<path d="${d}" stroke="${bibCompleto(q.i) ? "#FFC93C" : C[1]}" stroke-width="${lg - 9}"/>`;
+    via3 += `<path d="${d}" stroke="${bibCompleto(q.i) ? "#fff" : C[0]}" stroke-width="${q.sec.C.agua ? lg - 9 : 3}" stroke-dasharray="${q.sec.C.agua ? "2.5 11" : "1 13"}" stroke-linecap="${q.sec.C.agua ? "butt" : "round"}" opacity="${q.sec.C.agua ? .55 : .7}"/>`;
+  });
+  /* um desenho por livro, no lado livre do caminho */
+  P.forEach((q, n) => {
+    const pr = q.sec.C.pr, f = BIB_D[pr[q.k % pr.length]]; if(!f) return;
+    if(desk){ const v = P[n + 1]; if(v && Math.abs(v.y - q.y) < 70) props += f((q.x + v.x) / 2, Math.min(q.y, v.y) - 26, s0 * .86); else if(q.sec.p.ate - q.sec.p.de === 1){ props += f(W * .24, q.y + 24, s0 * 1.3) + f(W * .78, q.y + 6, s0); } return; }
+    if(q.i === atual) return;
+    const l = q.x > W / 2 ? 1 : -1, livre = l > 0 ? q.x - R : W - q.x - R, x = l > 0 ? Math.max(50, livre * .40) : W - Math.max(50, livre * .40);
+    props += f(x, q.y + 32, Math.min(s0, livre / 145));
+  });
+  const nos = P.map(q => {
+    const l = BB_LIVROS[q.i], n = BB_CAPS[q.i], f = bibQtd(q.i), ok = f >= n, ag = q.i === atual;
+    return `<button type="button" class="bt-no${ok ? " ok" : ""}${ag ? " ag" : ""}" data-bibl="${q.i}" style="left:${q.x.toFixed(1)}px;top:${q.y.toFixed(1)}px;--r:${R}px;--c:${q.sec.p.cor};--p:${(360 * f / n).toFixed(0)}deg" aria-label="${esc(l[0])}, ${f} de ${n} capítulos lidos${ag ? ", você está aqui" : ""}"><span class="bt-moeda"><b>${ok ? "✓" : esc(l[1])}</b></span><span class="bt-rot"><b>${esc(l[0])}</b><small>${ok ? "completo" : f ? f + " de " + n : n + " cap."}</small></span></button>`; }).join("");
+  const placas = secs.map(s => { let c = 0; for(let i = s.p.de; i < s.p.ate; i++) if(bibCompleto(i)) c++; const tot = s.p.ate - s.p.de;
+    return `<div class="bt-placa${c === tot ? " ok" : ""}" style="top:${s.y0 + 24}px;--c:${s.p.cor}"><b>${esc(s.p.lugar)}</b><small>${esc(s.p.nome)} · ${c === tot ? "completo ✓" : c + " de " + tot + (tot === 1 ? " livro" : " livros")}</small></div>`; }).join("");
+  let eu = "";
+  if(idx >= 0){ const q = P[idx], l = desk ? (q.x > W * .8 ? 1 : -1) : (q.x > W / 2 ? 1 : -1), x = desk ? q.x : q.x - l * (R + 58);
+    eu = `<button type="button" class="bt-eu${desk ? " cima" : ""}" id="btEu" style="left:${x.toFixed(1)}px;top:${(desk ? q.y - R + 12 : q.y + R + 42).toFixed(1)}px" aria-label="Ler ${esc(BB_LIVROS[q.i][0])} ${bibProxCap(q.i)}"><span class="bt-bal">Ler ${esc(BB_LIVROS[q.i][1])} ${bibProxCap(q.i)}</span><span class="bt-av">${bibAvatar()}</span></button>`; }
+  const fim = t === "at" ? `<button type="button" class="bt-fim" id="btNovo" style="top:${H - 34}px">Seguir para o Novo Testamento ›</button>` : "";
+  return `<div class="bt" id="btMapa" style="height:${H + (t === "at" ? 24 : 0)}px;--fundo:${secs[secs.length - 1].C.c[1]}"><svg width="${W}" height="${H + 24}" viewBox="0 0 ${W} ${H + 24}" aria-hidden="true"><defs>${defs}</defs>${chao}<g fill="none" stroke-linecap="round">${via1}${via2}${via3}</g>${props}</svg>${placas}${nos}${eu}${fim}</div>`;
+}
+function bibAvatar(){ try{ return avatarSVG(typeof meuBoneco === "function" ? meuBoneco() : perfil.profeta, null, meuNivel()); }catch(e){ return ""; } }
+function bibLigarTrilha(rolar){
+  const u = $("btEu"); if(u) u.onclick = () => { tocar("toque"); const li = bibAtual(bibTest); bibLivro = li; bibCap = bibProxCap(li); window.scrollTo(0, 0); telaBibliaCap(); };
+  const nv = $("btNovo"); if(nv) nv.onclick = () => { bibTest = "nt"; tocar("toque"); telaBiblia(); window.scrollTo(0, 0); };
+  if(rolar && u){ const y = u.getBoundingClientRect().top + window.scrollY; if(y > window.innerHeight * .85) window.scrollTo({ top: y - window.innerHeight * .5, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+}
+/* ---------- tela dos livros com as duas abas ---------- */
+function bibCorpo(rolar){
+  const box = $("bibCorpo"); if(!box) return;
+  const W = Math.max(280, Math.floor(box.clientWidth)); box.dataset.w = W;
+  box.innerHTML = bibVista === "trilha" ? bibTrilha(bibTest, W) : bibEstante(bibTest, W);
+  box.querySelectorAll("[data-bibl]").forEach(b => b.onclick = () => { tocar("toque"); bibLivro = +b.dataset.bibl; bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); });
+  if(bibVista === "trilha") bibLigarTrilha(rolar);
+}
+window.addEventListener("resize", () => { clearTimeout(window._bibRz); window._bibRz = setTimeout(() => { const b = $("bibCorpo"); if(b && Math.abs(b.clientWidth - (+b.dataset.w || 0)) > 8) bibCorpo(false); }, 180); });
 
 DB.onAuth(async u => {
   usuario = u;
