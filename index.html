@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261230.204202">
+<meta name="versao" content="20261230.205016">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -11803,19 +11803,21 @@ async function admMercado(){
    Voa com rajadas, balança; o cesto fica pendurado e atrasa em relação ao balão; a faixa ondula do cesto para a ponta
    e segue o caminho que o balão já fez (cada pedaço passa um pouco depois), como tecido puxado no ar. */
 function anoBalaoVoa(cv, pausa){
-  const x = cv.getContext("2d"), TX = "Feliz Ano Novo!", L = 186, N = 64; let W = 0, H = 0, S = 1, d = 1, env = null, ini = null, volta = 0, limpo = true, larg = null;
+  const x = cv.getContext("2d"), TX = "Feliz Ano Novo!", L = 186, N = 64; let W = 0, H = 0, S = 1, d = 1, env = null, ini = null, volta = 0, limpo = true, larg = null, marca = null;
   const fonte = k => `900 ${k}px "Lilita One","Barlow",sans-serif`;
   const pinta = () => {          // o balão em si é desenhado uma vez só
     env = document.createElement("canvas"); const e = S * d; env.width = Math.ceil(150 * e); env.height = Math.ceil(160 * e); const c = env.getContext("2d"); c.scale(e, e); c.translate(75, 106);
-    const P = new Path2D("M-22 42C-34 14-66 4-66-34-66-76-36-100 0-100 36-100 66-76 66-34 66 4 34 14 22 42Z"); c.save(); c.clip(P); c.fillStyle = "#EF4A32"; c.fillRect(-70, -104, 140, 150);
-    [["M0-104C57-90 57 0 16 46H-16C-57 0-57-90 0-104Z", "#F5BD45"], ["M0-104C34-90 34 0 9 46H-9C-34 0-34-90 0-104Z", "#FFFAEE"], ["M0-104C12-90 12 0 3 46H-3C-12 0-12-90 0-104Z", "#EF4A32"]].forEach(([p, k]) => { c.fillStyle = k; c.fill(new Path2D(p)); });
-    c.fillStyle = "#B3202A"; c.fillRect(-70, -52, 140, 34); c.fillStyle = "#F5BD45"; c.fillRect(-70, -55, 140, 4); c.fillRect(-70, -20, 140, 4);
-    const g = c.createRadialGradient(-26, -66, 5, 0, -30, 86); g.addColorStop(0, "rgba(255,255,255,.45)"); g.addColorStop(.45, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(80,8,20,.34)"); c.fillStyle = g; c.fillRect(-70, -104, 140, 150); c.restore();
+    const P = new Path2D("M-22 42C-34 14-66 4-66-34-66-76-36-100 0-100 36-100 66-76 66-34 66 4 34 14 22 42Z"); c.save(); c.clip(P); c.fillStyle = "#FFFAEE"; c.fillRect(-70, -104, 140, 150);
+    [["M0-104C57-90 57 0 16 46H-16C-57 0-57-90 0-104Z", "#6A45D8"], ["M0-104C34-90 34 0 9 46H-9C-34 0-34-90 0-104Z", "#F5BD45"], ["M0-104C12-90 12 0 3 46H-3C-12 0-12-90 0-104Z", "#FFFAEE"]].forEach(([p, k]) => { c.fillStyle = k; c.fill(new Path2D(p)); });
+    c.fillStyle = "#3B2A9E"; c.fillRect(-70, -52, 140, 34); c.fillStyle = "#F5BD45"; c.fillRect(-70, -55, 140, 4); c.fillRect(-70, -20, 140, 4);
+    const g = c.createRadialGradient(-26, -66, 5, 0, -30, 86); g.addColorStop(0, "rgba(255,255,255,.45)"); g.addColorStop(.45, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(26,12,80,.30)"); c.fillStyle = g; c.fillRect(-70, -104, 140, 150); c.restore();
+    if(marca){ c.fillStyle = "#2A1E6B"; c.beginPath(); c.arc(0, -77, 17.5, 0, 7); c.fill(); c.strokeStyle = "#F5BD45"; c.lineWidth = 2; c.stroke(); c.drawImage(marca, -14, -86.5, 28, 18.5); }          // o rolo da marca
     c.fillStyle = "#fff"; c.font = fonte(29); c.textAlign = "center"; c.fillText("2027", 0, -25); c.fillStyle = "#F5BD45"; c.fillRect(-23, 39, 46, 6);
     c.font = fonte(21); larg = [...TX].map(l => c.measureText(l).width);
   };
   const mede = () => { d = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if(!W || !H) return; S = W >= 760 ? 1.85 : 1.38; cv.width = Math.round(W * d); cv.height = Math.round(H * d); pinta(); };
   mede(); window.addEventListener("resize", mede);
+  try{ const im = new Image(); im.onload = () => { marca = im; if(W) pinta(); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="588" height="388" viewBox="18 140 294 194">${LOGO_MARCA}</svg>`); }catch(e){}
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(W) pinta(); });
   const vel = () => W >= 760 ? 74 : 50, sen = Math.sin;
   const px = t => -72 * S + vel() * t + S * (13 * sen(.55 * t) + 6 * sen(1.27 * t + 1));                       // rajadas: acelera e segura
@@ -11836,10 +11838,10 @@ function anoBalaoVoa(cv, pausa){
     const p = []; for(let i = 0; i <= N; i++){ const k = i / N; p.push([xk(k), CY + yk(k), hk(k)]); }
     x.strokeStyle = "#fff"; x.lineWidth = 1.3 * S; x.beginPath(); x.moveTo(CX - 10 * S, CY); x.quadraticCurveTo(CX - 26 * S, CY + 3 * S + yk(0) * .3, p[0][0], p[0][1] - p[0][2]); x.moveTo(CX - 10 * S, CY + 3 * S); x.quadraticCurveTo(CX - 26 * S, CY + 8 * S, p[0][0], p[0][1] + p[0][2]); x.stroke();
     const M = N - 5, ponta = p[N], borda = () => { x.beginPath(); p.forEach((q, i) => x[i ? "lineTo" : "moveTo"](q[0], q[1] - q[2])); x.lineTo(p[M][0], p[M][1]); for(let i = N; i >= 0; i--) x.lineTo(p[i][0], p[i][1] + p[i][2]); x.closePath(); };
-    x.save(); borda(); x.fillStyle = "#CF2F2C"; x.fill(); x.clip();
-    for(let i = 0; i < N; i++){ const q = p[i], r = p[i + 1], inc = (r[1] - q[1]) / (q[0] - r[0] || 1), luz = Math.max(-1, Math.min(1, inc * 1.9)); const alvo = luz > 0 ? [255, 140, 105, luz * .45] : [70, 4, 18, -luz * .6], cor = [207, 47, 44].map((v, j) => Math.round(v + (alvo[j] - v) * alvo[3])); x.fillStyle = `rgb(${cor})`;          // dobras: claro de um lado da onda, sombra do outro
+    x.save(); borda(); x.fillStyle = "#3B2A9E"; x.fill(); x.clip();
+    for(let i = 0; i < N; i++){ const q = p[i], r = p[i + 1], inc = (r[1] - q[1]) / (q[0] - r[0] || 1), luz = Math.max(-1, Math.min(1, inc * 1.9)); const alvo = luz > 0 ? [170, 150, 255, luz * .45] : [10, 4, 50, -luz * .6], cor = [59, 42, 158].map((v, j) => Math.round(v + (alvo[j] - v) * alvo[3])); x.fillStyle = `rgb(${cor})`;          // dobras: claro de um lado da onda, sombra do outro
       x.beginPath(); x.moveTo(q[0] + 1.2, q[1] - q[2] - 2); x.lineTo(r[0], r[1] - r[2] - 2); x.lineTo(r[0], r[1] + r[2] + 2); x.lineTo(q[0] + 1.2, q[1] + q[2] + 2); x.fill(); }
-    x.restore(); borda(); x.strokeStyle = "#F5BD45"; x.lineWidth = 2.6 * S; x.lineJoin = "round"; x.stroke();
+    x.restore(); borda(); x.strokeStyle = "#FFFAEE"; x.lineWidth = 3.2 * S; x.lineJoin = "round"; x.stroke();
     /* letras presas no tecido: cada uma sobe, desce e inclina com a onda */
     const tot = larg.reduce((s, l) => s + l, 0), ini0 = .895, fim0 = .04, esc = (ini0 - fim0) * L * .965 / tot; let ac = 0; x.fillStyle = "#FFF6DC"; x.font = fonte(21); x.textAlign = "center";
     [...TX].forEach((l, i) => { const m = ac + larg[i] / 2; ac += larg[i]; if(l === " ") return; const k = ini0 - (ini0 - fim0) * m / tot, e = .02, inc = (yk(k - e) - yk(k + e)) / (xk(k - e) - xk(k + e));
