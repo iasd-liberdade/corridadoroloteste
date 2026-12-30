@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261230.210952">
+<meta name="versao" content="20261230.212218">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8202,7 +8202,13 @@ html body .ano-env p{margin:16px 0 0;font:900 14.5px/1.3 "Barlow",sans-serif;col
 html body .rt-x{position:absolute;right:12px;top:max(30px,calc(env(safe-area-inset-top) + 18px));width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:#FBF6E6 !important;font:400 19px/1 sans-serif;opacity:.8;cursor:pointer}
 html body .rt-guardar{position:absolute;left:50%;top:calc(var(--oy) + 738px*var(--k));width:calc(326px*var(--k));height:max(44px,calc(56px*var(--k)));min-height:0;margin:0;padding:0;transform:translateX(-50%);border:0;border-radius:99px;background:#F7C552;box-shadow:none;color:#1A1248 !important;font:600 max(15px,calc(18px*var(--k)))/1 RetroUrb,"Barlow",sans-serif;cursor:pointer;animation:rtBotao .9s 2.6s cubic-bezier(.16,1,.3,1) both}
 html body .rt-guardar[hidden]{display:none}html body .rt-guardar:disabled{opacity:.6}
-.rt-x:focus-visible,.rt-guardar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html body .rt-faixa{position:relative;display:block;width:100%;height:58px;min-height:0;margin:0 0 14px;padding:0;border:0;border-radius:18px;background:linear-gradient(100deg,#120C36,#241A66);box-shadow:0 4px 0 #0D0829;overflow:hidden;cursor:pointer;text-align:left}
+.rt-faixa svg{position:absolute;right:0;top:0;width:354px;height:58px;overflow:visible}.rt-faixa path{fill:none;stroke:#F7C552;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .rt-faixa span{position:absolute;left:18px;top:13px;font:300 19px/1 RetroUrb,"Barlow",sans-serif;letter-spacing:-.2px;color:#FBF6E6 !important}html body .rt-faixa b{font:inherit;font-weight:500;color:inherit !important}
+.rt-faixa.corre path{stroke-dasharray:1;animation:rtCorre 2s .3s cubic-bezier(.45,0,.2,1) both}.rt-faixa.corre span{animation:rtEntra .8s .9s both}
+@keyframes rtCorre{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.rt-faixa *{animation:none !important}}
+.rt-faixa:focus-visible,.rt-x:focus-visible,.rt-guardar:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes rtEntra{from{opacity:0}}@keyframes rtBotao{from{opacity:0;margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.retro,.rt-guardar{animation:none !important}}
 </style>
@@ -11961,7 +11967,7 @@ function anoVoar(de, fim){
 const RT_T0 = Date.UTC(2026, 11, 30, 3);
 /* ============================================================
    RETROSPECTIVA 2026: uma linha dourada que conta o ano e termina enrolada no rolo.
-   Abre sozinha uma vez por conta no dia 31/12 (horário de Santarém). Depois: Minha conta › Mais opções.
+   Abre sozinha uma vez por conta no dia 31/12 (horário de Santarém). Depois, por 7 dias (até 06/01), a faixa no alto do Início e a opção em Minha conta › Mais opções.
    Cada cena é a mesma linha (RT_N pontos) noutro formato; a troca de cena leva cada ponto de um desenho ao outro.
    ============================================================ */
 const RT_N = 2600, RT_T1 = Date.UTC(2027, 0, 1, 3), RT_OURO = "#F7C552", RT_CREME = "#FBF6E6", RT_LILAS = "#C9C2F2";
@@ -12055,7 +12061,7 @@ async function abrirRetro(){
   let esc_ = 1, oy = 0, w = 0, h = 0, d = 1, i = 0, t0 = 0, parado = 0, vivo = true;
   const mede = () => { w = el.clientWidth; h = el.clientHeight; d = Math.min(2.5, window.devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); esc_ = Math.min(w / 390, h / 844); R.E = Math.max(0, (w / esc_ - 390) / 2); oy = (h - 844 * esc_) / 2; R.P = rtFormas(D, R.E); R.de = null; el.style.setProperty("--k", esc_); el.style.setProperty("--oy", oy + "px"); };
   mede(); window.addEventListener("resize", mede); const antes = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; el.focus({ preventScroll: true });
-  const fechar = () => { vivo = false; window.removeEventListener("resize", mede); document.removeEventListener("keydown", tecla, true); document.documentElement.style.overflow = antes; el.classList.add("sai"); setTimeout(() => el.remove(), 260); };
+  const fechar = () => { vivo = false; window.removeEventListener("resize", mede); document.removeEventListener("keydown", tecla, true); document.documentElement.style.overflow = antes; el.classList.add("sai"); setTimeout(() => { el.remove(); rtPorFaixa(); }, 260); };
   const vai = n => { if(n < 0) n = 0; if(n >= cenas.length || n === i && t0) return; R.veio = t0 ? cenas[i].f : ""; R.de = t0 && !calmo ? (R.agora || R.P[cenas[i].f]).slice() : null; i = n; R.cena = cenas[i]; t0 = performance.now(); parado = 0; bt.hidden = R.cena.f !== "rolo"; el.querySelector(".rt-ler").textContent = rtLer(D, R.cena.f); };
   const tecla = e => { if(e.key === "Escape") fechar(); else if(e.key === "ArrowRight" || (e.key === " " && e.target !== bt)) vai(i + 1); else if(e.key === "ArrowLeft") vai(i - 1); else return; e.preventDefault(); e.stopPropagation(); }; document.addEventListener("keydown", tecla, true);
   el.querySelector(".rt-x").onclick = fechar; bt.onclick = () => rtGuardar(R, bt);
@@ -12091,6 +12097,19 @@ setInterval(() => { try{
   const a = Date.now(); if(a < RT_T0 || a >= RT_T1 - 20000) return; if(((perfil.vistos) || {}).retro26 || lsGet(KEY + ":retro26:" + usuario.uid, 0)) return;
   lsSet(KEY + ":retro26:" + usuario.uid, 1); vistoNaConta("retro26", a); abrirRetro();
 }catch(e){ console.warn("retrospectiva", e); } }, 600);
+/* ---------- faixa no alto do Início: a linha corre e se enrola no rolo ---------- */
+const RT_FIM = Date.UTC(2027, 0, 7, 3); let rtDesenhou = false;
+const rtNoAr = () => { const a = Date.now(); return a >= RT_T0 && a < RT_FIM; };
+const rtVista = () => !!(((perfil && perfil.vistos) || {}).retro26 || (usuario && lsGet(KEY + ":retro26:" + usuario.uid, 0)));
+function rtFaixa(){
+  if(!rtNoAr() || !(rtVista() || Date.now() >= RT_T1)) return null;          // no dia 31, só depois de ver
+  let d = "M-420 44H316"; for(let i = 1; i <= 170; i++){ const q = i / 170, r = 17 * (1 - q) + 1.2 * q, a = Math.PI / 2 - q * 3.4 * 2 * Math.PI; d += `L${(316 + r * Math.cos(a)).toFixed(2)} ${(27 + r * Math.sin(a)).toFixed(2)}`; }
+  const b = document.createElement("button"); b.type = "button"; b.className = "rt-faixa" + (rtDesenhou ? "" : " corre"); b.setAttribute("aria-label", "Rever a minha retrospectiva 2026");
+  b.innerHTML = `<svg viewBox="0 0 354 58" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="${d}" pathLength="1"/></svg><span>Reveja o seu <b>2026</b></span>`;
+  b.onclick = () => { tocar("toque"); lsSet(KEY + ":retro26:" + usuario.uid, 1); if(!((perfil.vistos) || {}).retro26) vistoNaConta("retro26", Date.now()); abrirRetro(); };
+  setTimeout(() => { if(b.isConnected && !document.querySelector(".retro")) rtDesenhou = true; }, 2400); return b;
+}
+function rtPorFaixa(){ if(document.querySelector(".rt-faixa")) return; const p = document.querySelector("#app .v3-palco"), f = p && rtFaixa(); if(f) p.parentNode.insertBefore(f, p); }
 
 DB.onAuth(async u => {
   usuario = u;
@@ -28519,7 +28538,7 @@ telaMuralSalas = function(){
 
 /* "Mais opções da conta": janela com Como funciona, Atualização, Baixar dados e Excluir conta (os mesmos botões de Minha conta) */
 function modalMaisConta(){
-  const it = [["mRetro", "✨", "Minha retrospectiva 2026", "Rever o seu ano no jogo"], ["mTutorial", "💡", "Como funciona", "Rever o passo a passo do jogo"], VERSAO ? ["mVersao", "🔄", "Atualização do jogo", "Versão em uso: " + versaoLegivel(VERSAO)] : null,
+  const it = [rtNoAr() ? ["mRetro", "✨", "Minha retrospectiva 2026", "Rever o seu ano no jogo"] : null, ["mTutorial", "💡", "Como funciona", "Rever o passo a passo do jogo"], VERSAO ? ["mVersao", "🔄", "Atualização do jogo", "Versão em uso: " + versaoLegivel(VERSAO)] : null,
     ["mBaixar", "📥", "Baixar dados do jogo", "Busca tudo outra vez neste aparelho"], ["mExcluir", "🗑️", "Excluir minha conta", "Apaga a conta e todos os seus dados"]].filter(Boolean);
   modal("Conta", `<div class="gm-painel"><div class="gm-opcoes">${it.map(([id, ic, t, d]) => `<button type="button" class="gm-op ${id === "mExcluir" ? "perigo" : ""}" data-op="${id}"><span class="gm-op-ic" aria-hidden="true">${ic}</span><span class="gm-op-tx"><b>${t}</b><small>${esc(d)}</small></span><i class="gm-op-seta" aria-hidden="true">›</i></button>`).join("")}</div></div>`, (m, fechar) => {
     m.classList.add("gm"); const bg = m.closest(".modal-bg"); if(bg) bg.classList.add("gm-bg");
@@ -29416,6 +29435,7 @@ async function sqVerPerguntas(x){
     var col = el('div', 'v3-col');
     if(semana) col.appendChild(semana);
     palco.insertBefore(col, hoje); col.appendChild(hoje);
+    try{ var fx = rtFaixa(); if(fx) A.appendChild(fx); }catch(e){}          // retrospectiva: faixa por 7 dias
     A.appendChild(palco);
     if(inst) A.appendChild(inst);
     if(des) A.appendChild(des);
