@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261230.212218">
+<meta name="versao" content="20261230.215343">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8212,6 +8212,18 @@ html body .rt-faixa span{position:absolute;left:18px;top:13px;font:300 19px/1 Re
 @keyframes rtEntra{from{opacity:0}}@keyframes rtBotao{from{opacity:0;margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.retro,.rt-guardar{animation:none !important}}
 </style>
+<style id="css-apolib">
+.apo-mix{padding:14px 16px 13px !important;margin:14px 0 !important;text-align:left}
+.am-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}.am-topo b{display:block;font-size:16px;line-height:1.2}.am-topo small{display:block;font-size:14px;font-weight:700;opacity:.92;margin-top:2px}
+.am-cartas{display:flex;gap:5px;flex:none}.apm{width:29px;height:39px;border-radius:6px;display:grid;place-items:center;border:2px solid #FBF1DE;box-shadow:0 2px 0 rgba(0,0,0,.3)}.apm svg{width:18px;height:18px}
+.apm.bi{background:linear-gradient(160deg,#4C7BE8,#24429A);color:#fff}.apm.ap{background:linear-gradient(160deg,#A31C28,#2A050B);color:#FFD66B;border-color:#FFD66B}
+.am-barra{position:relative;height:12px;border-radius:99px;background:rgba(10,6,40,.42);margin:13px 0 0}.am-barra i{position:absolute;left:0;top:0;bottom:0;min-width:12px;border-radius:99px;background:linear-gradient(90deg,#FFC93C,#FFE07A)}.am-barra u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:#FBF1DE}
+.am-esc{position:relative;height:17px;margin-top:5px;font-size:12px;font-weight:800;line-height:17px}.am-esc span{position:absolute;left:0}.am-esc span+span{transform:translateX(-50%)}
+.apo-mix p{margin:7px 0 0 !important;font-size:14px;line-height:1.35}
+.est>.apo-mix{grid-column:1/-1;flex:0 0 100%;width:100%;box-sizing:border-box;margin:4px 0 0 !important}
+@media (min-width:700px){.est>.apo-mix{flex-basis:min(100%,560px)}.alb>.apo-mix{max-width:600px;width:100%;box-sizing:border-box;margin-left:auto !important;margin-right:auto !important}}
+.apo-nov{text-align:center}.apo-nov .an-capa{width:168px;margin:0 auto 12px}.apo-nov .an-capa .cp{width:100%}.apo-nov>p{margin:0 0 4px;font-size:15px;line-height:1.4}
+</style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -16076,14 +16088,9 @@ const audLicao = id => { const L = LICOES.find(l => l.id === id); return L ? "Li
 /* o máximo de pontos de um quiz: cada pergunta vale até MAX, o "Pontos em dobro" acrescenta mais um MAX e a reflexão vale REFLEXAO; com atraso, metade */
 function audMaxPts(r){ const t = typeof r.total === "number" ? r.total : 10, m = t * MAX + MAX + REFLEXAO; return r.noPrazo ? m : Math.ceil(m * ATRASO) + 10; }
 /* as figurinhas de um pacote, sorteadas como no aparelho da pessoa (o sorteio usa o código da conta dela) */
-function audPacote(uid, k){
-  const rnd = albumRng(uid + "|album1|" + k), saiu = [];
-  while(saiu.length < ALBUM_POR_PACOTE){ const resto = albumPoolDe(k).filter(c => !saiu.includes(c.id)), total = resto.reduce((s, c) => s + ALBUM_PESO[c.rar], 0); let x = rnd() * total;
-    for(const c of resto){ x -= ALBUM_PESO[c.rar]; if(x <= 0){ saiu.push(c.id); break; } } }
-  return saiu;
-}
+const audPacote = (u, k) => sortearPacote(u.id, k, (u.figMix || {})[k], ALBUM_POR_PACOTE);
 function audInventario(u, lista){
-  const inv = {}; lista.forEach(k => audPacote(u.id, k).forEach(c => { inv[c] = (inv[c] || 0) + 1; }));
+  const inv = {}; lista.forEach(k => audPacote(u, k).forEach(c => { inv[c] = (inv[c] || 0) + 1; }));
   const t = u.figTrocas || {}; Object.keys(t).forEach(id => { const [menos, mais] = notaLados(t[id]); menos.forEach(c => { inv[c] = (inv[c] || 0) - 1; }); mais.forEach(c => { inv[c] = (inv[c] || 0) + 1; }); });
   Object.values(mercNotas()).forEach(n => { if(n && n.f) inv[n.f] = (inv[n.f] || 0) + (n.v ? -1 : 1); });          // mercado: vendi (sai) ou comprei (entra)
   return inv;
@@ -22008,9 +22015,7 @@ const pacDaEra = k => k.indexOf("pac:") === 0 && new Date(k.slice(4, 14) + "T23:
 /* ---------- Álbum 3: Apocalipse ----------
    As figurinhas do Apocalipse são cartas prontas (imagem da carta inteira, no estilo sombrio): figs/m/a_<k>.webp (grade) e figs/g/a_<k>.webp (grande).
    O recorte do desenho (figs/p/a_<k>.webp) é usado na sombra do espaço vazio e nas trocas.
-   PACOTES: os pacotes de antes de APO_DESDE continuam sorteando só entre as 108 figurinhas da Bíblia (para ninguém perder o que já tem);
-   a partir desse dia, o sorteio inclui as 60 do Apocalipse. */
-const APO_DESDE = "2026-12-07";          // VERSÃO DE TESTE: liberado a partir de hoje
+   PACOTES: a mistura está em sortearPacote. */
 const APO_INFO = {"joao": ["João em Patmos", "Apocalipse 1:9"], "filho_homem": ["O Filho do Homem", "Apocalipse 1:13-16"], "candelabros": ["Os Sete Candelabros", "Apocalipse 1:12"], "estrelas": ["As Sete Estrelas", "Apocalipse 1:16"], "chaves": ["As Chaves da Morte", "Apocalipse 1:18"], "espada": ["A Espada de Dois Gumes", "Apocalipse 1:16"], "arvore": ["A Árvore da Vida", "Apocalipse 2:7"], "pedra": ["A Pedra Branca", "Apocalipse 2:17"], "estrela_manha": ["A Estrela da Manhã", "Apocalipse 2:28"], "porta": ["A Porta", "Apocalipse 3:20"], "trono": ["O Trono", "Apocalipse 4:2-3"], "ancioes": ["Os 24 Anciãos", "Apocalipse 4:4"], "ser_leao": ["O Ser Vivente Leão", "Apocalipse 4:7-8"], "ser_novilho": ["O Ser Vivente Novilho", "Apocalipse 4:7"], "ser_homem": ["O Ser Vivente Homem", "Apocalipse 4:7"], "ser_aguia": ["O Ser Vivente Águia", "Apocalipse 4:7"], "mar_vidro": ["O Mar de Vidro", "Apocalipse 4:6"], "rolo": ["O Rolo dos Sete Selos", "Apocalipse 5:1"], "cordeiro": ["O Cordeiro", "Apocalipse 5:6"], "leao_juda": ["O Leão de Judá", "Apocalipse 5:5"], "cavalo_branco": ["O Cavalo Branco", "Apocalipse 6:2"], "cavalo_vermelho": ["O Cavalo Vermelho", "Apocalipse 6:4"], "cavalo_preto": ["O Cavalo Preto", "Apocalipse 6:5"], "cavalo_amarelo": ["O Cavalo Amarelo", "Apocalipse 6:8"], "altar": ["As Almas sob o Altar", "Apocalipse 6:9"], "sol_lua": ["O Sol Escuro e a Lua de Sangue", "Apocalipse 6:12"], "anjo_ventos": ["Os Quatro Ventos", "Apocalipse 7:1"], "selo": ["O Selo de Deus", "Apocalipse 7:3-4"], "multidao": ["A Grande Multidão", "Apocalipse 7:9"], "anjo_incenso": ["O Anjo do Incensário", "Apocalipse 8:3"], "trombetas": ["As Sete Trombetas", "Apocalipse 8:2"], "saraiva": ["Saraiva e Fogo", "Apocalipse 8:7"], "montanha": ["A Montanha em Chamas", "Apocalipse 8:8"], "absinto": ["A Estrela Absinto", "Apocalipse 8:10-11"], "gafanhoto": ["O Gafanhoto do Abismo", "Apocalipse 9:7-10"], "abadom": ["Abadom", "Apocalipse 9:11"], "cavalo_leao": ["O Cavalo Cabeça de Leão", "Apocalipse 9:17"], "anjo_forte": ["O Anjo Forte", "Apocalipse 10:1-2"], "testemunha": ["As Duas Testemunhas", "Apocalipse 11:3"], "arca": ["A Arca no Céu", "Apocalipse 11:19"], "mulher_sol": ["A Mulher Vestida de Sol", "Apocalipse 12:1"], "dragao": ["O Grande Dragão Vermelho", "Apocalipse 12:3"], "miguel": ["Miguel", "Apocalipse 12:7"], "besta_mar": ["A Besta do Mar", "Apocalipse 13:1-2"], "besta_terra": ["A Besta da Terra", "Apocalipse 13:11"], "666": ["O Número da Besta", "Apocalipse 13:18"], "anjo1": ["O Primeiro Anjo", "Apocalipse 14:6-7"], "anjo2": ["O Segundo Anjo", "Apocalipse 14:8"], "anjo3": ["O Terceiro Anjo", "Apocalipse 14:9-12"], "foice": ["A Foice da Ceifa", "Apocalipse 14:14"], "tacas": ["As Sete Taças", "Apocalipse 15:7"], "ras": ["As Rãs", "Apocalipse 16:13"], "babilonia": ["Babilônia", "Apocalipse 17:3-4"], "moinho": ["A Pedra de Moinho", "Apocalipse 18:21"], "cavaleiro_fiel": ["O Cavaleiro Fiel e Verdadeiro", "Apocalipse 19:11-16"], "anjo_chave": ["O Anjo com a Chave", "Apocalipse 20:1"], "livro_vida": ["O Livro da Vida", "Apocalipse 20:12"], "nova_jerusalem": ["A Nova Jerusalém", "Apocalipse 21:2, 21"], "rio": ["O Rio da Água da Vida", "Apocalipse 22:1"], "arvore_frutos": ["A Árvore dos Doze Frutos", "Apocalipse 22:2"]};
 const APO_SUB = {"joao": "Exilado na ilha, recebe a revelação", "filho_homem": "Olhos como chama de fogo, voz como muitas águas", "candelabros": "As sete igrejas que levam a luz", "estrelas": "Os anjos das sete igrejas na mão direita", "chaves": "Ele tem as chaves da morte e do sepulcro", "espada": "A Palavra que sai da sua boca", "arvore": "Fruto prometido a quem vencer", "pedra": "Um novo nome escrito que só o vencedor conhece", "estrela_manha": "Prometida ao que guardar as obras até o fim", "porta": "Eis que estou à porta e bato", "trono": "Um trono no céu, cercado por um arco-íris", "ancioes": "Coroas de ouro lançadas diante do trono", "ser_leao": "Cheio de olhos, dia e noite diz: Santo!", "ser_novilho": "O segundo ser vivente, semelhante a um novilho", "ser_homem": "O terceiro ser vivente, com rosto de homem", "ser_aguia": "O quarto ser vivente, como águia voando", "mar_vidro": "Diante do trono, um mar de vidro como cristal", "rolo": "Escrito por dentro e por fora, selado com sete selos", "cordeiro": "Digno é o Cordeiro que foi morto", "leao_juda": "O Leão da tribo de Judá venceu", "cavalo_branco": "Saiu vencendo e para vencer", "cavalo_vermelho": "Foi-lhe dado tirar a paz da terra", "cavalo_preto": "Tinha uma balança na mão", "cavalo_amarelo": "Seu cavaleiro se chama Morte", "altar": "Até quando, ó Senhor santo e verdadeiro?", "sol_lua": "O sol ficou negro e a lua como sangue", "anjo_ventos": "Anjos que seguram os ventos da terra", "selo": "Marca os servos de Deus na testa", "multidao": "De todas as nações, com palmas nas mãos", "anjo_incenso": "As orações dos santos sobem como incenso", "trombetas": "Sete anjos se preparam para tocar", "saraiva": "Granizo e fogo lançados sobre a terra", "montanha": "Uma grande montanha ardendo cai no mar", "absinto": "Caiu do céu e amargou as águas", "gafanhoto": "Como cavalos preparados para a batalha", "abadom": "O anjo do abismo, rei dos gafanhotos", "cavalo_leao": "Da boca saem fogo, fumaça e enxofre", "anjo_forte": "Um pé no mar e o outro na terra", "testemunha": "Profetizam vestidas de pano de saco", "arca": "Vista no templo de Deus que se abriu no céu", "mulher_sol": "A lua debaixo dos pés e doze estrelas", "dragao": "Sete cabeças, dez chifres e sete coroas", "miguel": "Miguel e seus anjos lutam contra o dragão", "besta_mar": "Sobe do mar com sete cabeças e dez chifres", "besta_terra": "Chifres de cordeiro, mas fala como dragão", "666": "Aqui há sabedoria: é número de homem", "anjo1": "O evangelho eterno a toda nação", "anjo2": "Caiu, caiu a grande Babilônia!", "anjo3": "Aqui está a perseverança dos santos", "foice": "Lança a foice, a seara da terra está madura", "tacas": "Cheias da ira de Deus que vive para sempre", "ras": "Espíritos imundos saem da boca do dragão", "babilonia": "Montada numa besta cor de escarlata", "moinho": "Assim será lançada Babilônia", "cavaleiro_fiel": "Rei dos reis e Senhor dos senhores", "anjo_chave": "Prende o dragão por mil anos", "livro_vida": "Os mortos são julgados pelo que está escrito", "nova_jerusalem": "A cidade santa desce do céu, da parte de Deus", "rio": "Resplandecente como cristal, sai do trono", "arvore_frutos": "As folhas servem para curar as nações"};
 const APO_LEND = ["a:filho_homem", "a:trono", "a:cordeiro", "a:dragao", "a:cavaleiro_fiel"], APO_RARAS = ["a:estrelas", "a:ser_leao", "a:leao_juda", "a:cavalo_amarelo", "a:gafanhoto", "a:abadom", "a:besta_mar", "a:babilonia", "a:nova_jerusalem"];
@@ -22081,17 +22086,48 @@ function albumRng(txt){
 function pacoteDia(k){ k = String(k || ""); if(k.indexOf("pac:") === 0) return k.slice(4, 14);
   if(k.indexOf("bau:") === 0){ const d = new Date(+k.slice(4)); return isNaN(d) ? "" : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   return k.split("|")[1] || ""; }
-let _poolBiblia = null;
-function albumPoolDe(k){ if(!_poolBiblia) _poolBiblia = ALBUM_CARTAS.filter(c => c.t !== "a"); return pacoteDia(k) >= APO_DESDE ? ALBUM_CARTAS : _poolBiblia; }
-function pacoteDe(chave, qtd){
-  qtd = qtd || ALBUM_POR_PACOTE;
-  const rnd = albumRng(usuario.uid + "|album1|" + chave), saiu = [];
+const APO_VISTO = "apoTeste";
+/* ---------- Mistura dos pacotes: quanto mais completa a Bíblia (Antigo + Novo Testamento), mais Apocalipse ----------
+   menos de 50% da Bíblia: 3 da Bíblia · de 50% até 90%: 2 da Bíblia + 1 do Apocalipse · 90% ou mais: 1 da Bíblia + 2 do Apocalipse.
+   A conta é feita na hora de ABRIR o pacote e fica anotada no perfil (figMix: { chave: quantas do Apocalipse }).
+   Pacote sem anotação (todos os abertos antes da estreia) = só Bíblia, com o mesmo sorteio de sempre: ninguém perde figurinha. */
+const APO_MEIO = 50, APO_QUASE = 90;
+const _soBiblia = ALBUM_CARTAS.filter(c => c.t !== "a"), _soApo = ALBUM_CARTAS.filter(c => c.t === "a");
+const bibliaColadas = inv => _soBiblia.filter(c => (inv[c.id] || 0) > 0).length;
+const apoCorte = p => Math.ceil(_soBiblia.length * p / 100);
+const apoPorPacote = n => n >= apoCorte(APO_QUASE) ? 2 : n >= apoCorte(APO_MEIO) ? 1 : 0;
+function sortearPacote(uid, chave, apo, qtd){
+  const rnd = albumRng(uid + "|album1|" + chave), saiu = []; apo = Math.max(0, Math.min(2, +apo || 0));
   while(saiu.length < qtd){
-    const resto = albumPoolDe(chave).filter(c => !saiu.includes(c.id)), total = resto.reduce((s, c) => s + ALBUM_PESO[c.rar], 0); let x = rnd() * total;
+    const resto = (saiu.length < qtd - apo ? _soBiblia : _soApo).filter(c => !saiu.includes(c.id)), total = resto.reduce((s, c) => s + ALBUM_PESO[c.rar], 0); let x = rnd() * total;
     for(const c of resto){ x -= ALBUM_PESO[c.rar]; if(x <= 0){ saiu.push(c.id); break; } }
   }
   return saiu;
 }
+/* painel: a mistura do próximo pacote e quanto falta para a próxima faixa */
+const apoMini = t => `<i class="apm ${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${t === "ap" ? '<path d="M12 12a1.500 1.500 0 1 1 1.500 1.500A3.500 3.500 0 1 1 15.500 9 6 6 0 1 1 8 8.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>' : '<path d="M12 6.500C10 5 7 4.800 4 5.300v12.500c3-.5 6-.3 8 1.200 2-1.500 5-1.700 8-1.200V5.300c-3-.5-6-.3-8 1.200zm0 0V19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'}</svg></i>`;
+function htmlMistura(inv){
+  const n = bibliaColadas(inv), t = _soBiblia.length, a = apoPorPacote(n), pct = Math.floor(100 * n / t), falta = apoCorte(a === 0 ? APO_MEIO : APO_QUASE) - n, f = k => `${k === 1 ? "Falta" : "Faltam"} <b>${k}</b> ${k === 1 ? "figurinha" : "figurinhas"} da Bíblia`;
+  return `<section class="panel apo-mix" aria-label="O que sai no seu próximo pacote"><div class="am-topo"><span><b>Seu próximo pacote</b><small>${a === 0 ? "3 da Bíblia" : a === 1 ? "2 da Bíblia + 1 do Apocalipse" : "1 da Bíblia + 2 do Apocalipse"}</small></span><span class="am-cartas">${apoMini("bi").repeat(3 - a)}${apoMini("ap").repeat(a)}</span></div>
+    <div class="am-barra"><i style="width:${100 * n / t}%"></i><u style="left:${APO_MEIO}%"></u><u style="left:${APO_QUASE}%"></u></div>
+    <div class="am-esc"><span>Bíblia ${pct}%</span><span style="left:${APO_MEIO}%">${APO_MEIO}%</span><span style="left:${APO_QUASE}%">${APO_QUASE}%</span></div>
+    <p>${a === 0 ? f(falta) + " para o Apocalipse começar a sair." : a === 1 ? f(falta) + " para saírem 2 do Apocalipse." : "Você está na faixa que mais dá Apocalipse!"}</p></section>`;
+}
+/* novidade: uma vez por conta, com o Início livre */
+let _apoAviso = false;
+function apoNovidade(){
+  if(_apoAviso || !usuario || !perfil || !perfil.profeta || tabAtual !== "inicio" || document.hidden || !albumLiberado()) return;
+  if(((perfil.vistos || {})[APO_VISTO]) || lsGet(KEY + ":" + APO_VISTO + ":" + usuario.uid, 0)) return;
+  if($("nav").hidden || !document.querySelector("#app .v3-palco") || document.querySelector(".modal-bg,.tutorial,.cd,#cargaBarra,.dica-nav,.mg-caixa,.retro,.ano-virada,.cn-fundo,#cnTour")) return;
+  if(typeof RT_T0 !== "undefined" && Date.now() >= RT_T0 && Date.now() < RT_T1 && !rtVista()) return;          // a retrospectiva vem primeiro
+  _apoAviso = true; lsSet(KEY + ":" + APO_VISTO + ":" + usuario.uid, 1); vistoNaConta(APO_VISTO, Date.now());
+  const al = ALBUNS.find(a => a.id === "ap"), inv = albumInventario(); tocar("subiu");
+  modal("Chegou o Álbum do Apocalipse!", `<div class="apo-nov"><div class="an-capa">${htmlCapa(al, 2, inv)}</div><p><b>${al.cartas.length} figurinhas novas</b> em ${al.paginas.length} páginas. Quanto mais completa a sua Bíblia, mais Apocalipse sai no pacote.</p>${htmlMistura(inv)}<div class="btn-row"><button type="button" class="btn btn-main" id="anVer">Ver o álbum</button><button type="button" class="btn btn-ghost" id="anDepois">Depois</button></div></div>`, (m, fechar) => {
+    figEscala(m); const ir = () => { fechar(); albumAberto = "ap"; albumPagina = al.paginas[0]; albumManter = true; nav("album"); };
+    m.querySelector("#anVer").onclick = ir; m.querySelector("[data-album]").onclick = ir; m.querySelector("#anDepois").onclick = fechar; });
+}
+if(typeof document !== "undefined") setInterval(() => { try{ apoNovidade(); }catch(e){} }, 1500);
+const pacoteDe = (chave, qtd) => sortearPacote(usuario.uid, chave, ((perfil && perfil.figMix) || {})[chave], qtd || ALBUM_POR_PACOTE);
 const albumAbertos = () => (perfil && perfil.figAbertos) || [];
 /* pacotes ganhos e ainda fechados: um por quiz do dia feito (do mais antigo ao mais novo) */
 function pacotesFechados(){
@@ -22170,7 +22206,7 @@ const albumColadas = inv => ALBUM_CARTAS.filter(c => (inv[c.id] || 0) > 0).lengt
 const albumRepetidas = inv => ALBUM_CARTAS.reduce((s, c) => s + Math.max(0, (inv[c.id] || 0) - 1), 0);
 /* álbuns já completos e premiados */
 const albumFeitos = () => ((perfil && perfil.figFeitos) || []).filter(id => ALBUNS.some(a => a.id === id));
-function albumCompleto(){ try{ return ALBUNS.every(a => albumFeitos().includes(a.id)); }catch(e){ return false; } }          // todos os álbuns completos
+function albumCompleto(){ try{ return ["at", "nt"].every(id => albumFeitos().includes(id)); }catch(e){ return false; } }          // todos os álbuns completos
 /* a conquista Colecionador: basta um álbum completo, qualquer um */
 function temAlbumCompleto(){ try{ return albumFeitos().length > 0; }catch(e){ return false; } }
 function moedasDeAlbum(){ return albumPagas().length * ALBUM_MOEDAS_PAGINA + ALBUNS.reduce((t, a) => t + (albumFeitos().includes(a.id) ? a.premio : 0), 0); }
@@ -22449,9 +22485,10 @@ async function abrirPacotes(chaves){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
   chaves = (chaves || []).filter(k => !albumAbertos().includes(k)); if(!chaves.length) return;
   const rp = $("rPacote"); if(rp) rp.remove();          // o botão da tela do resultado some: o pacote já foi aberto
-  const antes = albumInventario(), cartas = []; chaves.forEach(k => pacoteDe(k).forEach(id => cartas.push(id)));
+  const antes = albumInventario(), cartas = [], ate = Object.assign({}, antes), mix = Object.assign({}, perfil.figMix || {}); perfil.figMix = mix;
+  chaves.forEach(k => { const q = apoPorPacote(bibliaColadas(ate)); if(q) mix[k] = q; else delete mix[k]; pacoteDe(k).forEach(id => { cartas.push(id); ate[id] = (ate[id] || 0) + 1; }); });          // um pacote de cada vez: o primeiro já conta para o seguinte
   const lista = albumAbertos().concat(chaves); perfil.figAbertos = lista;
-  DB.salvarUsuario(usuario.uid, { figAbertos: lista }).catch(()=>{});
+  DB.salvarUsuario(usuario.uid, { figAbertos: lista, figMix: mix }).catch(()=>{});
   const visto = Object.assign({}, antes), itens = cartas.map(id => { const nova = !(visto[id] > 0); visto[id] = (visto[id] || 0) + 1; return { c: ALBUM_IDX[id], nova }; });
   const novas = itens.filter(x => x.nova).length, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, muitas = itens.length > 6;
   const resumo = `${novas ? `<b>${novas} ${novas === 1 ? "figurinha nova" : "figurinhas novas"}</b> no álbum` : "Só repetidas desta vez: guarde para trocar!"}${itens.length - novas && novas ? ` · ${itens.length - novas} ${itens.length - novas === 1 ? "repetida" : "repetidas"}` : ""}`;
@@ -23039,6 +23076,7 @@ function telaAlbum(){
     const pg = ALBUM_PAGINAS[ALBUM_FOLHAS[albumPagina].tema], noAlbum = aberto.cartas.filter(c => (inv[c.id] || 0) > 0).length, abre = albumAbrindo; albumAbrindo = false;
     app.innerHTML = `<div class="estudo-area alb">
       <div class="lv-topo"><button type="button" class="pg-voltar" id="albVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>${esc(aberto.nome)}</b><small>${noAlbum} de ${aberto.cartas.length} figurinhas</small></div></div>
+      ${aberto.id === "ap" ? htmlMistura(inv) : ""}
       <div class="lv ${abre ? "abre" : ""} ${aberto.paginas.length > 6 ? "muitas" : ""}" id="albLivro" style="--pg:${pg.cor}">
         <div class="lv-abas" role="tablist" aria-label="Páginas do álbum">${aberto.paginas.map((i, k) => { const fo = ALBUM_FOLHAS[i], p = ALBUM_PAGINAS[fo.tema], n = fo.cartas.filter(c => (inv[c.id] || 0) > 0).length; return `<button type="button" role="tab" aria-selected="${i === albumPagina}" data-pg="${i}" style="--pg:${p.cor}" title="${esc(p.nome)}" aria-label="Página ${k + 1}: ${esc(p.nome)}, ${n} de ${fo.cartas.length}"><b>${k + 1}</b><small>${pagas.includes(fo.id) ? "✓" : `${n}/${fo.cartas.length}`}</small></button>`; }).join("")}</div>
         <div class="lv-capa"><div class="lv-miolo" id="albMiolo">${htmlFolha(albumPagina, inv)}</div></div></div></div>`;
@@ -23080,7 +23118,7 @@ function telaAlbum(){
     ${nf > 1 ? `<button type="button" class="hub-todos" id="albTodos">Abrir ${nf > 10 ? "10 pacotes de uma vez" : `os ${nf} pacotes de uma vez`}</button>` : ""}
     ${htmlMercBanner()}
     ${!trocasOk ? `<section class="panel alb-trocas"><p class="hm-sub" style="margin:0">As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore.</p></section>` : propostas}
-    <div class="est">${ALBUNS.map((a, k) => htmlCapa(a, k, inv)).join("")}</div>
+    <div class="est">${ALBUNS.map((a, k) => htmlCapa(a, k, inv)).join("")}${htmlMistura(inv)}</div>
 
     <section class="panel alb-teste"><b>Versão de teste</b><p>Aqui o álbum já está liberado. O que for feito com uma conta de verdade fica salvo nela e aparece também no jogo oficial.</p><button type="button" class="btn btn-ghost btn-sm" id="albZerar">Zerar o meu álbum</button></section></div>`;
   figEscala(app); desenharFigurinhas(app);
