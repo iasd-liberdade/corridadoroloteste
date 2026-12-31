@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261230.220852">
+<meta name="versao" content="20261231.122238">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -12026,8 +12026,8 @@ function rtQuadro(x, R, u, foto){          // R = { D, P, E, cena, de, av }
   x.lineJoin = x.lineCap = "round"; x.strokeStyle = RT_OURO; x.lineWidth = f === "voltas" ? (D.seq > 40 ? 1.2 : 1.9) : f === "ondas" ? (D.q > 110 ? 1.4 : 1.9) : 2.4;
   x.beginPath(); for(let n = 0; n <= fim; n++) x[n ? "lineTo" : "moveTo"](p[n][0], p[n][1]); x.stroke();
   if(R.av){
-    if(f === "inicio" || (R.veio === "inicio" && u < TR)){ const h = p[fim], k = f === "inicio" ? 0 : rtSuave(m * 1.5 - .5), anda = f === "inicio" ? (pri ? u < 1.6 : u < .1) : true; x.drawImage(R.av, h[0] + k * 75 - 36, rtMix(h[1], Math.max(h[1], 560), k) - (anda ? Math.abs(Math.sin(u * 9)) * 9 : 0) - 106, 88, 113.7); }
-    if(f === "rolo") apar(1.25, () => x.drawImage(R.av, 30, 243, 62, 80.1)); }
+    if(f === "inicio" || (R.veio === "inicio" && u < TR)){ const h = p[fim], k = f === "inicio" ? 0 : rtSuave(m * 1.5 - .5), anda = f === "inicio" ? (pri ? u < 1.6 : u < .1) : true; rtBoneco(x, R.av, h[0] + k * 75 - 36, rtMix(h[1], Math.max(h[1], 560), k) - (anda ? Math.abs(Math.sin(u * 9)) * 9 : 0) - 106, 88, 113.7); }
+    if(f === "rolo") apar(1.25, () => rtBoneco(x, R.av, 30, 243, 62, 80.1)); }
   const num = (v, y, t, px, a) => rtTexto(x, v, px || 195, y, 200, t, RT_CREME, { ls: -.045, a, max: 342 }), sob = (s, y, a) => rtTexto(x, s, a ? 32 : 195, y, 500, 21, RT_LILAS, { a: a ? "left" : "center" });
   if(f === "inicio"){ apar(.9, () => rtTexto(x, D.nome + ",", 32, 232, 300, 54, RT_CREME, { a: "left", ls: -.02, max: 330 })); apar(1.25, () => rtTexto(x, "este foi o|seu 2026.", 32, 294, 300, 54, RT_CREME, { a: "left", ls: -.02, lh: 60 })); }
   if(f === "ondas"){ apar(.45, () => num(conta(D.q, 1.7), 312, 188, 24, "left")); apar(.9, () => sob(`${D.q === 1 ? "vez" : "vezes"} você parou tudo|para estudar a lição.`, 362, true)); }
@@ -12042,12 +12042,14 @@ function rtQuadro(x, R, u, foto){          // R = { D, P, E, cena, de, av }
 }
 function rtFundo(x, w, h){ const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#120C36"); g.addColorStop(1, "#1E1656"); x.fillStyle = g; x.fillRect(0, 0, w, h); }
 /* o boneco vira imagem (sem o selo do nível e sem o quadro de piscar) */
+/* o quadro do boneco é 24 × 31; a imagem tem folga em volta (46 × 42) para asas, halos e chapéus saírem inteiros. X, Y, W, H = o quadro do boneco */
+function rtBoneco(x, im, X, Y, W, H){ const a = W / 24, b = H / 31; x.drawImage(im, X - 11 * a, Y - 9 * b, 46 * a, 42 * b); }
 async function rtAvatar(){
   try{ const d = document.createElement("div"); d.innerHTML = meuAvatar(); const s = d.querySelector("svg"); if(!s) return null; s.querySelectorAll(".av-nivel,.av-pisca").forEach(e => e.remove());
     for(const im of s.querySelectorAll("image")){ const h = im.getAttribute("href") || im.getAttribute("xlink:href"); if(h && h.slice(0, 5) !== "data:"){ const b = await (await fetch(h)).blob(); im.setAttribute("href", await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); })); } }
-    s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", "480"); s.setAttribute("height", "620"); s.querySelectorAll("*").forEach(e => { e.style.animation = "none"; });
+    s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("viewBox", "-12 -10 46 42"); s.setAttribute("width", "920"); s.setAttribute("height", "840"); s.querySelectorAll("*").forEach(e => { e.style.animation = "none"; });
     const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s)); await im.decode();
-    const c = document.createElement("canvas"); c.width = 480; c.height = 620; c.getContext("2d").drawImage(im, 0, 0, 480, 620); return c; }
+    const c = document.createElement("canvas"); c.width = 920; c.height = 840; c.getContext("2d").drawImage(im, 0, 0, 920, 840); return c; }
   catch(e){ console.warn("retrospectiva: boneco", e); return null; }
 }
 /* ---------- a tela ---------- */
