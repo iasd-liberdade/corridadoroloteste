@@ -20794,7 +20794,7 @@ function modalComoGanhar(){
       `Sorteio todo dia na sala · os pontos do quiz dos dois se somam · 1ª dupla +${DUPLA_PREMIOS[0]}, 2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]} para cada um (salas com ${DUPLA_MIN} duplas ou mais)`)); }catch(e){}
   /* jogos bíblicos */
   try{ itens.push(linha("jogos", "🎮", "Jogos bíblicos", val("+" + MJ_MAX_DIA, "por dia"),
-      `1ª partida do dia de cada jogo: +${MJ_PREMIO.fim} por jogar até o fim, +${MJ_PREMIO.meta} se passar da meta e +${MJ_PREMIO.recorde} se bater o recorde · no máximo ${MJ_MAX_DIA} moedas por dia, hoje: ${Math.min(MJ_MAX_DIA, mjGanhoHoje())} · 1º da semana na sala: +${MJ_PREMIO.topo}`)); }catch(e){}
+      `1ª partida do dia de cada jogo: +${MJ_PREMIO.fim} por jogar até o fim e +${MJ_PREMIO.recorde} se bater o seu recorde · no máximo ${MJ_MAX_DIA} moedas por dia, hoje: ${Math.min(MJ_MAX_DIA, mjGanhoHoje())} · 1º da semana na sala: +${MJ_PREMIO.topo}`)); }catch(e){}
   /* semana completa */
   const feitas = L && !fut ? noPrazo(L) : 0, sc = semanasCompletas();
   itens.push(linha("semana", "📅", "Semana completa no prazo", val("+" + MOEDAS_SEMANA),
@@ -23735,11 +23735,13 @@ const MJ_ARTE = {"ovelha": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlin
    MINIJOGOS (p93, versão de teste)
    - 6 jogos: Pegue o Maná, Ajunte as Ovelhas, Palavra Embaralhada, Salve a Ovelha, Jogo da Memória e Monte o Versículo.
    - Liberam depois do quiz do dia. A 1ª partida terminada de cada jogo no dia vale moedas:
-     +1 por jogar até o fim, +2 se passar da meta, +2 se bater o recorde, no máximo 5 moedas por dia somando todos os jogos. Depois, modo treino (sem moedas).
+     +1 por jogar até o fim e +1 se bater o recorde: no máximo 2 por jogo e 5 por dia somando todos os jogos. A meta não dá moeda. Depois, modo treino (sem moedas).
    - Ranking da semana (da lição) por sala. No sábado, o 1º de cada jogo na sala ganha +10 moedas (empate: todos).
    - Tudo fica em perfil.minis = { rec:{jogo:pts}, sem:{licaoId:{jogo:pts}}, dia:{"data|jogo":1}, ganho:{chave:moedas} }.
    ============================================================ */
-const MJ_PREMIO = { fim: 1, meta: 2, recorde: 2, topo: 10 }, MJ_MAX_DIA = 5;
+const MJ_PREMIO = { fim: 1, recorde: 1, topo: 10 }, MJ_MAX_DIA = 5;
+const mjPode = id => Math.min(mjResta(), MJ_PREMIO.fim + (+((mjDados().rec || {})[id]) > 0 ? MJ_PREMIO.recorde : 0));          // quem nunca jogou ainda não tem recorde para bater
+const mjPodeTxt = id => { const v = mjPode(id); return v > 1 ? `até +${v}` : `+${v}`; };
 const mjGanhoHoje = () => { const g = mjDados().ganho || {}, h = hoje() + "|"; return Object.keys(g).reduce((t, k) => t + (k.indexOf(h) === 0 ? (+g[k] || 0) : 0), 0); };
 const mjResta = () => Math.max(0, MJ_MAX_DIA - mjGanhoHoje());
 const MJ_JOGOS = [
@@ -23866,7 +23868,6 @@ function mjRegistrar(id, pts){
     m.dia[chave] = 1;
     let resta = mjResta(); const da = (rot, v) => { const q = Math.min(v, resta); if(q <= 0) return; resta -= q; moedas += q; itens.push([rot, q]); };
     da("Jogou até o fim", MJ_PREMIO.fim);
-    if(pts >= J.meta) da(`Passou da meta (${J.meta})`, MJ_PREMIO.meta);
     if(recorde && recAntes > 0) da("Novo recorde", MJ_PREMIO.recorde);
     m.ganho[chave] = moedas;
     /* guarda só os últimos 60 dias de marcações */
@@ -23961,7 +23962,7 @@ function telaJogos(){
       <span class="mjg-card-luz" aria-hidden="true"></span>
       <span class="mjg-card-arte" aria-hidden="true">${mjArteCartao(j.id)}</span>
       <span class="mjg-card-tx"><b>${esc(j.nome)}</b><small>${esc(j.sub)}</small></span>
-      <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? (resta ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${Math.min(resta, MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde)}</span>` : `<span class="mjg-ok">Treino</span>`) : `<span class="mjg-tranca">🔒</span>`}</span>
+      <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? (resta ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>${mjPodeTxt(j.id)}</span>` : `<span class="mjg-ok">Treino</span>`) : `<span class="mjg-tranca">🔒</span>`}</span>
       <span class="mjg-play" aria-hidden="true">▶</span></button>`; };
   app.innerHTML = `<div class="mjg-hub tela-entra">
     ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Vinte e sete minijogos rápidos. Ganhe até 5 moedas por dia na primeira partida de cada um; depois é treino para bater o recorde.")}
@@ -27044,7 +27045,7 @@ function mjIntro(J){
   const m = mjDados(), pego = m.dia[hoje() + "|" + J.id], c = $("mjCamada"); $("mjHud").innerHTML = ""; $("mjPalco").innerHTML = `<div class="mjg-fundo-intro"></div>`;
   c.innerHTML = `<div class="mjg-cartao mjg-intro"><div class="mjg-intro-arte">${mjArteCartao(J.id)}</div><h2>${esc(J.nome)}</h2><p class="mjg-intro-sub">${esc(J.sub)} · <em>${esc(J.ref)}</em></p>
     <div class="mjg-intro-info"><span>🏆 Recorde <b>${fmt(+m.rec[J.id] || 0)}</b></span><span>🎯 Meta <b>${J.meta}</b></span><span>⏱️ <b>${J.dur}</b></span></div>
-    <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : !mjResta() ? `Você já ganhou as ${MJ_MAX_DIA} moedas de hoje ✓ · vale recorde e ranking` : `Primeira partida de hoje: até <b>+${Math.min(mjResta(), MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde)}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
+    <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : !mjResta() ? `Você já ganhou as ${MJ_MAX_DIA} moedas de hoje ✓ · vale recorde e ranking` : `Primeira partida de hoje: <b>${mjPodeTxt(J.id)}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
     <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button>
     <div class="mjg-abas" role="tablist" aria-label="${esc(J.nome)}">
       <button type="button" role="tab" class="mjg-aba" id="mjAbaRank" aria-selected="true" aria-controls="mjPainelRank">🏆 Ranking</button>
