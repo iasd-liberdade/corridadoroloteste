@@ -8210,6 +8210,25 @@ html body .rt-faixa span{position:absolute;left:18px;top:13px;font:300 19px/1 Re
 html body .apo-cd span{background:#2B1F78 !important}html body .apo-cd b{color:#FFD66B !important}html body .apo-cd small{color:#fff !important;opacity:1 !important}
 .apo-nov{text-align:center}.apo-nov .an-capa{width:168px;margin:0 auto 12px}.apo-nov .an-capa .cp{width:100%}.apo-nov>p{margin:0 0 8px;font-size:15px;line-height:1.4}
 </style>
+<style id="css-hub4">
+html body .alb-hub{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html body .alb-hub .hub-b{min-height:0;padding:10px 3px 9px;border-radius:17px}
+.alb-hub .hub-arte{height:46px}.alb-hub .hub-arte .pct{width:29px}.alb-hub .hub-arte .ij{width:45px;height:45px}.alb-hub .hub-arte>svg{width:44px;height:40px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.22))}
+html body .alb-hub .hub-b>b{font-size:14px}html body .alb-hub .hub-b>small{font-size:10.5px;letter-spacing:-.01em}
+.alb-hub .hub-n{right:-11px;top:-2px;min-width:20px;height:20px;font-size:11.5px;line-height:20px}
+html body .hub-b.mercado{--hb:linear-gradient(160deg,#3DCB6C,#0F8A3E) !important;--hg:rgba(255,240,170,.6) !important;--hs:rgba(15,120,55,.9) !important}
+html body .hub-b .hub-novo{position:absolute;z-index:3;top:0;right:0;padding:4px 8px 4px 9px;border-radius:0 0 0 11px;background:#FFD23F;color:#4A2300 !important;font:900 10.5px/1 "Barlow",sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;text-shadow:none}
+.mk-nov{text-align:center}.mk-nov>p{margin:0 0 8px;font-size:15.5px;line-height:1.4}
+.mk-nov-arte{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:4px 0 16px}.mk-nov-arte>span{position:relative;width:29%;max-width:104px;transform:rotate(-5deg)}.mk-nov-arte>span:nth-child(2){width:34%;max-width:122px;transform:none;z-index:1}.mk-nov-arte>span:nth-child(3){transform:rotate(5deg)}
+.mk-nov-arte .mk-nov-p{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:#2B1F78;border:2px solid #fff;color:#fff;font:900 14px/1 "Barlow",sans-serif;font-style:normal;white-space:nowrap}.mk-nov-arte .mk-nov-p.d{background:#0F7A3A}
+html body .mk-nov-p .moeda,html body .mk-nov-p .dinheiro{position:static;width:18px !important;height:18px !important;margin:0 !important;font-size:18px;flex:none}
+@media (max-width:379px){html body .alb-hub{gap:6px}html body .alb-hub .hub-b>b{font-size:12.5px}html body .alb-hub .hub-b>small{font-size:9.5px}}
+html body .alb:has(> .alb-hub) > .alb-hub{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important}html body .alb:has(> .alb-hub) > .alb-hub .hub-b{min-height:0 !important}
+/* engrenagem alinhada com a borda dos cartões, longe da lateral da tela */
+@media (max-width:999px){html body .v4-hud{padding-right:18px !important}}
+@media (max-width:459px){html body .v4-hud{gap:3px !important}html body .v4-hud .v4-bar{width:73px !important;min-width:73px !important;max-width:73px !important}html body .v4-hud .v4-cfg{margin-left:2px}}
+@media (max-width:379px){html body .v4-hud{padding-right:12px !important;gap:2px !important}html body .v4-hud .v4-bar{width:66px !important;min-width:66px !important;max-width:66px !important}}
+</style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -11706,13 +11725,32 @@ const MERC_SVG = `<svg viewBox="0 0 64 58" aria-hidden="true"><path d="M8 24V54H
 function mercFaltam(){ const inv = albumInventario(); return MERC.l.filter(a => mercValida(a) && !((inv[a.f] || 0) > 0)); }
 function htmlMercBanner(){
   const n = MERC.l.filter(mercValida).length, f = new Set(mercFaltam().map(a => a.f)).size;
-  return `<button type="button" class="mk-ban" id="albMercado">${MERC_SVG}<span><b>Mercado de figurinhas</b><small>${n ? `${n} à venda${f ? ` · ${f} que ${f === 1 ? "falta" : "faltam"} para você` : ""}` : "Compre as que faltam e venda as repetidas"}</small></span><i aria-hidden="true">›</i></button>`;
+  return `<button type="button" class="hub-b mercado" id="albMercado" aria-label="Mercado de figurinhas${mercNovo() ? " (novo)" : ""}: comprar e vender"><span class="hub-arte">${MERC_SVG}</span><b>Mercado</b><small>${n ? `${n} à venda` : "figurinhas"}</small>${mercNovo() ? `<em class="hub-novo">Novo</em>` : ""}</button>`;
 }
 function mercAbrir(aba){ document.querySelectorAll(".modal-bg").forEach(m => { const f = m.querySelector(".fechar"); if(f) f.click(); }); mercAba = aba || "comprar"; nav("album"); mercAberto = true; window.scrollTo(0, 0); telaMercado(); }
 const mercFig = (id, o) => htmlFigurinha(ALBUM_IDX[id], 1, Object.assign({ cls: "mini", semConta: true, botao: false }, o || {}));
+/* etiqueta "Novo" do ícone: some na primeira vez que a pessoa abre o mercado. Pop-up no Início: uma vez por conta */
+const MERC_VISTO = "mercT", MERC_POP = "mercPopT";
+const mercNovo = () => !!perfil && !((perfil.vistos || {})[MERC_VISTO]);
+let _mercPop = false;
+function mercNovidade(){
+  if(_mercPop || typeof anoLivre !== "function" || !anoLivre() || document.hidden || !albumLiberado() || (perfil.vistos || {})[MERC_POP] || !mercNovo() || !perfil.tutorialVisto) return;
+  if(!document.querySelector("#app .v3-palco") || document.querySelector(".cd,.carga:not(.fora):not([hidden]),.dica-nav,.mg-caixa,.lb,#portaInstalar,#mjTela,.ano-nota")) return;
+  const a = Date.now(); if(anoPodeGanhar() || (a < ANO_T0 && a > ANO_T0 - 3e5) || (a >= RT_T0 && a < RT_T1 && !rtVista())) return;          // primeiro o presente de Ano Novo e a retrospectiva
+  _mercPop = true; vistoNaConta(MERC_POP, a); tocar("subiu");
+  const ex = ["comum", "lendaria", "rara"].map(k => _soBiblia.find(c => c.rar === k));
+  modal("Chegou o Mercado de Figurinhas!", `<div class="mk-nov"><div class="mk-nov-arte" aria-hidden="true">${ex.map(c => `<span>${mercFig(c.id)}<em class="mk-nov-p${c.rar === "lendaria" ? " d" : ""}">${mercValor(MERC_FAIXA[c.rar].sug, c.rar === "lendaria")}</em></span>`).join("")}</div>
+      <p><b>Compre as que faltam e venda as suas repetidas</b> para o pessoal da sua igreja.</p>
+      <p>Comuns e raras valem moedas. Lendárias valem dinheiro!</p>
+      <div class="btn-row"><button type="button" class="btn btn-main" id="mnVer">Conhecer o mercado</button><button type="button" class="btn btn-ghost" id="mnDepois">Depois</button></div></div>`, (m, fechar) => {
+    figEscala(m); desenharFigurinhas(m);
+    m.querySelector("#mnVer").onclick = () => { fechar(); mercAba = "comprar"; nav("album"); window.scrollTo(0, 0); telaMercado(); };
+    m.querySelector("#mnDepois").onclick = fechar; });
+}
+if(typeof document !== "undefined") setInterval(() => { try{ mercNovidade(); }catch(e){ console.warn("mercado: novidade", e); } }, 1500);
 function telaMercado(){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
-  tabAtual = "album"; mercAberto = true; albumTrocasAberta = false; albumAberto = ""; atualizarCasca(); pararTimer();
+  tabAtual = "album"; mercAberto = true; albumTrocasAberta = false; albumAberto = ""; if(mercNovo()) vistoNaConta(MERC_VISTO, Date.now()); atualizarCasca(); pararTimer();
   const l = MERC.l.filter(mercValida), meus = mercMeusAbertos();
   const corpo = !MERC.ok ? `<section class="mk-card"><h3>O mercado ainda não abriu</h3><p>Falta publicar as regras novas do Firestore (coleção "mercado").</p></section>`
     : !MERC.carregou ? `<section class="mk-card" aria-busy="true"><h3>Abrindo o mercado…</h3></section>`
@@ -12494,8 +12532,7 @@ function telaInicio(){
   const dz = $("dzMais"); if(dz) dz.onclick = modalDesempenho;
   app.querySelectorAll("[data-cq]").forEach(b => b.onclick = ()=> modalConquista(+b.dataset.cq));
   const est = $("inEstudar"); if(est) est.onclick = ()=>{ estudoLicao = L; estudoDia = hojeIdx >= 0 ? hojeIdx : -1; estudoVista = "dias"; nav("estudar"); };
-  if(typeof dicaDaLoja === "function") dicaDaLoja();          // aponta a Loja no menu, uma vez por pessoa
-  if(typeof dicaDoAlbum === "function") dicaDoAlbum();        // e o Álbum (com a contagem até a estreia)
+  /* os balões antigos de novidade (loja, álbum) e o "de cara nova" saíram em 31/12/2026 */
   if(typeof ligarSuperQuizInicio === "function") ligarSuperQuizInicio();
   if(typeof ligarMoedasInicio === "function"){ ligarMoedasInicio(); conferirReacoesAntigas(); }
   if(typeof ligarAlbumInicio === "function") ligarAlbumInicio();
@@ -16120,7 +16157,7 @@ function auditarConta(u, ctx){
       if(!pacDaEra(k)) return;
       const dia = k.slice(4, 14); porDia[dia] = (porDia[dia] || 0) + 1;
       if(porDia[dia] > ALBUM_PACOTES_DIA) txt = `Pacote de figurinhas de ${dataCurta(dia)}: mais de ${ALBUM_PACOTES_DIA} no mesmo dia`;
-      else if(v < ALBUM_PRECO_PACOTE) txt = `Pacote de figurinhas de ${dataCurta(dia)}: pagou ${v}, o preço é ${ALBUM_PRECO_PACOTE}`;
+      else if(v < ALBUM_PRECO_ANTIGO) txt = `Pacote de figurinhas de ${dataCurta(dia)}: pagou ${v}, o preço era ${ALBUM_PRECO_ANTIGO}`;          // até 31/12/2026 custava 10: quem pagou 10 está certo
     } else if(k.indexOf("copa:") === 0){
       if(v < 10) txt = `Inscrição na Copa Rolo: pagou ${v}, o preço é 10`;
     } else {
@@ -16632,7 +16669,7 @@ function fichaJogos(u){
     </section>
     <section class="panel"><h3 class="h3">Dias em que jogou valendo moedas</h3>
       ${dias ? `<ul class="jg-lista">${dias}</ul>` : `<p class="vazio">Nenhum registro nos últimos 60 dias.</p>`}
-      <p class="muted small">A primeira partida de cada jogo no dia vale moedas. Fica guardado só dos últimos 60 dias.</p>
+      <p class="muted small">A primeira partida de cada jogo no dia vale moedas, até 5 por dia. Fica guardado só dos últimos 60 dias.</p>
     </section></div>`;
 }
 function fichaResumo(u, k, priv){
@@ -20756,8 +20793,8 @@ function modalComoGanhar(){
   try{ itens.push(linha("duplas", "🤝", "Duplas do dia", val("+" + DUPLA_PREMIOS[0], "1º lugar"),
       `Sorteio todo dia na sala · os pontos do quiz dos dois se somam · 1ª dupla +${DUPLA_PREMIOS[0]}, 2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]} para cada um (salas com ${DUPLA_MIN} duplas ou mais)`)); }catch(e){}
   /* jogos bíblicos */
-  try{ itens.push(linha("jogos", "🎮", "Jogos bíblicos", val("+" + (MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde), "por jogo"),
-      `1ª partida do dia de cada jogo: +${MJ_PREMIO.fim} por jogar até o fim, +${MJ_PREMIO.meta} se passar da meta e +${MJ_PREMIO.recorde} se bater o recorde · 1º da semana na sala: +${MJ_PREMIO.topo}`)); }catch(e){}
+  try{ itens.push(linha("jogos", "🎮", "Jogos bíblicos", val("+" + MJ_MAX_DIA, "por dia"),
+      `1ª partida do dia de cada jogo: +${MJ_PREMIO.fim} por jogar até o fim, +${MJ_PREMIO.meta} se passar da meta e +${MJ_PREMIO.recorde} se bater o recorde · no máximo ${MJ_MAX_DIA} moedas por dia, hoje: ${Math.min(MJ_MAX_DIA, mjGanhoHoje())} · 1º da semana na sala: +${MJ_PREMIO.topo}`)); }catch(e){}
   /* semana completa */
   const feitas = L && !fut ? noPrazo(L) : 0, sc = semanasCompletas();
   itens.push(linha("semana", "📅", "Semana completa no prazo", val("+" + MOEDAS_SEMANA),
@@ -21978,7 +22015,7 @@ function fimSuperQuiz(soVer){
      Coleção "trocas" (regras novas no firestore.rules). Cada jogador anota o seu lado da troca no próprio perfil.
    - Prêmios: moedas por página completa e um prêmio maior pelo álbum inteiro (mais a conquista Colecionador, que sai com qualquer álbum completo).
    ============================================================ */
-const ALBUM_MOEDAS_PAGINA = 20, ALBUM_MOEDAS_ALBUM = 50, ALBUM_POR_PACOTE = 3, ALBUM_POR_PAGINA = 9, ALBUM_MAX_PROPOSTAS = 5, ALBUM_MAX_TROCA = 6, ALBUM_PRECO_PACOTE = 10, ALBUM_PACOTES_DIA = 1;
+const ALBUM_MOEDAS_PAGINA = 20, ALBUM_MOEDAS_ALBUM = 50, ALBUM_POR_PACOTE = 3, ALBUM_POR_PAGINA = 9, ALBUM_MAX_PROPOSTAS = 5, ALBUM_MAX_TROCA = 6, ALBUM_PRECO_PACOTE = 30, ALBUM_PRECO_ANTIGO = 10, ALBUM_PACOTES_DIA = 1;
 /* ESTREIA DO ÁLBUM. Antes desta hora o álbum aparece trancado, com contagem regressiva: não dá para ganhar, comprar nem trocar.
    Só os quizzes FEITOS a partir dela dão pacote (os antigos não contam). É a hora do aparelho de cada jogador.
    O que foi ganho nos testes ficou em campos antigos do perfil (albumAbertos, albumTrocas…) e não é lido: todo mundo começa do zero. */
@@ -23103,12 +23140,12 @@ function telaAlbum(){
     ${cabPagina("Álbum", `${tenho} de ${albumTotal()}`, "Álbuns de figurinhas")}
     <div class="alb-prog" hidden><span class="hm-barra"><i style="width:${Math.round(100 * tenho / albumTotal())}%"></i></span><small>${rep} ${rep === 1 ? "repetida" : "repetidas"} · ${pagas.length} de ${albumFolhasTotal()} páginas completas${albumCompleto() ? " · álbuns completos ✓" : ""}</small></div>
     <div class="alb-hub">
-      <button type="button" class="hub-b abrir ${nf ? "tem" : "vazio"}" id="albAbrir" aria-label="${nf ? `Abrir pacote: ${nf} para abrir` : "Nenhum pacote para abrir"}"><span class="hub-arte"><span class="pct">${FIG_PACOTE}</span>${nf ? `<b class="hub-n">${nf}</b>` : ""}</span><b>Abrir</b><small>${nf ? `${nf} ${nf === 1 ? "pacote" : "pacotes"}` : "faça o quiz do dia"}</small></button>
-      <button type="button" class="hub-b comprar ${fimCompra ? "vazio" : ""}" id="albComprar" aria-label="Comprar pacote por ${ALBUM_PRECO_PACOTE} moedas"><span class="hub-arte">${iconeSVG("carrinho")}</span><b>Comprar</b><small>${fimCompra ? "amanhã tem mais" : `${MOEDA}${ALBUM_PRECO_PACOTE} · ${ALBUM_PACOTES_DIA} por dia`}</small></button>
-      <button type="button" class="hub-b trocar" id="albTrocar" aria-label="Trocar figurinhas com a sala"><span class="hub-arte">${iconeSVG("troca")}${paraMim.length ? `<b class="hub-n">${paraMim.length}</b>` : ""}</span><b>Trocar</b><small>${paraMim.length ? `${paraMim.length} para responder` : rep ? `${rep} ${rep === 1 ? "repetida" : "repetidas"}` : "com a sua sala"}</small></button>
+      <button type="button" class="hub-b abrir ${nf ? "tem" : "vazio"}" id="albAbrir" aria-label="${nf ? `Abrir pacote: ${nf} para abrir` : "Nenhum pacote para abrir"}"><span class="hub-arte"><span class="pct">${FIG_PACOTE}</span>${nf ? `<b class="hub-n">${nf}</b>` : ""}</span><b>Abrir</b><small>${nf ? `${nf} ${nf === 1 ? "pacote" : "pacotes"}` : "faça o quiz"}</small></button>
+      <button type="button" class="hub-b comprar ${fimCompra ? "vazio" : ""}" id="albComprar" aria-label="Comprar pacote por ${ALBUM_PRECO_PACOTE} moedas"><span class="hub-arte">${iconeSVG("carrinho")}</span><b>Comprar</b><small>${fimCompra ? "só amanhã" : `${MOEDA}${ALBUM_PRECO_PACOTE} · ${ALBUM_PACOTES_DIA}/dia`}</small></button>
+      <button type="button" class="hub-b trocar" id="albTrocar" aria-label="Trocar figurinhas com a sala"><span class="hub-arte">${iconeSVG("troca")}${paraMim.length ? `<b class="hub-n">${paraMim.length}</b>` : ""}</span><b>Trocar</b><small>${paraMim.length ? `${paraMim.length} ${paraMim.length === 1 ? "proposta" : "propostas"}` : rep ? `${rep} ${rep === 1 ? "repetida" : "repetidas"}` : "com a sua sala"}</small></button>
+      ${htmlMercBanner()}
     </div>
     ${nf > 1 ? `<button type="button" class="hub-todos" id="albTodos">Abrir ${nf > 10 ? "10 pacotes de uma vez" : `os ${nf} pacotes de uma vez`}</button>` : ""}
-    ${htmlMercBanner()}
     ${!trocasOk ? `<section class="panel alb-trocas"><p class="hm-sub" style="margin:0">As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore.</p></section>` : propostas}
     <div class="est">${ALBUNS.map((a, k) => htmlCapa(a, k, inv)).join("")}</div>
 
@@ -23698,11 +23735,13 @@ const MJ_ARTE = {"ovelha": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlin
    MINIJOGOS (p93, versão de teste)
    - 6 jogos: Pegue o Maná, Ajunte as Ovelhas, Palavra Embaralhada, Salve a Ovelha, Jogo da Memória e Monte o Versículo.
    - Liberam depois do quiz do dia. A 1ª partida terminada de cada jogo no dia vale moedas:
-     +2 por jogar até o fim, +4 se passar da meta, +2 se bater o recorde. Depois, modo treino (sem moedas).
+     +1 por jogar até o fim, +2 se passar da meta, +2 se bater o recorde, no máximo 5 moedas por dia somando todos os jogos. Depois, modo treino (sem moedas).
    - Ranking da semana (da lição) por sala. No sábado, o 1º de cada jogo na sala ganha +10 moedas (empate: todos).
    - Tudo fica em perfil.minis = { rec:{jogo:pts}, sem:{licaoId:{jogo:pts}}, dia:{"data|jogo":1}, ganho:{chave:moedas} }.
    ============================================================ */
-const MJ_PREMIO = { fim: 2, meta: 4, recorde: 2, topo: 10 };
+const MJ_PREMIO = { fim: 1, meta: 2, recorde: 2, topo: 10 }, MJ_MAX_DIA = 5;
+const mjGanhoHoje = () => { const g = mjDados().ganho || {}, h = hoje() + "|"; return Object.keys(g).reduce((t, k) => t + (k.indexOf(h) === 0 ? (+g[k] || 0) : 0), 0); };
+const mjResta = () => Math.max(0, MJ_MAX_DIA - mjGanhoHoje());
 const MJ_JOGOS = [
   { id: "mana", nome: "Pegue o Maná", ic: "🧺", sub: "Recolha o pão do céu no deserto", ref: "Êxodo 16", cor: ["#FFB547", "#FF6A3D"], meta: 40, max: 3000,
     como: ["Arraste o dedo (ou use ← →) para mover o seu personagem com o cesto.", "⚪ Maná +1 · 🐦 Codorna +2 · 🍯 Mel +3 · ✨ Maná dourado +5 e cesto maior.", "Desvie das 🪨 pedras (perde um ❤️) e do maná estragado 🐛 (−2).", "Pegue 5 seguidos sem deixar cair: pontos em dobro!", "Não tem tempo: o jogo vai até você levar 3 pedradas, e fica mais difícil aos poucos."], dur: "Até 3 pedradas" },
@@ -23825,9 +23864,10 @@ function mjRegistrar(id, pts){
   const chave = hoje() + "|" + id, primeira = !m.dia[chave] && mjLiberado(); let moedas = 0; const itens = [];
   if(primeira){
     m.dia[chave] = 1;
-    moedas += MJ_PREMIO.fim; itens.push(["Jogou até o fim", MJ_PREMIO.fim]);
-    if(pts >= J.meta){ moedas += MJ_PREMIO.meta; itens.push([`Passou da meta (${J.meta})`, MJ_PREMIO.meta]); }
-    if(recorde && recAntes > 0){ moedas += MJ_PREMIO.recorde; itens.push(["Novo recorde", MJ_PREMIO.recorde]); }
+    let resta = mjResta(); const da = (rot, v) => { const q = Math.min(v, resta); if(q <= 0) return; resta -= q; moedas += q; itens.push([rot, q]); };
+    da("Jogou até o fim", MJ_PREMIO.fim);
+    if(pts >= J.meta) da(`Passou da meta (${J.meta})`, MJ_PREMIO.meta);
+    if(recorde && recAntes > 0) da("Novo recorde", MJ_PREMIO.recorde);
     m.ganho[chave] = moedas;
     /* guarda só os últimos 60 dias de marcações */
     const corte = somarDias(hoje(), -60); Object.keys(m.dia).forEach(k => { if(k < corte) delete m.dia[k]; });
@@ -23915,17 +23955,17 @@ async function mjConferirTopo(){
 function telaJogos(){
   tabAtual = "jogos"; atualizarCasca(); pararTimer();
   const lib = mjLiberado(), m = mjDados(), L = mjLicao(), sem = (L && m.sem[L.id]) || {};
-  const totalHoje = MJ_JOGOS.reduce((s, j) => s + (+m.ganho[hoje() + "|" + j.id] || 0), 0), maxHoje = MJ_JOGOS.length * (MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde);
+  const totalHoje = MJ_JOGOS.reduce((s, j) => s + (+m.ganho[hoje() + "|" + j.id] || 0), 0), maxHoje = MJ_MAX_DIA, resta = Math.max(0, maxHoje - totalHoje);
   const cartao = j => { const pego = m.dia[hoje() + "|" + j.id], g = +m.ganho[hoje() + "|" + j.id] || 0;
     return `<button type="button" class="mjg-card" data-jogar="${j.id}" style="--c1:${j.cor[0]};--c2:${j.cor[1]}" ${lib ? "" : 'aria-disabled="true"'}>
       <span class="mjg-card-luz" aria-hidden="true"></span>
       <span class="mjg-card-arte" aria-hidden="true">${mjArteCartao(j.id)}</span>
       <span class="mjg-card-tx"><b>${esc(j.nome)}</b><small>${esc(j.sub)}</small></span>
-      <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</span>` : `<span class="mjg-tranca">🔒</span>`}</span>
+      <span class="mjg-card-pe"><span class="mjg-rec" title="Seu recorde">🏆 ${fmt(+m.rec[j.id] || 0)}</span>${pego ? `<span class="mjg-ok">✓ +${g}</span>` : lib ? (resta ? `<span class="mjg-vale"><i class="moeda" aria-hidden="true"></i>até +${Math.min(resta, MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde)}</span>` : `<span class="mjg-ok">Treino</span>`) : `<span class="mjg-tranca">🔒</span>`}</span>
       <span class="mjg-play" aria-hidden="true">▶</span></button>`; };
   app.innerHTML = `<div class="mjg-hub tela-entra">
-    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Vinte e sete minijogos rápidos. A primeira partida de cada um no dia vale moedas; depois é treino para bater o recorde.")}
-    ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${totalHoje} de ${maxHoje} possíveis</small></div><span class="mjg-hoje-barra"><i style="width:${Math.round(100 * totalHoje / maxHoje)}%"></i></span></div>`
+    ${cabPagina("Jogos", L ? esc(L.numero) : "", "Jogos", "Vinte e sete minijogos rápidos. Ganhe até 5 moedas por dia na primeira partida de cada um; depois é treino para bater o recorde.")}
+    ${lib ? `<div class="mjg-hoje"><div class="mjg-hoje-tx"><b>Moedas de hoje</b><small>${resta ? `${totalHoje} de ${maxHoje} por dia` : `Limite de ${maxHoje} por dia atingido ✓`}</small></div><span class="mjg-hoje-barra"><i style="width:${Math.min(100, Math.round(100 * totalHoje / maxHoje))}%"></i></span></div>`
       : `<div class="mjg-trava"><span aria-hidden="true">🔒</span><div><b>Faça o quiz de hoje para liberar</b><small>Primeiro a lição, depois a diversão!</small></div><button type="button" class="btn btn-main btn-sm" id="mjQuiz">Fazer o quiz</button></div>`}
     <div class="mjg-grade">${MJ_JOGOS.map(cartao).join("")}</div>
 
@@ -27004,7 +27044,7 @@ function mjIntro(J){
   const m = mjDados(), pego = m.dia[hoje() + "|" + J.id], c = $("mjCamada"); $("mjHud").innerHTML = ""; $("mjPalco").innerHTML = `<div class="mjg-fundo-intro"></div>`;
   c.innerHTML = `<div class="mjg-cartao mjg-intro"><div class="mjg-intro-arte">${mjArteCartao(J.id)}</div><h2>${esc(J.nome)}</h2><p class="mjg-intro-sub">${esc(J.sub)} · <em>${esc(J.ref)}</em></p>
     <div class="mjg-intro-info"><span>🏆 Recorde <b>${fmt(+m.rec[J.id] || 0)}</b></span><span>🎯 Meta <b>${J.meta}</b></span><span>⏱️ <b>${J.dur}</b></span></div>
-    <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : `Primeira partida de hoje: até <b>+${MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
+    <p class="mjg-intro-premio">${pego ? "Prêmio de hoje já pego ✓ · modo treino: vale recorde e ranking" : !mjResta() ? `Você já ganhou as ${MJ_MAX_DIA} moedas de hoje ✓ · vale recorde e ranking` : `Primeira partida de hoje: até <b>+${Math.min(mjResta(), MJ_PREMIO.fim + MJ_PREMIO.meta + MJ_PREMIO.recorde)}</b> <i class="moeda" aria-hidden="true"></i>`}</p>
     <button type="button" class="mjg-btn-jogar" id="mjJogar">▶ Jogar</button>
     <div class="mjg-abas" role="tablist" aria-label="${esc(J.nome)}">
       <button type="button" role="tab" class="mjg-aba" id="mjAbaRank" aria-selected="true" aria-controls="mjPainelRank">🏆 Ranking</button>
@@ -27046,7 +27086,7 @@ function mjResultado(J, pts, resumo){
     <p class="mjg-fim-rot">${esc(J.nome)}</p><div class="mjg-fim-pts"><b id="mjPts">0</b><span>pontos</span></div>
     ${resumo ? `<p class="mjg-fim-resumo">${resumo}</p>` : ""}
     <div class="mjg-meta"><span class="mjg-meta-barra"><i style="width:0%" id="mjMetaB"></i></span><small>${r.pts >= J.meta ? "🎯 Meta batida!" : `Meta: ${J.meta} pontos`} · Recorde: ${fmt(Math.max(r.recAntes, r.pts))}</small></div>
-    ${r.primeira ? `<ul class="mjg-ganhos">${r.itens.map(([t, v]) => `<li><span>${esc(t)}</span><b>+${v}</b></li>`).join("")}<li class="tot"><span>Total</span><b><i class="moeda" aria-hidden="true"></i>+${r.moedas}</b></li></ul>`
+    ${r.primeira && !r.moedas ? `<p class="mjg-treino">Você já ganhou as ${MJ_MAX_DIA} moedas de hoje. O recorde e o ranking valem!</p>` : r.primeira ? `<ul class="mjg-ganhos">${r.itens.map(([t, v]) => `<li><span>${esc(t)}</span><b>+${v}</b></li>`).join("")}<li class="tot"><span>Total</span><b><i class="moeda" aria-hidden="true"></i>+${r.moedas}</b></li></ul>`
       : `<p class="mjg-treino">Modo treino: o prêmio de hoje já foi pego. O recorde e o ranking valem!</p>`}
     <div class="mjg-fim-bts"><button type="button" class="mjg-btn-jogar" id="mjDeNovo">↻ Jogar de novo</button><button type="button" class="mjg-btn-2" id="mjVoltar">Outros jogos</button></div>
     <button type="button" class="mjg-btn-3" id="mjMural">Compartilhar no mural</button>${mjHtmlRanking(J)}</div>`;
@@ -27892,12 +27932,12 @@ async function telaRanking(){
      espera o sorteio do dia seguinte. Número ímpar: um fica sem dupla naquele dia.
    - O sorteio é fixo (a mesma semente "dupla|sala|dia" para todos os aparelhos): não grava nada no Firebase.
    - Pontos da dupla = soma dos pontos do quiz dos dois naquele dia (os mesmos do ranking do Dia).
-   - Prêmio no dia seguinte: 1ª dupla 50, 2ª 30, 3ª 20 moedas para CADA um (empate: todos ganham).
+   - Prêmio no dia seguinte: 1ª dupla 20, 2ª 10, 3ª 5 moedas para CADA um (empate: todos ganham). Dias antes de DUPLA_NOVO continuam com 50, 30 e 20.
      Só em sala com pelo menos DUPLA_MIN duplas e só dupla com pontos. Um prêmio por dia por jogador
      (quem está em várias salas fica com a melhor colocação). Vale a partir de DUPLA_DESDE; confere até 7 dias para trás.
    - O prêmio fica em perfil.minis.ganho["dupla|AAAA-MM-DD"] (entra no total de moedas como os prêmios dos jogos).
    ============================================================ */
-const DUPLA_PREMIOS = [50, 30, 20], DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-08";
+const DUPLA_PREMIOS = [20, 10, 5], DUPLA_PREMIOS_ANTES = [50, 30, 20], DUPLA_NOVO = "2026-12-31", DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-08";
 const duplaLicaoDoDia = dia => LICOES.find(l => l.dias && l.dias.some(d => d.data === dia)) || null;
 function duplaDiaMais(dia, n){ const d = new Date(dia + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function duplaDiaTexto(dia){ return dia === hoje() ? "hoje" : dia.slice(8, 10) + "/" + dia.slice(5, 7); }
@@ -28031,7 +28071,7 @@ async function duplasRanking(s, dia){
   const t = {}; res.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); });
   const lst = d.pares.map(([a, b]) => ({ a, b, pa: t[a] || 0, pb: t[b] || 0, p: (t[a] || 0) + (t[b] || 0) })).sort((x, y) => y.p - x.p);
   let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
-  return Object.assign(d, { lst, t, res });          // (d.nonce: quantas vezes o master refez o sorteio do dia)
+  return Object.assign(d, { lst, t, res, diaPremio: dia });          // (d.nonce: quantas vezes o master refez o sorteio do dia)
 }
 function duplaModalRegras(){
   modal("Como funcionam as duplas", `<ul class="dpr">
@@ -28081,7 +28121,7 @@ async function duplaConferirCutucadas(){
   };
   setTimeout(() => tentar(0), 800);
 }
-const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <= 3 ? DUPLA_PREMIOS[x.pos - 1] : 0;
+const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <= 3 ? ((R.diaPremio || hoje()) < DUPLA_NOVO ? DUPLA_PREMIOS_ANTES : DUPLA_PREMIOS)[x.pos - 1] : 0;
 /* a tela "Duplas" do Ranking */
 async function rkDuplasCorpo(sala, lic){
   const vivo = () => $("rkCorpo") && rkPeriodo === "duplas" && tabAtual === "ranking" && salaAtual().id === sala.id;
@@ -29027,6 +29067,7 @@ function cnMarcar(){
 }
 /* espera a tela inicial ficar pronta e sem janelas abertas */
 (function cnVigia(){
+  return;          // desligado em 31/12/2026
   let n = 0;
   const t = setInterval(() => {
     n++; if(n > 400){ clearInterval(t); return; }
