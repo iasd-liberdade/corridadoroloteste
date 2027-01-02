@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.040001">
+<meta name="versao" content="20270102.140001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -12457,7 +12457,7 @@ function conquistas(){
     /* Mirra */
     { g:"mirra", ic:"💖", id:"querido", t:"Querido da Turma", d:"Recebeu 10 reações no seu perfil", on: (typeof reacoesNoPerfil === "function" ? reacoesNoPerfil() : 0) >= 10 },
     { g:"mirra", ic:"📯", id:"arauto", t:"Arauto do Mural", d:"50 mensagens no mural no próprio dia", on: ((perfil && perfil.muralDoDia) || 0) >= 50 },
-    { g:"mirra", ic:"🌟", id:"lendas", t:"Caçador de Lendas", d:"Tem as 8 figurinhas lendárias", on: typeof ALBUM_LENDARIAS !== "undefined" && [...ALBUM_LENDARIAS].every(id => (inv[id] || 0) > 0) },
+    { g:"mirra", ic:"🌟", id:"lendas", t:"Caçador de Lendas", d:"Tem as 8 figurinhas lendárias da Bíblia", on: typeof ALBUM_LENDARIAS !== "undefined" && [...ALBUM_LENDARIAS].filter(id => !id.startsWith("a:")).every(id => (inv[id] || 0) > 0) },
     { g:"mirra", ic:"🪨", id:"pedra", t:"Pedra de Davi", d:"15 dias com todas certas", on: rs.filter(gab).length >= 15 },
     { g:"mirra", ic:"🔥", id:"brasa", t:"Brasa Viva", d:"14 dias seguidos no prazo", on: seqMax >= 14 },
     { g:"mirra", ic:"🛡️", id:"sentinela", t:"Sentinela", d:"6 semanas completas no prazo", on: semanasPrazo >= 6 },
