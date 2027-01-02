@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.000101">
+<meta name="versao" content="20270102.000201">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7506,7 +7506,7 @@ html body[data-tela="mural"] .post .post-corpo:not(#zz1),html body[data-tela="mu
 .ts-salas input,.ts-pes input{accent-color:#2B2580;width:20px;height:20px}
 .ig-voltar{margin:0 0 12px}
 </style>
-<script>(function(){ var d = new Date(), m = d.getMonth(), dia = d.getDate(); var an = (m === 11 && dia >= 30) || (m === 0 && dia <= 6); if(an) document.documentElement.classList.add("anonovo"); else if(m === 11) document.documentElement.classList.add("natal"); })();</script>
+<script>(function(){ var d = new Date(), m = d.getMonth(), dia = d.getDate(); /* tema de Ano Novo retirado em 01/01/2027 */ if(m === 11) document.documentElement.classList.add("natal"); })();</script>
 <style id="css-gorro">
 html.natal .carga-icw{position:relative;display:block;width:96px;margin:0 auto 14px;animation:cgIc 1.6s ease-in-out infinite}
 html.natal .carga-icw .carga-ic{margin:0;animation:none}
@@ -8228,6 +8228,12 @@ html body .alb:has(> .alb-hub) > .alb-hub{grid-template-columns:repeat(4,minmax(
 @media (max-width:999px){html body .v4-hud{padding-right:18px !important}}
 @media (max-width:459px){html body .v4-hud{gap:3px !important}html body .v4-hud .v4-bar{width:73px !important;min-width:73px !important;max-width:73px !important}html body .v4-hud .v4-cfg{margin-left:2px}}
 @media (max-width:379px){html body .v4-hud{padding-right:12px !important;gap:2px !important}html body .v4-hud .v4-bar{width:66px !important;min-width:66px !important;max-width:66px !important}}
+</style>
+<style id="css-mkbusca">
+.mk-busca{position:relative;margin:0 0 12px}.mk-busca svg{position:absolute;left:15px;top:50%;width:20px;height:20px;margin-top:-10px;z-index:1;color:#221E5C;pointer-events:none}
+html body .mk-busca input{display:block;width:100%;height:48px;margin:0;padding:0 48px 0 44px;border-radius:16px;border:2.5px solid #9A94E6 !important;background:#FDF8EC !important;color:#221E5C !important;font:700 16px/1 "Barlow",sans-serif;box-shadow:none;caret-color:#221E5C}
+html body .mk-busca input::placeholder{color:#5A558F !important;opacity:1}html body .mk-busca input:focus{outline:none;border-color:#F5BD45 !important}
+html body .mk-busca button{position:absolute;right:5px;top:4px;width:40px;height:40px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#221E5C !important;font:800 16px/1 "Barlow",sans-serif;cursor:pointer}.mk-busca button[hidden]{display:none !important}
 </style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
@@ -11675,7 +11681,7 @@ window.addEventListener("resize", () => { clearTimeout(window._bibRz); window._b
      O inventário, as moedas e o dinheiro são calculados com essas notas (a venda já entra sem a taxa do mercado).
    ============================================================ */
 const MERC_FAIXA = { comum: { min: 4, sug: 6, max: 10 }, rara: { min: 15, sug: 20, max: 30 }, lendaria: { min: 8, sug: 12, max: 20, din: true } };
-const MERC_MAX_ANUNCIOS = 5, MERC_MAX_COMPRAS = 3, MERC_DIAS = 7, MERC_TAXA_PADRAO = 40;
+const MERC_MAX_ANUNCIOS = 10, MERC_MAX_COMPRAS = 3, MERC_DIAS = 7, MERC_TAXA_PADRAO = 40;
 let MERC = { l: [], meus: [], em: 0, ok: true, carregou: false }, mercAberto = false, mercAba = "comprar", mercFiltro = "faltam", mercSel = "", mercPreco = 0;
 const mercTaxa = () => { const t = CONFIG && CONFIG.mercado && CONFIG.mercado.taxa; return Number.isInteger(t) && t >= 0 && t <= 80 ? t : MERC_TAXA_PADRAO; };
 const mercRecebe = (preco, taxa) => preco - Math.round(preco * (taxa == null ? mercTaxa() : taxa) / 100);
@@ -11760,6 +11766,7 @@ if(typeof document !== "undefined") setInterval(() => { try{ mercNovidade(); }ca
 function telaMercado(){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
   tabAtual = "album"; mercAberto = true; albumTrocasAberta = false; albumAberto = ""; if(mercNovo()) vistoNaConta(MERC_VISTO, Date.now()); atualizarCasca(); pararTimer();
+  const foco = document.activeElement && document.activeElement.id === "mkBusca" ? document.activeElement.selectionStart : -1;          // não tira o teclado de quem está pesquisando
   const l = MERC.l.filter(mercValida), meus = mercMeusAbertos();
   const corpo = !MERC.ok ? `<section class="mk-card"><h3>O mercado ainda não abriu</h3><p>Falta publicar as regras novas do Firestore (coleção "mercado").</p></section>`
     : !MERC.carregou ? `<section class="mk-card" aria-busy="true"><h3>Abrindo o mercado…</h3></section>`
@@ -11770,22 +11777,40 @@ function telaMercado(){
     <div class="mk-abas" role="tablist">${[["comprar", "Comprar"], ["vender", "Vender"], ["meus", `Meus anúncios${meus.length ? ` (${meus.length})` : ""}`]].map(([k, t]) => `<button type="button" role="tab" data-mka="${k}" aria-selected="${mercAba === k}">${t}</button>`).join("")}</div>
     ${corpo}</div>`;
   figEscala(app); desenharFigurinhas(app);
-  $("mkVoltar").onclick = () => { mercAberto = false; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); };
-  app.querySelectorAll("[data-mka]").forEach(b => b.onclick = () => { mercAba = b.dataset.mka; mercSel = ""; tocar("toque"); telaMercado(); });
-  app.querySelectorAll("[data-mkf]").forEach(b => b.onclick = () => { mercFiltro = b.dataset.mkf; tocar("toque"); telaMercado(); });
-  app.querySelectorAll("[data-mkc]").forEach(b => b.onclick = () => mercComprar(b.dataset.mkc));
-  app.querySelectorAll("[data-mks]").forEach(b => b.onclick = () => { mercSel = b.dataset.mks; mercPreco = MERC_FAIXA[ALBUM_IDX[mercSel].rar].sug; tocar("toque"); telaMercado(); window.scrollTo(0, 0); });
+  $("mkVoltar").onclick = () => { mercAberto = false; mercBusca = ""; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); };
+  app.querySelectorAll("[data-mka]").forEach(b => b.onclick = () => { mercAba = b.dataset.mka; mercSel = ""; mercBusca = ""; tocar("toque"); telaMercado(); });
+  app.querySelectorAll("[data-mkf]").forEach(b => b.onclick = () => { mercFiltro = b.dataset.mkf; mercBusca = ""; tocar("toque"); telaMercado(); });
   app.querySelectorAll("[data-mkr]").forEach(b => b.onclick = () => mercRetirar(b.dataset.mkr));
+  mercLigarLista(); mercLigarBusca(); if(foco >= 0 && $("mkBusca")){ $("mkBusca").focus(); try{ $("mkBusca").setSelectionRange(foco, foco); }catch(e){} }
   if($("mkVender")) mercLigarVenda();
   if(Date.now() - MERC.em > 45000 || !MERC.carregou && MERC.ok) mercCarregar(true).then(() => { if(tabAtual === "album" && mercAberto && !document.querySelector(".modal-bg") && !(mercAba === "vender" && mercSel)) telaMercado(); });
 }
+/* pesquisa pelo nome da figurinha (sem acento, maiúscula ou minúscula): em Comprar procura em todos os anúncios, seja qual for o filtro */
+let mercBusca = "";
+const mercTxt = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const mercAcha = id => mercTxt(ALBUM_IDX[id].nome).includes(mercTxt(mercBusca));
+const mercHtmlBusca = () => `<div class="mk-busca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 20.500 20.500"/></svg><input type="text" id="mkBusca" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="30" placeholder="Pesquisar pelo nome da carta" aria-label="Pesquisar pelo nome da carta" value="${esc(mercBusca)}"><button type="button" id="mkLimpa" aria-label="Limpar a pesquisa" ${mercBusca ? "" : "hidden"}>✕</button></div>`;
+function mercLigarBusca(){
+  const i = $("mkBusca"); if(!i) return; const x = $("mkLimpa");
+  const aplica = () => { mercBusca = i.value; x.hidden = !mercBusca; const g = $("mkLista"); if(!g) return;
+    g.innerHTML = mercAba === "vender" ? mercListaVender() : mercListaComprar(MERC.l.filter(mercValida)); figEscala(g); desenharFigurinhas(g); mercLigarLista(); };
+  i.oninput = aplica; i.onkeydown = e => { if(e.key === "Enter") i.blur(); }; x.onclick = () => { i.value = ""; aplica(); i.focus(); };
+}
+function mercLigarLista(){
+  app.querySelectorAll("[data-mkc]").forEach(b => b.onclick = () => mercComprar(b.dataset.mkc));
+  app.querySelectorAll("[data-mks]").forEach(b => b.onclick = () => { mercSel = b.dataset.mks; mercPreco = MERC_FAIXA[ALBUM_IDX[mercSel].rar].sug; tocar("toque"); telaMercado(); window.scrollTo(0, 0); });
+}
+const mercFiltros = inv => ({ faltam: a => !((inv[a.f] || 0) > 0), todas: () => true, lendaria: a => ALBUM_IDX[a.f].rar === "lendaria", rara: a => ALBUM_IDX[a.f].rar === "rara", comum: a => ALBUM_IDX[a.f].rar === "comum" });
 function mercHtmlComprar(l){
-  const inv = albumInventario(), falta = a => !((inv[a.f] || 0) > 0), F = { faltam: falta, todas: () => true, lendaria: a => ALBUM_IDX[a.f].rar === "lendaria", rara: a => ALBUM_IDX[a.f].rar === "rara", comum: a => ALBUM_IDX[a.f].rar === "comum" };
-  const v = l.filter(F[mercFiltro] || F.todas);
-  return `<div class="mk-chips">${[["faltam", "Faltam para mim"], ["todas", "Todas"], ["lendaria", "Lendárias"], ["rara", "Raras"], ["comum", "Comuns"]].map(([k, t]) => `<button type="button" data-mkf="${k}" aria-pressed="${mercFiltro === k}">${t} <small>${l.filter(F[k]).length}</small></button>`).join("")}</div>
-    ${v.length ? `<div class="mk-gr">${v.map(a => { const c = ALBUM_IDX[a.f]; return `<button type="button" class="mk-c" data-mkc="${esc(a.id)}" aria-label="${esc(c.nome)}, ${ALBUM_ROT[c.rar]}, de ${esc(a.deNome)}, ${mercUnid(a.preco, a.din)}">${falta(a) ? "" : `<span class="mk-n">você tem</span>`}${mercFig(a.f)}<span class="mk-q">de ${esc(mercNome(a.deNome))}</span><span class="mk-p ${a.din ? "d" : ""}">${mercValor(a.preco, a.din)}</span></button>`; }).join("")}</div>`
-    : `<section class="mk-card mk-vazio">${MERC_SVG}<h3>${l.length ? "Nada neste filtro" : "Nenhuma figurinha à venda"}</h3><p>${l.length ? "Veja em Todas o que o pessoal colocou à venda." : "Seja o primeiro: coloque uma repetida à venda!"}</p></section>`}
+  const F = mercFiltros(albumInventario());
+  return `${mercHtmlBusca()}<div class="mk-chips">${[["faltam", "Faltam para mim"], ["todas", "Todas"], ["lendaria", "Lendárias"], ["rara", "Raras"], ["comum", "Comuns"]].map(([k, t]) => `<button type="button" data-mkf="${k}" aria-pressed="${mercFiltro === k}">${t} <small>${l.filter(F[k]).length}</small></button>`).join("")}</div>
+    <div id="mkLista">${mercListaComprar(l)}</div>
     <p class="mk-nota">Você pode comprar até ${MERC_MAX_COMPRAS} por dia. Hoje: ${mercComprasHoje()} de ${MERC_MAX_COMPRAS}.</p>`;
+}
+function mercListaComprar(l){
+  const inv = albumInventario(), F = mercFiltros(inv), falta = F.faltam, v = mercBusca.trim() ? l.filter(a => mercAcha(a.f)) : l.filter(F[mercFiltro] || F.todas);
+  return v.length ? `<div class="mk-gr">${v.map(a => { const c = ALBUM_IDX[a.f]; return `<button type="button" class="mk-c" data-mkc="${esc(a.id)}" aria-label="${esc(c.nome)}, ${ALBUM_ROT[c.rar]}, de ${esc(a.deNome)}, ${mercUnid(a.preco, a.din)}">${falta(a) ? "" : `<span class="mk-n">você tem</span>`}${mercFig(a.f)}<span class="mk-q">de ${esc(mercNome(a.deNome))}</span><span class="mk-p ${a.din ? "d" : ""}">${mercValor(a.preco, a.din)}</span></button>`; }).join("")}</div>`
+    : `<section class="mk-card mk-vazio">${MERC_SVG}<h3>${mercBusca.trim() ? `Ninguém está vendendo “${esc(mercBusca.trim())}”` : l.length ? "Nada neste filtro" : "Nenhuma figurinha à venda"}</h3><p>${mercBusca.trim() ? "Confira o nome ou volte mais tarde." : l.length ? "Veja em Todas o que o pessoal colocou à venda." : "Seja o primeiro: coloque uma repetida à venda!"}</p></section>`;
 }
 function mercHtmlVender(){
   const liv = repetidasLivres(albumInventario()), ids = ALBUM_CARTAS.filter(c => liv[c.id] > 0).sort((a, b) => ALBUM_PESO[a.rar] - ALBUM_PESO[b.rar]).map(c => c.id), n = mercMeusAbertos().length;
@@ -11798,8 +11823,12 @@ function mercHtmlVender(){
       <div class="mk-conta" id="mkConta"></div>
       <button type="button" class="mk-bt" id="mkVender" ${n >= MERC_MAX_ANUNCIOS ? "disabled" : ""}>${n >= MERC_MAX_ANUNCIOS ? `Limite de ${MERC_MAX_ANUNCIOS} anúncios` : "Colocar à venda"}</button></section>` : ""}
     <div class="mk-t">${c ? "Suas repetidas" : "Escolha uma repetida para vender"}<small>${n} de ${MERC_MAX_ANUNCIOS} anúncios</small></div>
-    ${ids.length ? `<div class="mk-gr">${ids.map(id => `<button type="button" class="mk-c ${id === mercSel ? "sel" : ""}" data-mks="${id}" aria-label="Vender ${esc(ALBUM_IDX[id].nome)}"><span class="mk-n">×${liv[id]}</span>${mercFig(id)}<span class="mk-q">${ALBUM_ROT[ALBUM_IDX[id].rar]}</span></button>`).join("")}</div>`
-      : `<section class="mk-card mk-vazio"><h3>Nenhuma repetida livre</h3><p>Abra pacotes: as repetidas que não estão em uma troca aparecem aqui.</p></section>`}`;
+    ${ids.length ? mercHtmlBusca() : ""}<div id="mkLista">${mercListaVender()}</div>`;
+}
+function mercListaVender(){
+  const liv = repetidasLivres(albumInventario()), ids = ALBUM_CARTAS.filter(c => liv[c.id] > 0).sort((a, b) => ALBUM_PESO[a.rar] - ALBUM_PESO[b.rar]).map(c => c.id), v = ids.filter(mercAcha);
+  return ids.length ? !v.length ? `<section class="mk-card mk-vazio"><h3>Você não tem repetida de “${esc(mercBusca.trim())}”</h3><p>Confira o nome da carta.</p></section>` : `<div class="mk-gr">${v.map(id => `<button type="button" class="mk-c ${id === mercSel ? "sel" : ""}" data-mks="${id}" aria-label="Vender ${esc(ALBUM_IDX[id].nome)}"><span class="mk-n">×${liv[id]}</span>${mercFig(id)}<span class="mk-q">${ALBUM_ROT[ALBUM_IDX[id].rar]}</span></button>`).join("")}</div>`
+      : `<section class="mk-card mk-vazio"><h3>Nenhuma repetida livre</h3><p>Abra pacotes: as repetidas que não estão em uma troca aparecem aqui.</p></section>`;
 }
 function mercLigarVenda(){
   const c = ALBUM_IDX[mercSel], f = MERC_FAIXA[c.rar], reg = $("mkReg");
