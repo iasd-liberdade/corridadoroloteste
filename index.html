@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.010101">
+<meta name="versao" content="20270102.013001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8259,33 +8259,32 @@ html.copa-tema body .bottomnav{background:linear-gradient(180deg,#2C2482,#1D175E
 @media (max-width:899px){html.copa-tema body .bottomnav{border-top-color:#E9B23A !important}}
 @media (min-width:900px){html.copa-tema body .v4-hud{border:1.5px solid rgba(233,178,58,.75) !important}html.copa-tema body .bottomnav{background:none !important}}
 /* unidade do cenário: 1% da largura no celular; fixa no panorâmico */
-html body .cpt{--u:1vw;position:relative;display:block;width:100vw;height:calc(var(--u)*73);margin:-10px calc(50% - 50vw) 10px;padding:0;border:0;background:none !important;box-shadow:none !important;border-radius:0;cursor:pointer;min-height:0;color:#fff;text-align:center;-webkit-tap-highlight-color:transparent;transform:none !important}
+html body .cpt{--u:.5vw;position:relative;display:block;width:100vw;height:calc(var(--u)*64 + 26px);margin:-10px calc(50% - 50vw) 10px;padding:0;border:0;background:none !important;box-shadow:none !important;border-radius:0;cursor:pointer;min-height:0;color:#fff;text-align:center;-webkit-tap-highlight-color:transparent;transform:none !important}
 .v4-hud:has(+ .cpt){margin-bottom:0 !important}
 .cpt>span{position:absolute;display:block}
-.cpt-fundo{left:0;top:0;width:100vw;height:calc(var(--u)*123.1);background:url(img/copa/estadio.webp?v=1) 50% 0/100% 100% no-repeat;pointer-events:none;z-index:0}
+.cpt-fundo{left:0;top:0;width:100vw;height:calc(var(--u)*138.2);background:url(img/copa/estadio-largo.webp?v=1) 50% 0/calc(var(--u)*490.5) 100% no-repeat;pointer-events:none;z-index:0}
 .cpt-cena{inset:0;transition:opacity .25s;z-index:2}.cpt.troca .cpt-cena{opacity:0}
 .cpt~*,.cpt+.inicio-grid{position:relative;z-index:1}
-html body .cpt-tela{z-index:3;position:absolute;left:50%;top:calc(var(--u)*5.8);width:calc(var(--u)*42);height:calc(var(--u)*21.4);margin-left:calc(var(--u)*-21);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.7);font-family:"Barlow",sans-serif}
-html body .cpt-tela i{font:800 calc(var(--u)*3.35)/1 "Barlow",sans-serif;color:#FFD765;white-space:nowrap}
-html body .cpt-tela b{font:900 calc(var(--u)*9)/.9 "Barlow",sans-serif;color:#fff;white-space:nowrap;letter-spacing:.01em;text-shadow:0 0 calc(var(--u)*3) rgba(160,140,255,.9)}
-html body .cpt-tela b.menor{font-size:calc(var(--u)*6.9)}html body .cpt-tela b.mini{font-size:calc(var(--u)*5.6)}
-html body .cpt-tela u{font:700 calc(var(--u)*3.45)/1 "Barlow",sans-serif;color:#F1EEFF;text-decoration:none;white-space:nowrap}
-html body .cpt-tela.dt b{color:#FFD765;text-shadow:0 0 calc(var(--u)*3) rgba(255,190,60,.55)}html body .cpt-tela.fim i{color:#F1EEFF}html body .cpt-tela.fim u{color:#FFD765;font-weight:800}html body .cpt-tela.perdeu u{color:#F1EEFF}
+html body .cpt-tela b{position:absolute;z-index:3;left:50%;top:calc(var(--u)*5.8);width:calc(var(--u)*42);height:calc(var(--u)*21.4);margin-left:calc(var(--u)*-21);display:flex;align-items:center;justify-content:center;font:900 calc(var(--u)*12.4)/1 "Barlow",sans-serif;color:#fff;white-space:nowrap;text-shadow:0 0 calc(var(--u)*4) rgba(160,140,255,.9)}
+html body .cpt-tela b.menor{font-size:calc(var(--u)*8.6)}html body .cpt-tela b.mini{font-size:calc(var(--u)*6.7)}
+/* informações: um painel de cada lado do telão */
+html body .cpt-tela i,html body .cpt-tela u{position:absolute;z-index:3;top:calc(var(--u)*16.5 - 12px);padding:6px 9px;border-radius:9px;background:rgba(16,11,62,.86);box-shadow:inset 0 0 0 1px rgba(160,143,255,.5);font:800 12px/12px "Barlow",sans-serif;white-space:nowrap;text-decoration:none;max-width:calc(50vw - var(--u)*25 - 5px);overflow:hidden;text-overflow:ellipsis}
+html body .cpt-tela i{right:calc(50% + var(--u)*25);color:#FFD765}html body .cpt-tela u{left:calc(50% + var(--u)*25);color:#fff}html body .cpt-tela u:empty{display:none}
+html body .cpt-tela.dt b{color:#FFD765;text-shadow:0 0 calc(var(--u)*4) rgba(255,190,60,.55)}html body .cpt-tela.fim u{color:#241A66;background:linear-gradient(180deg,#FFE28A,#EBAE2E);box-shadow:none}html body .cpt-tela.perdeu u{color:#fff;background:rgba(16,11,62,.86);box-shadow:inset 0 0 0 1px rgba(160,143,255,.5)}
 .cpt-j{position:absolute;top:0;left:50%;width:0;height:0}
 .cpt-b{position:absolute;left:calc(var(--u)*-15);top:calc(var(--u)*25.5);width:calc(var(--u)*30);height:calc(var(--u)*38.2);transform-origin:50% 96%;filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.5) rgba(4,20,12,.55));animation:cptEntra .5s cubic-bezier(.2,.9,.3,1.2) both}
 .cpt-b svg{display:block;width:100%;height:100%;overflow:visible}
 .cpt-b.asa svg{transform:scale(.8);transform-origin:50% 96%}.cpt-j.e{margin-left:calc(var(--u)*-33.7)}.cpt-j.d{margin-left:calc(var(--u)*33.7)}.cpt-j.d .cpt-b svg{transform:scaleX(-1)}.cpt-j.d .cpt-b.asa svg{transform:scale(-.8,.8)}
-html body .cpt-n{position:absolute;left:0;top:calc(var(--u)*65.4);transform:translateX(-50%);padding:calc(var(--u)*1.35) calc(var(--u)*2.9);border-radius:99px;white-space:nowrap;font:800 calc(var(--u)*3.7)/1 "Barlow",sans-serif;color:#fff;background:rgba(18,13,66,.88);box-shadow:inset 0 0 0 calc(var(--u)*.35) rgba(160,143,255,.75)}
-html body .cpt-j.e .cpt-n{box-shadow:inset 0 0 0 calc(var(--u)*.35) #F2BE4A}
+html body .cpt-n{position:absolute;left:0;top:calc(var(--u)*64.5);transform:translateX(-50%);padding:5px 9px;border-radius:99px;white-space:nowrap;font:800 12.5px/12px "Barlow",sans-serif;color:#fff;background:rgba(18,13,66,.9);box-shadow:inset 0 0 0 1.5px rgba(160,143,255,.75)}
+html body .cpt-j.e .cpt-n{box-shadow:inset 0 0 0 1.5px #F2BE4A}
 html body .cpt-j.venc .cpt-n{background:linear-gradient(180deg,#FFE28A,#EBAE2E);color:#241A66;box-shadow:0 0 calc(var(--u)*4) rgba(255,205,90,.7)}
 .cpt-j.venc .cpt-b{filter:drop-shadow(0 0 calc(var(--u)*2.6) rgba(255,214,110,.95))}.cpt-j.perd .cpt-b{filter:saturate(.72) brightness(.82)}
-.cpt-pts{position:absolute;left:0;right:0;top:calc(var(--u)*67.4);display:flex;justify-content:center;gap:calc(var(--u)*1.3)}.cpt-pts s{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:9px;background:rgba(255,255,255,.5)}.cpt-pts s.on{width:calc(var(--u)*4);background:#FFD765}
-.cpt-po{inset:0;overflow:hidden;pointer-events:none;z-index:1}.cpt-po s{position:absolute;bottom:20%;width:3px;height:3px;border-radius:50%;background:#FFE08A;box-shadow:0 0 8px 2px rgba(255,205,90,.75);opacity:0;animation:cptPo 7s linear infinite}
+.cpt-po{inset:0;overflow:hidden;pointer-events:none;z-index:1}.cpt-po s{position:absolute;bottom:20%;width:2px;height:2px;border-radius:50%;background:#FFE08A;box-shadow:0 0 6px 1px rgba(255,205,90,.75);opacity:0;animation:cptPo 7s linear infinite}
 .cpt-po s:nth-child(1){left:8%}.cpt-po s:nth-child(2){left:22%;animation-delay:-1.4s}.cpt-po s:nth-child(3){left:14%;animation-delay:-4.2s;animation-duration:9s}.cpt-po s:nth-child(4){left:96%;animation-delay:-2.6s}.cpt-po s:nth-child(5){left:85%;animation-delay:-5.7s;animation-duration:8s}.cpt-po s:nth-child(6){left:75%;animation-delay:-.7s}.cpt-po s:nth-child(7){left:80%;animation-delay:-3.5s;animation-duration:10s}.cpt-po s:nth-child(8){left:91%;animation-delay:-5s}.cpt-po s:nth-child(9){left:3%;animation-delay:-6.3s}
-@keyframes cptPo{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate3d(6px,-210px,0);opacity:0}}
+@keyframes cptPo{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate3d(4px,-110px,0);opacity:0}}
 @keyframes cptEntra{from{opacity:0;transform:translateY(calc(var(--u)*-5)) scale(.9)}to{opacity:1;transform:none}}
 html body .cpt:focus-visible{outline:3px solid #FFD765;outline-offset:-4px}
-@media (min-width:560px){html body .cpt{--u:4.485px}.cpt-fundo{height:620px;background:url(img/copa/estadio-largo.webp?v=1) 50% 0/2200px 620px no-repeat}}
+@media (min-width:560px){html body .cpt{--u:2.2425px}}
 @media (min-width:900px){html body .cpt{margin-top:0;margin-bottom:6px}#app:has(>.cpt){padding-top:0 !important}}
 @media (prefers-reduced-motion:reduce){.cpt-po s,.cpt-b{animation:none}}
 /* cartões do Início: vidro azul-noite, borda fina */
@@ -8293,7 +8292,8 @@ html.copa-tema body #app .inicio-grid .v2-semana,html.copa-tema body #app .inici
 html.copa-tema body #app .inicio-grid .hm-hoje{border-color:rgba(242,190,74,.9) !important}
 html.copa-tema body #app .inicio-grid .v2-tiles{background:linear-gradient(180deg,rgba(56,46,148,.97),rgba(32,26,104,.97)) !important;box-shadow:0 10px 22px rgba(8,5,40,.38),inset 0 1px 0 rgba(255,255,255,.16) !important}
 html.copa-tema body .mk-fixo::before{background:#221B6C;border-bottom-color:#E9B23A}
-@media (min-width:2200px){.cpt-fundo{-webkit-mask:linear-gradient(90deg,transparent calc(50% - 1100px),#000 calc(50% - 800px),#000 calc(50% + 800px),transparent calc(50% + 1100px));mask:linear-gradient(90deg,transparent calc(50% - 1100px),#000 calc(50% - 800px),#000 calc(50% + 800px),transparent calc(50% + 1100px))}}
+/* telas mais largas que o cenário: as pontas se apagam no fundo */
+@media (min-width:900px){.cpt-fundo{-webkit-mask:linear-gradient(90deg,transparent calc(50% - 548px),#000 calc(50% - 330px),#000 calc(50% + 330px),transparent calc(50% + 548px));mask:linear-gradient(90deg,transparent calc(50% - 548px),#000 calc(50% - 330px),#000 calc(50% + 330px),transparent calc(50% + 548px))}}
 </style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
@@ -30186,26 +30186,26 @@ async function ctCenas(){
     if(j.data > d) return Object.assign(o, { t: meu ? "Seu próximo jogo" : "Próximos jogos", m: ctDia(j.data), s: ctSem(j.data) + " · " + (j.f === "grupos" ? "Grupo " + j.g : COPA_ROT[j.f]), cls: "dt" });
     if(j.dec){ const wo = (px == null) !== (py == null), nada = px == null && py == null; o.v = j.venc === x ? "a" : j.venc === y ? "b" : "";
       o.t = "Fim de jogo"; o.m = nada ? "0 x 0" : (px == null ? "–" : fmt(px)) + " x " + (py == null ? "–" : fmt(py));
-      o.s = meu ? (o.v === "a" ? (wo ? "Você venceu por W.O.!" : "Você venceu!") : o.v ? (wo ? "Derrota por W.O." : "Não foi desta vez") : nada ? "Ninguém jogou" : "Empate") : o.v ? ctPrim((o.v === "a" ? ex : ey).nome) + (wo ? " venceu (W.O.)" : " venceu") : nada ? "Ninguém jogou" : "Empate";
+      o.s = meu ? (o.v === "a" ? (wo ? "Vitória por W.O." : "Você venceu!") : o.v ? (wo ? "Derrota por W.O." : "Não foi desta vez") : nada ? "Ninguém jogou" : "Empate") : o.v ? ctPrim((o.v === "a" ? ex : ey).nome) + " venceu" : nada ? "Ninguém jogou" : "Empate";
       o.cls = "fim" + (meu && o.v === "b" ? " perdeu" : ""); return o; }
-    if(meu && px != null) return Object.assign(o, { m: "Aguardando", s: ctPrim(ey.nome) + " ainda não jogou", cls: "esp" });
+    if(meu && px != null) return Object.assign(o, { m: "Aguardando", s: "Falta " + ctPrim(ey.nome) + " jogar", cls: "esp" });
     return Object.assign(o, { m: "0 x 0", s: "Hoje, até 23:59", cls: "" }); };
   const fin = R.jogos[63];
-  if(R.campeao && Date.now() > fin.fim) return [{ a: de(R.campeao), b: R.vice && de(R.vice), na: ctCurto(de(R.campeao).nome), nb: R.vice ? ctCurto(de(R.vice).nome) : "", t: "Campeão da Copa Rolo", m: ctPrim(de(R.campeao).nome), s: R.vice ? "Vice: " + ctCurto(de(R.vice).nome) : "", v: "a", cls: "fim nome" }];
+  if(R.campeao && Date.now() > fin.fim) return [{ a: de(R.campeao), b: R.vice && de(R.vice), na: ctCurto(de(R.campeao).nome), nb: R.vice ? ctCurto(de(R.vice).nome) : "", t: "Campeão da Copa", m: ctPrim(de(R.campeao).nome), s: R.vice ? "Vice: " + ctPrim(de(R.vice).nome) : "", v: "a", cls: "fim nome" }];
   const meus = R.jogos.filter(j => j.a && j.b && (j.a === eu || j.b === eu) && j.data >= d), meu = meus.find(j => j.data === d) || meus[0];
   if(meu) return [cena(meu, eu, meu.a === eu ? meu.b : meu.a, true)];
   const dia = R.jogos.some(j => j.data === d && j.a && j.b) ? d : (R.jogos.find(j => j.data > d && j.a && j.b) || {}).data;
   if(!dia){ const px = COPA_CAL.find(x => x.data >= d); return [{ t: px ? px.fase || "Próxima fase" : "Copa Rolo 2027", m: px ? ctDia(px.data) : "", s: "Confrontos em breve", cls: "dt" }]; }
   const l = R.jogos.filter(j => j.data === dia && j.a && j.b);
-  return l.map((j, i) => { const o = cena(j, j.a, j.b, false); if(dia === d && !j.dec){ o.s = o.t; o.t = l.length > 1 ? `Jogos de hoje · ${i + 1} de ${l.length}` : "Jogo de hoje"; } return o; });
+  return l.map((j, i) => { const o = cena(j, j.a, j.b, false); if(dia === d && !j.dec){ o.s = o.t; o.t = l.length > 1 ? `Hoje · ${i + 1} de ${l.length}` : "Jogo de hoje"; } return o; });
 }
 function ctPinta(el, l){
   if(!el || !el.isConnected || !l || !l.length) return;
   _ctI = _ctI % l.length; const marca = _ct.em + "|" + _ctI + "|" + meuBoneco() + "|" + meuNivel(); if(el._ct === marca) return; el._ct = marca;          // só redesenha quando muda
   const c = l[_ctI], bon = x => { try{ return avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0); }catch(e){ return ""; } };
   const eu = x => x && x.uid === usuario.uid ? { uid: x.uid, nome: perfil.nome, profeta: meuBoneco(), nivel: meuNivel() } : x, j = (x, n, k) => x ? `<span class="cpt-j ${k} ${c.v === (k === "e" ? "a" : "b") ? "venc" : c.v ? "perd" : ""}"><span class="cpt-b${/~.*asas/.test(eu(x).profeta || "") ? " asa" : ""}">${bon(eu(x))}</span><span class="cpt-n">${esc(n)}</span></span>` : "";
-  const tam = c.m.length > 9 ? " mini" : c.m.length > 7 ? " menor" : "";
-  el.querySelector(".cpt-cena").innerHTML = `<span class="cpt-tela ${c.cls || ""}"><i>${esc(c.t)}</i><b class="${tam}">${esc(c.m)}</b><u>${esc(c.s)}</u></span>${j(c.a, c.na, "e")}${j(c.b, c.nb, "d")}${l.length > 1 ? `<span class="cpt-pts">${l.map((_, i) => `<s class="${i === _ctI ? "on" : ""}"></s>`).join("")}</span>` : ""}`;
+  const tam = c.m.length > 9 ? " mini" : c.m.length > 7 || /[a-z]{5}/i.test(c.m) ? " menor" : "";
+  el.querySelector(".cpt-cena").innerHTML = `<span class="cpt-tela ${c.cls || ""}"><i>${esc(c.t)}</i><b class="${tam}">${esc(c.m)}</b><u>${esc(c.s)}</u></span>${j(c.a, c.na, "e")}${j(c.b, c.nb, "d")}`;
   el.setAttribute("aria-label", `Copa Rolo. ${c.t}: ${c.a ? c.na + " contra " + c.nb + ". " : ""}${c.m}. ${c.s}. Abrir a Copa`);
 }
 function ctCarrega(el){
