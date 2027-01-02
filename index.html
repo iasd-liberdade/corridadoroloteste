@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.023001">
+<meta name="versao" content="20270102.030001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8298,6 +8298,8 @@ html.copa-tema body #app .inicio-grid .v2-tiles{background:linear-gradient(180de
 html.copa-tema body .mk-fixo::before{background:#221B6C;border-bottom-color:#E9B23A}
 /* telas mais largas que o cenário: as pontas se apagam no fundo */
 @media (min-width:900px){.cpt-fundo{-webkit-mask:linear-gradient(90deg,transparent calc(50% - 548px),#000 calc(50% - 330px),#000 calc(50% + 330px),transparent calc(50% + 548px));mask:linear-gradient(90deg,transparent calc(50% - 548px),#000 calc(50% - 330px),#000 calc(50% + 330px),transparent calc(50% + 548px))}}
+/* Copa: a fase embaixo da data estava clara demais sobre o branco */
+html body .cpa-dia:not(.on) small{color:#5A4FA6 !important;opacity:1}
 </style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
