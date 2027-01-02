@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.001001">
+<meta name="versao" content="20270102.002001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8245,6 +8245,12 @@ html body .cpv-j b{display:block;margin-top:7px;color:#fff !important;font:900 1
 html body .cpv-x{font:900 30px/1 "Barlow",sans-serif;color:#FFD84D !important;text-shadow:0 3px 0 #1B1556;margin-bottom:22px}
 .cpv>.cpv-t{margin:14px 0 4px;font-size:16px;line-height:1.4}.cpv>.cpv-n{margin:0 0 4px;font-size:14px;line-height:1.35}
 </style>
+<style id="css-mkfixo">
+.mk-marca{display:block;height:0;margin:0}
+.mk-fixo{position:sticky;top:calc(var(--mk-topo,74px) + 8px);z-index:20;margin:0 0 12px}.mk-fixo .mk-abas{margin:0}
+.mk-fixo::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-12px;bottom:-9px;background:#3A3780;border-bottom:3px solid #282455;box-shadow:0 6px 12px rgba(20,16,60,.28);visibility:hidden}
+.mk-fixo.preso::before{visibility:visible}
+</style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
 <div class="carga carga-pct" id="carga" role="status" aria-label="Carregando o jogo">
@@ -11773,6 +11779,12 @@ function mercNovidade(){
     m.querySelector("#mnDepois").onclick = fechar; });
 }
 if(typeof document !== "undefined") setInterval(() => { try{ mercNovidade(); }catch(e){ console.warn("mercado: novidade", e); } }, 1500);
+/* as abas Comprar / Vender / Meus anúncios param embaixo do topo e a lista passa por baixo delas */
+function mercTopo(){ const t = document.querySelector(".topbar"); return t && t.offsetHeight ? t.offsetHeight + (parseFloat(getComputedStyle(t).top) || 0) : 0; }
+function mercGruda(){ const f = document.querySelector(".mk-fixo"), m = $("mkMarca"); if(!f || !m) return; const t = mercTopo(); f.style.setProperty("--mk-topo", t + "px"); f.classList.toggle("preso", m.getBoundingClientRect().top < t + 7); }
+/* trocou de aba ou de filtro com as abas presas: a lista nova começa do início, logo abaixo delas */
+function mercAoInicio(){ const m = $("mkMarca"); if(!m) return; const y = m.getBoundingClientRect().top + scrollY - mercTopo() - 6; if(scrollY > y) window.scrollTo(0, y); mercGruda(); }
+if(typeof window !== "undefined"){ window.addEventListener("scroll", mercGruda, { passive: true }); window.addEventListener("resize", mercGruda); }
 function telaMercado(){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
   tabAtual = "album"; mercAberto = true; albumTrocasAberta = false; albumAberto = ""; if(mercNovo()) vistoNaConta(MERC_VISTO, Date.now()); atualizarCasca(); pararTimer();
@@ -11784,12 +11796,14 @@ function telaMercado(){
   app.innerHTML = `<div class="estudo-area alb mk">
     <div class="lv-topo"><button type="button" class="pg-voltar" id="mkVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Mercado de figurinhas</b></div></div>
     <div class="mk-saldo"><span>${mercValor(fmt(moedas()), false)}</span><span>${mercValor(fmt(dinheiro()), true)}</span></div>
-    <div class="mk-abas" role="tablist">${[["comprar", "Comprar"], ["vender", "Vender"], ["meus", `Meus anúncios${meus.length ? ` (${meus.length})` : ""}`]].map(([k, t]) => `<button type="button" role="tab" data-mka="${k}" aria-selected="${mercAba === k}">${t}</button>`).join("")}</div>
+    <i class="mk-marca" id="mkMarca" aria-hidden="true"></i>
+    <div class="mk-fixo"><div class="mk-abas" role="tablist">${[["comprar", "Comprar"], ["vender", "Vender"], ["meus", `Meus anúncios${meus.length ? ` (${meus.length})` : ""}`]].map(([k, t]) => `<button type="button" role="tab" data-mka="${k}" aria-selected="${mercAba === k}">${t}</button>`).join("")}</div></div>
     ${corpo}</div>`;
+  mercGruda();
   figEscala(app); desenharFigurinhas(app);
   $("mkVoltar").onclick = () => { mercAberto = false; mercBusca = ""; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); };
-  app.querySelectorAll("[data-mka]").forEach(b => b.onclick = () => { mercAba = b.dataset.mka; mercSel = ""; mercBusca = ""; tocar("toque"); telaMercado(); });
-  app.querySelectorAll("[data-mkf]").forEach(b => b.onclick = () => { mercFiltro = b.dataset.mkf; mercBusca = ""; tocar("toque"); telaMercado(); });
+  app.querySelectorAll("[data-mka]").forEach(b => b.onclick = () => { mercAba = b.dataset.mka; mercSel = ""; mercBusca = ""; tocar("toque"); telaMercado(); mercAoInicio(); });
+  app.querySelectorAll("[data-mkf]").forEach(b => b.onclick = () => { mercFiltro = b.dataset.mkf; mercBusca = ""; tocar("toque"); telaMercado(); mercAoInicio(); });
   app.querySelectorAll("[data-mkr]").forEach(b => b.onclick = () => mercRetirar(b.dataset.mkr));
   mercLigarLista(); mercLigarBusca(); if(foco >= 0 && $("mkBusca")){ $("mkBusca").focus(); try{ $("mkBusca").setSelectionRange(foco, foco); }catch(e){} }
   if($("mkVender")) mercLigarVenda();
