@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.000301">
+<meta name="versao" content="20270102.001001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8771,7 +8771,7 @@ function dbFirebase(){
     /* trocas de figurinhas do álbum */
     /* mercado de figurinhas */
     async mercCriar(d){ const r = await col("mercado").add(d); return r.id; },
-    async mercAnuncios(ig){ return lista(col("mercado").where("ig","==",ig).where("status","==","avenda")); },
+    async mercAnuncios(){ return lista(col("mercado").where("status","==","avenda")); },
     async mercMeus(uid){ return lista(col("mercado").where("de","==",uid)); },
     async mercCompras(uid){ return lista(col("mercado").where("comprador","==",uid)); },
     async mercComprar(id, x){ await col("mercado").doc(id).update(Object.assign({ status: "vendido" }, x)); },
@@ -9047,7 +9047,7 @@ function dbLocal(){
     async cancelarDesafio(id){ const d = ler(); if(d.desafios){ delete d.desafios[id]; gravar(d); } },
     async mercCriar(x){ const d = ler(), id = "m" + Date.now().toString(36) + Math.floor(Math.random()*1e4); (d.mercado = d.mercado || {})[id] = x; gravar(d); return id; },
     async mercTodos(){ const m = ler().mercado || {}; return Object.keys(m).map(k => Object.assign({ id: k }, m[k])); },
-    async mercAnuncios(ig){ return (await this.mercTodos()).filter(a => a.ig === ig && a.status === "avenda"); },
+    async mercAnuncios(){ return (await this.mercTodos()).filter(a => a.status === "avenda"); },
     async mercMeus(uid){ return (await this.mercTodos()).filter(a => a.de === uid); },
     async mercCompras(uid){ return (await this.mercTodos()).filter(a => a.comprador === uid); },
     async mercComprar(id, x){ const d = ler(), a = d.mercado && d.mercado[id]; if(!a || a.status !== "avenda") throw new Error("vendido"); Object.assign(a, { status: "vendido" }, x); gravar(d); },
@@ -11685,7 +11685,7 @@ window.addEventListener("resize", () => { clearTimeout(window._bibRz); window._b
 
 /* ============================================================
    MERCADO DE FIGURINHAS
-   - Só repetidas. Comum e rara em moedas; lendária em dinheiro. Vale entre as salas da mesma igreja.
+   - Só repetidas. Comum e rara em moedas; lendária em dinheiro. Aberto a todos os jogadores, de qualquer sala ou igreja.
    - Coleção "mercado": { de, deNome, ig, f, rar, din, preco, recebe, taxa, status: "avenda"|"vendido", criado, ate, comprador, compradorNome, vendidoEm }
    - O que aconteceu fica anotado no perfil: perfil.merc = { <id>: { v: 1 (vendi) | 0 (comprei), f, d: 1 (dinheiro) | 0 (moedas), q, em } }
      O inventário, as moedas e o dinheiro são calculados com essas notas (a venda já entra sem a taxa do mercado).
@@ -11722,7 +11722,7 @@ async function mercCarregar(forcar){
   if(!forcar && Date.now() - MERC.em < 60000) return;
   const uid = usuario.uid;
   try{
-    const [l, meus, comp] = await Promise.all([DB.mercAnuncios(minhaIgreja()), DB.mercMeus(uid), DB.mercCompras(uid)]);
+    const [l, meus, comp] = await Promise.all([DB.mercAnuncios(), DB.mercMeus(uid), DB.mercCompras(uid)]);
     if(!usuario || usuario.uid !== uid) return;
     MERC = { l: l.filter(a => a.de !== uid && mercValida(a)).sort((a, b) => (b.criado || 0) - (a.criado || 0)), meus: meus.sort((a, b) => (b.criado || 0) - (a.criado || 0)), em: Date.now(), ok: true, carregou: true };
     const n = {}, vendas = [];
@@ -11765,7 +11765,7 @@ function mercNovidade(){
   _mercPop = true; vistoNaConta(MERC_POP, a); tocar("subiu");
   const ex = ["comum", "lendaria", "rara"].map(k => _soBiblia.find(c => c.rar === k));
   modal("Chegou o Mercado de Figurinhas!", `<div class="mk-nov"><div class="mk-nov-arte" aria-hidden="true">${ex.map(c => `<span>${mercFig(c.id)}<em class="mk-nov-p${c.rar === "lendaria" ? " d" : ""}">${mercValor(MERC_FAIXA[c.rar].sug, c.rar === "lendaria")}</em></span>`).join("")}</div>
-      <p><b>Compre as que faltam e venda as suas repetidas</b> para o pessoal da sua igreja.</p>
+      <p><b>Compre as que faltam e venda as suas repetidas</b> para jogadores de todas as salas.</p>
       <p>Comuns e raras valem moedas. Lendárias valem dinheiro!</p>
       <div class="btn-row"><button type="button" class="btn btn-main" id="mnVer">Conhecer o mercado</button><button type="button" class="btn btn-ghost" id="mnDepois">Depois</button></div></div>`, (m, fechar) => {
     figEscala(m); desenharFigurinhas(m);
