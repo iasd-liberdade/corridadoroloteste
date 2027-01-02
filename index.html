@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261231.122238">
+<meta name="versao" content="20270101.230851">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -11680,6 +11680,13 @@ let MERC = { l: [], meus: [], em: 0, ok: true, carregou: false }, mercAberto = f
 const mercTaxa = () => { const t = CONFIG && CONFIG.mercado && CONFIG.mercado.taxa; return Number.isInteger(t) && t >= 0 && t <= 80 ? t : MERC_TAXA_PADRAO; };
 const mercRecebe = (preco, taxa) => preco - Math.round(preco * (taxa == null ? mercTaxa() : taxa) / 100);
 const mercNotas = () => (perfil && perfil.merc) || {};
+/* mercado no inventário: comprei (entra) e vendi (sai). Só se vende repetida, então uma venda nunca tira a última figurinha da pessoa */
+function mercNoInventario(inv, notas){
+  const l = Object.values(notas || {}).filter(n => n && n.f);
+  l.forEach(n => { if(!n.v) inv[n.f] = (inv[n.f] || 0) + 1; });
+  l.forEach(n => { if(n.v && (inv[n.f] || 0) > 1) inv[n.f]--; });
+  return inv;
+}
 const mercSoma = (v, d) => Object.values(mercNotas()).reduce((s, n) => s + (n && !!n.v === v && !!n.d === d ? (+n.q || 0) : 0), 0);
 const mercValida = a => a.status === "avenda" && (a.ate || 0) > Date.now() && ALBUM_IDX[a.f];
 const mercMeusAbertos = () => usuario ? MERC.meus.filter(a => a.de === usuario.uid && a.status === "avenda") : [];
@@ -11706,6 +11713,8 @@ async function mercCarregar(forcar){
     meus.forEach(a => { if(a.status === "vendido" && !mercNotas()[a.id]){ n[a.id] = { v: 1, f: a.f, d: a.din ? 1 : 0, q: +a.recebe || 0, em: a.vendidoEm || Date.now() }; vendas.push(a); } });
     comp.forEach(a => { if(a.status === "vendido" && !mercNotas()[a.id]) n[a.id] = { v: 0, f: a.f, d: a.din ? 1 : 0, q: +a.preco || 0, em: a.vendidoEm || Date.now() }; });
     if(Object.keys(n).length){ await mercAnotar(n); conferirPaginasDoAlbum(); if(typeof sincronizarPerfilPublico === "function") sincronizarPerfilPublico(); atualizarCasca(); }
+    else if(!_mercConferiu && Object.keys(mercNotas()).length){ conferirPaginasDoAlbum(); if(typeof sincronizarPerfilPublico === "function") sincronizarPerfilPublico(); }
+    _mercConferiu = true;
     if(vendas.length) mercAvisarVenda(vendas);
   }catch(e){ MERC.em = Date.now(); if(/permission|insufficient/i.test(String(e && (e.code || e.message)))) MERC.ok = false; else console.warn("mercado", e); }
 }
@@ -11732,7 +11741,7 @@ const mercFig = (id, o) => htmlFigurinha(ALBUM_IDX[id], 1, Object.assign({ cls: 
 /* etiqueta "Novo" do ícone: some na primeira vez que a pessoa abre o mercado. Pop-up no Início: uma vez por conta */
 const MERC_VISTO = "mercT", MERC_POP = "mercPopT";
 const mercNovo = () => !!perfil && !((perfil.vistos || {})[MERC_VISTO]);
-let _mercPop = false;
+let _mercPop = false, _mercConferiu = false;
 function mercNovidade(){
   if(_mercPop || typeof anoLivre !== "function" || !anoLivre() || document.hidden || !albumLiberado() || (perfil.vistos || {})[MERC_POP] || !mercNovo() || !perfil.tutorialVisto) return;
   if(!document.querySelector("#app .v3-palco") || document.querySelector(".cd,.carga:not(.fora):not([hidden]),.dica-nav,.mg-caixa,.lb,#portaInstalar,#mjTela,.ano-nota")) return;
@@ -16117,7 +16126,7 @@ const audPacote = (u, k) => sortearPacote(u.id, k, (u.figMix || {})[k], ALBUM_PO
 function audInventario(u, lista){
   const inv = {}; lista.forEach(k => audPacote(u, k).forEach(c => { inv[c] = (inv[c] || 0) + 1; }));
   const t = u.figTrocas || {}; Object.keys(t).forEach(id => { const [menos, mais] = notaLados(t[id]); menos.forEach(c => { inv[c] = (inv[c] || 0) - 1; }); mais.forEach(c => { inv[c] = (inv[c] || 0) + 1; }); });
-  Object.values(mercNotas()).forEach(n => { if(n && n.f) inv[n.f] = (inv[n.f] || 0) + (n.v ? -1 : 1); });          // mercado: vendi (sai) ou comprei (entra)
+  mercNoInventario(inv, u.merc);
   return inv;
 }
 /* roda uma conta das funções do jogo como se fosse aquela pessoa (perfil e resultados dela), sem nada assíncrono no meio */
@@ -22230,7 +22239,7 @@ const trNomes = l => l.length === 1 ? ALBUM_IDX[l[0]].nome : l.length + " figuri
 function albumInventario(){
   const inv = {}; albumAbertos().forEach(k => pacoteDe(k).forEach(c => { inv[c] = (inv[c] || 0) + 1; }));
   const t = (perfil && perfil.figTrocas) || {}; Object.keys(t).forEach(id => { const [menos, mais] = notaLados(t[id]); menos.forEach(c => { inv[c] = (inv[c] || 0) - 1; }); mais.forEach(c => { inv[c] = (inv[c] || 0) + 1; }); });
-  return inv;
+  return mercNoInventario(inv, perfil && perfil.merc);
 }
 const albumColadas = inv => ALBUM_CARTAS.filter(c => (inv[c.id] || 0) > 0).length;
 const albumRepetidas = inv => ALBUM_CARTAS.reduce((s, c) => s + Math.max(0, (inv[c.id] || 0) - 1), 0);
