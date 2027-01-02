@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270101.230851">
+<meta name="versao" content="20270102.000101">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -20540,7 +20540,7 @@ function telaLoja(){
       <p class="note center">Moedas ganhas até hoje: ${moedasGanhas()} · gastas: ${moedasGastas()}</p></div>`;
     desenharAmostras();
     app.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { lojaCat = b.dataset.cat; lojaFiltro = ""; tocar("toque"); window.scrollTo(0, 0); telaLoja(); });
-    const ljp = $("ljPacote"); if(ljp) ljp.onclick = comprarPacote;
+    const ljp = $("ljPacote"); if(ljp) ljp.onclick = () => albumLiberado() && albumTemTudo() ? irAoMercado() : comprarPacote();
     const ljd = $("ljDin"); if(ljd) ljd.onclick = () => { tocar("toque"); modalDinheiro(); };
     ligarCompras(); ligarVitrine(); ligarAbasLoja(); ligarMoedasInicio(); conferirReacoesAntigas();
     return;
@@ -22168,6 +22168,13 @@ if(typeof document !== "undefined") setInterval(() => { try{
   el.forEach(e => { const k = e.dataset.apocd, v = k === "t" ? t : String(f[k]).padStart(2, "0"); if(e.textContent !== v) e.textContent = v; }); }catch(e){} }, 1000);
 const pacoteDe = (chave, qtd) => sortearPacote(usuario.uid, chave, ((perfil && perfil.figMix) || {})[chave], qtd || ALBUM_POR_PACOTE);
 const albumAbertos = () => (perfil && perfil.figAbertos) || [];
+/* ÁLBUM COMPLETO (desde 01/01/2027): quem tem todas as figurinhas disponíveis não ganha pacote (quiz e baú) nem compra; só o mercado.
+   Pacote de antes da estreia do Apocalipse só traz Bíblia: com a Bíblia completa ele não vale mais, nem depois da estreia (não acumula).
+   Do dia da estreia em diante os pacotes voltam, até a pessoa completar também o Apocalipse. Pacote COMPRADO antes de completar continua abrindo. */
+const albumTemTudo = inv => { inv = inv || albumInventario(); return ALBUM_CARTAS.every(c => (inv[c.id] || 0) > 0 || (c.t === "a" && !apoAberto())); };
+function pacoteVale(k, inv){ return String(k).indexOf("pac:") === 0 || !(pacoteDia(k) < APO_DIA ? bibliaColadas(inv) >= _soBiblia.length : albumTemTudo(inv)); }
+function irAoMercado(){ mercAba = "comprar"; nav("album"); window.scrollTo(0, 0); telaMercado(); }
+function modalAlbumCheio(){ modal("Álbum completo!", `<div class="alb-tranca">${iconeSVG("trofeu")}<p>Você já tem todas as figurinhas, então não precisa mais de pacotes.<br>Se quiser outras repetidas, procure no Mercado.</p>${apoAberto() ? "" : "<p>Os pacotes voltam em <b>18 de janeiro</b>, com o Álbum do Apocalipse.</p>"}<div class="btn-row"><button type="button" class="btn btn-main" id="acMerc">Ir ao Mercado</button><button type="button" class="btn btn-ghost" id="acOk">Agora não</button></div></div>`, (m, fechar) => { m.querySelector("#acMerc").onclick = () => { fechar(); irAoMercado(); }; m.querySelector("#acOk").onclick = fechar; animarIcone(m); }); }
 /* pacotes ganhos e ainda fechados: um por quiz do dia feito (do mais antigo ao mais novo) */
 function pacotesFechados(){
   if(!albumLiberado()) return [];
@@ -22175,7 +22182,8 @@ function pacotesFechados(){
   const doQuiz = Object.keys(RES).filter(k => (RES[k].quando || 0) >= ALBUM_INICIO && !ab.has(k)).map(k => [k, RES[k].quando]);
   const comprados = Object.keys((perfil && perfil.compras) || {}).filter(k => pacDaEra(k) && !ab.has(k)).map(k => [k, new Date(k.slice(4, 14) + "T12:00:00").getTime() + (+k.slice(15) || 0)]);       // comprado e guardado para abrir depois
   const doBau = typeof pacotesDoBau === "function" ? pacotesDoBau().filter(x => !ab.has(x[0])) : [];          // pacotes ganhos no baú diário
-  return doQuiz.concat(comprados, doBau).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const l = doQuiz.concat(comprados, doBau).sort((a, b) => a[1] - b[1]).map(x => x[0]); if(!l.length) return l;
+  const inv = albumInventario(); return l.filter(k => pacoteVale(k, inv));
 }
 /* ---------- contagem regressiva até a estreia ---------- */
 const z2 = n => String(n).padStart(2, "0");
@@ -22488,6 +22496,7 @@ function modalFigurinha(id, opts){
 const pacotesCompradosHoje = () => Object.keys((perfil && perfil.compras) || {}).filter(k => k.indexOf("pac:" + hoje() + ":") === 0).length;
 async function comprarPacote(){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
+  if(albumTemTudo()){ modalAlbumCheio(); return; }
   const hj = pacotesCompradosHoje(), p = ALBUM_PRECO_PACOTE;
   if(hj >= ALBUM_PACOTES_DIA){ aviso(ALBUM_PACOTES_DIA === 1 ? "Você já comprou o pacote de hoje. Amanhã tem mais!" : `Você já comprou ${ALBUM_PACOTES_DIA} pacotes hoje. Amanhã tem mais!`); return; }
   if(!(await modalCompra({ nome: "Pacote de figurinhas", tipo: "Álbum", arte: `<span class="pct">${FIG_PACOTE}</span>`, preco: p, chips: [`${ALBUM_POR_PACOTE} figurinhas`, ALBUM_PACOTES_DIA === 1 ? "1 por dia" : `${hj + 1} de ${ALBUM_PACOTES_DIA} hoje`, "Abra agora ou depois"] }))) return;
@@ -22499,7 +22508,7 @@ async function comprarPacote(){
 }
 /* o pacote que acabou de chegar (do quiz ou da compra): fica flutuando na tela até a pessoa tocar para abrir, ou deixar para depois */
 function pacoteGanho(chaves, tipo){
-  chaves = (chaves || []).filter(k => !albumAbertos().includes(k)); if(!chaves.length) return;
+  const invP = albumInventario(); chaves = (chaves || []).filter(k => !albumAbertos().includes(k) && pacoteVale(k, invP)); if(!chaves.length) return;
   const n = chaves.length, compra = tipo === "compra"; let abrir = false;
   /* só redesenha a tela que estiver mesmo à vista (a do resultado do quiz fica como está, com o botão do pacote) */
   const atualizar = () => { atualizarCasca(); const e = $("inAlbum"); if(tabAtual === "album" && document.querySelector(".alb-hub")) telaAlbum(); else if(tabAtual === "loja" && $("ljPacote")) telaLoja(); else if(e){ e.outerHTML = htmlAlbumInicio(); ligarAlbumInicio(); } };
@@ -22517,12 +22526,13 @@ function pacoteGanho(chaves, tipo){
 /* destaque do pacote na primeira tela da loja */
 function htmlPacoteLoja(){
   const hj = pacotesCompradosHoje(), fim = hj >= ALBUM_PACOTES_DIA, lib = albumLiberado();
+  if(lib && albumTemTudo()) return `<section class="panel lj-pacote"><span class="pct">${FIG_PACOTE}</span><div><b>Álbum completo! ✓</b><small>Você já tem todas. Outras repetidas, só no Mercado.</small></div><button type="button" class="btn btn-sm btn-main" id="ljPacote">Mercado</button></section>`;
   return `<section class="panel lj-pacote"><span class="pct">${FIG_PACOTE}</span><div><b>Pacote de figurinhas</b><small>${!lib ? `Estreia na ${ALBUM_QUANDO_CURTO} · faltam <span data-acd="curto">${albumFaltaCurto()}</span>` : `${ALBUM_POR_PACOTE} figurinhas para o seu álbum · ${fim ? "volte amanhã" : ALBUM_PACOTES_DIA === 1 ? "1 por dia" : `${hj} de ${ALBUM_PACOTES_DIA} hoje`}`}</small></div>
     <button type="button" class="btn btn-sm ${fim || !lib ? "btn-ghost" : "btn-main"} ${lib && !fim && moedas() < ALBUM_PRECO_PACOTE ? "caro" : ""}" id="ljPacote" ${fim && lib ? "disabled" : ""}>${lib ? MOEDA + ALBUM_PRECO_PACOTE : "🔒 Em breve"}</button></section>`;
 }
 async function abrirPacotes(chaves){
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
-  chaves = (chaves || []).filter(k => !albumAbertos().includes(k)); if(!chaves.length) return;
+  const invP = albumInventario(); chaves = (chaves || []).filter(k => !albumAbertos().includes(k) && pacoteVale(k, invP)); if(!chaves.length) return;
   const rp = $("rPacote"); if(rp) rp.remove();          // o botão da tela do resultado some: o pacote já foi aberto
   const antes = albumInventario(), cartas = [], ate = Object.assign({}, antes), mix = Object.assign({}, perfil.figMix || {}); perfil.figMix = mix;
   chaves.forEach(k => { const q = apoAberto() && pacoteDia(k) >= APO_DIA ? apoPorPacote(bibliaColadas(ate)) : 0; if(q) mix[k] = q; else delete mix[k]; pacoteDe(k).forEach(id => { cartas.push(id); ate[id] = (ate[id] || 0) + 1; }); });          // um pacote de cada vez: o primeiro já conta para o seguinte
@@ -23140,7 +23150,7 @@ function telaAlbum(){
     return;
   }
   /* ---------- a estante: a central de ações (abrir, comprar, trocar), as propostas e as capas dos álbuns ---------- */
-  const paraMim = trocasParaMim(), minhas = trocasMinhasAbertas(), nf = fechados.length, hj = pacotesCompradosHoje(), fimCompra = hj >= ALBUM_PACOTES_DIA, caro = !fimCompra && moedas() < ALBUM_PRECO_PACOTE;
+  const paraMim = trocasParaMim(), minhas = trocasMinhasAbertas(), nf = fechados.length, hj = pacotesCompradosHoje(), cheio = albumTemTudo(inv), fimCompra = cheio || hj >= ALBUM_PACOTES_DIA, caro = !fimCompra && moedas() < ALBUM_PRECO_PACOTE;
   const quem = [...new Set(paraMim.map(t => String(t.deNome || "Alguém").split(" ")[0]))];
   const propostas = paraMim.length || minhas.length ? `<button type="button" class="panel alb-aviso ${paraMim.length ? "novo" : ""}" id="albTrocas"><span class="alb-aviso-ic">${iconeSVG("troca")}${paraMim.length ? `<b>${paraMim.length}</b>` : ""}</span>
       <span class="alb-aviso-tx"><b>${paraMim.length ? (paraMim.length === 1 ? `${esc(quem[0])} propôs uma troca` : `Você recebeu ${paraMim.length} propostas de troca`) : (minhas.length === 1 ? "1 proposta sua espera resposta" : `${minhas.length} propostas suas esperam resposta`)}</b>
@@ -23149,8 +23159,8 @@ function telaAlbum(){
     ${cabPagina("Álbum", `${tenho} de ${albumTotal()}`, "Álbuns de figurinhas")}
     <div class="alb-prog" hidden><span class="hm-barra"><i style="width:${Math.round(100 * tenho / albumTotal())}%"></i></span><small>${rep} ${rep === 1 ? "repetida" : "repetidas"} · ${pagas.length} de ${albumFolhasTotal()} páginas completas${albumCompleto() ? " · álbuns completos ✓" : ""}</small></div>
     <div class="alb-hub">
-      <button type="button" class="hub-b abrir ${nf ? "tem" : "vazio"}" id="albAbrir" aria-label="${nf ? `Abrir pacote: ${nf} para abrir` : "Nenhum pacote para abrir"}"><span class="hub-arte"><span class="pct">${FIG_PACOTE}</span>${nf ? `<b class="hub-n">${nf}</b>` : ""}</span><b>Abrir</b><small>${nf ? `${nf} ${nf === 1 ? "pacote" : "pacotes"}` : "faça o quiz"}</small></button>
-      <button type="button" class="hub-b comprar ${fimCompra ? "vazio" : ""}" id="albComprar" aria-label="Comprar pacote por ${ALBUM_PRECO_PACOTE} moedas"><span class="hub-arte">${iconeSVG("carrinho")}</span><b>Comprar</b><small>${fimCompra ? "só amanhã" : `${MOEDA}${ALBUM_PRECO_PACOTE} · ${ALBUM_PACOTES_DIA}/dia`}</small></button>
+      <button type="button" class="hub-b abrir ${nf ? "tem" : "vazio"}" id="albAbrir" aria-label="${nf ? `Abrir pacote: ${nf} para abrir` : "Nenhum pacote para abrir"}"><span class="hub-arte"><span class="pct">${FIG_PACOTE}</span>${nf ? `<b class="hub-n">${nf}</b>` : ""}</span><b>Abrir</b><small>${nf ? `${nf} ${nf === 1 ? "pacote" : "pacotes"}` : cheio ? "completo ✓" : "faça o quiz"}</small></button>
+      <button type="button" class="hub-b comprar ${fimCompra ? "vazio" : ""}" id="albComprar" aria-label="Comprar pacote por ${ALBUM_PRECO_PACOTE} moedas"><span class="hub-arte">${iconeSVG("carrinho")}</span><b>Comprar</b><small>${cheio ? "completo ✓" : fimCompra ? "só amanhã" : `${MOEDA}${ALBUM_PRECO_PACOTE} · ${ALBUM_PACOTES_DIA}/dia`}</small></button>
       <button type="button" class="hub-b trocar" id="albTrocar" aria-label="Trocar figurinhas com a sala"><span class="hub-arte">${iconeSVG("troca")}${paraMim.length ? `<b class="hub-n">${paraMim.length}</b>` : ""}</span><b>Trocar</b><small>${paraMim.length ? `${paraMim.length} ${paraMim.length === 1 ? "proposta" : "propostas"}` : rep ? `${rep} ${rep === 1 ? "repetida" : "repetidas"}` : "com a sua sala"}</small></button>
       ${htmlMercBanner()}
     </div>
@@ -23162,7 +23172,7 @@ function telaAlbum(){
   figEscala(app); desenharFigurinhas(app);
   app.querySelectorAll("[data-album]").forEach(b => b.onclick = () => { if(b.dataset.album === "ap" && !apoAberto()){ tocar("toque"); modalApoTrancado(); return; } albumAberto = b.dataset.album; albumAbrindo = true; tocar("toque"); window.scrollTo(0, 0); telaAlbum(); });
   setTimeout(apoNovidade, 350);
-  $("albAbrir").onclick = () => { if(nf) abrirPacotes(fechados.slice(0, 1)); else aviso("Nenhum pacote para abrir. Faça o quiz do dia para ganhar um, ou compre com moedas."); };
+  $("albAbrir").onclick = () => { if(nf) abrirPacotes(fechados.slice(0, 1)); else if(cheio) modalAlbumCheio(); else aviso("Nenhum pacote para abrir. Faça o quiz do dia para ganhar um, ou compre com moedas."); };
   const td = $("albTodos"); if(td) td.onclick = () => abrirPacotes(fechados.slice(0, 10));
   const zr = $("albZerar"); if(zr) zr.onclick = zerarAlbumDeTeste;
   $("albComprar").onclick = comprarPacote;
@@ -27776,7 +27786,7 @@ function bauSortear(em){
   const rnd = (typeof albumRng === "function") ? albumRng(usuario.uid + "|bau|" + em) : Math.random;
   const tot = BAU_TABELA.reduce((s, x) => s + x.p, 0); let x = rnd() * tot, t = "moedas";
   for(const o of BAU_TABELA){ x -= o.p; if(x <= 0){ t = o.t; break; } }
-  if(t === "pacote" && !(typeof albumLiberado === "function" && albumLiberado())) t = "moedas";       // álbum trancado: vira moedas
+  if(t === "pacote" && !(typeof albumLiberado === "function" && albumLiberado() && !albumTemTudo())) t = "moedas";       // álbum trancado ou completo: vira moedas
   if(t === "ajuda"){ const ks = typeof AJUDAS !== "undefined" ? Object.keys(AJUDAS) : ["meio", "dobro", "chance", "pular"];          // qualquer ajuda do jogo
     return { t, q: 1, a: ks[Math.floor(rnd() * ks.length)] }; }
   if(t === "moedas") return { t, q: BAU_MOEDAS[Math.floor(rnd() * BAU_MOEDAS.length)] };
