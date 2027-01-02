@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.030001">
+<meta name="versao" content="20270102.040001">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -30289,7 +30289,7 @@ async function telaCopa(){
       const quando = "Faça o quiz de hoje até 23:59.";
       const sit = j.dec ? (j.venc === eu ? "✅ Você venceu!" : j.venc ? "Você perdeu este jogo." : "Empate.") + ` ${fmt(eu1 || 0)} x ${fmt(ele || 0)}` : eu1 != null ? "✓ Você já jogou. O placar aparece quando " + esc(nome(adv)) + " jogar." : quando;
       return `<div class="cpa-meu"><small>Seu jogo de hoje · Jogo ${j.n}</small><b>Você x ${esc(nome(adv))}</b><span>${sit}</span></div>`;
-    })()}${espera.length ? `<p class="cpa-hero-n">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
+    })()}${espera.length && !fechada ? `<p class="cpa-hero-n">${espera.length} na lista de espera: entram se alguém sair antes do sorteio.</p>` : ""}</section>`;
   /* ---------- quem joga ---------- */
   const lado = (uid, rot, sub) => uid && porUid[uid]
     ? `<span class="cpa-pl">${av(porUid[uid])}<span class="cpa-pl-n">${esc(nome(uid))}</span></span>`
