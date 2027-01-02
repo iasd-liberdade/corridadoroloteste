@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20270102.000201">
+<meta name="versao" content="20270102.000301">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -8234,6 +8234,16 @@ html body .alb:has(> .alb-hub) > .alb-hub{grid-template-columns:repeat(4,minmax(
 html body .mk-busca input{display:block;width:100%;height:48px;margin:0;padding:0 48px 0 44px;border-radius:16px;border:2.5px solid #9A94E6 !important;background:#FDF8EC !important;color:#221E5C !important;font:700 16px/1 "Barlow",sans-serif;box-shadow:none;caret-color:#221E5C}
 html body .mk-busca input::placeholder{color:#5A558F !important;opacity:1}html body .mk-busca input:focus{outline:none;border-color:#F5BD45 !important}
 html body .mk-busca button{position:absolute;right:5px;top:4px;width:40px;height:40px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#221E5C !important;font:800 16px/1 "Barlow",sans-serif;cursor:pointer}.mk-busca button[hidden]{display:none !important}
+</style>
+<style id="css-cpv">
+.cpv{text-align:center}.cpv-arena{position:relative;overflow:hidden;border-radius:20px;padding:13px 10px 14px;background:radial-gradient(120% 90% at 50% 0%,#5B50C9,#2B2178 75%);border:2px solid #F2BE2E;box-shadow:0 4px 0 #1B1556}
+.cpv-arena::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg)}
+html body .cpv-rot{position:relative;display:inline-block;padding:6px 13px;border-radius:99px;background:#F2BE2E;color:#2B2178 !important;font:900 13px/1 "Barlow",sans-serif}
+.cpv-lados{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:12px}.cpv-j{min-width:0}
+.cpv-b{display:block;width:92px;height:118px;margin:0 auto}.cpv-b svg{display:block;width:100%;height:100%;overflow:visible}.cpv-j:not(.eu) .cpv-b{transform:scaleX(-1)}
+html body .cpv-j b{display:block;margin-top:7px;color:#fff !important;font:900 16px/1.15 "Barlow",sans-serif;overflow-wrap:anywhere}
+html body .cpv-x{font:900 30px/1 "Barlow",sans-serif;color:#FFD84D !important;text-shadow:0 3px 0 #1B1556;margin-bottom:22px}
+.cpv>.cpv-t{margin:14px 0 4px;font-size:16px;line-height:1.4}.cpv>.cpv-n{margin:0 0 4px;font-size:14px;line-height:1.35}
 </style>
 </head>
 <body class="sem-menu"><div id="anoFx" aria-hidden="true"><canvas></canvas><canvas class="ano-balao"></canvas></div><div id="natalFx" aria-hidden="true"><div class="nv-v"><div class="nv nv1"></div><div class="nv nv2"></div><div class="nv nv3"></div></div><div class="treno"><div class="treno-in"><div class="tr-cena"><svg class="tr-redeas" viewBox="0 0 360 120" aria-hidden="true"><path d="M64 50.4 L334 26.6" fill="none" stroke="#1E1757" stroke-width="1.5" stroke-linecap="round"/><path d="M64 52.8 L334 30" fill="none" stroke="#1E1757" stroke-width="1.2" stroke-linecap="round"/></svg><div class="tr-treno"></div><div class="rn r1"></div><div class="rn r2"></div><div class="rn r3"></div><div class="rn r4"></div></div></div></div></div>
@@ -30061,6 +30071,43 @@ async function copaSouFinalista(){
   try{ const c = await DB.copaGet(COPA_ED); if(c && c.grupos){ const R = await copaCalcular(c.grupos); const f = R.jogos[63]; v = f.a === usuario.uid || f.b === usuario.uid; } }catch(e){}
   _copaFinal = { em: Date.now(), v }; return v;
 }
+
+/* ---------- aviso do dia: "hoje o seu quiz vale para a Copa" e quem é o adversário ----------
+   Uma vez por dia, ao abrir o jogo, só para quem tem partida hoje e ainda não fez o quiz.
+   Prévia (só o master, não marca nada): abrir o jogo com ?copa no endereço mostra a próxima partida dele. */
+const COPA_ROT = { oitavas: "Oitavas de final", quartas: "Quartas de final", semi: "Semifinal", terceiro: "Disputa do 3º lugar", final: "Grande Final" };
+let _copaHj = { d: "", v: undefined, indo: false }, _copaPrevia = /[?&#]copa\b/.test(location.href);
+/* a minha partida do dia (ou a próxima, na prévia): { n, data, rot, eu, adv } ou null */
+async function copaMinhaPartida(d, proxima){
+  const eu = usuario.uid, c = await DB.copaGet(COPA_ED), g = c && c.grupos; if(!g || !Object.keys(g).some(k => (g[k] || []).includes(eu))) return null;
+  const dias = COPA_CAL.filter(x => proxima ? x.data >= d : x.data === d); if(!dias.length) return null;
+  const R = await copaCalcular(g), j = R.jogos.find(x => dias.some(y => y.data === x.data) && (x.a === eu || x.b === eu) && x.a && x.b); if(!j) return null;
+  const ins = await DB.copaInscritos(COPA_ED), de = u => ins.find(x => x.uid === u) || { uid: u, nome: "Jogador" };
+  let rot = COPA_ROT[j.f] || ""; if(j.f === "grupos"){ const dia = COPA_CAL.find(x => x.data === j.data), r = (dia.grupos.find(x => x[0] === j.g) || [])[1]; rot = `Grupo ${j.g} · rodada ${r}`; }
+  return { n: j.n, data: j.data, rot, eu: de(eu), adv: de(j.a === eu ? j.b : j.a) };
+}
+const copaJaJoguei = d => { const l = copaLicaoId(d); return !!(l && RES[l + "|" + d]); };
+function copaAviso(){
+  if(typeof anoLivre !== "function" || !anoLivre() || document.hidden || !perfil.tutorialVisto || !document.querySelector("#app .v3-palco") || document.querySelector(".cd,.carga:not(.fora):not([hidden]),.mg-caixa,.lb,#portaInstalar,#mjTela,.ano-nota")) return;
+  const d = hoje(), previa = _copaPrevia && ehMaster();
+  if(!previa && (!COPA_CAL.some(x => x.data === d) || (perfil.vistos || {}).copaDia === d || copaJaJoguei(d))) return;
+  if(_copaHj.indo) return;
+  if(_copaHj.d !== d || _copaHj.v === undefined){ _copaHj = { d, v: undefined, indo: true };
+    copaMinhaPartida(d, previa).then(v => { _copaHj = { d, v, indo: false }; }).catch(e => { console.warn("copa: aviso", e); _copaHj = { d: "", v: undefined, indo: true }; setTimeout(() => { _copaHj.indo = false; }, 60000); }); return; }
+  const p = _copaHj.v; if(!p){ _copaPrevia = false; return; }
+  if(previa) _copaPrevia = false; else vistoNaConta("copaDia", d);
+  document.querySelectorAll(".dica-nav").forEach(e => e.remove()); tocar("subiu");
+  const boneco = x => { try{ return avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0); }catch(e){ return ""; } }, final = p.rot === COPA_ROT.final;
+  const hj = p.data === d, quando = hj ? "hoje" : p.data.slice(8, 10) + "/" + p.data.slice(5, 7);
+  modal(hj ? (final ? "Hoje é a Grande Final!" : "Hoje tem Copa Rolo!") : "Sua próxima partida", `<div class="cpv"><div class="cpv-arena"><span class="cpv-rot">${esc(p.rot)} · jogo ${p.n}</span>
+      <div class="cpv-lados"><div class="cpv-j eu"><span class="cpv-b">${boneco({ nome: perfil.nome, profeta: meuBoneco(), nivel: p.eu.nivel })}</span><b>Você</b></div><span class="cpv-x" aria-hidden="true">X</span><div class="cpv-j"><span class="cpv-b">${boneco(p.adv)}</span><b>${esc(p.adv.nome || "Jogador")}</b></div></div></div>
+    <p class="cpv-t">O seu quiz de <b>${quando}</b> vale para a Copa! Quem fizer mais pontos vence.</p>
+    <p class="cpv-n">${copaAjudasOff() || !hj ? "As ajudas ficam desligadas. " : ""}Jogue até 23:59: quem não joga perde por W.O.</p>
+    <div class="btn-row"><button type="button" class="btn btn-main" id="cpvJogar">Fazer o quiz</button><button type="button" class="btn btn-ghost" id="cpvEstudar">Estudar antes</button></div></div>`, (m, fechar) => {
+    const ir = (id, tela) => () => { fechar(); const b = $(id); if(b) b.click(); else nav(tela); };
+    m.querySelector("#cpvJogar").onclick = ir("inJogar", "quiz"); m.querySelector("#cpvEstudar").onclick = ir("inEstudar", "estudar"); });
+}
+setInterval(() => { try{ copaAviso(); }catch(e){ console.warn("copa: aviso", e); } }, 1000);
 
 async function telaCopa(){
   tabAtual = "copa"; atualizarCasca(); pararTimer(); window.scrollTo(0, 0);
